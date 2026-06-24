@@ -1,0 +1,11 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: #090909;
+  color: white;
+  font-family: Montserrat, sans-serif;
+  margin: 0;
+  padding: 0;
+}
