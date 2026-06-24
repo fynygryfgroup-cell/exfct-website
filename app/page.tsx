@@ -1,5 +1,6 @@
-import SplitSlider from '@/components/SplitSlider';
-import Preloader from '@/components/Preloader';
+"use client"
+import Preloader from '@/components/Preloader'
+import SplitSlider from '@/components/SplitSlider'
 
 export default function Home() {
   return (
@@ -7,5 +8,5 @@ export default function Home() {
       <Preloader onComplete={() => {}} />
       <SplitSlider />
     </>
-  );
+  )
 }
