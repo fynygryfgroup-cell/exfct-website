@@ -1,4 +1,3 @@
-"use client"
 import Preloader from '@/components/Preloader'
 import SplitSlider from '@/components/SplitSlider'
 
