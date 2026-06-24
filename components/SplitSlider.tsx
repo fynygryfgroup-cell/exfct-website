@@ -1,5 +1,6 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
+import WaveTimeline from './WaveTimeline';
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
@@ -7,22 +8,31 @@ const DURATION = 900
 const SLIDES = [
   {
     id: 0,
+    label: 'THE COMPLIANCE STORM',
+    headline: 'This Is Not a Single Deadline.',
+    subhead: 'It Is a Multi-Wave Storm.',
+    body: 'Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028. The organizations that survive this are already building the forensic record that proves good-faith compliance - before enforcement begins.',
+    cta: { text: 'Map Your Exposure', href: '/product' },
+    panel: 'wave-timeline',
+  },
+  {
+    id: 1,
     label: 'THE PARADIGM',
     headline: 'The Era of Aspirational Governance Is Over.',
-    body: 'EU AI Act. Colorado SB 24-205. Texas TRAIGA. California AB 2013. EU Annex III enforcement begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
+    body: 'Colorado SB 26-189. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
     cta: { text: 'Understand the Risk', href: '/product' },
     panel: 'photo-dawn',
   },
   {
-    id: 1,
+    id: 2,
     label: 'THE VLT',
     headline: 'The 1,095-Day Anchor. Every Interaction. Cryptographically Sealed.',
-    body: 'The Verified Ledger Technology creates an immutable, court-ready record of every AI decision and response. Not a dashboard. Not a policy document. Structural architecture.',
+    body: 'The Verified Ledger Technology creates an immutable, court-ready record of every AI decision and response. Not a dashboard. Not a policy document. Structural architecture. 1,095-day anchor - matching the EU AI Act maximum logging requirement for Annex I high-risk systems, exceeding the Annex III floor by 12 months.',
     cta: { text: 'See the Architecture', href: '/product#vlt' },
     panel: 'lattice',
   },
   {
-    id: 2,
+    id: 3,
     label: 'INTERNAL DOGFOODING',
     headline: 'We Build With It. We Run On It.',
     body: 'RTFCT governs its own AI systems in production. Every agent interaction inside our substrate is logged, cryptographically verified, and court-ready. This is not a demo environment.',
@@ -30,15 +40,15 @@ const SLIDES = [
     panel: 'photo-portal',
   },
   {
-    id: 3,
+    id: 4,
     label: 'THE ROADMAP',
     headline: 'Three Horizons. One Sovereign Architecture.',
-    body: 'From VLT foundation to jurisdictional expansion. Every release milestone is mapped to regulatory enforcement dates — not internal velocity targets.',
+    body: 'From VLT foundation to jurisdictional expansion. Every release milestone is mapped to regulatory enforcement dates - not internal velocity targets.',
     cta: { text: 'View Full Roadmap', href: '/roadmap' },
     panel: 'roadmap',
   },
   {
-    id: 4,
+    id: 5,
     label: 'THE VERTICALS',
     headline: 'Built for Industries Where Failure Has Consequences.',
     body: 'Healthcare. Legal. Finance. Government. Each vertical carries specific evidentiary and compliance requirements. RTFCT meets them structurally, not aspirationally.',
@@ -46,7 +56,7 @@ const SLIDES = [
     panel: 'verticals',
   },
   {
-    id: 5,
+    id: 6,
     label: 'THE ARCHITECTURE',
     headline: 'Infrastructure-Level Sovereignty. Not Software-Level Compliance.',
     body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Active policy enforcement at inference time. This is not a SaaS add-on.',
@@ -54,18 +64,18 @@ const SLIDES = [
     panel: 'terminal',
   },
   {
-    id: 6,
+    id: 7,
     label: 'THE VANGUARD',
     headline: 'Founding Status. Locked Pricing. Direct Influence.',
-    body: 'The Vanguard Cohort secures founding-tier access to RTFCT before public launch. Shape the vertical build sequence. Influence the product roadmap. Fifty seats. No exceptions.',
+    body: 'The Vanguard Cohort secures founding-tier access to RTFCT before public launch. Shape the vertical build sequence. Influence the product roadmap. Fifty seats. No exceptions. Wave 1 is August 2. The window is closing.',
     cta: { text: 'Apply for Vanguard', href: '/vanguard' },
     panel: 'photo-momentum',
   },
   {
-    id: 7,
+    id: 8,
     label: 'THE INTERCEPTOR',
     headline: 'Real-Time Enforcement Launches July 2026.',
-    body: 'The Interceptor is the first commercial AI enforcement gateway. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
+    body: 'The Interceptor is the first commercial AI enforcement gateway. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact. Interceptor Core covers US ADMT. Interceptor EU covers EU high-risk enforcement.',
     cta: { text: 'Join the Waitlist', href: '/interceptor' },
     panel: 'countdown',
   },
@@ -83,6 +93,11 @@ function TextContent({ s }: { s: typeof SLIDES[number] }) {
         <h2 className="font-['Montserrat',sans-serif] text-[clamp(1.5rem,2.6vw,2.6rem)] font-bold text-white leading-[1.15] mb-6">
           {s.headline}
         </h2>
+        {s.subhead && (
+          <p className="font-['Montserrat',sans-serif] text-[clamp(1rem,1.8vw,1.4rem)] text-white/70 leading-relaxed mb-6">
+            {s.subhead}
+          </p>
+        )}
         <p className="text-white/55 text-sm leading-relaxed font-light mb-9">
           {s.body}
         </p>
@@ -128,7 +143,7 @@ function LatticePanel() {
     [[615,340],[560,490]],[[760,295],[710,445]],
     [[110,445],[265,490]],[[265,490],[415,445]],[[415,445],[560,490]],
     [[560,490],[710,445]],[[265,490],[215,545]],[[415,445],[415,575]],
-    [[560,490],[615,545]],
+    [[560,490],[615,545],
   ]
   return (
     <div className="w-full h-full bg-[#040d10] flex items-center justify-center overflow-hidden">
@@ -156,7 +171,7 @@ function LatticePanel() {
             <circle cx={x} cy={y} r="3" fill="#e6ce7e" fillOpacity="0.85"/>
           </g>
         ))}
-        <text x="430" y="210" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">SHA3-256: a8f2c1d4…</text>
+        <text x="430" y="210" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">SHA3-256: a8f2c1d4...</text>
         <text x="385" y="318" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">VERIFIED: 14,847</text>
         <text x="340" y="468" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.35">ANCHOR: 1095d</text>
       </svg>
@@ -170,19 +185,18 @@ function RoadmapPanel() {
       label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e',
       items: [
         'VLT Foundation (1,095-day anchor)',
-        'Interceptor Core — US State AI laws',
+        'Interceptor Core - US State AI laws',
         'Evidentiary Export (court-ready)',
         'Community Substrate (multi-tenant)',
         'Vanguard Cohort (50 founding seats)',
       ],
     },
     {
-      label: 'NEAR', sub: 'Q4 2026–Q1 2027', accent: '#7aaec0',
+      label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#7aaec0',
       items: [
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
         'Interceptor Finance (SEC / FINRA)',
-        'Interceptor EU — EU AI Act (Annex III: Aug 2026)',
         'White-label partner program',
       ],
     },
@@ -221,7 +235,7 @@ function RoadmapPanel() {
 
 function VerticalsPanel() {
   const rows = [
-    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
+    { name: 'HEALTHCARE', reg: 'HIPAA / SB 26-189', risk: '$1.9M avg fine', eta: 'Q4 2026' },
     { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
     { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
     { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },
@@ -359,6 +373,7 @@ function RightPanel({ panel }: { panel: PanelType }) {
     case 'verticals':  return <VerticalsPanel />
     case 'terminal':   return <TerminalPanel />
     case 'countdown':  return <CountdownPanel />
+    case 'wave-timeline': return <WaveTimeline />
     default:           return null
   }
 }
