@@ -1,48 +1,60 @@
-'use client';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react'
 
-export default function Preloader() {
-  const [visible, setVisible] = useState(true);
-  const [exiting, setExiting] = useState(false);
+const LETTERS = [
+  { char: 'R', weight: 140 },
+  { char: 'T', weight: 220 },
+  { char: 'F', weight: 300 },
+  { char: 'C', weight: 380 },
+  { char: 'T', weight: 460 },
+]
+const LETTER_MS = 130
+const HOLD_MS = 500
+const EXIT_MS = 700
+
+interface Props { onComplete: () => void }
+
+export default function Preloader({ onComplete }: Props) {
+  const [lit, setLit] = useState(-1)
+  const [out, setOut] = useState(false)
+  const cb = useRef(onComplete)
+  useEffect(() => { cb.current = onComplete }, [onComplete])
 
   useEffect(() => {
-    const t1 = setTimeout(() => setExiting(true), 2200);
-    const t2 = setTimeout(() => setVisible(false), 3100);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
-
-  if (!visible) return null;
+    const ids: ReturnType<typeof setTimeout>[] = []
+    LETTERS.forEach((_, i) => {
+      ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
+    })
+    ids.push(setTimeout(() => {
+      setOut(true)
+      setTimeout(() => cb.current(), EXIT_MS)
+    }, LETTERS.length * LETTER_MS + HOLD_MS))
+    return () => ids.forEach(clearTimeout)
+  }, [])
 
   return (
     <div
-      className="fixed inset-0 z-[9999] bg-[#090909] flex items-center justify-center"
+      className="fixed inset-0 z-[100] bg-[#090909] flex items-center justify-center"
       style={{
-        transform: exiting ? 'translateY(-100%)' : 'translateY(0)',
-        transition: exiting ? 'transform 900ms cubic-bezier(0.77, 0, 0.175, 1)' : 'none',
+        transform: out ? 'translateY(-100%)' : 'translateY(0)',
+        transition: out ? `transform ${EXIT_MS}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
       }}
     >
-      <div className="flex gap-1">
-        {['R','T','F','C','T'].map((letter, i) => (
+      <div className="flex items-center gap-4 md:gap-8">
+        {LETTERS.map((l, i) => (
           <span
             key={i}
-            className="text-[#e6ce7e] text-7xl font-light tracking-[0.4em]"
+            className="font-['Montserrat',sans-serif] text-7xl md:text-9xl select-none tracking-[0.15em]"
             style={{
-              opacity: 0,
-              animation: `letterIn 0.4s ease forwards`,
-              animationDelay: `${i * 130}ms`,
+              fontWeight: l.weight,
+              color: i <= lit ? '#e6ce7e' : '#1a1a1a',
+              textShadow: i <= lit ? '0 0 60px rgba(230,206,126,0.25)' : 'none',
+              transition: 'color 60ms ease, text-shadow 60ms ease',
             }}
           >
-            {letter}
+            {l.char}
           </span>
         ))}
       </div>
-      <style>{`
-        @keyframes letterIn {
-          0%   { opacity: 0; transform: translateY(14px); }
-          60%  { opacity: 1; transform: translateY(-3px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
-  );
+  )
 }
