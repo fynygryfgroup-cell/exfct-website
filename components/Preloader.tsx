@@ -12,7 +12,7 @@ const LETTER_MS = 130
 const HOLD_MS = 500
 const EXIT_MS = 700
 
-interface Props { onComplete: () => void }
+interface Props { onComplete?: () => void }
 
 export default function Preloader({ onComplete }: Props) {
   const [lit, setLit] = useState(-1)
