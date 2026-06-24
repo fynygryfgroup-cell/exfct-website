@@ -27,7 +27,7 @@ export default function Preloader({ onComplete }: Props) {
     })
     ids.push(setTimeout(() => {
       setOut(true)
-      setTimeout(() => cb.current(), EXIT_MS)
+      setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
     return () => ids.forEach(clearTimeout)
   }, [])
