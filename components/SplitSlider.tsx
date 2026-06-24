@@ -9,7 +9,7 @@ const SLIDES = [
     id: 0,
     label: 'THE PARADIGM',
     headline: 'The Era of Aspirational Governance Is Over.',
-    body: 'Colorado SB 24-205. Texas TRAIGA. California AB 2013. The window for experimental, unregulated enterprise AI has closed. Relying on "reasonable effort" is now a highly vulnerable legal posture.',
+    body: 'EU AI Act. Colorado SB 24-205. Texas TRAIGA. California AB 2013. EU Annex III enforcement begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
     cta: { text: 'Understand the Risk', href: '/product' },
     panel: 'photo-dawn',
   },
@@ -49,7 +49,7 @@ const SLIDES = [
     id: 5,
     label: 'THE ARCHITECTURE',
     headline: 'Infrastructure-Level Sovereignty. Not Software-Level Compliance.',
-    body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage. Active policy enforcement at inference time. This is not a SaaS add-on.',
+    body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Active policy enforcement at inference time. This is not a SaaS add-on.',
     cta: { text: 'Read the Architecture', href: '/product#architecture' },
     panel: 'terminal',
   },
@@ -64,7 +64,7 @@ const SLIDES = [
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-Time Enforcement Launches July 2026.',
+    headline: 'Real-Time Enforcement Launches July 2026.',
     body: 'The Interceptor is the first commercial AI enforcement gateway. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
     cta: { text: 'Join the Waitlist', href: '/interceptor' },
     panel: 'countdown',
@@ -128,7 +128,7 @@ function LatticePanel() {
     [[615,340],[560,490]],[[760,295],[710,445]],
     [[110,445],[265,490]],[[265,490],[415,445]],[[415,445],[560,490]],
     [[560,490],[710,445]],[[265,490],[215,545]],[[415,445],[415,575]],
-    [[560,490],[615,545],
+    [[560,490],[615,545]],
   ]
   return (
     <div className="w-full h-full bg-[#040d10] flex items-center justify-center overflow-hidden">
@@ -167,7 +167,7 @@ function LatticePanel() {
 function RoadmapPanel() {
   const cols = [
     {
-      label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e',
+      label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e',
       items: [
         'VLT Foundation (1,095-day anchor)',
         'Interceptor Core — US State AI laws',
@@ -177,12 +177,12 @@ function RoadmapPanel() {
       ],
     },
     {
-      label: 'NEAR', sub: 'Q4 2026–Q1 2027', accent: '#7aaec0',
+      label: 'NEAR', sub: 'Q4 2026–Q1 2027', accent: '#7aaec0',
       items: [
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
         'Interceptor Finance (SEC / FINRA)',
-        'EU AI Act jurisdictional layer',
+        'Interceptor EU — EU AI Act (Annex III: Aug 2026)',
         'White-label partner program',
       ],
     },
@@ -221,10 +221,10 @@ function RoadmapPanel() {
 
 function VerticalsPanel() {
   const rows = [
-    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
-    { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
-    { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
-    { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },
+    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
+    { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
+    { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
+    { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },
     { name: 'ENTERPRISE', reg: 'Multi-state AI laws', risk: 'Discovery liability', eta: 'NOW' },
     { name: 'EDUCATION', reg: 'FERPA / State AI Acts', risk: 'Accreditation risk', eta: '2027' },
   ]
@@ -337,19 +337,6 @@ function CountdownPanel() {
   )
 }
 
-function PhotoPanel({ gradient, src }: { gradient: string; src: string }) {
-  return (
-    <div className="w-full h-full relative overflow-hidden" style={{ background: gradient }}>
-      <img
-        src={src}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover"
-        onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
-      />
-    </div>
-  )
-}
-
 function RightPanel({ panel }: { panel: PanelType }) {
   switch (panel) {
     case 'photo-dawn':
@@ -425,7 +412,6 @@ export default function SplitSlider() {
         if (Math.abs(d) > 50) d > 0 ? goTo(cur+1) : goTo(cur-1)
       }}
     >
-      {/* Left stack: even slides = text, odd slides = visual */}
       <div className="absolute inset-y-0 left-0 w-[50vw] overflow-hidden">
         <div style={tx(leftY)}>
           {SLIDES.map((s) => (
@@ -436,10 +422,8 @@ export default function SplitSlider() {
         </div>
       </div>
 
-      {/* Centre hairline */}
       <div className="absolute inset-y-0 left-1/2 w-px bg-[#355663]/20 z-10 pointer-events-none" />
 
-      {/* Right stack (reversed): even slides = visual, odd slides = text */}
       <div className="absolute inset-y-0 right-0 w-[50vw] overflow-hidden">
         <div style={tx(rightY)}>
           {[...SLIDES].reverse().map((s) => (
