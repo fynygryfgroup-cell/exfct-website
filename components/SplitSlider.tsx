@@ -1,3 +1,4 @@
+"use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
@@ -8,7 +9,7 @@ const SLIDES = [
     id: 0,
     label: 'THE PARADIGM',
     headline: 'The Era of Aspirational Governance Is Over.',
-    body: 'Colorado SB\u00a024-205. Texas TRAIGA. California AB\u00a02013. The window for experimental, unregulated enterprise AI has closed. Relying on "reasonable effort" is now a highly vulnerable legal posture.',
+    body: 'Colorado SB 24-205. Texas TRAIGA. California AB 2013. The window for experimental, unregulated enterprise AI has closed. Relying on "reasonable effort" is now a highly vulnerable legal posture.',
     cta: { text: 'Understand the Risk', href: '/product' },
     panel: 'photo-dawn',
   },
@@ -63,7 +64,7 @@ const SLIDES = [
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-Time Enforcement Launches July\u00a02026.',
+    headline: 'Real-Time Enforcement Launches July 2026.',
     body: 'The Interceptor is the first commercial AI enforcement gateway. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
     cta: { text: 'Join the Waitlist', href: '/interceptor' },
     panel: 'countdown',
@@ -127,7 +128,7 @@ function LatticePanel() {
     [[615,340],[560,490]],[[760,295],[710,445]],
     [[110,445],[265,490]],[[265,490],[415,445]],[[415,445],[560,490]],
     [[560,490],[710,445]],[[265,490],[215,545]],[[415,445],[415,575]],
-    [[560,490],[615,545]],
+    [[560,490],[615,545],
   ]
   return (
     <div className="w-full h-full bg-[#040d10] flex items-center justify-center overflow-hidden">
@@ -166,7 +167,7 @@ function LatticePanel() {
 function RoadmapPanel() {
   const cols = [
     {
-      label: 'NOW', sub: 'Q3\u00a02026', accent: '#e6ce7e',
+      label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e',
       items: [
         'VLT Foundation (1,095-day anchor)',
         'Interceptor Core — US State AI laws',
@@ -176,7 +177,7 @@ function RoadmapPanel() {
       ],
     },
     {
-      label: 'NEAR', sub: 'Q4\u00a02026\u2013Q1\u00a02027', accent: '#7aaec0',
+      label: 'NEAR', sub: 'Q4 2026–Q1 2027', accent: '#7aaec0',
       items: [
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
@@ -220,10 +221,10 @@ function RoadmapPanel() {
 
 function VerticalsPanel() {
   const rows = [
-    { name: 'HEALTHCARE', reg: 'HIPAA / SB\u00a024-205', risk: '$1.9M avg fine', eta: 'Q4\u00a02026' },
-    { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4\u00a02026' },
-    { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1\u00a02027' },
-    { name: 'GOVERNMENT', reg: 'FedRAMP / EO\u00a014110', risk: 'Contract loss', eta: '2027' },
+    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
+    { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
+    { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
+    { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },
     { name: 'ENTERPRISE', reg: 'Multi-state AI laws', risk: 'Discovery liability', eta: 'NOW' },
     { name: 'EDUCATION', reg: 'FERPA / State AI Acts', risk: 'Accreditation risk', eta: '2027' },
   ]
@@ -332,6 +333,19 @@ function CountdownPanel() {
           ))}
         </div>
       </div>
+    </div>
+  )
+}
+
+function PhotoPanel({ gradient, src }: { gradient: string; src: string }) {
+  return (
+    <div className="w-full h-full relative overflow-hidden" style={{ background: gradient }}>
+      <img
+        src={src}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
+      />
     </div>
   )
 }
