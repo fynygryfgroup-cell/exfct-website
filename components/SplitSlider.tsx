@@ -79,7 +79,7 @@ const SLIDES: Slide[] = [
     id: 7,
     label: 'THE VANGUARD',
     headline: 'Founding Status. Locked Pricing. Direct Influence.',
-    body: 'The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members don't wait for the roadmap. They build it.',
+    body: "The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members don't wait for the roadmap. They build it.",
     cta: { text: 'Apply for Vanguard', href: '/vanguard' },
     panel: 'photo-momentum',
   },
