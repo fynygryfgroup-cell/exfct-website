@@ -66,8 +66,39 @@ export default function VerticalsPage() {
         </div>
       </section>
 
+      {/* SECTION 2.5: INTERCEPTOR CORE - HERO CARD */}
+      <section className="py-12 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="border border-[#e6ce7e] p-8 mb-16" style={{ background: 'rgba(230, 206, 126, 0.03)' }}>
+            <div className="max-w-4xl mx-auto">
+              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-4">
+                INTERCEPTOR CORE
+              </p>
+              <p className="text-2xl lg:text-3xl font-light leading-relaxed mb-8">
+                The inference-time enforcement gateway. Sits between your applications and AI systems. Every request signed, every response logged, every violation blocked and vaulted. Real-time. Sovereign.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <p className="text-white/60 text-sm">
+                    <strong className="text-white">$5,000 / month base + $800 / month per AI system</strong>
+                  </p>
+                  <p className="text-white/40 text-sm">Minimum: 12-month commitment</p>
+                </div>
+                <a
+                  href="[VANGUARD_INTAKE_URL]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#e6ce7e] text-[#090909] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+                >
+                  BEGIN ONBOARDING
+                  <span className="opacity-50">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 3: VERTICALS GRID */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="py-12 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4 text-center">
             AVAILABLE VERTICALS
@@ -93,8 +124,8 @@ export default function VerticalsPage() {
                   'Business Associate Agreement (BAA) ready',
                   'Automated breach notification workflow'
                 ],
-                price: '$3,000 / month base + $600 / AI system',
-                status: 'AVAILABLE NOW'
+                price: null,
+                status: 'COMING SOON'
               },
               {
                 name: 'LEGAL',
@@ -108,8 +139,8 @@ export default function VerticalsPage() {
                   'Legal hold automation',
                   'Court-ready evidentiary packages'
                 ],
-                price: '$3,500 / month base + $700 / AI system',
-                status: 'AVAILABLE NOW'
+                price: null,
+                status: 'COMING SOON'
               },
               {
                 name: 'FINANCE',
@@ -123,8 +154,8 @@ export default function VerticalsPage() {
                   'Regulatory reporting automation',
                   'Material non-public information (MNPI) protection'
                 ],
-                price: '$4,000 / month base + $800 / AI system',
-                status: 'AVAILABLE NOW'
+                price: null,
+                status: 'COMING SOON'
               },
               {
                 name: 'GOVERNMENT',
@@ -206,8 +237,17 @@ export default function VerticalsPage() {
                   </ul>
                 </div>
                 <div className="border-t border-[#355663] pt-4">
-                  <p className="text-[#e6ce7e] font-bold text-sm">{v.price}</p>
-                  <p className="text-xs text-red-400/60 mt-1">{v.risk}</p>
+                  {v.price ? (
+                    <>
+                      <p className="text-[#e6ce7e] font-bold text-sm">{v.price}</p>
+                      <p className="text-xs text-red-400/60 mt-1">{v.risk}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-[#e6ce7e] font-bold text-sm">COMING SOON</p>
+                      <p className="text-xs text-white/40 mt-1">Pricing available upon architecture review.</p>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
