@@ -93,7 +93,7 @@ const SLIDES: Slide[] = [
 
 type PanelType = typeof SLIDES[number]['panel']
 
-function TextContent({ s }: { s: typeof SLIDES[number] }) {
+function TextContent({ s }: { s: Slide }) {
   return (
     <div className="w-full h-full flex items-center justify-center px-12 lg:px-20 bg-[#090909]">
       <div className="w-full max-w-md">
