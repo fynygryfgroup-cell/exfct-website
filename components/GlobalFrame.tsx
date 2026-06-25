@@ -17,14 +17,14 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <div 
         className="fixed top-0 left-0 right-0 h-[96px] z-[100]" 
         style={{
-          background: 'rgba(9, 9, 9, 0.82)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderBottom: '1px solid rgba(53, 86, 99, 0.18)',
+          background: 'rgba(0, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
           pointerEvents: 'none'
         }}
       >
-        <div className="absolute top-0 left-0 h-full flex items-center pl-6 pointer-events-auto">
+        <div className="absolute top-0 left-0 h-full flex items-center pl-6 pointer-events-auto z-[101]">
           <Link href="/">
             <img 
               src="/assets/slides/RFT-wordmark-white.svg" 
@@ -38,17 +38,17 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       
       {/* Left Bar - 240px */}
       <div 
-        className="fixed top-0 left-0 bottom-0 w-[240px] z-[100]" 
+        className="fixed top-[96px] left-0 bottom-0 w-[240px] z-[99]" 
         style={{
-          background: 'rgba(9, 9, 9, 0.82)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderRight: '1px solid rgba(53, 86, 99, 0.18)',
+          background: 'rgba(0, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderRight: '1px solid rgba(255, 255, 255, 0.2)',
           pointerEvents: 'none'
         }}
       >
         {/* Nav Links - starts below top bar */}
-        <nav className="pt-[144px] pl-[32px] pointer-events-auto">
+        <nav className="pt-[48px] pl-[32px] pointer-events-auto">
           <ul className="space-y-[28px]">
             {[
               { label: 'PRODUCT', href: '/product' },
@@ -114,17 +114,17 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <div 
         className="fixed bottom-0 left-0 right-0 h-[120px] z-[100]" 
         style={{
-          background: 'rgba(9, 9, 9, 0.82)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderTop: '1px solid rgba(53, 86, 99, 0.18)',
+          background: 'rgba(0, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.2)',
           pointerEvents: 'none'
         }}
       >
         <div className="absolute bottom-0 left-[24px] h-full flex items-center pointer-events-auto">
           <img 
-            src="/assets/slides/CIV-wordmark-white.svg" 
-            alt="Civitas" 
+            src="/assets/slides/RFT-wordmark-white.svg" 
+            alt="RTFCT" 
             className="h-[96px]"
             style={{ filter: 'drop-shadow(0 0 14px rgba(53, 86, 99, 0.35))' }}
           />
@@ -135,10 +135,10 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <div 
         className="fixed top-0 right-0 bottom-0 w-[48px] z-[100]" 
         style={{
-          background: 'rgba(9, 9, 9, 0.82)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderLeft: '1px solid rgba(53, 86, 99, 0.18)',
+          background: 'rgba(0, 0, 0, 0.4)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderLeft: '1px solid rgba(255, 255, 255, 0.2)',
           pointerEvents: 'none'
         }}
       />
