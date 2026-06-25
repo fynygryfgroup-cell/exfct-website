@@ -1,6 +1,8 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
 import WaveTimeline from './WaveTimeline';
+import LatticePanel from './LatticePanel';
+import TerminalPanel from './TerminalPanel';
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
@@ -136,59 +138,6 @@ function PhotoPanel({ gradient, src }: { gradient: string; src: string }) {
   )
 }
 
-function LatticePanel() {
-  const nodes: [number, number][] = [
-    [120,140],[240,90],[370,190],[510,140],[660,95],[720,240],
-    [160,295],[310,340],[460,295],[615,340],[760,295],
-    [110,445],[265,490],[415,445],[560,490],[710,445],
-    [215,545],[415,575],[615,545],
-  ]
-  const edges: [[number,number],[number,number]][] = [
-    [[120,140],[240,90]],[[240,90],[370,190]],[[370,190],[510,140]],
-    [[510,140],[660,95]],[[660,95],[720,240]],[[720,240],[615,340]],
-    [[120,140],[160,295]],[[240,90],[160,295]],[[370,190],[310,340]],
-    [[510,140],[460,295]],[[660,95],[615,340]],[[720,240],[760,295]],
-    [[160,295],[310,340]],[[310,340],[460,295]],[[460,295],[615,340]],
-    [[160,295],[110,445]],[[310,340],[265,490]],[[460,295],[415,445]],
-    [[615,340],[560,490]],[[760,295],[710,445]],
-    [[110,445],[265,490]],[[265,490],[415,445]],[[415,445],[560,490]],
-    [[560,490],[710,445]],[[265,490],[215,545]],[[415,445],[415,575]],
-    [[560,490],[615,545]],
-  ]
-  return (
-    <div className="w-full h-full bg-[#040d10] flex items-center justify-center overflow-hidden">
-      <svg viewBox="0 0 880 640" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        {[...Array(13)].map((_,i) => (
-          <line key={`h${i}`} x1="0" y1={i*54} x2="880" y2={i*54} stroke="#1a3a47" strokeWidth="0.5"/>
-        ))}
-        {[...Array(17)].map((_,i) => (
-          <line key={`v${i}`} x1={i*54} y1="0" x2={i*54} y2="640" stroke="#1a3a47" strokeWidth="0.5"/>
-        ))}
-        {edges.map(([[x1,y1],[x2,y2]],i) => (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#e6ce7e" strokeWidth="0.6" strokeOpacity="0.2"/>
-        ))}
-        <polyline points="120,140 370,190 460,295 415,445 415,575"
-          fill="none" stroke="#e6ce7e" strokeWidth="1.5" strokeOpacity="0.55"/>
-        {nodes.map(([x,y],i) => (
-          <g key={i} filter="url(#glow)">
-            <circle cx={x} cy={y} r="10" fill="none" stroke="#e6ce7e" strokeWidth="0.4" strokeOpacity="0.25"/>
-            <circle cx={x} cy={y} r="3" fill="#e6ce7e" fillOpacity="0.85"/>
-          </g>
-        ))}
-        <text x="430" y="210" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">SHA3-256: a8f2c1d4...</text>
-        <text x="385" y="318" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">VERIFIED: 14,847</text>
-        <text x="340" y="468" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.35">ANCHOR: 1095d</text>
-      </svg>
-    </div>
-  )
-}
-
 function RoadmapPanel() {
   const cols = [
     {
@@ -270,60 +219,6 @@ function VerticalsPanel() {
   )
 }
 
-function TerminalPanel() {
-  type LT = 'cmt'|'cmd'|'ok'|'warn'|'dim'|'blank'
-  const lines: { t: LT; s: string }[] = [
-    { t:'cmt', s:'# RTFCT INTERCEPTOR ENGINE v1.0.0' },
-    { t:'cmt', s:'# Real-time AI enforcement gateway' },
-    { t:'blank', s:'' },
-    { t:'cmd', s:'$ rtfct intercept --mode=active --policy=core-us' },
-    { t:'ok', s:'  \u2713  Policy loaded: US_STATE_AI_HORIZONTAL_v2.1' },
-    { t:'ok', s:'  \u2713  Interceptor bound: 0.0.0.0:9443' },
-    { t:'ok', s:'  \u2713  VLT anchor: 1095-day / SHA3-256' },
-    { t:'blank', s:'' },
-    { t:'dim', s:'[14:23:07] INTERCEPT \u2192 gpt-4o         \u2192 ALLOWED' },
-    { t:'dim', s:'           hash: a8f2c1d4e9b37f\u2026' },
-    { t:'blank', s:'' },
-    { t:'warn', s:'[14:23:09] INTERCEPT \u2192 claude-3-opus  \u2192 BLOCKED' },
-    { t:'warn', s:'           rule: TRAIGA \u00a77.2 \u2014 disclosure required' },
-    { t:'warn', s:'           artifact: EVD-20260624-001 \u2192 vault' },
-    { t:'blank', s:'' },
-    { t:'dim', s:'[14:23:12] INTERCEPT \u2192 mistral-large  \u2192 ALLOWED' },
-    { t:'dim', s:'           hash: f3a1b8c2d5e742\u2026' },
-    { t:'blank', s:'' },
-    { t:'ok', s:'  \u2713  14,847 interactions logged today' },
-  ]
-  const cls: Record<LT,string> = {
-    cmt: 'text-[#355663]',
-    cmd: 'text-[#e6ce7e]',
-    ok: 'text-emerald-400/70',
-    warn: 'text-amber-400/80',
-    dim: 'text-white/50',
-    blank:'',
-  }
-  return (
-    <div className="w-full h-full bg-[#090909] flex items-center justify-center px-10 py-12">
-      <div className="w-full max-w-xl border border-[#1a3a47]">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[#1a3a47] bg-[#0a1a20]/60">
-          <div className="w-3 h-3 rounded-full bg-red-500/50"/>
-          <div className="w-3 h-3 rounded-full bg-amber-500/50"/>
-          <div className="w-3 h-3 rounded-full bg-emerald-500/50"/>
-          <span className="ml-3 font-mono text-[10px] text-white/25">rtfct-interceptor — bash</span>
-        </div>
-        <div className="p-5 font-mono text-[11px] leading-[1.65]">
-          {lines.map((l, i) => (
-            <div key={i} className={cls[l.t]}>{l.s || '\u00a0'}</div>
-          ))}
-          <div className="flex items-center gap-1 mt-1">
-            <span className="text-[#e6ce7e]">$\u00a0</span>
-            <span className="inline-block w-2 h-[14px] bg-[#e6ce7e]/80 animate-pulse"/>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function CountdownPanel() {
   const stats = [
     { label: 'INTERCEPTOR LAUNCH', val: 'JULY 2026' },
@@ -387,6 +282,17 @@ function RightPanel({ panel }: { panel: PanelType }) {
     default:           return null
   }
 }
+
+// Interior navigation labels for the 5 interior pages
+type InteriorPage = 'product' | 'architecture' | 'pricing' | 'verticals' | 'roadmap'
+
+const INTERIOR_NAV: { key: InteriorPage; label: string }[] = [
+  { key: 'product', label: 'PRODUCT' },
+  { key: 'architecture', label: 'ARCHITECTURE' },
+  { key: 'pricing', label: 'PRICING' },
+  { key: 'verticals', label: 'VERTICALS' },
+  { key: 'roadmap', label: 'ROADMAP' },
+]
 
 export default function SplitSlider() {
   const N = SLIDES.length
@@ -459,25 +365,57 @@ export default function SplitSlider() {
         </div>
       </div>
 
+      {/* Right-side navigation: slider dots + separator + interior nav dots */}
       <nav className="absolute right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3" aria-label="Slide navigation">
-        {SLIDES.map((s, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Go to slide ${i+1}: ${s.label}`}
-            className="group relative flex items-center"
-          >
-            <span
-              className="block rounded-full transition-all duration-300"
-              style={{
-                width: i === cur ? '6px' : '4px',
-                height: i === cur ? '6px' : '4px',
-                backgroundColor: i === cur ? '#e6ce7e' : 'rgba(255,255,255,0.2)',
-                boxShadow: i === cur ? '0 0 8px rgba(230,206,126,0.5)' : 'none',
-              }}
-            />
-          </button>
-        ))}
+        {/* 9 slider navigation dots */}
+        <div className="flex flex-col gap-3">
+          {SLIDES.map((s, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`Go to slide ${i+1}: ${s.label}`}
+              className="group relative flex items-center justify-center"
+            >
+              <span
+                className="block rounded-full transition-all duration-300"
+                style={{
+                  width: i === cur ? '6px' : '4px',
+                  height: i === cur ? '6px' : '4px',
+                  backgroundColor: i === cur ? '#e6ce7e' : 'rgba(255,255,255,0.2)',
+                  boxShadow: i === cur ? '0 0 8px rgba(230,206,126,0.5)' : 'none',
+                }}
+              />
+            </button>
+          ))}
+        </div>
+
+        {/* Separator between slider dots and interior nav */}
+        <div 
+          className="w-[16px] h-[1px] mx-auto"
+          style={{ backgroundColor: 'rgba(53, 86, 99, 0.35)' }}
+        />
+
+        {/* 5 interior navigation dots with hover labels */}
+        <div className="flex flex-col gap-3">
+          {INTERIOR_NAV.map((item, i) => (
+            <button
+              key={item.key}
+              onClick={() => window.location.href = item.key}
+              aria-label={`Go to ${item.label} page`}
+              className="group relative flex items-center justify-center"
+            >
+              <span
+                className="block w-[8px] h-[8px] rounded-[1px] bg-white/15 transition-all duration-300 group-hover:bg-[#e6ce7e] group-hover:shadow-[0_0_10px_rgba(230,206,126,0.4)]"
+              />
+              {/* Hover label */}
+              <span className="absolute right-full mr-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="bg-[#090909] border border-[#355663] px-3 py-1.5 text-[10px] font-medium tracking-wider uppercase text-[#e6ce7e] whitespace-nowrap">
+                  {item.label}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
       </nav>
 
       <div className="absolute bottom-8 left-12 z-20 font-mono text-[10px] tracking-[0.1em] text-white/20 select-none">
