@@ -30,7 +30,7 @@ export default function VerticalsPage() {
                 One-Size-Fits-None Does Not Work for Compliance.
               </h2>
               <p className="text-[#aaaaaa] mb-8">
-                A healthcare organizations HIPAA obligations are fundamentally different from a financial institutions SEC/FINRA requirements. A generic AI compliance tool cannot structurally meet both.
+                A healthcare organization&apos;s HIPAA obligations are fundamentally different from a financial institution&apos;s SEC/FINRA requirements. A generic AI compliance tool cannot structurally meet both.
               </p>
               <p className="text-[#aaaaaa]">
                 RTFCT Interceptor verticals are purpose-built enforcement layers that understand the specific regulatory language, risk profiles, and evidentiary requirements of each industry.
@@ -50,7 +50,7 @@ export default function VerticalsPage() {
                   INDUSTRY-SPECIFIC RULESETS
                 </p>
                 <p className="text-[#aaaaaa]">
-                  Pre-mapped policy matrices for each verticals regulatory obligations. Updated automatically as regulations evolve.
+                  Pre-mapped policy matrices for each vertical&apos;s regulatory obligations. Updated automatically as regulations evolve.
                 </p>
               </div>
               <div>
@@ -58,7 +58,7 @@ export default function VerticalsPage() {
                   EVIDENTIARY STANDARDS
                 </p>
                 <p className="text-[#aaaaaa]">
-                  Court-ready artifact generation that meets each industrys specific standards for audit trails and forensic evidence.
+                  Court-ready artifact generation that meets each industry&apos;s specific standards for audit trails and forensic evidence.
                 </p>
               </div>
             </div>
