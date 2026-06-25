@@ -53,7 +53,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             {[
               { label: 'PRODUCT', href: '/product' },
               { label: 'ARCHITECTURE', href: '/architecture' },
-              { label: 'PRICING', href: '/pricing' },
+              { label: 'DEPLOY', href: '/pricing' },
               { label: 'VERTICALS', href: '/verticals' },
               { label: 'ROADMAP', href: '/roadmap' },
             ].map((item) => {
