@@ -77,7 +77,7 @@ const SLIDES: Slide[] = [
     id: 7,
     label: 'THE VANGUARD',
     headline: 'Founding Status. Locked Pricing. Direct Influence.',
-    body: 'The Vanguard Cohort secures founding-tier access to RTFCT before public launch. Shape the vertical build sequence. Influence the product roadmap. Fifty seats. No exceptions. Wave 1 is August 2. The window is closing.',
+    body: 'The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members don't wait for the roadmap. They build it.',
     cta: { text: 'Apply for Vanguard', href: '/vanguard' },
     panel: 'photo-momentum',
   },
@@ -198,7 +198,7 @@ function RoadmapPanel() {
         'Interceptor Core - US State AI laws',
         'Evidentiary Export (court-ready)',
         'Community Substrate (multi-tenant)',
-        'Vanguard Cohort (50 founding seats)',
+        'Vanguard Cohort (7 founding seats)',
       ],
     },
     {
@@ -327,7 +327,7 @@ function TerminalPanel() {
 function CountdownPanel() {
   const stats = [
     { label: 'INTERCEPTOR LAUNCH', val: 'JULY 2026' },
-    { label: 'VANGUARD SEATS', val: '50 ONLY' },
+    { label: 'VANGUARD SEATS', val: '7 MAX' },
     { label: 'FOUNDING PRICE', val: 'LOCKED' },
     { label: 'STATUS', val: 'OPEN' },
   ]
