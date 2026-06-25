@@ -548,9 +548,3 @@ export default function ProductPage() {
     </main>
   )
 }
-
-// Page metadata
-export const metadata = {
-  title: "The RTFCT Platform - AI Compliance Infrastructure Suite",
-  description: "Cryptographic evidence infrastructure for AI compliance. Seven tiers from passive record to full sovereignty. VLT-anchored, court-ready, available now."
-}
