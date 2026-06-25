@@ -5,7 +5,17 @@ import WaveTimeline from './WaveTimeline';
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
 
-const SLIDES = [
+interface Slide {
+  id: number
+  label: string
+  headline: string
+  subhead?: string
+  body: string
+  cta: { text: string; href: string }
+  panel: string
+}
+
+const SLIDES: Slide[] = [
   {
     id: 0,
     label: 'THE COMPLIANCE STORM',
@@ -79,7 +89,7 @@ const SLIDES = [
     cta: { text: 'Join the Waitlist', href: '/interceptor' },
     panel: 'countdown',
   },
-] as const
+]
 
 type PanelType = typeof SLIDES[number]['panel']
 
