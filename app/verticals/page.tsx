@@ -30,7 +30,7 @@ export default function VerticalsPage() {
                 One-Size-Fits-None Does Not Work for Compliance.
               </h2>
               <p className="text-[#aaaaaa] mb-8">
-                A healthcare organization's HIPAA obligations are fundamentally different from a financial institution's SEC/FINRA requirements. A generic AI compliance tool cannot structurally meet both.
+                A healthcare organizations HIPAA obligations are fundamentally different from a financial institutions SEC/FINRA requirements. A generic AI compliance tool cannot structurally meet both.
               </p>
               <p className="text-[#aaaaaa]">
                 RTFCT Interceptor verticals are purpose-built enforcement layers that understand the specific regulatory language, risk profiles, and evidentiary requirements of each industry.
@@ -50,7 +50,7 @@ export default function VerticalsPage() {
                   INDUSTRY-SPECIFIC RULESETS
                 </p>
                 <p className="text-[#aaaaaa]">
-                  Pre-mapped policy matrices for each vertical's regulatory obligations. Updated automatically as regulations evolve.
+                  Pre-mapped policy matrices for each verticals regulatory obligations. Updated automatically as regulations evolve.
                 </p>
               </div>
               <div>
@@ -58,7 +58,7 @@ export default function VerticalsPage() {
                   EVIDENTIARY STANDARDS
                 </p>
                 <p className="text-[#aaaaaa]">
-                  Court-ready artifact generation that meets each industry's specific standards for audit trails and forensic evidence.
+                  Court-ready artifact generation that meets each industrys specific standards for audit trails and forensic evidence.
                 </p>
               </div>
             </div>
@@ -224,10 +224,10 @@ export default function VerticalsPage() {
                 CUSTOM VERTICALS
               </p>
               <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-                Don't See Your Industry? We Can Build It.
+                Do not See Your Industry? We Can Build It.
               </h2>
               <p className="text-[#aaaaaa] mb-8">
-                RTFCT Interceptor architecture is designed to be extended. If your industry has specific compliance requirements that aren't covered by our standard verticals, we can build a custom Interceptor vertical for you.
+                RTFCT Interceptor architecture is designed to be extended. If your industry has specific compliance requirements that are not covered by our standard verticals, we can build a custom Interceptor vertical for you.
               </p>
             </div>
             <div>
@@ -239,7 +239,7 @@ export default function VerticalsPage() {
                   {
                     num: '01',
                     title: 'REQUIREMENTS DISCOVERY',
-                    desc: 'We conduct a deep dive into your industry's specific regulatory obligations and evidentiary standards.'
+                    desc: "We conduct a deep dive into your industry's specific regulatory obligations and evidentiary standards."
                   },
                   {
                     num: '02',
@@ -249,7 +249,7 @@ export default function VerticalsPage() {
                   {
                     num: '03',
                     title: 'RULESET DEVELOPMENT',
-                    desc: 'We develop custom policy rulesets that structurally enforce your industry's specific requirements.'
+                    desc: "We develop custom policy rulesets that structurally enforce your industry's specific requirements."
                   },
                   {
                     num: '04',
@@ -302,7 +302,7 @@ export default function VerticalsPage() {
             href="[VANGUARD_INTAKE_URL]"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN SOVEREIGN VAULT ONBOARDING →
+            BEGIN SOVEREIGN VAULT ONBOARDING &rarr;
           </a>
         </div>
       </section>
