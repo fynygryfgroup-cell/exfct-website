@@ -91,7 +91,7 @@ const SLIDES: Slide[] = [
   },
 ]
 
-type PanelType = typeof SLIDES[number]['panel']
+type PanelType = Slide['panel']
 
 function TextContent({ s }: { s: Slide }) {
   return (
