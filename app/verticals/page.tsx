@@ -245,7 +245,7 @@ export default function VerticalsPage() {
                   ) : (
                     <>
                       <p className="text-[#e6ce7e] font-bold text-sm">COMING SOON</p>
-                      <p className="text-xs text-white/40 mt-1">Pricing available upon architecture review.</p>
+                      <p className="text-xs text-white/40 mt-1">Pricing available upon request.</p>
                     </>
                   )}
                 </div>
@@ -342,7 +342,7 @@ export default function VerticalsPage() {
             href="[VANGUARD_INTAKE_URL]"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN SOVEREIGN VAULT ONBOARDING &rarr;
+            BEGIN ONBOARDING &rarr;
           </a>
         </div>
       </section>

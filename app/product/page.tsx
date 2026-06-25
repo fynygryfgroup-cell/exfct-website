@@ -510,7 +510,7 @@ export default function ProductPage() {
           </div>
 
           <p className="text-center text-[10px] text-white/40 mt-12 max-w-4xl mx-auto">
-            RTFCT infrastructure is designed to support compliance documentation. Whether specific artifacts satisfy regulatory requirements in a given jurisdiction is a legal determination. Consult qualified legal counsel for jurisdiction-specific guidance. Pricing subject to change. All tiers include an architecture review as part of onboarding.
+            RTFCT infrastructure is designed to support compliance documentation. Whether specific artifacts satisfy regulatory requirements in a given jurisdiction is a legal determination. Consult qualified legal counsel for jurisdiction-specific guidance. Pricing subject to change. All tiers include full onboarding support.
           </p>
         </div>
       </section>

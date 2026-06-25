@@ -286,7 +286,7 @@ export default function CompliancePage() {
             href="[VANGUARD_INTAKE_URL]"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN SOVEREIGN VAULT ONBOARDING →
+            BEGIN ONBOARDING →
           </a>
         </div>
       </section>

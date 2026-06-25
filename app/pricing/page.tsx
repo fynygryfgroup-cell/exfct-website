@@ -165,23 +165,6 @@ export default function DeployPage() {
         </div>
       </section>
 
-      {/* SECTION 5: ARCHITECTURE REVIEW CTA */}
-      <section className="py-20 px-8 lg:px-20 border-t border-white/5">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl lg:text-4xl font-light mb-4">
-            Not sure which tier fits?
-          </h2>
-          <p className="text-lg text-white/60 mb-8 max-w-2xl mx-auto">
-            Book a 30-minute Architecture Review. We map your AI systems, regulatory exposure, and retention requirements before you commit to anything.
-          </p>
-          <a
-            href="[APPOINTMENTS_URL]"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[#e6ce7e] text-[#090909] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
-          >
-            BOOK ARCHITECTURE REVIEW
-            <span className="opacity-50">&rarr;</span>
-          </a>
-        </div>
       </section>
     </main>
   )

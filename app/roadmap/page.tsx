@@ -153,13 +153,13 @@ export default function RoadmapPage() {
             WAVE 1 APPROACHES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Wave 1 enforcement begins August 2, 2026. Architecture reviews take 30 days minimum. Book now.
+            Wave 1 enforcement begins August 2, 2026. Book now.
           </h2>
           <a 
             href="[APPOINTMENTS_URL]"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
-            BOOK ARCHITECTURE REVIEW
+            BEGIN ONBOARDING
             <span className="ml-2">&rarr;</span>
           </a>
         </div>
