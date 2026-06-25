@@ -1,429 +1,556 @@
 "use client"
-import { useState, useEffect } from 'react'
-import LatticePanel from '@/components/LatticePanel'
-import TerminalPanel from '@/components/TerminalPanel'
-
-// Reuse homepage components
-const ConstellationGraphic = LatticePanel
-const TerminalBlock = TerminalPanel
+import { useState, useEffect, useRef } from 'react'
 
 export default function ProductPage() {
+  // Smooth scroll to pricing table
+  const scrollToPricing = () => {
+    const element = document.getElementById('pricing-table')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-6">
-            THE INTERCEPTOR
+          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-6">
+            THE RTFCT PLATFORM
           </p>
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-            Real-Time AI Enforcement Infrastructure.
+          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
+            The Infrastructure That Makes AI Accountability Real.
           </h1>
-          <p className="text-xl lg:text-2xl text-[#aaaaaa] mb-12 max-w-3xl mx-auto">
-            Active policy enforcement at inference time. Cryptographic evidence, automatically. Built for the organizations where failure has consequences.
+          <p className="text-xl lg:text-2xl text-white/70 mb-12 max-w-3xl mx-auto">
+            Cryptographic evidence. Policy enforcement. Court-ready artifacts. Available now.
           </p>
-          <a 
-            href="[VANGUARD_INTAKE_URL]"
-            className="inline-block px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e] hover:text-[#090909] transition-colors duration-300 text-sm tracking-wider uppercase"
+          <button
+            onClick={scrollToPricing}
+            className="inline-flex items-center gap-3 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 hover:border-[#e6ce7e]/50 transition-colors duration-300 text-sm tracking-wider uppercase"
           >
-            BEGIN SOVEREIGN VAULT ONBOARDING →
-          </a>
-        </div>
-        <div className="w-full h-px bg-[#e6ce7e] mt-20" />
-      </section>
-
-      {/* SECTION 2: THE PARADIGM SHIFT */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-                THE PROBLEM
-              </p>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-                Compliance Is No Longer a Policy Question. It Is an Infrastructure Question.
-              </h2>
-              <blockquote className="text-2xl lg:text-3xl text-[#e6ce7e] italic mb-8">
-                "The window for aspirational governance has closed."
-              </blockquote>
-            </div>
-            <div className="space-y-8">
-              <div>
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                  WAVE 1 - AUG 2, 2026
-                </p>
-                <p className="text-[#aaaaaa]">
-                  EU AI Act Article 50 transparency enforcement begins. Chatbot identification and AI-generated content disclosure are no longer voluntary.
-                </p>
-              </div>
-              <div>
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                  WAVE 2 - JAN 1, 2027
-                </p>
-                <p className="text-[#aaaaaa]">
-                  US ADMT compliance. Colorado SB 26-189 and California CCPA Automated Decision-Making rules become enforceable.
-                </p>
-              </div>
-              <div>
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                  WAVE 3 - DEC 2, 2027
-                </p>
-                <p className="text-[#aaaaaa]">
-                  EU High-Risk enforcement. AI Act Annex III full high-risk operator obligations. Organizations without evidentiary records face immediate regulatory exposure.
-                </p>
-              </div>
-            </div>
-          </div>
+            REVIEW THE FULL SUITE
+            <span className="opacity-50">&rarr;</span>
+          </button>
         </div>
       </section>
 
-      {/* SECTION 3: THE VLT */}
+      {/* SECTION 2: THE FOUNDATION - VLT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-                THE VERIFIED LEDGER TECHNOLOGY
-              </p>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-                Every Decision. Every Interaction. Immutably Recorded.
-              </h2>
-              <p className="text-[#aaaaaa] mb-8">
-                The VLT creates a cryptographically sealed, court-ready record of every AI decision and response your systems generate. Not a log file. Not a dashboard export. A structural evidentiary chain that exists before any regulator asks for it.
-              </p>
-              <div className="grid grid-cols-3 gap-8 text-center">
-                <div>
-                  <p className="text-3xl text-[#e6ce7e] font-bold mb-2">1,095 DAYS</p>
-                  <p className="text-sm text-[#aaaaaa]">Retention anchor (exceeds EU AI Act Annex I maximum by 12 months)</p>
-                </div>
-                <div>
-                  <p className="text-3xl text-[#e6ce7e] font-bold mb-2">SHA3-256</p>
-                  <p className="text-sm text-[#aaaaaa]">Cryptographic signing standard per artifact</p>
-                </div>
-                <div>
-                  <p className="text-3xl text-[#e6ce7e] font-bold mb-2">REAL-TIME</p>
-                  <p className="text-sm text-[#aaaaaa]">No batch processing. No latency on the evidentiary chain.</p>
-                </div>
-              </div>
-              <a 
-                href="/architecture"
-                className="inline-block mt-8 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e] hover:text-[#090909] transition-colors duration-300 text-sm tracking-wider uppercase"
-              >
-                SEE THE ARCHITECTURE →
-              </a>
-            </div>
-            <div className="flex justify-center">
-              <div className="w-96 h-96 opacity-20">
-                <ConstellationGraphic />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: INTERCEPTOR CORE */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-            INTERCEPTOR CORE
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-            US ADMT Enforcement. Active. At Inference Time.
-          </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl">
-            Interceptor Core maps your AI systems against the current US state AI regulatory matrix. Policy compliance is checked at inference time - not in a quarterly audit. Violations are blocked. Evidence is generated. Automatically.
-          </p>
-          
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div />
-            <div className="grid grid-cols-2 gap-4">
-              {["ACTIVE BLOCKING - Policy violations intercepted before response delivery",
-               "POLICY MAPPING - Auto-mapped against TRAIGA, CO SB 205, CA CCPA ADM",
-               "ARTIFACT GENERATION - EVD artifact created per interaction, vault-anchored",
-               "DISCLOSURE ENFORCEMENT - Art. 50-equivalent transparency at the system layer",
-               "COURT-READY EXPORT - One-click evidentiary package generation",
-               "MULTI-SYSTEM COVERAGE - $800/mo per AI system, no per-interaction fees"].map((text, i) => (
-                <div key={i} className="border border-[#355663] p-4">
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                    {text.split(' - ')[0]}
-                  </p>
-                  <p className="text-sm text-[#aaaaaa]">{text.split(' - ')[1]}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          
-          <div className="border border-[#e6ce7e] p-6 mt-12 max-w-md">
-            <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-              INTERCEPTOR CORE
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+              THE EVIDENCE SUBSTRATE
             </p>
-            <p className="text-2xl font-bold mb-2">$5,000 / month base</p>
-            <p className="text-sm text-[#aaaaaa]">+ $800 / month per AI system</p>
-            <p className="text-xs text-[#666666] mt-2">Sovereign Vault tier required.</p>
-          </div>
-          
-          <a 
-            href="/exposure"
-            className="inline-block mt-8 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e] hover:text-[#090909] transition-colors duration-300 text-sm tracking-wider uppercase"
-          >
-            MAP YOUR EXPOSURE →
-          </a>
-        </div>
-      </section>
-
-      {/* SECTION 5: INTERCEPTOR EU */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-            INTERCEPTOR EU
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-            EU AI Act Enforcement. Articles 12, 19, and 72. Structurally Covered.
-          </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl">
-            Interceptor EU extends the enforcement layer to the full EU AI Act compliance surface. Article 12 logging. Article 19 record-keeping. Article 72 post-market monitoring. Each obligation is not aspirationally addressed - it is structurally met by the architecture before the regulator arrives.
-          </p>
-          
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div className="grid grid-cols-2 gap-4 lg:order-2">
-              {["ART. 12 LOGGING - Automated logging for all high-risk AI system interactions",
-               "ART. 19 RECORDS - Record-keeping obligations met at the infrastructure layer",
-               "ART. 72 MONITORING - Post-market monitoring evidentiary chain, continuous",
-               "ANNEX I COVERAGE - Safety-critical AI full enforcement (Aug 2, 2028 deadline)",
-               "ANNEX III COVERAGE - High-risk operator obligations (Dec 2, 2027 deadline)",
-               "EU DATA RESIDENCY - R2 storage with EU data residency options available"].map((text, i) => (
-                <div key={i} className="border border-[#355663] p-4">
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                    {text.split(' - ')[0]}
-                  </p>
-                  <p className="text-sm text-[#aaaaaa]">{text.split(' - ')[1]}</p>
-                </div>
-              ))}
-            </div>
-            <div className="lg:order-1" />
-          </div>
-          
-          <div className="border border-[#e6ce7e] p-6 mt-12 max-w-md">
-            <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-              INTERCEPTOR EU
+            <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              Verified Ledger Technology.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              VLT is not a feature. It is what every RTFCT tier stands on. Every AI system interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
             </p>
-            <p className="text-2xl font-bold mb-2">€7,500 / month base</p>
-            <p className="text-sm text-[#aaaaaa]">+ €1,200 / month per AI system</p>
-            <p className="text-xs text-[#666666] mt-2">12-month minimum. EU data residency included.</p>
           </div>
-          
-          <a 
-            href="/eu-coverage"
-            className="inline-block mt-8 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e] hover:text-[#090909] transition-colors duration-300 text-sm tracking-wider uppercase"
-          >
-            REVIEW EU COVERAGE →
-          </a>
-        </div>
-      </section>
 
-      {/* SECTION 6: THE ARCHITECTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-[#111111]">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-                THE ARCHITECTURE
+          <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+                1,095-DAY IMMUTABLE RETENTION
               </p>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-                Infrastructure-Level Sovereignty. Not Software-Level Compliance.
-              </h2>
-              <p className="text-[#aaaaaa] mb-8">
-                The Interceptor does not sit on top of your AI stack. It sits between your applications and your AI systems. Every inference call passes through the enforcement gateway. Policy is checked. Evidence is generated. The response is released or blocked. This happens in milliseconds. It happens every time. It happens without human intervention.
+              <p className="text-sm text-white/50">
+                The minimum floor across all tiers. No exceptions. Three years of court-ready evidentiary chain.
               </p>
-              <div className="space-y-4 text-left">
-                {["CRYPTOGRAPHIC SIGNING AT THE EDGE - Not server-side, not post-hoc.",
-                 "ZERO-TRUST EVIDENTIARY CHAIN - Each artifact independently verifiable.",
-                 "R2-BACKED IMMUTABLE STORAGE - EU data residency options available.",
-                 "INFERENCE-TIME ENFORCEMENT - Active blocking, not passive monitoring."].map((text, i) => (
-                  <p key={i} className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase">
-                    {text}
-                  </p>
-                ))}
-              </div>
             </div>
-            <div className="flex justify-center">
-              <div className="w-96 h-64">
-                <TerminalBlock />
-              </div>
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+                CRYPTOGRAPHIC PROOF AT INFERENCE
+              </p>
+              <p className="text-sm text-white/50">
+                Every interaction signed at the moment of capture. The artifact cannot be altered retroactively. This is the architectural basis for the court-ready claim.
+              </p>
+            </div>
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+                FORENSIC ARTIFACT EXPORT
+              </p>
+              <p className="text-sm text-white/50">
+                Structured documentation packages on demand. Designed for DPA audits, litigation holds, and regulatory investigations.
+              </p>
+            </div>
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+                AUDIT TRAIL CONTINUITY
+              </p>
+              <p className="text-sm text-white/50">
+                Append-only ledger. No gaps. No administrative overrides. The record is what happened.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: THE VANGUARD COHORT */}
+      {/* SECTION 3: THE TIERS - WHAT YOU CAN BUY TODAY */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="flex justify-center">
-              <img 
-                src="/assets/slides/slide-07-momentum.jpg" 
-                alt="Vanguard" 
-                className="w-full max-w-md h-auto object-cover rounded"
-              />
-            </div>
-            <div>
-              <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-                THE VANGUARD
+          <div className="text-center mb-16">
+            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+              AVAILABLE NOW
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
+              Choose Your Infrastructure Commitment.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              Every tier produces a fully valid evidentiary record. The difference is your deployment scale, node architecture, and enforcement requirements.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* CARD 1: COMMUNITY S */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+                PASSIVE RECORD
               </p>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-                Seven Seats. Direct Influence. Closed Application.
-              </h2>
-              <p className="text-[#aaaaaa] mb-8">
-                The Vanguard Cohort is not an early access program. It is a governing consortium. Seven General Counsels and CISOs who actively co-develop the Interceptor roadmap. Their intelligence on enterprise AI breach attempts and regulatory exposure becomes the signal that keeps the infrastructure ahead of the regulatory curve.
-              </p>
-              <p className="text-[#aaaaaa] mb-8">
-                Members don't wait for the roadmap. They build it.
-              </p>
-              
-              <div className="space-y-6 mb-8">
-                <div>
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                    INTELLIGENCE EXCHANGE
-                  </p>
-                  <p className="text-sm text-[#aaaaaa]">
-                    Anonymized cross-industry threat briefings, every four months. Members brief us. We brief members. The loop is closed.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                    DESIGN PARTNERSHIPS
-                  </p>
-                  <p className="text-sm text-[#aaaaaa]">
-                    Select members co-develop custom evaluation logic: sector-specific demographic bias rulesets, proprietary risk matrix alignment, and evaluation criteria built to your jurisdiction and tolerance thresholds. Terms negotiated individually.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                    ACCESS TERMS
-                  </p>
-                  <p className="text-sm text-[#aaaaaa]">
-                    Sovereign Vault tier exclusively. Application-only. Seven seats maximum. Wave 1 closes August 2, 2026.
-                  </p>
-                </div>
+              <h3 className="text-2xl font-light mb-4">COMMUNITY S</h3>
+              <p className="text-3xl font-light mb-6">$24,000 / year</p>
+              <p className="text-xs text-white/40 mb-6">Billed annually.</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>VLT substrate</li>
+                  <li>1,095-day retention</li>
+                  <li>Basic forensic export</li>
+                  <li>Single AI system coverage</li>
+                </ul>
+                <p className="text-sm text-white/60 mt-6">Who it is for:</p>
+                <p className="text-sm text-white/50 mt-2">
+                  Organizations establishing their evidentiary baseline. Early-stage AI deployment. Pre-enforcement documentation posture.
+                </p>
               </div>
-              
-              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-6">
-                FIVE SEATS REMAINING
-              </p>
-              
-              <a 
+              <a
                 href="[VANGUARD_INTAKE_URL]"
-                className="inline-block px-8 py-3 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
-                APPLY FOR VANGUARD →
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
               </a>
-              <p className="text-sm text-[#666666] mt-4">
-                Access is negotiated during Sovereign Vault onboarding.
+            </div>
+
+            {/* CARD 2: COMMUNITY M */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+                PASSIVE RECORD
               </p>
+              <h3 className="text-2xl font-light mb-4">COMMUNITY M</h3>
+              <p className="text-3xl font-light mb-6">$48,000 / year</p>
+              <p className="text-xs text-white/40 mb-6">Billed annually.</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Everything in Community S</li>
+                  <li>Multi-system coverage (up to 5 AI systems)</li>
+                  <li>Enhanced artifact export</li>
+                </ul>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+
+            {/* CARD 3: COMMUNITY L */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+                PASSIVE RECORD
+              </p>
+              <h3 className="text-2xl font-light mb-4">COMMUNITY L</h3>
+              <p className="text-3xl font-light mb-6">$72,000 / year</p>
+              <p className="text-xs text-white/40 mb-6">Billed annually.</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Everything in Community M</li>
+                  <li>Up to 15 AI systems</li>
+                  <li>Priority forensic export</li>
+                  <li>Legal-hold tooling</li>
+                </ul>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+
+            {/* CARD 4: FORENSIC */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+                PASSIVE RECORD+
+              </p>
+              <h3 className="text-2xl font-light mb-4">FORENSIC</h3>
+              <p className="text-3xl font-light mb-6">$96,000 / year</p>
+              <p className="text-xs text-white/40 mb-6">Billed annually.</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Full forensic artifact suite</li>
+                  <li>Framework-mapped artifacts (TRAIGA, EU AI Act Art. 12/19/72, Colorado SB 26-189, California CCPA ADM)</li>
+                  <li>Priority export</li>
+                  <li>Legal-hold tooling</li>
+                  <li>Unlimited system coverage</li>
+                </ul>
+                <p className="text-sm text-white/60 mt-6">Who it is for:</p>
+                <p className="text-sm text-white/50 mt-2">
+                  Multi-jurisdiction organizations. Legal teams requiring framework-specific artifact tagging. Regulatory audit preparation.
+                </p>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: SOVEREIGN ONBOARDING */}
+      {/* SECTION 4: ENFORCEMENT TIERS - COMING JULY 2026 */}
       <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-            THE PROCESS
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-            How Sovereign Vault Onboarding Works.
-          </h2>
-          <p className="text-[#aaaaaa] mb-16">
-            This is not a sign-up flow. It is an intake process designed to establish mutual fit before infrastructure access is granted.
-          </p>
-          
-          <div className="space-y-12 text-left">
-            {[1, 2, 3, 4].map((num) => (
-              <div key={num} className="border-t border-[#355663] pt-8">
-                <p className="text-[#e6ce7e] text-4xl font-bold mb-4">{num.toString().padStart(2, '0')}</p>
-                {num === 1 && (
-                  <>
-                    <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                      APPLICATION
-                    </p>
-                    <p className="text-[#aaaaaa]">
-                      Submit your organization's AI inventory and primary compliance exposure. We review within five business days.
-                    </p>
-                  </>
-                )}
-                {num === 2 && (
-                  <>
-                    <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                      ARCHITECTURE REVIEW
-                    </p>
-                    <p className="text-[#aaaaaa]">
-                      A technical review of your AI system topology against the Interceptor enforcement model. No NDAs required at this stage.
-                    </p>
-                  </>
-                )}
-                {num === 3 && (
-                  <>
-                    <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                      SOVEREIGN ONBOARDING
-                    </p>
-                    <p className="text-[#aaaaaa]">
-                      Dedicated infrastructure provisioning, VLT initialization, and policy mapping against your active regulatory obligations.
-                    </p>
-                  </>
-                )}
-                {num === 4 && (
-                  <>
-                    <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
-                      ENFORCEMENT ACTIVE
-                    </p>
-                    <p className="text-[#aaaaaa]">
-                      Interceptor goes live. Your evidentiary chain begins. Wave 1 clients are enforcement-ready before August 2, 2026.
-                    </p>
-                  </>
-                )}
-              </div>
-            ))}
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+              AVAILABLE JULY 2026
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
+              Active Enforcement. Not Just Evidence.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              The Interceptor extends the RTFCT foundation into real-time policy enforcement. Where the Record tiers produce a log of what happened, the Interceptor acts at inference time - before the AI system responds. This is the difference between documentation and enforcement.
+            </p>
           </div>
-          
-          <a 
-            href="[VANGUARD_INTAKE_URL]"
-            className="inline-block mt-12 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e] hover:text-[#090909] transition-colors duration-300 text-sm tracking-wider uppercase"
-          >
-            BEGIN THE PROCESS →
-          </a>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* INTERCEPTOR CORE CARD */}
+            <div className="border border-[#e6ce7e]/50 p-8 flex flex-col">
+              <div className="flex items-center gap-4 mb-4">
+                <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase">
+                  ENFORCEMENT
+                </p>
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
+                  COMING JULY 2026
+                </span>
+              </div>
+              <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
+              <p className="text-3xl font-light mb-2">$5,000 / month base</p>
+              <p className="text-lg font-light mb-4">+ $800 / month per AI system</p>
+              <p className="text-xs text-white/40 mb-6">
+                No minimum tier required. Standalone purchasable. Layers on any existing RTFCT record tier or deploys independently.
+              </p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">Coverage:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Colorado SB 24-205</li>
+                  <li>Texas TRAIGA</li>
+                  <li>California AB 2013</li>
+                  <li>Subsequent US state frameworks as enacted</li>
+                </ul>
+                <p className="text-sm text-white/60 mt-6">What it does:</p>
+                <ul className="space-y-2 text-sm text-white/50 mt-2">
+                  <li>Real-time gateway enforcement at the AI system level</li>
+                  <li>Generates a forensic artifact on every enforcement event (block, flag, pass-through)</li>
+                  <li>Policy enforcement at inference - live, not periodic</li>
+                </ul>
+                <p className="text-sm text-white/60 mt-6">What it does not include:</p>
+                <p className="text-sm text-white/50 mt-2">
+                  Vertical regulations (HIPAA, legal privilege, financial services) are separate add-on modules available at launch.
+                </p>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                JOIN THE EARLY ACCESS LIST
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+
+            {/* INTERCEPTOR EU CARD */}
+            <div className="border border-[#7aaec0]/50 p-8 flex flex-col">
+              <div className="flex items-center gap-4 mb-4">
+                <p className="text-[#7aaec0] text-xs font-medium tracking-wider uppercase">
+                  ENFORCEMENT - EU
+                </p>
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#7aaec0]/30 text-[#7aaec0]">
+                  ENFORCEMENT-READY MAY 2027
+                </span>
+              </div>
+              <h3 className="text-2xl font-light mb-4">INTERCEPTOR EU</h3>
+              <p className="text-3xl font-light mb-2">€7,500 / month base</p>
+              <p className="text-lg font-light mb-4">+ €1,200 / month per AI system</p>
+              <p className="text-xs text-white/40 mb-6">
+                12-month minimum. EU data residency included. 15% founding rate for first 10 EU customers.
+              </p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">Coverage:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>EU AI Act Articles 6, 9, 10, 12, 13, 17, 61</li>
+                  <li>GDPR Articles 22, 44-49</li>
+                  <li>Schrems II - EU data residency as hard infrastructure constraint</li>
+                </ul>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#7aaec0] text-[#7aaec0] hover:bg-[#7aaec0]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                JOIN THE EU EARLY ACCESS LIST
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 9: CLOSING CTA */}
+      {/* SECTION 5: DEDICATED AND SOVEREIGN TIERS */}
+      <section className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+              DEDICATED INFRASTRUCTURE
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
+              When Shared Architecture Is Not an Option.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              For organizations where single-tenant deployment, custom jurisdiction configuration, and dedicated node architecture are requirements, not preferences.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* DEDICATED CARD */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <h3 className="text-2xl font-light mb-4">DEDICATED</h3>
+              <p className="text-3xl font-light mb-6">$180,000 / year</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Single-tenant nodes</li>
+                  <li>Custom retention windows above the 1,095-day floor</li>
+                  <li>SLA commitment</li>
+                  <li>All Forensic tier capabilities</li>
+                  <li>Dedicated support</li>
+                </ul>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+
+            {/* SOVEREIGN VAULT CARD */}
+            <div className="border border-white/10 p-8 flex flex-col">
+              <h3 className="text-2xl font-light mb-4">SOVEREIGN VAULT</h3>
+              <p className="text-3xl font-light mb-6">$250,000 / year</p>
+              <div className="flex-grow">
+                <p className="text-sm text-white/60 mb-4">What you get:</p>
+                <ul className="space-y-2 text-sm text-white/50">
+                  <li>Everything in Dedicated</li>
+                  <li>Custom jurisdiction configuration</li>
+                  <li>White-label option</li>
+                  <li>Direct architecture team access</li>
+                  <li>Vanguard Cohort eligibility</li>
+                </ul>
+                <p className="text-sm text-white/50 mt-6">
+                  This is the top tier. No gatekeeping. No approval process. Pay and onboard.
+                </p>
+              </div>
+              <a
+                href="[VANGUARD_INTAKE_URL]"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+              >
+                START ONBOARDING
+                <span className="opacity-50">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: FULL COMPARISON TABLE */}
+      <section className="py-20 px-8 lg:px-20" id="pricing-table">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
+              Full Tier Comparison
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#e6ce7e]/20">
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]"></th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY S</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY M</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY L</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">FORENSIC</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">INTERCEPTOR CORE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">DEDICATED</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">SOVEREIGN VAULT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-white/5">
+                  <td className="p-4 text-white/60 text-sm">Price</td>
+                  <td className="p-4 text-white">$24k/yr</td>
+                  <td className="p-4 text-white">$48k/yr</td>
+                  <td className="p-4 text-white">$72k/yr</td>
+                  <td className="p-4 text-white">$96k/yr</td>
+                  <td className="p-4 text-white">$5k/mo + $800/system</td>
+                  <td className="p-4 text-white">$180k/yr</td>
+                  <td className="p-4 text-white">$250k/yr</td>
+                </tr>
+                <tr className="border-b border-white/5 bg-[#355663]/5">
+                  <td className="p-4 text-white/60 text-sm">Availability</td>
+                  <td className="p-4 text-white">Now</td>
+                  <td className="p-4 text-white">Now</td>
+                  <td className="p-4 text-white">Now</td>
+                  <td className="p-4 text-white">Now</td>
+                  <td className="p-4 text-white">July 2026</td>
+                  <td className="p-4 text-white">Now</td>
+                  <td className="p-4 text-white">Now</td>
+                </tr>
+                <tr className="border-b border-white/5">
+                  <td className="p-4 text-white/60 text-sm">VLT anchor (1,095 days)</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+                <tr className="border-b border-white/5 bg-[#355663]/5">
+                  <td className="p-4 text-white/60 text-sm">AI systems covered</td>
+                  <td className="p-4 text-white">1</td>
+                  <td className="p-4 text-white">Up to 5</td>
+                  <td className="p-4 text-white">Up to 15</td>
+                  <td className="p-4 text-white">Unlimited</td>
+                  <td className="p-4 text-white">Per system</td>
+                  <td className="p-4 text-white">Custom</td>
+                  <td className="p-4 text-white">Custom</td>
+                </tr>
+                <tr className="border-b border-white/5">
+                  <td className="p-4 text-white/60 text-sm">Framework mapping</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+                <tr className="border-b border-white/5 bg-[#355663]/5">
+                  <td className="p-4 text-white/60 text-sm">Active blocking</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Add-on</td>
+                  <td className="p-4 text-white">Add-on</td>
+                </tr>
+                <tr className="border-b border-white/5">
+                  <td className="p-4 text-white/60 text-sm">EU data residency</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">Interceptor EU only</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+                <tr className="border-b border-white/5 bg-[#355663]/5">
+                  <td className="p-4 text-white/60 text-sm">Dedicated nodes</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+                <tr className="border-b border-white/5">
+                  <td className="p-4 text-white/60 text-sm">White-label option</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">No</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+                <tr className="border-b border-white/5 bg-[#355663]/5">
+                  <td className="p-4 text-white/60 text-sm">Court-ready export</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                  <td className="p-4 text-white">Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-center text-[10px] text-white/40 mt-12 max-w-4xl mx-auto">
+            RTFCT infrastructure is designed to support compliance documentation. Whether specific artifacts satisfy regulatory requirements in a given jurisdiction is a legal determination. Consult qualified legal counsel for jurisdiction-specific guidance. Pricing subject to change. All tiers include an architecture review as part of onboarding.
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 7: VANGUARD */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
-            THE WINDOW
+          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+            THE VANGUARD COHORT
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
-            Wave 1 Arrives August 2, 2026.
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Seven Seats. Founding Status. Direct Influence.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl mx-auto">
-            The organizations that will survive the compliance storm are already building the forensic record that proves good-faith compliance before enforcement begins. The Interceptor is available now.
+          <p className="text-lg text-white/60 mb-12 max-w-2xl mx-auto">
+            The Vanguard Cohort is a closed, seven-seat consortium of General Counsels and CISOs who actively shape the Interceptor roadmap. Five seats remain. Vanguard members receive founding pricing locked permanently, direct access to the build team during development, named founding status in the substrate, and Sovereign Vault as part of their membership. This is not an early adopter program. It is a seat at the table during the construction of the enforcement layer.
           </p>
-          <a 
+
+          <p className="text-[#e6ce7e] text-5xl font-light tracking-widest mb-12">
+            5 OF 7 SEATS REMAINING
+          </p>
+
+          <a
             href="[VANGUARD_INTAKE_URL]"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
           >
-            BEGIN SOVEREIGN VAULT ONBOARDING →
+            APPLY FOR VANGUARD
+            <span className="ml-2 opacity-50">&rarr;</span>
           </a>
-          <div className="mt-8">
-            <a 
-              href="/architecture"
-              className="inline-block px-8 py-3 border border-[#355663] text-[#e6ce7e] hover:bg-[#355663] transition-colors duration-300 text-sm tracking-wider uppercase"
-            >
-              VIEW THE ARCHITECTURE →
-            </a>
-          </div>
+
+          <p className="text-[10px] text-white/40 mt-8">
+            Note: Vanguard is the only thing on this page that requires an application. Everything else is direct purchase.
+          </p>
         </div>
       </section>
     </main>
   )
+}
+
+// Page metadata
+export const metadata = {
+  title: "The RTFCT Platform - AI Compliance Infrastructure Suite",
+  description: "Cryptographic evidence infrastructure for AI compliance. Seven tiers from passive record to full sovereignty. VLT-anchored, court-ready, available now."
 }
