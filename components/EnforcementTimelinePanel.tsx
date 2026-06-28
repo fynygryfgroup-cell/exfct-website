@@ -33,39 +33,39 @@ const STATUS_STYLES = {
   upcoming: { borderColor: '#6B7280', bg: 'rgba(107, 114, 128, 0.06)', accent: '#6B7280', label: 'UPCOMING' },
 };
 
-const containerStyle = { height: '100%', display: 'flex', flexDirection: 'column', background: '#090909', padding: '2rem', gap: '1.5rem' };
-const headerStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' };
-const headerTitleStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 400, letterSpacing: '0.15em', color: '#355663', textTransform: 'uppercase' };
-const headerSubtitleStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', color: '#94A3B8' };
-const scrollContainerStyle = { flex: 1, overflowX: 'auto', overflowY: 'hidden', display: 'flex', gap: '1rem', alignItems: 'center', paddingBottom: '1rem', scrollbarWidth: 'none', msOverflowStyle: 'none' };
+const containerStyle: React.CSSProperties = { height: '100%', display: 'flex', flexDirection: 'column', background: '#090909', padding: '2rem', gap: '1.5rem' };
+const headerStyle: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' };
+const headerTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 400, letterSpacing: '0.15em', color: '#355663', textTransform: 'uppercase' };
+const headerSubtitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', color: '#94A3B8' };
+const scrollContainerStyle: React.CSSProperties = { flex: 1, overflowX: 'auto', overflowY: 'hidden', display: 'flex', gap: '1rem', alignItems: 'center', paddingBottom: '1rem', scrollbarWidth: 'none' };
 
-const getCardStyle = (status) => {
+const getCardStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { minWidth: '280px', height: '180px', background: style.bg, border: '1px solid ' + style.borderColor, borderRadius: '8px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', flexShrink: 0, position: 'relative', overflow: 'hidden' };
 };
-const getIndicatorStyle = (status) => {
+const getIndicatorStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { position: 'absolute', top: 0, left: 0, width: '3px', height: '100%', background: style.accent };
 };
-const getDateStyle = (status) => {
+const getDateStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 700, color: style.accent, letterSpacing: '0.05em' };
 };
-const titleStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 600, color: '#F5F5F0', letterSpacing: '0.02em' };
-const getJurisdictionStyle = (status) => {
+const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 600, color: '#F5F5F0', letterSpacing: '0.02em' };
+const getJurisdictionStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', color: '#090909', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
 };
-const descriptionStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#94A3B8', lineHeight: 1.5, flexGrow: 1 };
-const getStatusLabelStyle = (status) => {
+const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#94A3B8', lineHeight: 1.5, flexGrow: 1 };
+const getStatusLabelStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em', color: style.accent, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
 };
-const coverageContainerStyle = { padding: '1rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '6px' };
-const coverageTitleStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', color: '#94A3B8', marginBottom: '0.75rem', textTransform: 'uppercase' };
-const coverageBarContainerStyle = { height: '3px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.5rem' };
-const coverageBarStyle = { height: '100%', width: '100%', background: 'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 30%, #355663 30%, #355663 100%)', borderRadius: '2px' };
-const coverageLabelStyle = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.55rem', color: '#64748B', letterSpacing: '0.06em' };
+const coverageContainerStyle: React.CSSProperties = { padding: '1rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '6px' };
+const coverageTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', color: '#94A3B8', marginBottom: '0.75rem', textTransform: 'uppercase' };
+const coverageBarContainerStyle: React.CSSProperties = { height: '3px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.5rem' };
+const coverageBarStyle: React.CSSProperties = { height: '100%', width: '100%', background: 'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 30%, #355663 30%, #355663 100%)', borderRadius: '2px' };
+const coverageLabelStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.55rem', color: '#64748B', letterSpacing: '0.06em' };
 
 export default function EnforcementTimelinePanel() {
   const containerRef = useRef<HTMLDivElement>(null);

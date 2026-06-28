@@ -164,7 +164,6 @@ export default function DeployPage() {
         </div>
       </section>
 
-      </section>
     </main>
   )
 }
