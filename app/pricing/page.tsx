@@ -1,8 +1,7 @@
 "use client"
-
 export default function DeployPage() {
   return (
-    <main className="bg-[#090909] text-white" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+    <main className="bg-[#090909] text-white font-sans">
       {/* SECTION 1: URGENCY HEADER */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
