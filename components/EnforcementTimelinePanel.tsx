@@ -27,7 +27,9 @@ const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 14, date: '2027', title: 'State AI Acts', jurisdiction: 'US-STATE', description: 'Multiple state-level AI governance laws coming online', status: 'upcoming' },
 ];
 
-const STATUS_STYLES = {
+type StatusType = 'active' | 'imminent' | 'upcoming';
+
+const STATUS_STYLES: Record<StatusType, { borderColor: string; bg: string; accent: string; label: string }> = {
   active: { borderColor: '#355663', bg: 'rgba(53, 86, 99, 0.1)', accent: '#355663', label: 'ACTIVE' },
   imminent: { borderColor: '#e6ce7e', bg: 'rgba(230, 206, 126, 0.08)', accent: '#e6ce7e', label: 'IMMINENT' },
   upcoming: { borderColor: '#6B7280', bg: 'rgba(107, 114, 128, 0.06)', accent: '#6B7280', label: 'UPCOMING' },
@@ -39,25 +41,25 @@ const headerTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-
 const headerSubtitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', color: '#94A3B8' };
 const scrollContainerStyle: React.CSSProperties = { flex: 1, overflowX: 'auto', overflowY: 'hidden', display: 'flex', gap: '1rem', alignItems: 'center', paddingBottom: '1rem', scrollbarWidth: 'none' };
 
-const getCardStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
+const getCardStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { minWidth: '280px', height: '180px', background: style.bg, border: '1px solid ' + style.borderColor, borderRadius: '8px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', flexShrink: 0, position: 'relative', overflow: 'hidden' };
 };
-const getIndicatorStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
+const getIndicatorStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { position: 'absolute', top: 0, left: 0, width: '3px', height: '100%', background: style.accent };
 };
-const getDateStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
+const getDateStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 700, color: style.accent, letterSpacing: '0.05em' };
 };
 const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 600, color: '#F5F5F0', letterSpacing: '0.02em' };
-const getJurisdictionStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
+const getJurisdictionStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', color: '#090909', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
 };
 const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#94A3B8', lineHeight: 1.5, flexGrow: 1 };
-const getStatusLabelStyle = (status: EnforcementEvent['status']): React.CSSProperties => {
+const getStatusLabelStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em', color: style.accent, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
 };

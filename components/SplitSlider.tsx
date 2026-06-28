@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import WaveTimeline from './WaveTimeline';
 import LatticePanel from './LatticePanel';
 import TerminalPanel from './TerminalPanel';
+import EnforcementTimelinePanel from './EnforcementTimelinePanel';
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
@@ -22,10 +23,10 @@ const SLIDES: Slide[] = [
     id: 0,
     label: 'THE COMPLIANCE STORM',
     headline: 'This Is Not a Single Deadline.',
-    subhead: 'It Is a Multi-Wave Storm.',
+    subhead: 'It Is Fourteen. And Counting.',
     body: 'Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028. The organizations that survive this are already building the forensic record that proves good-faith compliance - before enforcement begins.',
     cta: { text: 'Map Your Exposure', href: '/product' },
-    panel: 'wave-timeline',
+    panel: 'enforcement-timeline',
   },
   {
     id: 1,
@@ -79,7 +80,7 @@ const SLIDES: Slide[] = [
     id: 7,
     label: 'THE VANGUARD',
     headline: 'Founding Status. Locked Pricing. Direct Influence.',
-    body: "The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members don't wait for the roadmap. They build it.",
+    body: "The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members do not wait for the roadmap. They build it.",
     cta: { text: 'Apply for Vanguard', href: '/vanguard' },
     panel: 'photo-momentum',
   },
@@ -102,11 +103,11 @@ function TextContent({ s }: { s: Slide }) {
         <p className="font-mono text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
           {s.label}
         </p>
-        <h2 className="font-['Montserrat',sans-serif] text-[clamp(1.5rem,2.6vw,2.6rem)] font-bold text-white leading-[1.15] mb-6">
+        <h2 className="font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-bold text-white leading-[1.15] mb-6">
           {s.headline}
         </h2>
         {s.subhead && (
-          <p className="font-['Montserrat',sans-serif] text-[clamp(1rem,1.8vw,1.4rem)] text-white/70 leading-relaxed mb-6">
+          <p className="font-sans text-[clamp(1rem,1.8vw,1.4rem)] text-white/70 leading-relaxed mb-6">
             {s.subhead}
           </p>
         )}
@@ -174,9 +175,9 @@ function RoadmapPanel() {
     <div className="w-full h-full bg-[#090909] flex items-center justify-center px-10 py-12">
       <div className="grid grid-cols-3 gap-6 w-full max-w-2xl">
         {cols.map(c => (
-          <div key={c.label} className="flex flex-col" style={{ borderTop: `2px solid ${c.accent}` }}>
+          <div key={c.label} className="flex flex-col" style={{ borderTop: '2px solid ' + c.accent }}>
             <div className="pt-4 mb-5">
-              <div className="font-['Montserrat',sans-serif] text-xs font-bold tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
+              <div className="font-sans text-xs font-bold tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
               <div className="font-mono text-[10px] text-white/30 mt-1">{c.sub}</div>
             </div>
             {c.items.map((item, i) => (
@@ -207,7 +208,7 @@ function VerticalsPanel() {
         <div className="grid grid-cols-2 gap-3">
           {rows.map(r => (
             <div key={r.name} className="border border-[#1a3a47] p-4 transition-colors duration-300 hover:border-[#e6ce7e]/30">
-              <div className="font-['Montserrat',sans-serif] text-[10px] font-bold tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
+              <div className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
               <div className="font-mono text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
               <div className="font-mono text-[10px] text-red-400/60 mb-3">{r.risk}</div>
               <span className="font-mono text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
@@ -231,13 +232,13 @@ function CountdownPanel() {
       <div className="w-full max-w-md">
         <div className="border-t border-b border-[#e6ce7e]/15 py-8 mb-10 overflow-hidden">
           <div
-            className="font-['Montserrat',sans-serif] font-black leading-none tracking-[-0.04em] text-white/[0.06] select-none"
+            className="font-sans font-black leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             JULY
           </div>
           <div
-            className="font-['Montserrat',sans-serif] font-black leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
+            className="font-sans font-black leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             2026
@@ -247,7 +248,7 @@ function CountdownPanel() {
           {stats.map(s => (
             <div key={s.label} className="border-l-2 border-[#355663] pl-4">
               <div className="font-mono text-[9px] text-white/25 tracking-[0.15em] uppercase mb-1">{s.label}</div>
-              <div className="font-['Montserrat',sans-serif] text-sm font-bold text-white tracking-widest">{s.val}</div>
+              <div className="font-sans text-sm font-bold text-white tracking-widest">{s.val}</div>
             </div>
           ))}
         </div>
@@ -278,6 +279,7 @@ function RightPanel({ panel }: { panel: PanelType }) {
     case 'verticals':  return <VerticalsPanel />
     case 'terminal':   return <TerminalPanel />
     case 'countdown':  return <CountdownPanel />
+    case 'enforcement-timeline': return <EnforcementTimelinePanel />
     case 'wave-timeline': return <WaveTimeline />
     default:           return null
   }
@@ -329,8 +331,8 @@ export default function SplitSlider() {
   const rightY = -(N - 1 - cur) * 100
 
   const tx = (y: number) => ({
-    transform: `translateY(${y}vh)`,
-    transition: anim ? `transform ${DURATION}ms ${EASE}` : 'none',
+    transform: 'translateY(' + y + 'vh)',
+    transition: anim ? 'transform ' + DURATION + 'ms ' + EASE : 'none',
     willChange: 'transform' as const,
   })
 
@@ -365,15 +367,13 @@ export default function SplitSlider() {
         </div>
       </div>
 
-      {/* Right-side navigation: slider dots + separator + interior nav dots */}
       <nav className="absolute right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3" aria-label="Slide navigation">
-        {/* 9 slider navigation dots */}
         <div className="flex flex-col gap-3">
           {SLIDES.map((s, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i+1}: ${s.label}`}
+              aria-label={'Go to slide ' + (i+1) + ': ' + s.label}
               className="group relative flex items-center justify-center"
             >
               <span
@@ -389,25 +389,22 @@ export default function SplitSlider() {
           ))}
         </div>
 
-        {/* Separator between slider dots and interior nav */}
         <div 
           className="w-[16px] h-[1px] mx-auto"
           style={{ backgroundColor: 'rgba(53, 86, 99, 0.35)' }}
         />
 
-        {/* 5 interior navigation dots with hover labels */}
         <div className="flex flex-col gap-3">
           {INTERIOR_NAV.map((item, i) => (
             <button
               key={item.key}
               onClick={() => window.location.href = item.key}
-              aria-label={`Go to ${item.label} page`}
+              aria-label={'Go to ' + item.label + ' page'}
               className="group relative flex items-center justify-center"
             >
               <span
                 className="block w-[8px] h-[8px] rounded-[1px] bg-white/15 transition-all duration-300 group-hover:bg-[#e6ce7e] group-hover:shadow-[0_0_10px_rgba(230,206,126,0.4)]"
               />
-              {/* Hover label */}
               <span className="absolute right-full mr-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                 <span className="bg-[#090909] border border-[#355663] px-3 py-1.5 text-[10px] font-medium tracking-wider uppercase text-[#e6ce7e] whitespace-nowrap">
                   {item.label}
