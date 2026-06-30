@@ -88,8 +88,7 @@ export default function VerticalsPage() {
                   href="[VANGUARD_INTAKE_URL]"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
                 >
-                  BEGIN ONBOARDING
-                  <span className="opacity-50">&rarr;</span>
+                  BEGIN ONBOARDING →
                 </a>
               </div>
             </div>
@@ -256,7 +255,7 @@ export default function VerticalsPage() {
       </section>
 
       {/* SECTION 4: CUSTOM VERTICALS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
@@ -342,7 +341,7 @@ export default function VerticalsPage() {
             href="[VANGUARD_INTAKE_URL]"
             className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN ONBOARDING &rarr;
+            BEGIN ONBOARDING →
           </a>
         </div>
       </section>

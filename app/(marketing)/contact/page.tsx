@@ -143,7 +143,7 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 4: LOCATION */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
             LOCATION

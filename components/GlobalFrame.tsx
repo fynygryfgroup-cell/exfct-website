@@ -5,9 +5,11 @@ import Link from 'next/link'
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  
-  // Don't render frame on homepage
-  if (isHome) {
+
+  const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/test-page']
+  const isMarketing = marketingRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'))
+
+  if (isHome || isMarketing) {
     return <>{children}</>
   }
   

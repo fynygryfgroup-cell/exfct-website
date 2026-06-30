@@ -6,7 +6,7 @@ const recordPlans = [
   {
     tier: "Community S",
     code: "community_s",
-    monthlyPrice: "$2,000",
+    monthlyPrice: "$2,400",
     yearlyPrice: "$24,000",
     monthlyCode: "community_s_monthly",
     yearlyCode: "community_s_yearly",
@@ -15,7 +15,7 @@ const recordPlans = [
   {
     tier: "Community M",
     code: "community_m",
-    monthlyPrice: "$4,000",
+    monthlyPrice: "$4,800",
     yearlyPrice: "$48,000",
     monthlyCode: "community_m_monthly",
     yearlyCode: "community_m_yearly",
@@ -24,7 +24,7 @@ const recordPlans = [
   {
     tier: "Community L",
     code: "community_l",
-    monthlyPrice: "$6,000",
+    monthlyPrice: "$7,200",
     yearlyPrice: "$72,000",
     monthlyCode: "community_l_monthly",
     yearlyCode: "community_l_yearly",
@@ -33,7 +33,7 @@ const recordPlans = [
   {
     tier: "Forensic",
     code: "forensic",
-    monthlyPrice: "$8,000",
+    monthlyPrice: "$9,600",
     yearlyPrice: "$96,000",
     monthlyCode: "forensic_monthly",
     yearlyCode: "forensic_yearly",
@@ -42,7 +42,7 @@ const recordPlans = [
   {
     tier: "Dedicated",
     code: "dedicated",
-    monthlyPrice: "$15,000",
+    monthlyPrice: "$18,000",
     yearlyPrice: "$180,000",
     monthlyCode: "dedicated_monthly",
     yearlyCode: "dedicated_yearly",
@@ -52,7 +52,7 @@ const recordPlans = [
   {
     tier: "Sovereign Vault",
     code: "sovereign_vault",
-    monthlyPrice: "$20,833",
+    monthlyPrice: "$25,000",
     yearlyPrice: "$250,000",
     monthlyCode: "sovereign_vault_monthly",
     yearlyCode: "sovereign_vault_yearly",
@@ -151,7 +151,7 @@ export default function DeployPage() {
                 )}
                 {billingPeriod === "monthly" && (
                   <p className="font-meta text-sm text-prague-bone/40 mb-6">
-                    {plan.yearlyPrice} / year with annual commitment
+                    Billed monthly. Switch to yearly and save 17%.
                   </p>
                 )}
                 <p className="text-sm text-prague-bone/50 mb-8 flex-grow">
@@ -165,8 +165,7 @@ export default function DeployPage() {
                       : "border-prague-gold text-prague-gold hover:bg-prague-gold/5"
                   }`}
                 >
-                  BEGIN ONBOARDING
-                  <span className="opacity-50">&rarr;</span>
+                  BEGIN ONBOARDING →
                 </a>
               </div>
             ))}
@@ -179,7 +178,7 @@ export default function DeployPage() {
       </section>
 
       {/* SECTION 4: INTERCEPTOR ADD-ON */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-4xl mx-auto">
           <p className="font-meta text-sm text-prague-slate tracking-wider uppercase mb-6 text-center">
             ADD-ON
@@ -233,8 +232,7 @@ export default function DeployPage() {
               href="[VANGUARD_INTAKE_URL]"
               className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
             >
-              APPLY FOR VANGUARD
-              <span className="opacity-50">&rarr;</span>
+              APPLY FOR VANGUARD →
             </a>
           </div>
         </div>

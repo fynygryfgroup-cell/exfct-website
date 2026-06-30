@@ -88,7 +88,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 3: REGULATORY INTELLIGENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
             REGULATORY INTELLIGENCE
@@ -226,7 +226,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 5: DEVELOPER RESOURCES */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
@@ -297,7 +297,7 @@ export default function ResourcesPage() {
             href="[VANGUARD_INTAKE_URL]"
             className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN ONBOARDING
+            BEGIN ONBOARDING →
           </a>
         </div>
       </section>
