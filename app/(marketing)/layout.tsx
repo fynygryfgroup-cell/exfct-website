@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
+import GlobalSidebar from "@/components/marketing/GlobalSidebar"
 import "./globals.css"
 
 const navLinks = [
@@ -12,8 +13,15 @@ const navLinks = [
   { label: "Why RTFCT", href: "/why-rtfct" },
   { label: "Verticals", href: "/verticals" },
   { label: "Compliance", href: "/compliance" },
-  { label: "Roadmap", href: "/roadmap" },
+  { label: "Resources", href: "/resources" },
+  { label: "Interceptor", href: "/interceptor" },
   { label: "Contact", href: "/contact" },
+]
+
+const mobileNavLinks = [
+  ...navLinks,
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Vanguard", href: "/vanguard" },
 ]
 
 function Header() {
@@ -65,7 +73,7 @@ function Header() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 bg-prague-obsidian flex flex-col items-center justify-center md:hidden">
           <nav className="flex flex-col items-center gap-8">
-            {navLinks.map((link) => {
+            {mobileNavLinks.map((link) => {
               const isActive = pathname === link.href
               return (
                 <Link
@@ -112,6 +120,7 @@ export default function MarketingLayout({
   return (
     <div className="min-h-screen bg-prague-obsidian text-prague-bone">
       <Header />
+      <GlobalSidebar />
       <main className="pt-header pb-footer min-h-screen">
         {children}
       </main>

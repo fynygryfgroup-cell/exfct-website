@@ -1,6 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
+import { useSearchParams } from "next/navigation"
+import RiskCalculator from "@/components/marketing/RiskCalculator"
 
 const recordPlans = [
   {
@@ -65,6 +67,13 @@ const recordPlans = [
     description: "Single-tenant sovereign infrastructure with full data residency control.",
   },
 ]
+
+function CalculatorGate() {
+  const searchParams = useSearchParams()
+  const showCalculator = searchParams.get("calculator") === "true"
+  if (!showCalculator) return null
+  return <RiskCalculator />
+}
 
 export default function DeployPage() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("yearly")
@@ -223,6 +232,11 @@ export default function DeployPage() {
           </div>
         </div>
       </section>
+
+      {/* RISK CALCULATOR (conditional on ?calculator=true) */}
+      <Suspense fallback={null}>
+        <CalculatorGate />
+      </Suspense>
 
       {/* SECTION 5: VANGUARD COHORT */}
       <section className="py-20 px-8 lg:px-20">
