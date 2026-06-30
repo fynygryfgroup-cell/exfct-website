@@ -21,12 +21,13 @@ export default function ResourcesPage() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
     try {
-      await fetch(`${webhookUrl}/rtfct-subscribe`, {
+      const res = await fetch(`${webhookUrl}/rtfct-subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
         signal: abortRef.current.signal,
       })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
       setSubscribeStatus("success")
       setEmail("")

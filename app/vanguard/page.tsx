@@ -32,12 +32,13 @@ export default function VanguardPage() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
     try {
-      await fetch(`${webhookUrl}/rtfct-vanguard`, {
+      const res = await fetch(`${webhookUrl}/rtfct-vanguard`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
         signal: abortRef.current.signal,
       })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
       setStatus("success")
     } catch {

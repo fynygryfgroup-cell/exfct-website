@@ -6,7 +6,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   const pathname = usePathname()
   const isHome = pathname === '/'
 
-  const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/test-page']
+  const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/interceptor', '/test-page']
   const isMarketing = marketingRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'))
 
   if (isHome || isMarketing) {
