@@ -56,7 +56,7 @@ export default function ContactPage() {
                   href="[VANGUARD_INTAKE_URL]"
                   className="inline-block px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
                 >
-                  BEGIN ONBOARDING
+                  BEGIN ONBOARDING →
                 </a>
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                   href="[VANGUARD_INTAKE_URL]"
                   className="inline-block px-8 py-3 border border-prague-slate text-prague-gold hover:bg-prague-slate/20 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
                 >
-                  APPLY FOR VANGUARD
+                  APPLY FOR VANGUARD →
                 </a>
                 <p className="font-meta text-xs text-prague-bone/40 mt-2">Five seats remaining. Wave 1 closes August 2, 2026.</p>
               </div>
