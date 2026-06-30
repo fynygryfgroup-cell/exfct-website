@@ -25,7 +25,7 @@ module.exports = {
         body: ["Montserrat", "sans-serif"],
         meta: ["'Courier New'", "Courier", "monospace"],
       },
-      height: {
+      spacing: {
         header: "108px",
         footer: "120px",
       },
