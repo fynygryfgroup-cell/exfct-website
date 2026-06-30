@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
+    if (process.env.NODE_ENV !== 'production') return []
     return [
       {
         source: '/(.*)',
