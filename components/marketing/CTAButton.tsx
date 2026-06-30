@@ -27,10 +27,18 @@ export default function CTAButton({
   const combinedStyles = `${baseStyles} ${variantStyles} ${className}`
 
   if (href) {
+    const isInternal = href.startsWith("/")
+    if (isInternal) {
+      return (
+        <Link href={href} className={combinedStyles}>
+          {children}
+        </Link>
+      )
+    }
     return (
-      <Link href={href} className={combinedStyles}>
+      <a href={href} className={combinedStyles}>
         {children}
-      </Link>
+      </a>
     )
   }
 
