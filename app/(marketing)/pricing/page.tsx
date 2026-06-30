@@ -8,6 +8,7 @@ const recordPlans = [
     code: "community_s",
     monthlyPrice: "$2,400",
     yearlyPrice: "$24,000",
+    yearlyMonthlyEquiv: "$2,000",
     monthlyCode: "community_s_monthly",
     yearlyCode: "community_s_yearly",
     description: "Entry-level structural compliance for teams beginning their AI governance journey.",
@@ -17,6 +18,7 @@ const recordPlans = [
     code: "community_m",
     monthlyPrice: "$4,800",
     yearlyPrice: "$48,000",
+    yearlyMonthlyEquiv: "$4,000",
     monthlyCode: "community_m_monthly",
     yearlyCode: "community_m_yearly",
     description: "Mid-tier compliance infrastructure for growing AI deployments.",
@@ -26,6 +28,7 @@ const recordPlans = [
     code: "community_l",
     monthlyPrice: "$7,200",
     yearlyPrice: "$72,000",
+    yearlyMonthlyEquiv: "$6,000",
     monthlyCode: "community_l_monthly",
     yearlyCode: "community_l_yearly",
     description: "Full-scale community compliance for organizations with significant AI footprint.",
@@ -35,6 +38,7 @@ const recordPlans = [
     code: "forensic",
     monthlyPrice: "$9,600",
     yearlyPrice: "$96,000",
+    yearlyMonthlyEquiv: "$8,000",
     monthlyCode: "forensic_monthly",
     yearlyCode: "forensic_yearly",
     description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
@@ -44,6 +48,7 @@ const recordPlans = [
     code: "dedicated",
     monthlyPrice: "$18,000",
     yearlyPrice: "$180,000",
+    yearlyMonthlyEquiv: "$15,000",
     monthlyCode: "dedicated_monthly",
     yearlyCode: "dedicated_yearly",
     description: "Isolated infrastructure with dedicated capacity and priority support.",
@@ -54,6 +59,7 @@ const recordPlans = [
     code: "sovereign_vault",
     monthlyPrice: "$25,000",
     yearlyPrice: "$250,000",
+    yearlyMonthlyEquiv: "$20,833",
     monthlyCode: "sovereign_vault_monthly",
     yearlyCode: "sovereign_vault_yearly",
     description: "Single-tenant sovereign infrastructure with full data residency control.",
@@ -146,7 +152,7 @@ export default function DeployPage() {
                 </p>
                 {billingPeriod === "yearly" && (
                   <p className="font-meta text-sm text-prague-bone/40 mb-6">
-                    {plan.monthlyPrice} / month equivalent
+                    {plan.yearlyMonthlyEquiv} / month equivalent
                   </p>
                 )}
                 {billingPeriod === "monthly" && (

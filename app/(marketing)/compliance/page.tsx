@@ -1,275 +1,180 @@
 "use client"
 
+import Link from "next/link"
+import ComplianceTable from "@/components/marketing/ComplianceTable"
+
 export default function CompliancePage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-body">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
+      {/* HERO */}
+      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
+        <div className="max-w-4xl mx-auto text-center">
           <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
             COMPLIANCE
           </p>
           <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            Structural Compliance. Not Aspirational Governance.
+            Compliance Architecture
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            RTFCT does not help you write compliance policies. RTFCT enforces them at the infrastructure level.
+          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
+            Structural compliance mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof.
           </p>
         </div>
       </section>
 
-      {/* SECTION 2: THE PROBLEM */}
+      {/* THE COMPLIANCE DIVIDE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div>
-              <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
-                THE PROBLEM
-              </p>
-              <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                Policy Documents Don't Stop Regulators.
-              </h2>
-              <p className="text-prague-bone/60 mb-8">
-                Most organizations approach AI compliance the same way they approached data privacy: with policy documents, employee training, and periodic audits. This approach does not work for AI.
-              </p>
-            </div>
-            <div className="space-y-8">
-              <div>
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
-                  AI IS DIFFERENT
-                </p>
-                <p className="text-prague-bone/60">
-                  AI systems make decisions autonomously, at scale, and in real-time. A policy document cannot enforce compliance at the moment of inference.
-                </p>
-              </div>
-              <div>
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
-                  REGULATORS KNOW THIS
-                </p>
-                <p className="text-prague-bone/60">
-                  The EU AI Act, US ADMT laws, and other regulations explicitly require technical measures, not just organizational measures. Policy documents alone are insufficient.
-                </p>
-              </div>
-              <div>
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
-                  THE WINDOW IS CLOSING
-                </p>
-                <p className="text-prague-bone/60">
-                  Wave 1 enforcement begins August 2, 2026. Organizations without structural compliance will face immediate regulatory exposure.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: STRUCTURAL VS ASPIRATIONAL */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
-            TWO APPROACHES TO COMPLIANCE
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4 text-center">
+            THE COMPLIANCE DIVIDE
           </p>
           <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
             Aspirational vs. Structural
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            Most AI compliance tools are aspirational. RTFCT is structural. Here is the difference.
+
+          <ComplianceTable
+            headers={["Aspirational Governance", "Structural Compliance (RTFCT)"]}
+            rows={[
+              ['"We have a policy."', '"We have cryptographic proof."'],
+              ['"We will audit later."', '"We enforce in real time."'],
+              ['"Trust us."', '"Prove it."'],
+              ["Reactive", "Proactive"],
+              ["Vulnerable to fines", "Audit-ready"],
+              ["Dashboard exports", "Court-ready evidentiary packages"],
+            ]}
+          />
+
+          <p className="text-prague-bone/60 mt-8 max-w-3xl mx-auto text-center">
+            The divide is clear. On one side: hope. On the other: mathematical certainty. RTFCT provides the structural architecture to prove compliance, not just promise it.
           </p>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="border border-red-500/30 p-8 bg-prague-obsidian">
-              <p className="text-red-400 text-sm font-medium tracking-wider uppercase mb-6 text-center">
-                ASPIRATIONAL COMPLIANCE
-              </p>
-              <ul className="space-y-4">
-                {[
-                  'Policy documents that employees may or may not follow',
-                  'Manual review processes that cannot scale',
-                  'Periodic audits that happen after the fact',
-                  'Dashboard exports that may not be court-admissible',
-                  'Trust-based governance that depends on human behavior',
-                  'Reactive approach: fix problems after they occur'
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="text-red-400 mt-1 flex-shrink-0">×</span>
-                    <span className="text-prague-bone/60">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 p-4 border-t border-red-500/20">
-                <p className="text-red-400 text-sm font-medium tracking-wider uppercase mb-2">
-                  RESULT
-                </p>
-                <p className="text-prague-bone/60">
-                  Regulatory exposure when (not if) human processes fail. No forensic record of good-faith compliance.
-                </p>
-              </div>
-            </div>
-            <div className="border border-prague-gold p-8 bg-prague-obsidian">
-              <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-6 text-center">
-                STRUCTURAL COMPLIANCE
-              </p>
-              <ul className="space-y-4">
-                {[
-                  'Infrastructure-level enforcement that cannot be bypassed',
-                  'Automated policy evaluation at inference time',
-                  'Real-time blocking of non-compliant interactions',
-                  'Cryptographically sealed, court-ready evidentiary chain',
-                  'Zero-trust architecture that does not depend on human behavior',
-                  'Proactive approach: prevent problems before they occur'
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="text-prague-gold mt-1 flex-shrink-0">✓</span>
-                    <span className="text-prague-bone/60">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 p-4 border-t border-prague-gold/20">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
-                  RESULT
-                </p>
-                <p className="text-prague-bone/60">
-                  Structural compliance before enforcement begins. Complete forensic record proving good-faith compliance.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* SECTION 4: REGULATORY COVERAGE */}
+      {/* SEC COMPLIANCE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
-            REGULATORY COVERAGE
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+            SECURITIES AND EXCHANGE COMMISSION
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
-            Structurally Covered, Not Aspirationally Addressed.
+          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+            SEC AI Compliance
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            RTFCT Interceptor provides structural compliance for the most stringent AI regulations. We do not aspirationally address requirements through policy documents. We structurally meet them through architecture.
+          <p className="text-prague-bone/60 mb-8">
+            The SEC requires investment advisers and broker-dealers to maintain books and records demonstrating compliance with fiduciary duties when using AI-driven tools. RTFCT provides structural coverage.
           </p>
-          
-          <div className="space-y-8">
-            {[
-              {
-                jurisdiction: 'EU AI ACT',
-                articles: [
-                  { num: 'Article 12', desc: 'Logging obligations for high-risk AI systems - AUTOMATED: Every inference logged with SHA3-256 signature' },
-                  { num: 'Article 19', desc: 'Record-keeping obligations - AUTOMATED: 1,095-day immutable storage with cryptographic verification' },
-                  { num: 'Article 72', desc: 'Post-market monitoring - AUTOMATED: Continuous evidentiary chain with real-time alerts' }
-                ],
-                coverage: 'FULL STRUCTURAL COVERAGE'
-              },
-              {
-                jurisdiction: 'US ADMT LAWS',
-                articles: [
-                  { num: 'Colorado SB 26-189', desc: 'AI transparency and disclosure - AUTOMATED: Art. 50-equivalent disclosure at system layer' },
-                  { num: 'California CCPA ADM', desc: 'Automated decision-making regulations - AUTOMATED: Policy enforcement at inference time' },
-                  { num: 'Texas TRAIGA', desc: 'AI governance requirements - AUTOMATED: Active blocking and artifact generation' }
-                ],
-                coverage: 'FULL STRUCTURAL COVERAGE'
-              },
-              {
-                jurisdiction: 'SECTOR-SPECIFIC',
-                articles: [
-                  { num: 'HIPAA', desc: 'Healthcare privacy and security - STRUCTURAL: PHI detection, redaction, and access logging' },
-                  { num: 'SEC/FINRA', desc: 'Financial services compliance - STRUCTURAL: Market abuse detection and regulatory reporting' },
-                  { num: 'FedRAMP', desc: 'Government security requirements - PATH: FedRAMP-ready infrastructure in development' }
-                ],
-                coverage: 'STRUCTURAL COVERAGE VIA VERTICALS'
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
-                <p className="text-prague-gold text-xl font-bold mb-4">{item.jurisdiction}</p>
-                <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
-                  KEY REQUIREMENTS
-                </p>
-                <div className="space-y-3 mb-6">
-                  {item.articles.map((article, j) => (
-                    <div key={j} className="flex items-start gap-3">
-                      <span className="text-prague-gold text-sm font-medium flex-shrink-0">{article.num}</span>
-                      <p className="text-sm text-prague-bone/60">{article.desc}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="border-t border-prague-slate/30 pt-4">
-                  <p className="text-prague-gold font-meta text-sm tracking-wider uppercase">{item.coverage}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+
+          <ComplianceTable
+            headers={["Requirement", "SEC Rule", "RTFCT Coverage"]}
+            rows={[
+              ["AI-assisted investment advice documentation", "Investment Advisers Act Sec. 204", "Automated: Every AI interaction logged with SHA3-256 signature"],
+              ["Algorithmic trading oversight", "Reg SCI / Reg ATS", "Automated: Inference-time policy evaluation and blocking"],
+              ["Client communication records", "Rule 17a-4", "Automated: 1,095-day immutable retention exceeds 3-year requirement"],
+              ["Market abuse detection", "Reg SHO / Rule 10b-5", "Automated: Real-time pattern detection in AI-generated content"],
+              ["Supervisory procedures for AI tools", "FINRA Rule 3110", "Automated: Policy matrix enforcement at system layer"],
+            ]}
+          />
         </div>
       </section>
 
-      {/* SECTION 5: EVIDENTIARY CHAIN */}
+      {/* FINRA COMPLIANCE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
-            THE EVIDENTIARY CHAIN
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+            FINANCIAL INDUSTRY REGULATORY AUTHORITY
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
-            What Regulators Actually Want to See.
+          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+            FINRA AI Oversight
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            When regulators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. Here is what RTFCT provides.
+          <p className="text-prague-bone/60 mb-8">
+            FINRA member firms using AI for customer-facing activities must maintain comprehensive supervision and documentation. RTFCT automates the compliance infrastructure that FINRA expects.
           </p>
-          
-          <div className="space-y-8">
-            {[
-              {
-                num: '01',
-                title: 'CRYPTOGRAPHIC IMMUTABILITY',
-                desc: 'Every AI interaction is cryptographically signed with SHA3-256 at the moment it occurs. Once signed, it cannot be altered without detection. This provides mathematical proof of data integrity.',
-                artifact: 'Signed interaction record'
-              },
-              {
-                num: '02',
-                title: 'CHAIN OF CUSTODY',
-                desc: 'Every artifact includes a complete chain of custody from the moment the inference request was received to the moment the response was delivered. This chain is independently verifiable.',
-                artifact: 'Chain of custody document'
-              },
-              {
-                num: '03',
-                title: 'POLICY ENFORCEMENT RECORD',
-                desc: 'For every interaction, we record which policies were evaluated, which passed, and which (if any) failed. This provides proof that compliance was checked at inference time.',
-                artifact: 'Policy evaluation log'
-              },
-              {
-                num: '04',
-                title: 'BLOCKING DECISIONS',
-                desc: 'When a policy violation is detected, the interaction is blocked before it reaches the AI system. The blocking decision, including the specific policy violated, is recorded as part of the evidentiary chain.',
-                artifact: 'Blocking decision record'
-              },
-              {
-                num: '05',
-                title: 'DISCLOSURE APPENDING',
-                desc: 'Required disclosures (per EU AI Act Article 50 and similar regulations) are automatically appended to AI responses. The disclosure text and its application are recorded.',
-                artifact: 'Disclosure append log'
-              },
-              {
-                num: '06',
-                title: '1,095-DAY RETENTION',
-                desc: 'All evidentiary artifacts are retained for 1,095 days (3 years) from the date of the interaction. This exceeds the EU AI Act maximum requirement for Annex I systems by 12 months.',
-                artifact: 'Immutable storage record'
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
-                <div className="flex items-start gap-6">
-                  <span className="text-prague-gold text-2xl font-bold flex-shrink-0">{item.num}</span>
-                  <div className="flex-1">
-                    <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">{item.title}</p>
-                    <p className="text-prague-bone/60 mb-2">{item.desc}</p>
-                    <p className="font-meta text-xs text-prague-bone/40">Evidentiary artifact: {item.artifact}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+
+          <ComplianceTable
+            headers={["Requirement", "FINRA Rule", "RTFCT Coverage"]}
+            rows={[
+              ["Books and records retention", "Rule 4511", "Automated: Cryptographically sealed records with 1,095-day anchor"],
+              ["Supervision of AI communications", "Rule 3110", "Automated: Interceptor evaluates every AI output against firm policy"],
+              ["Suitability of AI recommendations", "Rule 2111 / Reg BI", "Automated: Policy enforcement ensures AI outputs align with suitability obligations"],
+              ["Advertising and communications", "Rule 2210", "Automated: Disclosure appending per regulatory requirements"],
+              ["Business continuity", "Rule 4370", "Structural: Immutable vault with geo-redundant storage"],
+            ]}
+          />
         </div>
       </section>
 
-      {/* SECTION 6: CTA */}
+      {/* STATE RIA COMPLIANCE */}
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+            STATE-REGISTERED INVESTMENT ADVISERS
+          </p>
+          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+            State RIA AI Requirements
+          </h2>
+          <p className="text-prague-bone/60 mb-8">
+            State-registered investment advisers face AI compliance requirements from both state securities regulators and emerging ADMT laws. RTFCT provides multi-jurisdictional structural coverage.
+          </p>
+
+          <ComplianceTable
+            headers={["Requirement", "Regulation", "RTFCT Coverage"]}
+            rows={[
+              ["AI transparency to clients", "State Uniform Securities Act", "Automated: Art. 50-equivalent disclosure at system layer"],
+              ["Automated decision-making disclosure", "Colorado SB 26-189", "Automated: Policy enforcement with mandatory disclosure appending"],
+              ["AI governance documentation", "California CCPA ADM", "Automated: Complete evidentiary chain of all AI interactions"],
+              ["AI risk assessment", "Texas TRAIGA", "Automated: Real-time risk evaluation at inference time"],
+              ["Multi-state compliance", "Various state AI laws", "Automated: Jurisdiction detection and state-specific policy enforcement"],
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* MUNICIPAL COMPLIANCE */}
+      <section className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+            MUNICIPAL AND PUBLIC SECTOR
+          </p>
+          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+            Municipal AI Governance
+          </h2>
+          <p className="text-prague-bone/60 mb-8">
+            Municipal governments deploying AI for constituent services, permitting, and public safety face unique accountability requirements. RTFCT provides the structural compliance infrastructure that public trust demands.
+          </p>
+
+          <ComplianceTable
+            headers={["Requirement", "Framework", "RTFCT Coverage"]}
+            rows={[
+              ["Public records retention for AI decisions", "State public records laws", "Automated: 1,095-day immutable storage with FOIA-ready artifact generation"],
+              ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
+              ["Procurement AI compliance", "FedRAMP / StateRAMP", "Path: FedRAMP-ready infrastructure in development"],
+              ["Bias and equity auditing", "EO 14110 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
+              ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* ROADMAP TEASER */}
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+            REGULATORY ROADMAP
+          </p>
+          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+            Enforcement Is Accelerating. We Are Ahead of It.
+          </h2>
+          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
+            RTFCT continuously maps emerging regulatory requirements to structural enforcement capabilities. As new frameworks take effect, your compliance infrastructure evolves automatically.
+          </p>
+          <Link
+            href="/product#regulatory"
+            className="inline-block px-10 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
+          >
+            VIEW REGULATORY ROADMAP →
+          </Link>
+        </div>
+      </section>
+
+      {/* CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
@@ -280,14 +185,14 @@ export default function CompliancePage() {
             Stop Writing Policy Documents. Start Enforcing Them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            The era of aspirational governance is over. The era of structural compliance has begun. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
+            The era of aspirational governance is over. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
           </p>
-          <a 
-            href="[VANGUARD_INTAKE_URL]"
+          <Link
+            href="/pricing"
             className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
           >
-            BEGIN ONBOARDING →
-          </a>
+            VIEW PRICING →
+          </Link>
         </div>
       </section>
     </main>
