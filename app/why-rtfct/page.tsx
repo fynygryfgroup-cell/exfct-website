@@ -117,7 +117,7 @@ export default function WhyRtfctPage() {
                     WHY THEY WILL FAIL
                   </p>
                   <p className="text-sm text-red-400/70 mb-4">{item.whyFail}</p>
-                  <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">
+                  <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
                     HOW RTFCT IS DIFFERENT
                   </p>
                   <p className="text-sm text-prague-gold">{item.rtfct}</p>
@@ -129,7 +129,7 @@ export default function WhyRtfctPage() {
       </section>
 
       {/* SECTION 4: THE RTFCT DIFFERENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian/80">
+      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
             THE RTFCT DIFFERENCE

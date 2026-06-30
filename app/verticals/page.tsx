@@ -256,7 +256,7 @@ export default function VerticalsPage() {
       </section>
 
       {/* SECTION 4: CUSTOM VERTICALS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian/80">
+      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
