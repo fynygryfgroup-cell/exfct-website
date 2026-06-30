@@ -12,9 +12,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
   const abortRef = useRef<AbortController | null>(null)
 
-  const webhookUrl = typeof window !== "undefined"
-    ? process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-    : undefined
+  const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))

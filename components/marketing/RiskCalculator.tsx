@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useMemo } from "react"
 
 interface PlanRecommendation {
   tier: string
@@ -60,18 +60,7 @@ export default function RiskCalculator() {
   const records = useMemo(() => sliderToRecords(recordSlider), [recordSlider])
   const plan = useMemo(() => recommendPlan(records), [records])
 
-  const [result, setResult] = useState({
-    planName: "",
-    planCode: "",
-    recordMonthly: 0,
-    recordYearly: 0,
-    interceptorMonthly: 0,
-    interceptorYearly: 0,
-    totalMonthly: 0,
-    totalYearly: 0,
-  })
-
-  useEffect(() => {
+  const result = useMemo(() => {
     const recordMonthly = plan.monthlyPrice
     const recordYearly = plan.yearlyPrice
 
@@ -87,7 +76,7 @@ export default function RiskCalculator() {
     const totalMonthly = recordMonthly + interceptorMonthly
     const totalYearly = recordYearly + interceptorYearly
 
-    setResult({
+    return {
       planName: plan.tier,
       planCode: billingInterval === "monthly" ? plan.monthlyCode : plan.yearlyCode,
       recordMonthly,
@@ -96,7 +85,7 @@ export default function RiskCalculator() {
       interceptorYearly,
       totalMonthly,
       totalYearly,
-    })
+    }
   }, [plan, needInterceptor, interceptorSystems, billingInterval])
 
   const isSovereignVault = plan.tier === "Sovereign Vault"
