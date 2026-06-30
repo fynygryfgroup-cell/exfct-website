@@ -276,9 +276,9 @@ export default function RiskCalculator() {
               </div>
             </div>
 
-            {billingInterval === "yearly" && (
+            {billingInterval === "yearly" && result.totalMonthly > 0 && (
               <p className="font-meta text-xs text-prague-bone/40">
-                17% savings vs monthly billing. Estimated monthly equivalent: {formatCurrency(result.totalYearly / 12)}/mo
+                {Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)}% savings vs monthly billing. Estimated monthly equivalent: {formatCurrency(result.totalYearly / 12)}/mo
               </p>
             )}
 
