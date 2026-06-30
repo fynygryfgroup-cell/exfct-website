@@ -10,9 +10,24 @@ module.exports = {
         void: "#090909",
         institutional: "#355663",
         gold: "#e6ce7e",
+        // Prague Architecture Design System
+        prague: {
+          obsidian: "#0f1f2a",
+          slate: "#355663",
+          gold: "#e6ce7e",
+          bone: "#f5f0e8",
+        },
       },
       fontFamily: {
         sans: ["Montserrat", "sans-serif"],
+        // Prague Architecture Typography
+        display: ["'Times New Roman'", "Times", "serif"],
+        body: ["Montserrat", "sans-serif"],
+        meta: ["'Courier New'", "Courier", "monospace"],
+      },
+      spacing: {
+        header: "108px",
+        footer: "120px",
       },
     },
   },
