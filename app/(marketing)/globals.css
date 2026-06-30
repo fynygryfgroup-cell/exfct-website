@@ -1,0 +1,29 @@
+:root {
+  /* Prague Architecture Design System - CSS Variables for shadcn compatibility */
+  --prague-obsidian: 15 31 42;
+  --prague-slate: 53 86 99;
+  --prague-gold: 230 206 126;
+  --prague-bone: 245 240 232;
+
+  /* shadcn-compatible mappings */
+  --background: 15 31 42;
+  --foreground: 245 240 232;
+  --card: 15 31 42;
+  --card-foreground: 245 240 232;
+  --popover: 15 31 42;
+  --popover-foreground: 245 240 232;
+  --primary: 230 206 126;
+  --primary-foreground: 15 31 42;
+  --secondary: 53 86 99;
+  --secondary-foreground: 245 240 232;
+  --muted: 53 86 99;
+  --muted-foreground: 245 240 232;
+  --accent: 230 206 126;
+  --accent-foreground: 15 31 42;
+  --destructive: 220 38 38;
+  --destructive-foreground: 245 240 232;
+  --border: 53 86 99;
+  --input: 53 86 99;
+  --ring: 230 206 126;
+  --radius: 0.25rem;
+}

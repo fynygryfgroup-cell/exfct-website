@@ -1,14 +1,77 @@
 "use client"
+
+import { useState } from "react"
+
+const recordPlans = [
+  {
+    tier: "Community S",
+    code: "community_s",
+    monthlyPrice: "$2,000",
+    yearlyPrice: "$24,000",
+    monthlyCode: "community_s_monthly",
+    yearlyCode: "community_s_yearly",
+    description: "Entry-level structural compliance for teams beginning their AI governance journey.",
+  },
+  {
+    tier: "Community M",
+    code: "community_m",
+    monthlyPrice: "$4,000",
+    yearlyPrice: "$48,000",
+    monthlyCode: "community_m_monthly",
+    yearlyCode: "community_m_yearly",
+    description: "Mid-tier compliance infrastructure for growing AI deployments.",
+  },
+  {
+    tier: "Community L",
+    code: "community_l",
+    monthlyPrice: "$6,000",
+    yearlyPrice: "$72,000",
+    monthlyCode: "community_l_monthly",
+    yearlyCode: "community_l_yearly",
+    description: "Full-scale community compliance for organizations with significant AI footprint.",
+  },
+  {
+    tier: "Forensic",
+    code: "forensic",
+    monthlyPrice: "$8,000",
+    yearlyPrice: "$96,000",
+    monthlyCode: "forensic_monthly",
+    yearlyCode: "forensic_yearly",
+    description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
+  },
+  {
+    tier: "Dedicated",
+    code: "dedicated",
+    monthlyPrice: "$15,000",
+    yearlyPrice: "$180,000",
+    monthlyCode: "dedicated_monthly",
+    yearlyCode: "dedicated_yearly",
+    description: "Isolated infrastructure with dedicated capacity and priority support.",
+    highlighted: true,
+  },
+  {
+    tier: "Sovereign Vault",
+    code: "sovereign_vault",
+    monthlyPrice: "$20,833",
+    yearlyPrice: "$250,000",
+    monthlyCode: "sovereign_vault_monthly",
+    yearlyCode: "sovereign_vault_yearly",
+    description: "Single-tenant sovereign infrastructure with full data residency control.",
+  },
+]
+
 export default function DeployPage() {
+  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("yearly")
+
   return (
-    <main className="bg-[#090909] text-white font-sans">
+    <main className="bg-prague-obsidian text-prague-bone font-body">
       {/* SECTION 1: URGENCY HEADER */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl lg:text-6xl font-light mb-6 leading-tight">
+          <h1 className="font-display text-5xl lg:text-6xl font-normal mb-6 leading-tight">
             Your AI Systems Are Generating Evidence Right Now.
           </h1>
-          <p className="text-xl lg:text-2xl text-white/60 max-w-2xl mx-auto">
+          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 max-w-2xl mx-auto">
             The question is whether that record is yours - or a liability waiting to be discovered.
           </p>
         </div>
@@ -17,145 +80,158 @@ export default function DeployPage() {
       {/* SECTION 2: QUALIFICATION COPY */}
       <section className="py-16 px-8 lg:px-20">
         <div className="max-w-3xl mx-auto">
-          <p className="text-lg text-white/70 mb-8 leading-relaxed">
+          <p className="text-lg text-prague-bone/70 mb-8 leading-relaxed">
             RTFCT is not software. It is a commitment layer. Before you select a tier, an Architecture Review maps your AI inventory, regulatory exposure, and retention requirements.
           </p>
-          <p className="text-lg text-white/70 leading-relaxed">
+          <p className="text-lg text-prague-bone/70 leading-relaxed">
             Every tier includes the same structural compliance guarantees. What changes is scale, isolation, and dedicated capacity.
           </p>
         </div>
       </section>
 
-      {/* SECTION 3: INFRASTRUCTURE COMMITMENT LADDER */}
+      {/* SECTION 3: RECORD PLANS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl lg:text-5xl font-light text-center mb-16">
-            Infrastructure Commitment Ladder
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* TIER 1: COMMUNITY S */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Community S</h3>
-              <p className="text-3xl font-light mb-1">$24,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$2,000 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
-              >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
-            </div>
+          <div className="flex flex-col items-center mb-16">
+            <p className="font-meta text-sm text-prague-slate tracking-wider uppercase mb-6">
+              RECORD PLANS
+            </p>
+            <h2 className="font-display text-4xl lg:text-5xl font-normal text-center mb-8">
+              Infrastructure Commitment Ladder
+            </h2>
 
-            {/* TIER 2: COMMUNITY M */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Community M</h3>
-              <p className="text-3xl font-light mb-1">$48,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$4,000 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
+            {/* Billing Toggle */}
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setBillingPeriod("monthly")}
+                className={`font-body text-sm tracking-wider uppercase px-4 py-2 transition-colors duration-200 ${
+                  billingPeriod === "monthly"
+                    ? "text-prague-gold border-b-2 border-prague-gold"
+                    : "text-prague-bone/50 hover:text-prague-bone/70"
+                }`}
               >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
-            </div>
-
-            {/* TIER 3: COMMUNITY L */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Community L</h3>
-              <p className="text-3xl font-light mb-1">$72,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$6,000 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingPeriod("yearly")}
+                className={`font-body text-sm tracking-wider uppercase px-4 py-2 transition-colors duration-200 ${
+                  billingPeriod === "yearly"
+                    ? "text-prague-gold border-b-2 border-prague-gold"
+                    : "text-prague-bone/50 hover:text-prague-bone/70"
+                }`}
               >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
-            </div>
-
-            {/* TIER 4: FORENSIC */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Forensic</h3>
-              <p className="text-3xl font-light mb-1">$96,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$8,000 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
-              >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
-            </div>
-
-            {/* TIER 5: DEDICATED */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Dedicated</h3>
-              <p className="text-3xl font-light mb-1">$180,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$15,000 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
-              >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
-            </div>
-
-            {/* TIER 6: SOVEREIGN VAULT */}
-            <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-2">Sovereign Vault</h3>
-              <p className="text-3xl font-light mb-1">$250,000 / year</p>
-              <p className="text-sm text-white/40 mb-6">$20,833 / month equivalent</p>
-              <p className="text-sm text-white/50 mb-8 flex-grow">
-                12-month minimum commitment. VLT with 1,095-day anchor included.
-              </p>
-              <a
-                href="[VANGUARD_INTAKE_URL]"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
-              >
-                BEGIN ONBOARDING
-                <span className="opacity-50">&rarr;</span>
-              </a>
+                Yearly
+                <span className="ml-2 text-xs text-prague-gold/70">Save 17%</span>
+              </button>
             </div>
           </div>
           
-          <p className="text-center text-[10px] text-white/40 mt-12">
-            All tiers include VLT with 1,095-day anchor. Minimum 12-month commitment.
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recordPlans.map((plan) => (
+              <div
+                key={plan.code}
+                data-plan-code={billingPeriod === "monthly" ? plan.monthlyCode : plan.yearlyCode}
+                className={`border p-8 flex flex-col ${
+                  plan.highlighted
+                    ? "border-prague-gold"
+                    : "border-prague-slate/30"
+                }`}
+              >
+                <h3 className="font-display text-2xl font-normal mb-2">{plan.tier}</h3>
+                <p className="text-3xl font-normal mb-1">
+                  {billingPeriod === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
+                  <span className="text-base font-light text-prague-bone/50 ml-1">
+                    / {billingPeriod === "monthly" ? "mo" : "yr"}
+                  </span>
+                </p>
+                {billingPeriod === "yearly" && (
+                  <p className="font-meta text-sm text-prague-bone/40 mb-6">
+                    {plan.monthlyPrice} / month equivalent
+                  </p>
+                )}
+                {billingPeriod === "monthly" && (
+                  <p className="font-meta text-sm text-prague-bone/40 mb-6">
+                    {plan.yearlyPrice} / year with annual commitment
+                  </p>
+                )}
+                <p className="text-sm text-prague-bone/50 mb-8 flex-grow">
+                  {plan.description}
+                </p>
+                <a
+                  href="[VANGUARD_INTAKE_URL]"
+                  className={`inline-flex items-center justify-center gap-2 px-6 py-3 border transition-colors duration-300 font-body text-sm tracking-wider uppercase ${
+                    plan.highlighted
+                      ? "border-prague-gold bg-prague-gold text-prague-obsidian hover:brightness-110"
+                      : "border-prague-gold text-prague-gold hover:bg-prague-gold/5"
+                  }`}
+                >
+                  BEGIN ONBOARDING
+                  <span className="opacity-50">&rarr;</span>
+                </a>
+              </div>
+            ))}
+          </div>
+          
+          <p className="text-center font-meta text-[10px] text-prague-bone/40 mt-12">
+            All tiers include VLT with 1,095-day anchor. Minimum 12-month commitment on annual plans.
           </p>
         </div>
       </section>
 
-      {/* SECTION 4: VANGUARD COHORT */}
+      {/* SECTION 4: INTERCEPTOR ADD-ON */}
+      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+        <div className="max-w-4xl mx-auto">
+          <p className="font-meta text-sm text-prague-slate tracking-wider uppercase mb-6 text-center">
+            ADD-ON
+          </p>
+          <h2 className="font-display text-3xl lg:text-4xl font-normal text-center mb-12">
+            Interceptor - Inference-Time Enforcement
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              data-plan-code="interceptor_monthly"
+              className="border border-prague-slate/30 p-8"
+            >
+              <h3 className="font-display text-xl font-normal mb-2">Monthly</h3>
+              <p className="text-2xl font-normal mb-1">
+                $5,000<span className="text-base font-light text-prague-bone/50"> base / mo</span>
+              </p>
+              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $800 per connected AI system</p>
+              <p className="text-sm text-prague-bone/50">
+                Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
+              </p>
+            </div>
+            <div
+              data-plan-code="interceptor_yearly"
+              className="border border-prague-gold/50 p-8"
+            >
+              <h3 className="font-display text-xl font-normal mb-2">Yearly</h3>
+              <p className="text-2xl font-normal mb-1">
+                $60,000<span className="text-base font-light text-prague-bone/50"> base / yr</span>
+              </p>
+              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $800 per connected AI system</p>
+              <p className="text-sm text-prague-bone/50">
+                Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: VANGUARD COHORT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto">
-          <div className="border border-[#e6ce7e]/30 p-12 text-center">
-            <h2 className="text-3xl lg:text-4xl font-light mb-6">
+          <div className="border border-prague-gold/30 p-12 text-center">
+            <h2 className="font-display text-3xl lg:text-4xl font-normal mb-6">
               Vanguard Cohort - 5 Seats Remaining
             </h2>
-            <p className="text-lg text-white/60 mb-8 leading-relaxed">
+            <p className="text-lg text-prague-bone/60 mb-8 leading-relaxed">
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.
             </p>
             <a
               href="[VANGUARD_INTAKE_URL]"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
             >
               APPLY FOR VANGUARD
               <span className="opacity-50">&rarr;</span>
