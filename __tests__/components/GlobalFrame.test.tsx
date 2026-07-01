@@ -56,7 +56,7 @@ describe('GlobalFrame', () => {
   });
 
   it('renders all secondary nav links', () => {
-    mockPathname = '/compliance';
+    mockPathname = '/architecture';
     render(
       <GlobalFrame>
         <div>content</div>

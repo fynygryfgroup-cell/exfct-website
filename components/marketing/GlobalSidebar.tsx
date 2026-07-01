@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -34,8 +33,12 @@ const sidebarLinks: SidebarLink[] = [
   { label: "Vanguard", href: "/vanguard", icon: <Users size={18} strokeWidth={1.5} /> },
 ]
 
-export default function GlobalSidebar() {
-  const [collapsed, setCollapsed] = useState(false)
+interface GlobalSidebarProps {
+  collapsed: boolean
+  onToggle: () => void
+}
+
+export default function GlobalSidebar({ collapsed, onToggle }: GlobalSidebarProps) {
   const pathname = usePathname()
 
   return (
@@ -48,7 +51,7 @@ export default function GlobalSidebar() {
       >
         <div className="flex flex-col h-full pt-6">
           <button
-            onClick={() => setCollapsed(!collapsed)}
+            onClick={onToggle}
             className="self-end mr-3 mb-6 text-prague-bone/50 hover:text-prague-gold transition-colors"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >

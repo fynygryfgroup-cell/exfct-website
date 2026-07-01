@@ -117,11 +117,13 @@ export default function MarketingLayout({
 }: {
   children: React.ReactNode
 }) {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+
   return (
     <div className="min-h-screen bg-prague-obsidian text-prague-bone">
       <Header />
-      <GlobalSidebar />
-      <main className="pt-header pb-footer min-h-screen md:pl-[280px]">
+      <GlobalSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      <main className={`pt-header pb-footer min-h-screen transition-all duration-300 ${sidebarCollapsed ? "md:pl-[60px]" : "md:pl-[280px]"}`}>
         {children}
       </main>
       <Footer />
