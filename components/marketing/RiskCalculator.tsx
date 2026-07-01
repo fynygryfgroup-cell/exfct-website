@@ -89,6 +89,11 @@ export default function RiskCalculator() {
     }
   }, [plan, needInterceptor, interceptorSystems, billingInterval])
 
+  const savingsPercent = useMemo(() => {
+    if (result.totalMonthly === 0) return 17
+    return Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)
+  }, [result.totalMonthly, result.totalYearly])
+
   const isSovereignVault = plan.tier === "Sovereign Vault"
 
   return (
@@ -207,7 +212,7 @@ export default function RiskCalculator() {
                 }`}
               >
                 Yearly
-                <span className="ml-2 text-xs text-prague-gold/70">Save 17%</span>
+                <span className="ml-2 text-xs text-prague-gold/70">Save {savingsPercent}%</span>
               </button>
             </div>
           </div>
