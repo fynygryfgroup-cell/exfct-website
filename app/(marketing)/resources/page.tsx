@@ -328,7 +328,7 @@ export default function ResourcesPage() {
             />
             <button
               type="submit"
-              disabled={subscribeStatus === "submitting" || (!webhookUrl && subscribeStatus !== "idle")}
+              disabled={subscribeStatus === "submitting" || !webhookUrl}
               title={!webhookUrl ? "Factory relay not configured" : undefined}
               className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >

@@ -323,7 +323,7 @@ export default function VanguardPage() {
 
               <button
                 type="submit"
-                disabled={status === "submitting" || (!webhookUrl && status !== "idle")}
+                disabled={status === "submitting" || !webhookUrl}
                 title={!webhookUrl ? "Factory relay not configured" : undefined}
                 className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
