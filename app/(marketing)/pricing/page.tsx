@@ -224,7 +224,7 @@ export default function DeployPage() {
               <p className="text-2xl font-normal mb-1">
                 $60,000<span className="text-base font-light text-prague-bone/50"> base / yr</span>
               </p>
-              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $800 per connected AI system</p>
+              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $9,600 per connected AI system / yr</p>
               <p className="text-sm text-prague-bone/50">
                 Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
               </p>

@@ -121,7 +121,7 @@ export default function MarketingLayout({
     <div className="min-h-screen bg-prague-obsidian text-prague-bone">
       <Header />
       <GlobalSidebar />
-      <main className="pt-header pb-footer min-h-screen">
+      <main className="pt-header pb-footer min-h-screen md:pl-[280px]">
         {children}
       </main>
       <Footer />
