@@ -173,7 +173,7 @@ export default function InterceptorPage() {
                 <span className="text-base font-light text-prague-bone/50 ml-1">base / yr</span>
               </p>
               <p className="font-meta text-sm text-prague-bone/40 mb-6">
-                + $800 per connected AI system
+                + $9,600 per connected AI system / yr
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
                 <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
@@ -199,11 +199,11 @@ export default function InterceptorPage() {
               <tbody>
                 {[
                   { config: "Base (gateway only)", monthly: "$5,000/mo", yearly: "$60,000/yr" },
-                  { config: "Base + 1 AI system", monthly: "$5,800/mo", yearly: "$60,800/yr" },
-                  { config: "Base + 5 AI systems", monthly: "$9,000/mo", yearly: "$64,000/yr" },
-                  { config: "Base + 10 AI systems", monthly: "$13,000/mo", yearly: "$68,000/yr" },
-                  { config: "Base + 25 AI systems", monthly: "$25,000/mo", yearly: "$80,000/yr" },
-                  { config: "Base + 50 AI systems", monthly: "$45,000/mo", yearly: "$100,000/yr" },
+                  { config: "Base + 1 AI system", monthly: "$5,800/mo", yearly: "$69,600/yr" },
+                  { config: "Base + 5 AI systems", monthly: "$9,000/mo", yearly: "$108,000/yr" },
+                  { config: "Base + 10 AI systems", monthly: "$13,000/mo", yearly: "$156,000/yr" },
+                  { config: "Base + 25 AI systems", monthly: "$25,000/mo", yearly: "$300,000/yr" },
+                  { config: "Base + 50 AI systems", monthly: "$45,000/mo", yearly: "$540,000/yr" },
                 ].map((row, i) => (
                   <tr key={i} className="border-b border-prague-slate/15">
                     <td className="text-sm text-prague-bone/60 py-3 px-4">{row.config}</td>

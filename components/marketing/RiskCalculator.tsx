@@ -69,8 +69,9 @@ export default function RiskCalculator() {
     const interceptorMonthly = needInterceptor
       ? interceptorMonthlyBase + interceptorPerSystem * interceptorSystems
       : 0
+    const interceptorYearlyPerSystem = interceptorPerSystem * 12
     const interceptorYearly = needInterceptor
-      ? 60000 + interceptorPerSystem * interceptorSystems
+      ? 60000 + interceptorYearlyPerSystem * interceptorSystems
       : 0
 
     const totalMonthly = recordMonthly + interceptorMonthly
