@@ -173,7 +173,7 @@ export default function DeployPage() {
                   {plan.description}
                 </p>
                 <a
-                  href="[VANGUARD_INTAKE_URL]"
+                  href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                   className={`inline-flex items-center justify-center gap-2 px-6 py-3 border transition-colors duration-300 font-body text-sm tracking-wider uppercase ${
                     plan.highlighted
                       ? "border-prague-gold bg-prague-gold text-prague-obsidian hover:brightness-110"
@@ -249,7 +249,7 @@ export default function DeployPage() {
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.
             </p>
             <a
-              href="[VANGUARD_INTAKE_URL]"
+              href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
               className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
             >
               APPLY FOR VANGUARD →

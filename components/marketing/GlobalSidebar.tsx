@@ -9,11 +9,10 @@ import {
   Layers,
   BarChart3,
   Building2,
-  FileText,
-  BookOpen,
   Zap,
   Users,
   HelpCircle,
+  Map,
 } from "lucide-react"
 
 interface SidebarLink {
@@ -23,14 +22,14 @@ interface SidebarLink {
 }
 
 const sidebarLinks: SidebarLink[] = [
-  { label: "Product", href: "/product", icon: <Layers size={18} strokeWidth={1.5} /> },
+  { label: "Records", href: "/product", icon: <Layers size={18} strokeWidth={1.5} /> },
+  { label: "Interceptor", href: "/interceptor", icon: <Zap size={18} strokeWidth={1.5} /> },
+  { label: "Roadmap", href: "/roadmap", icon: <Map size={18} strokeWidth={1.5} /> },
+  { label: "Vanguard", href: "/vanguard", icon: <Users size={18} strokeWidth={1.5} /> },
+  { label: "Pricing", href: "/pricing", icon: <BarChart3 size={18} strokeWidth={1.5} /> },
+  { label: "Verticals", href: "/verticals", icon: <Building2 size={18} strokeWidth={1.5} /> },
   { label: "Why RTFCT", href: "/why-rtfct", icon: <HelpCircle size={18} strokeWidth={1.5} /> },
   { label: "Compliance", href: "/compliance", icon: <Shield size={18} strokeWidth={1.5} /> },
-  { label: "Verticals", href: "/verticals", icon: <Building2 size={18} strokeWidth={1.5} /> },
-  { label: "Pricing", href: "/pricing", icon: <BarChart3 size={18} strokeWidth={1.5} /> },
-  { label: "Resources", href: "/resources", icon: <BookOpen size={18} strokeWidth={1.5} /> },
-  { label: "Interceptor", href: "/interceptor", icon: <Zap size={18} strokeWidth={1.5} /> },
-  { label: "Vanguard", href: "/vanguard", icon: <Users size={18} strokeWidth={1.5} /> },
 ]
 
 interface GlobalSidebarProps {

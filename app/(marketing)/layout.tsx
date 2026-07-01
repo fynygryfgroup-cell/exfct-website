@@ -8,20 +8,20 @@ import GlobalSidebar from "@/components/marketing/GlobalSidebar"
 import "./globals.css"
 
 const navLinks = [
-  { label: "Product", href: "/product" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Why RTFCT", href: "/why-rtfct" },
-  { label: "Verticals", href: "/verticals" },
-  { label: "Compliance", href: "/compliance" },
-  { label: "Resources", href: "/resources" },
+  { label: "Records", href: "/product" },
   { label: "Interceptor", href: "/interceptor" },
-  { label: "Contact", href: "/contact" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Vanguard", href: "/vanguard" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Verticals", href: "/verticals" },
+  { label: "Why RTFCT", href: "/why-rtfct" },
+  { label: "Compliance", href: "/compliance" },
 ]
 
 const mobileNavLinks = [
   ...navLinks,
-  { label: "Roadmap", href: "/roadmap" },
-  { label: "Vanguard", href: "/vanguard" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
 ]
 
 function Header() {

@@ -7,14 +7,56 @@ export default function InterceptorPage() {
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
-            INFERENCE-TIME ENFORCEMENT
+            THE EVOLUTION
           </p>
           <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            INTERCEPTOR
+            We Are Evolving as the Laws Evolve.
           </h1>
           <p className="font-body text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            Real-time policy enforcement at the inference layer. Every AI request evaluated, every non-compliant interaction blocked before it reaches the model. Not after. Before.
+            From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="/pricing?tab=interceptor"
+              className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            >
+              REVIEW INTERCEPTOR PRICING →
+            </a>
+            <a
+              href="/architecture"
+              className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            >
+              SEE THE ARCHITECTURE →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 1.5: EVOLUTION NARRATIVE */}
+      <section className="py-20 px-8 lg:px-20 border-t border-prague-slate/20">
+        <div className="max-w-4xl mx-auto">
+          <p className="text-prague-bone/80 text-lg lg:text-xl leading-relaxed mb-8">
+            The competitors are selling Governance as a static state. We are selling Wave Survival.
+          </p>
+          <div className="space-y-6 text-prague-bone/60 leading-relaxed">
+            <p>
+              <span className="text-prague-gold font-meta text-sm tracking-wider uppercase">August 2, 2026:</span>{" "}
+              Article 50 Transparency. The foundation is the record.
+            </p>
+            <p>
+              <span className="text-prague-gold font-meta text-sm tracking-wider uppercase">January 1, 2027:</span>{" "}
+              US ADMT. The gate is active enforcement.
+            </p>
+            <p>
+              <span className="text-prague-gold font-meta text-sm tracking-wider uppercase">December 2, 2027:</span>{" "}
+              Annex III High-Risk. The reckoning is structural.
+            </p>
+          </div>
+          <div className="border-l-2 border-prague-gold pl-6 mt-10">
+            <p className="text-prague-bone/80 italic text-lg">
+              You cannot buy prevention in 2027 with a log file from 2026. The Interceptor is the evolution of the VLT from witness to sentry.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -37,7 +79,7 @@ export default function InterceptorPage() {
               </p>
               <div className="border-l-2 border-prague-gold pl-6">
                 <p className="text-prague-bone/80 italic">
-                  &ldquo;Compliance is not a feature you enable. It is architecture you deploy.&rdquo;
+                  &ldquo;The shift from Documentation to Prevention is not a single threshold. It is a structural evolution. Every wave you survive makes the next one survivable.&rdquo;
                 </p>
               </div>
             </div>
@@ -123,6 +165,73 @@ export default function InterceptorPage() {
           <p className="text-center font-meta text-xs text-prague-bone/40 mt-8">
             Simplified architecture diagram. Full technical specification available in Documentation.
           </p>
+        </div>
+      </section>
+
+      {/* SECTION 3.5: COMPETITIVE INTERCEPT */}
+      <section className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
+            WHY INTERCEPTOR
+          </p>
+          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
+            Not Parity. Intercept.
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {[
+              {
+                label: "TOXIC ASSET DETECTION",
+                narrative: "If it is not in the VLT, it is a Toxic Asset.",
+                desc: "Unlogged inference is not just an inventory gap. It is liability. Every shadow AI call is an evidentiary hole a regulator will find.",
+              },
+              {
+                label: "FROM STOP TO STEER",
+                narrative: "Interceptor Rewrite Engine",
+                desc: "When a policy triggers, the system does not just block. It rewrites the prompt to compliance and resubmits. Self-correction, not rejection.",
+              },
+              {
+                label: "SOVEREIGN NODES",
+                narrative: "Your data never leaves your perimeter.",
+                desc: "SaaS-level compliance is a liability. Data egress to a third-party vendor is itself a privacy risk. Interceptor deploys inside your infrastructure.",
+              },
+              {
+                label: "THE JURISDICTIONAL ENGINE",
+                narrative: "We do not map risks. We map enforcement dates.",
+                desc: "Our compliance graph is a timeline, not a diagram. Every policy is pinned to a statutory deadline, not a best-practice framework.",
+              },
+              {
+                label: "THE 14 DEADLINES AS CODE",
+                narrative: "Every wave gets a versioned policy package.",
+                desc: "Not a PDF. A versioned rtfct-policy-wave-N package deployed to your enforcement layer. Compliance as infrastructure, not documentation.",
+              },
+              {
+                label: "FORENSIC RELAY",
+                narrative: "One-click export to your SIEM.",
+                desc: "Splunk, Sentinel, Datadog. If the VLT does not show up in the CISO\u2019s existing security stack, we do not exist to them.",
+              },
+              {
+                label: "PROOF OF CHAIN",
+                narrative: "Proof of Decision vs. Proof of Architecture.",
+                desc: "Others sign decisions. RTFCT signs the entire evidentiary chain. Every request, every evaluation, every policy version, cryptographically sealed.",
+              },
+              {
+                label: "PARTNER POSITION",
+                narrative: "Explainability is not our lane.",
+                desc: "Fiddler tells you why the model drifted. RTFCT proves you knew it drifted and did nothing. We are the accountability layer, not the observability layer.",
+              },
+            ].map((item, i) => (
+              <div key={i} className="border border-prague-slate/30 p-6">
+                <p className="text-prague-gold font-meta text-xs tracking-wider uppercase mb-2">
+                  {item.label}
+                </p>
+                <p className="text-prague-bone/90 font-display text-lg font-normal mb-3">
+                  {item.narrative}
+                </p>
+                <p className="text-sm text-prague-bone/50">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

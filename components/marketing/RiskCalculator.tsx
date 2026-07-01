@@ -287,7 +287,7 @@ export default function RiskCalculator() {
                 </a>
               ) : (
                 <a
-                  href="[VANGUARD_INTAKE_URL]"
+                  href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                   className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
                 >
                   DEPLOY THIS CONFIGURATION →

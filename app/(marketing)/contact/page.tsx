@@ -161,7 +161,7 @@ export default function ContactPage() {
                   This is the only way to begin using RTFCT Interceptor. It includes technical review, architecture assessment, and mutual fit evaluation.
                 </p>
                 <a
-                  href="[VANGUARD_INTAKE_URL]"
+                  href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                   className="inline-block px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
                 >
                   BEGIN ONBOARDING →
