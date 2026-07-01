@@ -193,7 +193,7 @@ export default function DeployPage() {
       </section>
 
       {/* SECTION 4: INTERCEPTOR ADD-ON */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section id="interceptor" className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-4xl mx-auto">
           <p className="font-meta text-sm text-prague-slate tracking-wider uppercase mb-6 text-center">
             ADD-ON

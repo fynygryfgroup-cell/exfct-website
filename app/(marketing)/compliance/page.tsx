@@ -166,7 +166,7 @@ export default function CompliancePage() {
             RTFCT continuously maps emerging regulatory requirements to structural enforcement capabilities. As new frameworks take effect, your compliance infrastructure evolves automatically.
           </p>
           <Link
-            href="/product#regulatory"
+            href="/roadmap"
             className="inline-block px-10 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
           >
             VIEW REGULATORY ROADMAP →

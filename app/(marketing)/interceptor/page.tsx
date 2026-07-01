@@ -231,7 +231,7 @@ export default function InterceptorPage() {
             Interceptor is available as an add-on to any RECORD plan. Activate enforcement before Wave 1 arrives.
           </p>
           <a
-            href="/pricing?tab=interceptor"
+            href="/pricing#interceptor"
             className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
           >
             ACTIVATE INTERCEPTOR →
