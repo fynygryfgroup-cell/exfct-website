@@ -15,7 +15,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     <div className="relative min-h-screen bg-[#090909]">
       {/* Top Bar - 96px */}
       <div 
-        className="fixed top-0 left-0 right-0 h-[96px] z-[100]" 
+        className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100]" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -25,14 +25,12 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         }}
       >
         <div className="absolute top-0 left-0 h-full flex items-center pl-6 pointer-events-auto z-[101]">
-          <Link href="/">
-            <img 
-              src="/assets/slides/RFT-wordmark-white.svg" 
-              alt="RTFCT" 
-              className="h-[72px]"
-              style={{ filter: 'drop-shadow(0 0 12px rgba(230, 206, 126, 0.25))' }}
-            />
-          </Link>
+          <img 
+            src="/assets/slides/RFT-wordmark-white.svg" 
+            alt="RTFCT" 
+            className="h-[72px] max-h-[72px] w-auto"
+            style={{ filter: 'drop-shadow(0 0 12px rgba(230, 206, 126, 0.25))' }}
+          />
         </div>
       </div>
       
@@ -112,7 +110,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       
       {/* Bottom Bar - 120px */}
       <div 
-        className="fixed bottom-0 left-0 right-0 h-[120px] z-[100]" 
+        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -123,9 +121,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       >
         <div className="absolute bottom-0 left-[24px] h-full flex items-center pointer-events-auto">
           <img 
-            src="/assets/slides/RFT-wordmark-white.svg" 
-            alt="RTFCT" 
-            className="h-[96px]"
+            src="/assets/slides/CIV-wordmark-white.svg" 
+            alt="CIVITAS" 
+            className="h-[96px] max-h-[96px] w-auto"
             style={{ filter: 'drop-shadow(0 0 14px rgba(53, 86, 99, 0.35))' }}
           />
         </div>

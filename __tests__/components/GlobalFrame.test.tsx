@@ -78,15 +78,17 @@ describe('GlobalFrame', () => {
     expect(screen.getByText('APPLY FOR VANGUARD')).toBeInTheDocument();
   });
 
-  it('renders RTFCT logo images', () => {
+  it('renders RTFCT wordmark in top bar and CIVITAS wordmark in bottom bar', () => {
     mockPathname = '/product';
     render(
       <GlobalFrame>
         <div>content</div>
       </GlobalFrame>
     );
-    const logos = screen.getAllByAltText('RTFCT');
-    expect(logos.length).toBe(2); // top bar + bottom bar
+    const rtfctLogo = screen.getByAltText('RTFCT');
+    expect(rtfctLogo).toBeInTheDocument();
+    const civitasLogo = screen.getByAltText('CIVITAS');
+    expect(civitasLogo).toBeInTheDocument();
   });
 
   it('highlights the active nav link', () => {

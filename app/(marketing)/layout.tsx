@@ -1,104 +1,28 @@
-"use client"
-
-import { useState } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
 import "./globals.css"
 
-const navLinks = [
-  { label: "Product", href: "/product" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Why RTFCT", href: "/why-rtfct" },
-  { label: "Verticals", href: "/verticals" },
-  { label: "Compliance", href: "/compliance" },
-  { label: "Roadmap", href: "/roadmap" },
-  { label: "Contact", href: "/contact" },
-]
-
 function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const pathname = usePathname()
-
   return (
-    <>
-      <header className="fixed top-0 left-0 right-0 h-header z-50 bg-prague-obsidian border-b border-prague-slate/30">
-        <div className="h-full max-w-[1440px] mx-auto px-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <span className="font-display text-[28px] font-normal text-prague-bone tracking-tight">
-              RTFCT
-            </span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`font-body text-[13px] font-light tracking-[0.08em] uppercase transition-colors duration-200 ${
-                    isActive
-                      ? "text-prague-gold"
-                      : "text-prague-bone/70 hover:text-prague-gold"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            })}
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-prague-bone hover:text-prague-gold transition-colors"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Full-Screen Overlay Nav */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-prague-obsidian flex flex-col items-center justify-center md:hidden">
-          <nav className="flex flex-col items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`font-body text-[18px] font-light tracking-[0.12em] uppercase transition-colors duration-200 ${
-                    isActive
-                      ? "text-prague-gold"
-                      : "text-prague-bone/70 hover:text-prague-gold"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            })}
-          </nav>
-        </div>
-      )}
-    </>
+    <header className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-50 bg-prague-obsidian border-b border-prague-slate/30">
+      <div className="h-full flex items-center pl-6">
+        <img
+          src="/assets/slides/RFT-wordmark-white.svg"
+          alt="RTFCT"
+          className="h-[72px] max-h-[72px] w-auto"
+        />
+      </div>
+    </header>
   )
 }
 
 function Footer() {
   return (
-    <footer className="fixed bottom-0 left-0 right-0 h-footer z-50 bg-prague-obsidian border-t border-prague-slate/30">
-      <div className="h-full max-w-[1440px] mx-auto px-6 flex items-center justify-between">
-        <span className="font-meta text-[10px] uppercase tracking-[0.15em] text-prague-bone/50">
-          RTFCT {new Date().getFullYear()} Civitas LLC. All rights reserved.
-        </span>
-        <span className="font-meta text-[10px] uppercase tracking-[0.15em] text-prague-bone/50">
-          Structural AI Compliance Infrastructure
-        </span>
+    <footer className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-50 bg-prague-obsidian border-t border-prague-slate/30">
+      <div className="h-full flex items-center pl-6">
+        <img
+          src="/assets/slides/CIV-wordmark-white.svg"
+          alt="CIVITAS"
+          className="h-[96px] max-h-[96px] w-auto"
+        />
       </div>
     </footer>
   )
