@@ -2,9 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
 import {
-  ChevronLeft,
-  ChevronRight,
   Shield,
   Layers,
   BarChart3,
@@ -13,6 +12,8 @@ import {
   Users,
   HelpCircle,
   Map,
+  Menu,
+  X,
 } from "lucide-react"
 
 interface SidebarLink {
@@ -39,61 +40,66 @@ interface GlobalSidebarProps {
 
 export default function GlobalSidebar({ collapsed, onToggle }: GlobalSidebarProps) {
   const pathname = usePathname()
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  const navContent = (
+    <nav className="flex-1 px-4">
+      <ul className="space-y-1">
+        {sidebarLinks.map((link) => {
+          const isActive = pathname === link.href
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 ${
+                  isActive
+                    ? "text-prague-gold bg-prague-slate/20"
+                    : "text-prague-bone/60 hover:text-prague-gold hover:bg-prague-slate/10"
+                }`}
+              >
+                <span className="flex-shrink-0">{link.icon}</span>
+                <span className="font-body text-[12px] font-light tracking-[0.06em] uppercase">
+                  {link.label}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
 
   return (
     <>
-      {/* Desktop Sidebar */}
-      <aside
-        className={`hidden md:block fixed top-header left-0 bottom-footer z-30 bg-prague-slate/20 border-r border-prague-slate/30 transition-all duration-300 ${
-          collapsed ? "w-[60px]" : "w-[280px]"
-        }`}
-      >
+      {/* Desktop Left Frame — fixed 240px */}
+      <aside className="hidden md:flex flex-col fixed top-top-frame left-0 bottom-bottom-frame w-left-frame z-40 bg-prague-slate/20 border-r border-prague-slate/30">
         <div className="flex flex-col h-full pt-6">
-          <button
-            onClick={onToggle}
-            className="self-end mr-3 mb-6 text-prague-bone/50 hover:text-prague-gold transition-colors"
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {collapsed ? (
-              <ChevronRight size={16} strokeWidth={1.5} />
-            ) : (
-              <ChevronLeft size={16} strokeWidth={1.5} />
-            )}
-          </button>
-
-          <nav className="flex-1 px-3">
-            <ul className="space-y-1">
-              {sidebarLinks.map((link) => {
-                const isActive = pathname === link.href
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={`flex items-center gap-3 px-3 py-2.5 transition-colors duration-200 ${
-                        isActive
-                          ? "text-prague-gold bg-prague-slate/20"
-                          : "text-prague-bone/60 hover:text-prague-gold hover:bg-prague-slate/10"
-                      }`}
-                      title={collapsed ? link.label : undefined}
-                    >
-                      <span className="flex-shrink-0">{link.icon}</span>
-                      {!collapsed && (
-                        <span className="font-body text-[12px] font-light tracking-[0.06em] uppercase">
-                          {link.label}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-
+          {navContent}
           <div className="mx-4 mb-4 h-[1px] bg-prague-slate/25" />
         </div>
       </aside>
 
-      {/* Mobile: sidebar is triggered by hamburger in the header, not rendered here */}
+      {/* Mobile: hamburger trigger in top-frame area */}
+      <button
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="md:hidden fixed top-[28px] right-4 z-[60] text-prague-bone/70 hover:text-prague-gold transition-colors"
+        aria-label={mobileOpen ? "Close menu" : "Open menu"}
+      >
+        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* Mobile: slide-out overlay */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 z-[55]">
+          <div className="absolute inset-0 bg-prague-obsidian/80" onClick={() => setMobileOpen(false)} />
+          <aside className="absolute top-top-frame left-0 bottom-0 w-left-frame bg-prague-slate/95 border-r border-prague-slate/30 overflow-y-auto">
+            <div className="flex flex-col h-full pt-6">
+              {navContent}
+            </div>
+          </aside>
+        </div>
+      )}
     </>
   )
 }

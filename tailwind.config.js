@@ -27,8 +27,10 @@ module.exports = {
         meta: ["'Courier New'", "Courier", "monospace"],
       },
       spacing: {
-        header: "108px",
-        footer: "120px",
+        "top-frame": "96px",
+        "bottom-frame": "120px",
+        "left-frame": "240px",
+        "right-frame": "48px",
       },
     },
   },
