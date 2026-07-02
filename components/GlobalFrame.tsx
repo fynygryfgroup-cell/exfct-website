@@ -99,7 +99,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           
           {/* Vanguard Link */}
           <Link 
-            href="[VANGUARD_INTAKE_URL]"
+            href="/vanguard"
             className="text-[10px] font-light tracking-[0.2em] uppercase text-[#355663] hover:text-[#e6ce7e] transition-colors duration-200"
             style={{ letterSpacing: '0.2em', pointerEvents: 'auto' }}
           >
