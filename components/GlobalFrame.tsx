@@ -2,11 +2,12 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, MoreVertical } from 'lucide-react'
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [identityOpen, setIdentityOpen] = useState(false)
   
   return (
     <div className="relative min-h-screen bg-[#090909]">
@@ -31,14 +32,52 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
       </div>
 
-      {/* Mobile Hamburger - positioned outside top frame DOM */}
-      <button
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="fixed top-0 right-0 h-[96px] flex items-center pr-6 z-[102] lg:hidden"
-        aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+      {/* Mobile Control Bar - positioned above bottom frame, below 1024px only */}
+      <div 
+        className="fixed left-0 right-0 h-[48px] z-[45] flex items-center justify-between px-4 lg:hidden"
+        style={{
+          bottom: '72px',
+          background: '#f5f0e8',
+          borderTop: '1px solid rgba(53, 86, 99, 1.0)',
+        }}
       >
-        {mobileMenuOpen ? <X size={24} className="text-white" /> : <Menu size={24} className="text-white" />}
-      </button>
+        {/* Hamburger - Left */}
+        <button
+          onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setIdentityOpen(false) }}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {mobileMenuOpen ? <X size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} /> : <Menu size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} />}
+        </button>
+
+        {/* 3-Dot - Right */}
+        <div className="relative">
+          <button
+            onClick={() => { setIdentityOpen(!identityOpen); setMobileMenuOpen(false) }}
+            aria-label="Identity menu"
+          >
+            <MoreVertical size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} />
+          </button>
+
+          {/* Identity Dropdown */}
+          {identityOpen && (
+            <div 
+              className="absolute bottom-[48px] right-0 w-[120px] py-2 px-3 rounded shadow-lg"
+              style={{ background: '#f5f0e8', border: '1px solid rgba(53, 86, 99, 0.3)' }}
+            >
+              <Link
+                href="/login"
+                onClick={() => setIdentityOpen(false)}
+                className="block text-[10px] uppercase text-center transition-colors duration-200"
+                style={{ fontFamily: "'Courier New', Courier, monospace", letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#e6ce7e' }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(53, 86, 99, 0.6)' }}
+              >
+                LOGIN
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
       
       {/* Left Bar - 240px (hidden on mobile) */}
       <div 
@@ -110,9 +149,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </nav>
       </div>
 
-      {/* Mobile Overlay Nav */}
+      {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[98] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden">
+        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden" style={{ bottom: '120px' }}>
           <nav className="flex flex-col items-center gap-6">
             {[
               { label: 'PRODUCT', href: '/product' },
@@ -135,12 +174,29 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               </Link>
             ))}
           </nav>
+          {/* TERMS and PRIVACY at bottom */}
+          <div className="absolute bottom-[24px] flex gap-6">
+            <Link
+              href="/terms"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-[10px] font-light tracking-[0.18em] uppercase text-white/40 hover:text-[#e6ce7e] transition-colors duration-200"
+            >
+              TERMS
+            </Link>
+            <Link
+              href="/privacy"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-[10px] font-light tracking-[0.18em] uppercase text-white/40 hover:text-[#e6ce7e] transition-colors duration-200"
+            >
+              PRIVACY
+            </Link>
+          </div>
         </div>
       )}
       
-      {/* Bottom Bar - 120px */}
+      {/* Bottom Bar - 72px mobile, 120px desktop */}
       <div 
-        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]" 
+        className="fixed bottom-0 left-0 right-0 h-[72px] lg:h-[120px] max-h-[72px] lg:max-h-[120px] overflow-hidden z-[100]" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -153,7 +209,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           <img 
             src="/assets/slides/CIV-wordmark-white.svg" 
             alt="CIVITAS" 
-            className="h-[96px] max-h-[96px] w-auto"
+            className="h-[48px] lg:h-[96px] max-h-[48px] lg:max-h-[96px] w-auto"
             style={{ filter: 'drop-shadow(0 0 14px rgba(53, 86, 99, 0.35))' }}
           />
         </div>
@@ -250,7 +306,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
       </div>
       
-      {/* Content Area */}
+      {/* Content Area - mb accounts for bottom frame + control bar on mobile */}
       <div className="pt-[96px] pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]" style={{ minHeight: 'calc(100vh - 216px)' }}>
         {children}
       </div>

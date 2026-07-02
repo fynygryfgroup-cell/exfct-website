@@ -14,10 +14,12 @@ jest.mock('next/link', () => {
   };
 });
 jest.mock('lucide-react', () => ({
-  Menu: ({ size, className }: { size: number; className?: string }) =>
-    React.createElement('svg', { 'data-testid': 'menu-icon', width: size, className }),
-  X: ({ size, className }: { size: number; className?: string }) =>
-    React.createElement('svg', { 'data-testid': 'x-icon', width: size, className }),
+  Menu: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'menu-icon', width: size, className, style }),
+  X: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'x-icon', width: size, className, style }),
+  MoreVertical: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'more-vertical-icon', width: size, className, style }),
 }));
 
 describe('GlobalFrame', () => {
@@ -104,10 +106,23 @@ describe('GlobalFrame', () => {
         <div>content</div>
       </GlobalFrame>
     );
-    expect(screen.getByText('LOGIN')).toBeInTheDocument();
+    expect(screen.getAllByText('LOGIN').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('DEMO')).toBeInTheDocument();
-    expect(screen.getByText('PRIVACY')).toBeInTheDocument();
-    expect(screen.getByText('TERMS')).toBeInTheDocument();
+    expect(screen.getAllByText('PRIVACY').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('TERMS').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders mobile control bar with hamburger and 3-dot icons', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
+    expect(screen.getByLabelText('Identity menu')).toBeInTheDocument();
+    expect(screen.getByTestId('menu-icon')).toBeInTheDocument();
+    expect(screen.getByTestId('more-vertical-icon')).toBeInTheDocument();
   });
 
   it('renders Provenance Stack legal info', () => {
