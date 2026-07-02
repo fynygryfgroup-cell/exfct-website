@@ -13,22 +13,28 @@ jest.mock('next/link', () => {
       React.createElement('a', { href, ...props }, children),
   };
 });
+jest.mock('lucide-react', () => ({
+  Menu: ({ size, className }: { size: number; className?: string }) =>
+    React.createElement('svg', { 'data-testid': 'menu-icon', width: size, className }),
+  X: ({ size, className }: { size: number; className?: string }) =>
+    React.createElement('svg', { 'data-testid': 'x-icon', width: size, className }),
+}));
 
 describe('GlobalFrame', () => {
   afterEach(() => {
     mockPathname = '/';
   });
 
-  it('renders children directly on homepage (no frame)', () => {
+  it('renders frame on all pages including homepage', () => {
     mockPathname = '/';
-    const { container } = render(
+    render(
       <GlobalFrame>
         <div data-testid="child">Home Content</div>
       </GlobalFrame>
     );
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    // No nav should be rendered on homepage
-    expect(screen.queryByText('PRODUCT')).not.toBeInTheDocument();
+    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
+    expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
   });
 
   it('renders navigation frame on non-homepage routes', () => {
@@ -62,7 +68,7 @@ describe('GlobalFrame', () => {
         <div>content</div>
       </GlobalFrame>
     );
-    const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT', 'CONTACT'];
+    const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT'];
     secondaryLinks.forEach((label) => {
       expect(screen.getByText(label)).toBeInTheDocument();
     });
@@ -89,6 +95,31 @@ describe('GlobalFrame', () => {
     expect(rtfctLogo).toBeInTheDocument();
     const civitasLogo = screen.getByAltText('CIVITAS');
     expect(civitasLogo).toBeInTheDocument();
+  });
+
+  it('renders Sovereign Access Rail links', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByText('LOGIN')).toBeInTheDocument();
+    expect(screen.getByText('DEMO')).toBeInTheDocument();
+    expect(screen.getByText('PRIVACY')).toBeInTheDocument();
+    expect(screen.getByText('TERMS')).toBeInTheDocument();
+  });
+
+  it('renders Provenance Stack legal info', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByText('LLC')).toBeInTheDocument();
+    expect(screen.getByText('CIVITAS')).toBeInTheDocument();
+    expect(screen.getByText('© 2026')).toBeInTheDocument();
   });
 
   it('highlights the active nav link', () => {
