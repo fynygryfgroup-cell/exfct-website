@@ -4,15 +4,3 @@ account_id = "a68c761a76c1510d93e855b68a989f9f"
 binding = "DB"
 database_name = "rtfct-core"
 database_id = "503cab42-40f2-4bdd-b170-663742c5f62e"
-
-[[r2_buckets]]
-binding = "VAULT_COMMUNITY"
-bucket_name = "rtfct-vault-community"
-
-[[r2_buckets]]
-binding = "VAULT_FORENSIC"
-bucket_name = "rtfct-vault-forensic"
-
-[[r2_buckets]]
-binding = "VAULT_INTERCEPTOR"
-bucket_name = "rtfct-vault-interceptor"
