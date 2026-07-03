@@ -27,7 +27,7 @@ describe('GlobalFrame', () => {
     mockPathname = '/';
   });
 
-  it('renders frame on all pages including homepage', () => {
+  it('renders children directly on homepage (no frame)', () => {
     mockPathname = '/';
     render(
       <GlobalFrame>
@@ -35,8 +35,8 @@ describe('GlobalFrame', () => {
       </GlobalFrame>
     );
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
-    expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
+    expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
   });
 
   it('renders navigation frame on non-homepage routes', () => {
