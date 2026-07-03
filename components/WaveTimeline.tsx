@@ -1,7 +1,7 @@
 "use client"
 import React from 'react';
 
-type WaveStatus = 'imminent' | 'incoming' | 'future';
+type WaveStatus = 'imminent' | 'upcoming' | 'future';
 
 interface Wave {
   wave: number;
@@ -30,7 +30,7 @@ const WAVES: Wave[] = [
     title: 'US ADMT Compliance',
     subtitle: 'Colorado SB 26-189 + California CCPA Automated Decision-Making',
     product: 'Interceptor Core',
-    status: 'incoming',
+    status: 'upcoming',
   },
   {
     wave: 3,
@@ -39,7 +39,7 @@ const WAVES: Wave[] = [
     title: 'EU High-Risk Enforcement',
     subtitle: 'AI Act Annex III — Full high-risk operator obligations',
     product: 'Interceptor EU',
-    status: 'incoming',
+    status: 'upcoming',
   },
   {
     wave: 4,
@@ -54,7 +54,7 @@ const WAVES: Wave[] = [
 
 const STATUS_CONFIG: Record<WaveStatus, { color: string; bg: string; label: string }> = {
   imminent: { color: '#E85D04', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
-  incoming: { color: '#C9A84C', bg: 'rgba(201,168,76,0.10)', label: 'INCOMING' },
+  upcoming: { color: '#C9A84C', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
   future:   { color: '#6B7280', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
 };
 

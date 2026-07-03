@@ -13,6 +13,7 @@ module.exports = {
         // Prague Architecture Design System
         prague: {
           obsidian: "#0f1f2a",
+          "obsidian-light": "#142838",
           slate: "#355663",
           gold: "#e6ce7e",
           bone: "#f5f0e8",
@@ -26,8 +27,10 @@ module.exports = {
         meta: ["'Courier New'", "Courier", "monospace"],
       },
       spacing: {
-        header: "108px",
-        footer: "120px",
+        "top-frame": "96px",
+        "bottom-frame": "120px",
+        "left-frame": "240px",
+        "right-frame": "48px",
       },
     },
   },

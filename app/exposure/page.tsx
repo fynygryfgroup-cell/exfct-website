@@ -269,7 +269,7 @@ export default function ExposurePage() {
             Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural compliance for all four waves of enforcement.
           </p>
           <a 
-            href="[VANGUARD_INTAKE_URL]"
+            href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING →

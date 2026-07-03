@@ -7,7 +7,7 @@ import {
   DisplayText,
   BodyText,
   MetaText,
-  GlobalSidebar,
+
   GavelIcon,
   FortressIcon,
   HIPAABadgeIcon,
@@ -22,11 +22,8 @@ import {
 export default function TestPage() {
   return (
     <div className="flex">
-      {/* Sidebar */}
-      <GlobalSidebar />
-
       {/* Main Content */}
-      <div className="ml-[220px] w-full">
+      <div className="w-full">
         {/* Section: Typography */}
         <section className="p-8 md:p-12 border-b border-prague-slate/20">
           <MetaText as="div" className="mb-6">

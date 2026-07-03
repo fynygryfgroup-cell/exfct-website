@@ -1,13 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
+import { useSearchParams } from "next/navigation"
+import RiskCalculator from "@/components/marketing/RiskCalculator"
 
 const recordPlans = [
   {
     tier: "Community S",
     code: "community_s",
-    monthlyPrice: "$2,000",
+    monthlyPrice: "$2,400",
     yearlyPrice: "$24,000",
+    yearlyMonthlyEquiv: "$2,000",
     monthlyCode: "community_s_monthly",
     yearlyCode: "community_s_yearly",
     description: "Entry-level structural compliance for teams beginning their AI governance journey.",
@@ -15,8 +18,9 @@ const recordPlans = [
   {
     tier: "Community M",
     code: "community_m",
-    monthlyPrice: "$4,000",
+    monthlyPrice: "$4,800",
     yearlyPrice: "$48,000",
+    yearlyMonthlyEquiv: "$4,000",
     monthlyCode: "community_m_monthly",
     yearlyCode: "community_m_yearly",
     description: "Mid-tier compliance infrastructure for growing AI deployments.",
@@ -24,8 +28,9 @@ const recordPlans = [
   {
     tier: "Community L",
     code: "community_l",
-    monthlyPrice: "$6,000",
+    monthlyPrice: "$7,200",
     yearlyPrice: "$72,000",
+    yearlyMonthlyEquiv: "$6,000",
     monthlyCode: "community_l_monthly",
     yearlyCode: "community_l_yearly",
     description: "Full-scale community compliance for organizations with significant AI footprint.",
@@ -33,8 +38,9 @@ const recordPlans = [
   {
     tier: "Forensic",
     code: "forensic",
-    monthlyPrice: "$8,000",
+    monthlyPrice: "$9,600",
     yearlyPrice: "$96,000",
+    yearlyMonthlyEquiv: "$8,000",
     monthlyCode: "forensic_monthly",
     yearlyCode: "forensic_yearly",
     description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
@@ -42,8 +48,9 @@ const recordPlans = [
   {
     tier: "Dedicated",
     code: "dedicated",
-    monthlyPrice: "$15,000",
+    monthlyPrice: "$18,000",
     yearlyPrice: "$180,000",
+    yearlyMonthlyEquiv: "$15,000",
     monthlyCode: "dedicated_monthly",
     yearlyCode: "dedicated_yearly",
     description: "Isolated infrastructure with dedicated capacity and priority support.",
@@ -52,13 +59,21 @@ const recordPlans = [
   {
     tier: "Sovereign Vault",
     code: "sovereign_vault",
-    monthlyPrice: "$20,833",
+    monthlyPrice: "$25,000",
     yearlyPrice: "$250,000",
+    yearlyMonthlyEquiv: "$20,833",
     monthlyCode: "sovereign_vault_monthly",
     yearlyCode: "sovereign_vault_yearly",
     description: "Single-tenant sovereign infrastructure with full data residency control.",
   },
 ]
+
+function CalculatorGate() {
+  const searchParams = useSearchParams()
+  const showCalculator = searchParams.get("calculator") === "true"
+  if (!showCalculator) return null
+  return <RiskCalculator />
+}
 
 export default function DeployPage() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("yearly")
@@ -146,27 +161,26 @@ export default function DeployPage() {
                 </p>
                 {billingPeriod === "yearly" && (
                   <p className="font-meta text-sm text-prague-bone/40 mb-6">
-                    {plan.monthlyPrice} / month equivalent
+                    {plan.yearlyMonthlyEquiv} / month equivalent
                   </p>
                 )}
                 {billingPeriod === "monthly" && (
                   <p className="font-meta text-sm text-prague-bone/40 mb-6">
-                    {plan.yearlyPrice} / year with annual commitment
+                    Billed monthly. Switch to yearly and save 17%.
                   </p>
                 )}
                 <p className="text-sm text-prague-bone/50 mb-8 flex-grow">
                   {plan.description}
                 </p>
                 <a
-                  href="[VANGUARD_INTAKE_URL]"
+                  href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                   className={`inline-flex items-center justify-center gap-2 px-6 py-3 border transition-colors duration-300 font-body text-sm tracking-wider uppercase ${
                     plan.highlighted
                       ? "border-prague-gold bg-prague-gold text-prague-obsidian hover:brightness-110"
                       : "border-prague-gold text-prague-gold hover:bg-prague-gold/5"
                   }`}
                 >
-                  BEGIN ONBOARDING
-                  <span className="opacity-50">&rarr;</span>
+                  BEGIN ONBOARDING →
                 </a>
               </div>
             ))}
@@ -179,7 +193,7 @@ export default function DeployPage() {
       </section>
 
       {/* SECTION 4: INTERCEPTOR ADD-ON */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-slate/10">
+      <section id="interceptor" className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
         <div className="max-w-4xl mx-auto">
           <p className="font-meta text-sm text-prague-slate tracking-wider uppercase mb-6 text-center">
             ADD-ON
@@ -210,7 +224,7 @@ export default function DeployPage() {
               <p className="text-2xl font-normal mb-1">
                 $60,000<span className="text-base font-light text-prague-bone/50"> base / yr</span>
               </p>
-              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $800 per connected AI system</p>
+              <p className="font-meta text-sm text-prague-bone/40 mb-4">+ $9,600 per connected AI system / yr</p>
               <p className="text-sm text-prague-bone/50">
                 Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
               </p>
@@ -218,6 +232,11 @@ export default function DeployPage() {
           </div>
         </div>
       </section>
+
+      {/* RISK CALCULATOR (conditional on ?calculator=true) */}
+      <Suspense fallback={null}>
+        <CalculatorGate />
+      </Suspense>
 
       {/* SECTION 5: VANGUARD COHORT */}
       <section className="py-20 px-8 lg:px-20">
@@ -230,11 +249,10 @@ export default function DeployPage() {
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.
             </p>
             <a
-              href="[VANGUARD_INTAKE_URL]"
+              href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
               className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
             >
-              APPLY FOR VANGUARD
-              <span className="opacity-50">&rarr;</span>
+              APPLY FOR VANGUARD →
             </a>
           </div>
         </div>

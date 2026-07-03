@@ -28,8 +28,11 @@ export default function RoadmapPage() {
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             The Compliance Storm Timeline.
           </h2>
-          <p className="text-[#aaaaaa] mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#aaaaaa] mb-8 max-w-3xl mx-auto text-center">
             Four waves of regulatory enforcement between August 2026 and August 2028.
+          </p>
+          <p className="text-[#aaaaaa] mb-16 max-w-3xl mx-auto text-center text-sm leading-relaxed">
+            While competitors recalibrate their &ldquo;high-risk readiness&rdquo; messaging after the 16-month delay, August 2, 2026 remains immovable: Transparency and Disclosure (Article 50). The organizations that started their 1,095-day anchor on August 2nd do not scramble in December 2027. They testify.
           </p>
           
           <div className="max-w-4xl mx-auto">
@@ -156,7 +159,7 @@ export default function RoadmapPage() {
             Wave 1 enforcement begins August 2, 2026. Book now.
           </h2>
           <a 
-            href="[APPOINTMENTS_URL]"
+            href="/pricing"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING
