@@ -2,6 +2,7 @@ import { AwsClient } from "aws4fetch";
 
 interface Env {
   DB: D1Database;
+  REPLICATION_AUTH_TOKEN: string;
   R2_BACKUP_ALPHA_ACCESS_KEY_ID: string;
   R2_BACKUP_ALPHA_SECRET_ACCESS_KEY: string;
   B2_OFFSITE_ENDPOINT: string;
@@ -22,6 +23,8 @@ interface ReplicationPayload {
 const CF_ALPHA_ACCOUNT_ID = "a13e8262791cb271621a1ef75e036f78";
 const CF_ALPHA_R2_ENDPOINT = `https://${CF_ALPHA_ACCOUNT_ID}.r2.cloudflarestorage.com`;
 const CF_ALPHA_BUCKET = "rtfct-backup-alpha";
+
+const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
 function generateId(): string {
   const bytes = new Uint8Array(16);
@@ -119,6 +122,18 @@ export default {
       );
     }
 
+    const authHeader = request.headers.get("Authorization");
+    if (
+      !env.REPLICATION_AUTH_TOKEN ||
+      !authHeader ||
+      authHeader !== `Bearer ${env.REPLICATION_AUTH_TOKEN}`
+    ) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
     let payload: ReplicationPayload;
     try {
       payload = await request.json() as ReplicationPayload;
@@ -129,9 +144,16 @@ export default {
       );
     }
 
-    if (!payload.record_id || !payload.customer_id) {
+    if (!payload || typeof payload !== 'object' || !payload.record_id || !payload.customer_id) {
       return new Response(
         JSON.stringify({ error: "record_id and customer_id required" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (!ID_PATTERN.test(payload.record_id) || !ID_PATTERN.test(payload.customer_id)) {
+      return new Response(
+        JSON.stringify({ error: "record_id and customer_id must be alphanumeric with hyphens/underscores" }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
@@ -174,7 +196,7 @@ export default {
       errors.push(`D1 log: ${e instanceof Error ? e.message : String(e)}`);
     }
 
-    const status = cfAlphaOk && b2OffsiteOk ? 200 : 207;
+    const status = cfAlphaOk && b2OffsiteOk ? 200 : (cfAlphaOk || b2OffsiteOk ? 207 : 502);
     return new Response(
       JSON.stringify({
         replication_id: replicationId,
