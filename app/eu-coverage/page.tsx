@@ -221,7 +221,7 @@ export default function EuCoveragePage() {
               <p className="text-sm text-[#666666] mb-6">+ €1,200 / month per AI system</p>
               <p className="text-xs text-[#666666] mb-8">12-month minimum commitment. EU data residency included.</p>
               <a 
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="inline-block px-8 py-3 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
               >
                 BEGIN ONBOARDING →
@@ -266,7 +266,7 @@ export default function EuCoveragePage() {
             Wave 1 enforcement begins August 2, 2026. Wave 3 begins December 2, 2027. Organizations without structural EU AI Act compliance will face immediate regulatory exposure. Interceptor EU provides the infrastructure-level enforcement you need.
           </p>
           <a 
-            href="[VANGUARD_INTAKE_URL]"
+            href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
             className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING →

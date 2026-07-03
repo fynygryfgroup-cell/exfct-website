@@ -8,6 +8,14 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [identityOpen, setIdentityOpen] = useState(false)
+  const isHome = pathname === '/'
+
+  const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/interceptor', '/vanguard', '/test-page']
+  const isMarketing = marketingRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'))
+
+  if (isHome || isMarketing) {
+    return <>{children}</>
+  }
   
   return (
     <div className="relative min-h-screen bg-[#090909]">

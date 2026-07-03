@@ -124,7 +124,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -149,7 +149,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -175,7 +175,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -206,7 +206,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -269,7 +269,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EARLY ACCESS LIST
@@ -302,7 +302,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#7aaec0] text-[#7aaec0] hover:bg-[#7aaec0]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EU EARLY ACCESS LIST
@@ -344,7 +344,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -370,7 +370,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="[VANGUARD_INTAKE_URL]"
+                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -533,7 +533,7 @@ export default function ProductPage() {
           </p>
 
           <a
-            href="[VANGUARD_INTAKE_URL]"
+            href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
             className="inline-block px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
           >
             APPLY FOR VANGUARD
