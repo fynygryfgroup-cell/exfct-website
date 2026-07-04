@@ -70,9 +70,10 @@ describe('GlobalFrame', () => {
         <div>content</div>
       </GlobalFrame>
     );
-    const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT'];
+    const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT', 'CONTACT'];
     secondaryLinks.forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      const matches = screen.getAllByText(label);
+      expect(matches.length).toBeGreaterThanOrEqual(1);
     });
   });
 

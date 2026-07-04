@@ -159,7 +159,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden" style={{ bottom: '120px' }}>
+        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }}>
           <nav className="flex flex-col items-center gap-6">
             {[
               { label: 'PRODUCT', href: '/product' },
