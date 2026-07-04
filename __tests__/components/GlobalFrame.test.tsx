@@ -13,6 +13,14 @@ jest.mock('next/link', () => {
       React.createElement('a', { href, ...props }, children),
   };
 });
+jest.mock('lucide-react', () => ({
+  Menu: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'menu-icon', width: size, className, style }),
+  X: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'x-icon', width: size, className, style }),
+  MoreVertical: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
+    React.createElement('svg', { 'data-testid': 'more-vertical-icon', width: size, className, style }),
+}));
 
 describe('GlobalFrame', () => {
   afterEach(() => {
@@ -21,14 +29,14 @@ describe('GlobalFrame', () => {
 
   it('renders children directly on homepage (no frame)', () => {
     mockPathname = '/';
-    const { container } = render(
+    render(
       <GlobalFrame>
         <div data-testid="child">Home Content</div>
       </GlobalFrame>
     );
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    // No nav should be rendered on homepage
-    expect(screen.queryByText('PRODUCT')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
   });
 
   it('renders navigation frame on non-homepage routes', () => {
@@ -64,7 +72,8 @@ describe('GlobalFrame', () => {
     );
     const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT', 'CONTACT'];
     secondaryLinks.forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      const matches = screen.getAllByText(label);
+      expect(matches.length).toBeGreaterThanOrEqual(1);
     });
   });
 
@@ -78,15 +87,55 @@ describe('GlobalFrame', () => {
     expect(screen.getByText('APPLY FOR VANGUARD')).toBeInTheDocument();
   });
 
-  it('renders RTFCT logo images', () => {
+  it('renders RTFCT wordmark in top bar and CIVITAS wordmark in bottom bar', () => {
     mockPathname = '/product';
     render(
       <GlobalFrame>
         <div>content</div>
       </GlobalFrame>
     );
-    const logos = screen.getAllByAltText('RTFCT');
-    expect(logos.length).toBe(2); // top bar + bottom bar
+    const rtfctLogo = screen.getByAltText('RTFCT');
+    expect(rtfctLogo).toBeInTheDocument();
+    const civitasLogo = screen.getByAltText('CIVITAS');
+    expect(civitasLogo).toBeInTheDocument();
+  });
+
+  it('renders Sovereign Access Rail links', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getAllByText('LOGIN').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('DEMO')).toBeInTheDocument();
+    expect(screen.getAllByText('PRIVACY').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('TERMS').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders mobile control bar with hamburger and 3-dot icons', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
+    expect(screen.getByLabelText('Identity menu')).toBeInTheDocument();
+    expect(screen.getByTestId('menu-icon')).toBeInTheDocument();
+    expect(screen.getByTestId('more-vertical-icon')).toBeInTheDocument();
+  });
+
+  it('renders Provenance Stack legal info', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByText('LLC')).toBeInTheDocument();
+    expect(screen.getByText('CIVITAS')).toBeInTheDocument();
+    expect(screen.getByText('© 2026')).toBeInTheDocument();
   });
 
   it('highlights the active nav link', () => {
