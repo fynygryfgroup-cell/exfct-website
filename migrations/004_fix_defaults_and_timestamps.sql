@@ -1,12 +1,13 @@
 -- MIGRATION 004: Fix seed data and schema defaults
--- 1. Correct epoch-w4-2028 enforcement_date (was copy-pasted from epoch-w1-2026)
+-- 1. Correct all four epoch enforcement_date timestamps (all were off by ~1 year)
 -- 2. Change false_positive_flag default from 1 to 0 in interceptor_events
 -- 3. Change bytes_stored/objects_count defaults from 1 to 0 in tenant_storage_meter
 
--- Fix 1: epoch-w4-2028 timestamp (Aug 2, 2028 = 1848787200)
-UPDATE epoch_markers
-SET enforcement_date = 1848787200
-WHERE epoch_id = 'epoch-w4-2028';
+-- Fix 1: Correct all epoch timestamps
+UPDATE epoch_markers SET enforcement_date = 1785628800 WHERE epoch_id = 'epoch-w1-2026'; -- Aug 2, 2026
+UPDATE epoch_markers SET enforcement_date = 1798761600 WHERE epoch_id = 'epoch-w2-2027'; -- Jan 1, 2027
+UPDATE epoch_markers SET enforcement_date = 1827705600 WHERE epoch_id = 'epoch-w3-2027'; -- Dec 2, 2027
+UPDATE epoch_markers SET enforcement_date = 1848787200 WHERE epoch_id = 'epoch-w4-2028'; -- Aug 2, 2028
 
 -- Fix 2: Recreate interceptor_events with correct default
 -- SQLite does not support ALTER COLUMN, so we rebuild the table
@@ -29,6 +30,7 @@ ALTER TABLE interceptor_events_new RENAME TO interceptor_events;
 
 CREATE INDEX IF NOT EXISTS idx_ie_customer_epoch ON interceptor_events(customer_id, epoch_timestamp);
 CREATE INDEX IF NOT EXISTS idx_ie_policy ON interceptor_events(policy_triggered, enforcement_action);
+CREATE INDEX IF NOT EXISTS idx_interceptor_epoch ON interceptor_events(epoch_timestamp);
 
 -- Fix 3: Recreate tenant_storage_meter with correct defaults
 CREATE TABLE tenant_storage_meter_new (
