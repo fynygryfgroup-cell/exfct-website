@@ -10,6 +10,16 @@ description: Test the RTFCT 4-frame chrome architecture and mobile responsive be
 1. Run `npm run dev` to start the local dev server (port 3000)
 2. Navigate to any page (e.g. `/product`) — frames render on ALL routes
 
+### Troubleshooting: page renders unstyled (no Tailwind)
+If the page loads with default blue/underlined links and frames are NOT fixed-positioned, Tailwind likely isn't compiling. This is usually a **stale `.next` dev cache**, not a code bug. Verify + fix:
+```bash
+# served stylesheet should be tens of KB, not ~9 bytes
+curl -s "http://localhost:3000/_next/static/css/app/layout.css" | wc -c
+# fix: clear cache and restart
+pkill -f "next dev"; rm -rf .next; npm run dev
+```
+Confirm recovery by reloading and checking a nav link's computed color is NOT `rgb(0,0,238)` (browser default).
+
 ## Desktop Verification (>=1024px viewport)
 
 Use browser console to measure frame dimensions:
@@ -35,7 +45,12 @@ Expected desktop values:
 
 ## Mobile Verification (<1024px viewport)
 
-Use Chrome DevTools device toolbar (Ctrl+Shift+M or F12 then toggle) to set viewport width below 1024px (e.g. 400px).
+To get a mobile viewport, either use Chrome DevTools device toolbar (Ctrl+Shift+M) OR — cleaner for recordings — resize the actual Chrome window narrow so no devtools chrome appears:
+```bash
+wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz
+wmctrl -r :ACTIVE: -e 0,50,30,560,1100   # ~560px wide window → <1024px viewport
+```
+Then hard-reload. Restore with `wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz`.
 
 Expected mobile values:
 - Top frame: 96px (unchanged, brand signature)
@@ -55,7 +70,8 @@ Expected mobile values:
 - Click opens full-screen nav overlay (z-index 44)
 - Overlay contains: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COMPLIANCE, WHY RTFCT, CONTACT, VANGUARD
 - TERMS and PRIVACY links at bottom of overlay
-- Clicking any nav link closes the overlay
+- Clicking any nav link closes the overlay (and navigates)
+- Clicking the overlay **backdrop** (empty space outside the centered `<nav>` column) closes it; clicks inside `<nav>` do NOT close it (stopPropagation)
 - Hamburger icon changes to X when overlay is open
 
 ### 3-Dot Menu (right icon in control bar)
@@ -63,6 +79,18 @@ Expected mobile values:
 - Dropdown contains: LOGIN (href=/login)
 - Dropdown background: Bone White `#f5f0e8`
 - Only one menu open at a time (opening one closes the other)
+- **Click-outside closes it**: a `mousedown` listener + `identityRef` closes the dropdown when clicking anywhere outside. Verify by opening ⋮ then clicking the page body — the LOGIN link should disappear from the DOM.
+
+## Route reconciliation (sovereign frame)
+Left-nav routes render INSIDE GlobalFrame — do NOT expect a layout swap when navigating between them. Source of truth: `lib/routes.ts` `GLOBAL_FRAME_EXCLUDED_ROUTES` (only `/resources`, `/interceptor`, `/test-page` are excluded). Both `GlobalFrame.tsx` and `app/(marketing)/layout.tsx` import `isGlobalFrameExcluded` so no route gets double chrome.
+- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right 72px Access Rail) must persist.
+- `/` (homepage) and the 3 excluded routes render WITHOUT GlobalFrame chrome.
+
+### Top-bar logo
+Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.
+
+### Right-rail hover (desktop)
+Access/provenance links use pure CSS `text-[#355663]/60 hover:text-[#e6ce7e]`. Hovered link computes `rgb(230,206,126)` (#e6ce7e gold); resting links `rgba(53,86,99,0.6)`; color self-resets on mouse-out (no stuck JS hover).
 
 ## Key Files
 - `components/GlobalFrame.tsx` — main frame layout component
