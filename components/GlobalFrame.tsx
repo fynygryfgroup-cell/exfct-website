@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, MoreVertical } from 'lucide-react'
+import { isGlobalFrameExcluded } from '@/lib/routes'
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -22,10 +23,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [identityOpen])
 
-  const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/interceptor', '/vanguard', '/test-page']
-  const isMarketing = marketingRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'))
-
-  if (isHome || isMarketing) {
+  if (isHome || isGlobalFrameExcluded(pathname)) {
     return <>{children}</>
   }
   
@@ -43,12 +41,14 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         }}
       >
         <div className="absolute top-0 left-0 h-full flex items-center pl-6 pointer-events-auto z-[101]">
-          <img 
-            src="/assets/slides/RFT-wordmark-white.svg" 
-            alt="RTFCT" 
-            className="h-[72px] max-h-[72px] w-auto"
-            style={{ filter: 'drop-shadow(0 0 12px rgba(230, 206, 126, 0.25))' }}
-          />
+          <Link href="/" aria-label="RTFCT home">
+            <img 
+              src="/assets/slides/RFT-wordmark-white.svg" 
+              alt="RTFCT" 
+              className="h-[72px] max-h-[72px] w-auto"
+              style={{ filter: 'drop-shadow(0 0 12px rgba(230, 206, 126, 0.25))' }}
+            />
+          </Link>
         </div>
       </div>
 

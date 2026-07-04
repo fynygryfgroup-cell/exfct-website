@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 import GlobalSidebar from "@/components/marketing/GlobalSidebar"
+import { isGlobalFrameExcluded } from "@/lib/routes"
 import "./globals.css"
 
 function TopFrame() {
@@ -47,7 +49,14 @@ export default function MarketingLayout({
 }: {
   children: React.ReactNode
 }) {
+  const pathname = usePathname()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+
+  // Routes surfaced in the GlobalFrame left-nav render inside GlobalFrame (the
+  // sovereign frame). Only routes GlobalFrame excludes get this layout's chrome.
+  if (!isGlobalFrameExcluded(pathname)) {
+    return <>{children}</>
+  }
 
   return (
     <div className="min-h-screen bg-prague-obsidian text-prague-bone">

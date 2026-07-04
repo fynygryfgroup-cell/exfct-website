@@ -50,6 +50,41 @@ describe('GlobalFrame', () => {
     expect(screen.getByText('PRODUCT')).toBeInTheDocument();
   });
 
+  it('renders GlobalFrame chrome on left-nav marketing routes', () => {
+    mockPathname = '/pricing';
+    render(
+      <GlobalFrame>
+        <div data-testid="child">Pricing Content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByTestId('child')).toBeInTheDocument();
+    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
+    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
+  });
+
+  it('renders children directly on excluded routes (no frame)', () => {
+    mockPathname = '/resources';
+    render(
+      <GlobalFrame>
+        <div data-testid="child">Resources Content</div>
+      </GlobalFrame>
+    );
+    expect(screen.getByTestId('child')).toBeInTheDocument();
+    expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
+  });
+
+  it('wraps the top-bar logo in a link to the homepage', () => {
+    mockPathname = '/product';
+    render(
+      <GlobalFrame>
+        <div>content</div>
+      </GlobalFrame>
+    );
+    const logo = screen.getByAltText('RTFCT');
+    const link = logo.closest('a');
+    expect(link).toHaveAttribute('href', '/');
+  });
+
   it('renders all primary nav links', () => {
     mockPathname = '/product';
     render(
