@@ -1,5 +1,5 @@
 "use client"
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, MoreVertical } from 'lucide-react'
@@ -8,7 +8,19 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [identityOpen, setIdentityOpen] = useState(false)
+  const identityRef = useRef<HTMLDivElement>(null)
   const isHome = pathname === '/'
+
+  useEffect(() => {
+    if (!identityOpen) return
+    const handleClickOutside = (e: MouseEvent) => {
+      if (identityRef.current && !identityRef.current.contains(e.target as Node)) {
+        setIdentityOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [identityOpen])
 
   const marketingRoutes = ['/why-rtfct', '/pricing', '/contact', '/compliance', '/verticals', '/resources', '/interceptor', '/vanguard', '/test-page']
   const isMarketing = marketingRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'))
@@ -58,7 +70,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </button>
 
         {/* 3-Dot - Right */}
-        <div className="relative">
+        <div className="relative" ref={identityRef}>
           <button
             onClick={() => { setIdentityOpen(!identityOpen); setMobileMenuOpen(false) }}
             aria-label="Identity menu"
@@ -75,10 +87,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               <Link
                 href="/login"
                 onClick={() => setIdentityOpen(false)}
-                className="block text-[10px] uppercase text-center transition-colors duration-200"
-                style={{ fontFamily: "'Courier New', Courier, monospace", letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#e6ce7e' }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(53, 86, 99, 0.6)' }}
+                className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+                style={{ fontFamily: "'Courier New', Courier, monospace", letterSpacing: '0.04em' }}
               >
                 LOGIN
               </Link>
@@ -159,8 +169,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }}>
-          <nav className="flex flex-col items-center gap-6">
+        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
+          <nav className="flex flex-col items-center gap-6" onClick={(e) => e.stopPropagation()}>
             {[
               { label: 'PRODUCT', href: '/product' },
               { label: 'ARCHITECTURE', href: '/architecture' },
@@ -247,13 +257,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             <Link
               key={item.label}
               href={item.href}
-              className="font-meta text-[10px] leading-none uppercase text-center transition-colors duration-200"
-              style={{ 
-                letterSpacing: '0.04em',
-                color: 'rgba(53, 86, 99, 0.6)',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = '#e6ce7e' }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(53, 86, 99, 0.6)' }}
+              className="font-meta text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+              style={{ letterSpacing: '0.04em' }}
             >
               {item.label}
             </Link>
@@ -275,19 +280,15 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         <div className="mb-[16px] flex flex-col items-center gap-[3px]">
           <Link
             href="/privacy"
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200"
-            style={{ letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = '#e6ce7e' }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(53, 86, 99, 0.6)' }}
+            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+            style={{ letterSpacing: '0.04em' }}
           >
             PRIVACY
           </Link>
           <Link
             href="/terms"
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200"
-            style={{ letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = '#e6ce7e' }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(53, 86, 99, 0.6)' }}
+            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+            style={{ letterSpacing: '0.04em' }}
           >
             TERMS
           </Link>
