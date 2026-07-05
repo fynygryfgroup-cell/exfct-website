@@ -1,0 +1,212 @@
+import { AwsClient } from "aws4fetch";
+
+interface Env {
+  DB: D1Database;
+  REPLICATION_AUTH_TOKEN: string;
+  R2_BACKUP_ALPHA_ACCESS_KEY_ID: string;
+  R2_BACKUP_ALPHA_SECRET_ACCESS_KEY: string;
+  B2_OFFSITE_ENDPOINT: string;
+  B2_OFFSITE_BUCKET: string;
+  B2_OFFSITE_KEY_ID: string;
+  B2_OFFSITE_APPLICATION_KEY: string;
+}
+
+interface ReplicationPayload {
+  record_id: string;
+  customer_id: string;
+  vault_anchor: string;
+  epoch_timestamp: number;
+  artifact_type: string;
+  data: Record<string, unknown>;
+}
+
+const CF_ALPHA_ACCOUNT_ID = "a13e8262791cb271621a1ef75e036f78";
+const CF_ALPHA_R2_ENDPOINT = `https://${CF_ALPHA_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+const CF_ALPHA_BUCKET = "rtfct-backup-alpha";
+
+const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+
+function generateId(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function putToR2Alpha(
+  env: Env,
+  key: string,
+  body: string
+): Promise<boolean> {
+  const client = new AwsClient({
+    accessKeyId: env.R2_BACKUP_ALPHA_ACCESS_KEY_ID,
+    secretAccessKey: env.R2_BACKUP_ALPHA_SECRET_ACCESS_KEY,
+    service: "s3",
+    region: "auto",
+  });
+
+  const url = `${CF_ALPHA_R2_ENDPOINT}/${CF_ALPHA_BUCKET}/${key}`;
+  const response = await client.fetch(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+
+  return response.ok;
+}
+
+async function putToB2Offsite(
+  env: Env,
+  key: string,
+  body: string
+): Promise<boolean> {
+  const client = new AwsClient({
+    accessKeyId: env.B2_OFFSITE_KEY_ID,
+    secretAccessKey: env.B2_OFFSITE_APPLICATION_KEY,
+    service: "s3",
+    region: "us-west-004",
+  });
+
+  const url = `${env.B2_OFFSITE_ENDPOINT}/${env.B2_OFFSITE_BUCKET}/${key}`;
+  const response = await client.fetch(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+
+  return response.ok;
+}
+
+async function logReplicationStatus(
+  db: D1Database,
+  replicationId: string,
+  recordId: string,
+  customerId: string,
+  mirrorCfAlpha: boolean,
+  mirrorB2Offsite: boolean,
+  cfAlphaKey: string | null,
+  b2OffsiteKey: string | null,
+  errorMessage: string | null
+): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO replication_status (
+        replication_id, record_id, customer_id,
+        mirror_cf_alpha, mirror_b2_offsite,
+        cf_alpha_key, b2_offsite_key,
+        error_message, replicated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(
+      replicationId,
+      recordId,
+      customerId,
+      mirrorCfAlpha ? 1 : 0,
+      mirrorB2Offsite ? 1 : 0,
+      cfAlphaKey,
+      b2OffsiteKey,
+      errorMessage,
+      Math.floor(Date.now() / 1000)
+    )
+    .run();
+}
+
+export default {
+  async fetch(
+    request: Request,
+    env: Env
+  ): Promise<Response> {
+    if (request.method !== "POST") {
+      return new Response(
+        JSON.stringify({ error: "POST required" }),
+        { status: 405, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const authHeader = request.headers.get("Authorization");
+    if (
+      !env.REPLICATION_AUTH_TOKEN ||
+      !authHeader ||
+      authHeader !== `Bearer ${env.REPLICATION_AUTH_TOKEN}`
+    ) {
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    let payload: ReplicationPayload;
+    try {
+      payload = await request.json() as ReplicationPayload;
+    } catch {
+      return new Response(
+        JSON.stringify({ error: "Invalid JSON" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (!payload || typeof payload !== 'object' || !payload.record_id || !payload.customer_id) {
+      return new Response(
+        JSON.stringify({ error: "record_id and customer_id required" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (!ID_PATTERN.test(payload.record_id) || !ID_PATTERN.test(payload.customer_id)) {
+      return new Response(
+        JSON.stringify({ error: "record_id and customer_id must be alphanumeric with hyphens/underscores" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const replicationId = `repl-${generateId()}`;
+    const objectKey = `records/${payload.customer_id}/${payload.record_id}.json`;
+    const serialized = JSON.stringify(payload);
+
+    const errors: string[] = [];
+    let cfAlphaOk = false;
+    let b2OffsiteOk = false;
+
+    try {
+      cfAlphaOk = await putToR2Alpha(env, objectKey, serialized);
+      if (!cfAlphaOk) errors.push("CF Alpha R2: PUT returned non-2xx");
+    } catch (e) {
+      errors.push(`CF Alpha R2: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
+    try {
+      b2OffsiteOk = await putToB2Offsite(env, objectKey, serialized);
+      if (!b2OffsiteOk) errors.push("B2 Offsite: PUT returned non-2xx");
+    } catch (e) {
+      errors.push(`B2 Offsite: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
+    try {
+      await logReplicationStatus(
+        env.DB,
+        replicationId,
+        payload.record_id,
+        payload.customer_id,
+        cfAlphaOk,
+        b2OffsiteOk,
+        cfAlphaOk ? objectKey : null,
+        b2OffsiteOk ? objectKey : null,
+        errors.length > 0 ? errors.join("; ") : null
+      );
+    } catch (e) {
+      errors.push(`D1 log: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
+    const status = cfAlphaOk && b2OffsiteOk ? 200 : (cfAlphaOk || b2OffsiteOk ? 207 : 502);
+    return new Response(
+      JSON.stringify({
+        replication_id: replicationId,
+        record_id: payload.record_id,
+        mirror_cf_alpha: cfAlphaOk ? 1 : 0,
+        mirror_b2_offsite: b2OffsiteOk ? 1 : 0,
+        object_key: objectKey,
+        errors: errors.length > 0 ? errors : undefined,
+      }),
+      { status, headers: { "Content-Type": "application/json" } }
+    );
+  },
+};
