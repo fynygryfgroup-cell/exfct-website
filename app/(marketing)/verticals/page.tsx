@@ -110,7 +110,7 @@ export default function VerticalsPage() {
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             BEGIN ONBOARDING →
           </Link>

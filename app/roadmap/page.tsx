@@ -55,26 +55,26 @@ export default function RoadmapPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">REGULATORY WAVE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">RTFCT COVERAGE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">STATUS</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">REGULATORY WAVE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">RTFCT COVERAGE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">STATUS</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-medium">Available Now</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">Available Now</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">US ADMT - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-medium">Available Now</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">Available Now</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
                   <td className="p-4 text-white">Interceptor EU</td>
-                  <td className="p-4 text-[#e6ce7e] font-medium">Early Access Q4 2026</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">Early Access Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Safety Critical (Aug 2028)</td>
@@ -139,8 +139,8 @@ export default function RoadmapPage() {
               }
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6 text-center">
-                <p className="text-[#e6ce7e] text-2xl font-bold mb-4">{item.num}</p>
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">{item.title}</p>
+                <p className="text-[#e6ce7e] text-2xl font-light mb-4">{item.num}</p>
+                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
                 <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
               </div>
             ))}
@@ -160,7 +160,7 @@ export default function RoadmapPage() {
           </h2>
           <a 
             href="/pricing"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
           >
             BEGIN ONBOARDING
             <span className="ml-2">&rarr;</span>

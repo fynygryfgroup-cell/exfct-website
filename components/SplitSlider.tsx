@@ -88,14 +88,13 @@ const SLIDES: Slide[] = [
 
 type PanelType = Slide['panel']
 
-// RFT-128 1B: RTFCT wordmark weight ramp — R:140 T:220 F:300 C:380 T:460.
-// Montserrat weight ramp (Montserrat ships 300–700 in this build).
+// Wordmark: ultra-thin Montserrat (100/200), uniform hairline treatment.
 const WORDMARK_RAMP: { ch: string; weight: number }[] = [
-  { ch: 'R', weight: 300 },
-  { ch: 'T', weight: 400 },
-  { ch: 'F', weight: 500 },
-  { ch: 'C', weight: 600 },
-  { ch: 'T', weight: 700 },
+  { ch: 'R', weight: 100 },
+  { ch: 'T', weight: 100 },
+  { ch: 'F', weight: 200 },
+  { ch: 'C', weight: 200 },
+  { ch: 'T', weight: 200 },
 ]
 
 function Wordmark({ className, style }: { className?: string; style?: React.CSSProperties }) {
@@ -119,7 +118,7 @@ function TextContent({ s }: { s: Slide }) {
         <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
           {s.label}
         </p>
-        <h2 className="font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-bold text-white leading-[1.15] mb-6">
+        <h2 className="font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-light text-white leading-[1.15] mb-6">
           {s.headline}
         </h2>
         {s.subhead && (
@@ -193,7 +192,7 @@ function RoadmapPanel() {
         {cols.map(c => (
           <div key={c.label} className="flex flex-col" style={{ borderTop: '2px solid ' + c.accent }}>
             <div className="pt-4 mb-5">
-              <div className="font-sans text-xs font-bold tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
+              <div className="font-sans text-xs font-light tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
               <div className="font-montserrat text-[10px] text-white/30 mt-1">{c.sub}</div>
             </div>
             {c.items.map((item, i) => (
@@ -224,7 +223,7 @@ function VerticalsPanel() {
         <div className="grid grid-cols-2 gap-3">
           {rows.map(r => (
             <div key={r.name} className="border border-[#355663] p-4 transition-colors duration-300 hover:border-[#e6ce7e]/30">
-              <div className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
+              <div className="font-sans text-[10px] font-light tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
               <div className="font-montserrat text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
               <div className="font-montserrat text-[10px] text-[#e6ce7e]/70 mb-3">{r.risk}</div>
               <span className="font-montserrat text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
@@ -248,13 +247,13 @@ function CountdownPanel() {
       <div className="w-full max-w-md">
         <div className="border-t border-b border-[#e6ce7e]/15 py-8 mb-10 overflow-hidden">
           <div
-            className="font-sans font-black leading-none tracking-[-0.04em] text-white/[0.06] select-none"
+            className="font-sans font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             JULY
           </div>
           <div
-            className="font-sans font-black leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
+            className="font-sans font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             2026
@@ -264,7 +263,7 @@ function CountdownPanel() {
           {stats.map(s => (
             <div key={s.label} className="border-l-2 border-[#355663] pl-4">
               <div className="font-montserrat text-[9px] text-white/25 tracking-[0.15em] uppercase mb-1">{s.label}</div>
-              <div className="font-sans text-sm font-bold text-white tracking-widest">{s.val}</div>
+              <div className="font-sans text-sm font-light text-white tracking-widest">{s.val}</div>
             </div>
           ))}
         </div>
@@ -443,7 +442,7 @@ export default function SplitSlider() {
       >
         <span
           className="pl-6 font-montserrat leading-none select-none"
-          style={{ fontSize: '40px', fontWeight: 700, letterSpacing: '0.12em', color: '#f5f0e8', filter: 'drop-shadow(0 0 12px rgba(53,86,99,0.4))' }}
+          style={{ fontSize: '40px', fontWeight: 200, letterSpacing: '0.12em', color: '#f5f0e8', filter: 'drop-shadow(0 0 12px rgba(53,86,99,0.4))' }}
         >
           CIVITAS
         </span>
@@ -511,7 +510,7 @@ export default function SplitSlider() {
                 key={item.label}
                 href={item.href}
                 className="font-montserrat text-[clamp(1.8rem,4vw,3rem)] tracking-[0.06em] text-[#f5f0e8]/80 hover:text-[#e6ce7e] transition-colors duration-200"
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 300 }}
               >
                 {item.label}
               </a>

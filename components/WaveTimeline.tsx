@@ -118,7 +118,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.6rem',
-                    fontWeight: 700,
+                    fontWeight: 300,
                     letterSpacing: '0.12em',
                     color: s.color,
                   }}
@@ -128,7 +128,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.55rem',
-                    fontWeight: 700,
+                    fontWeight: 300,
                     letterSpacing: '0.1em',
                     color: '#fff',
                     background: j.color,
@@ -141,7 +141,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.55rem',
-                    fontWeight: 600,
+                    fontWeight: 300,
                     letterSpacing: '0.1em',
                     color: s.color,
                     marginLeft: 'auto',
@@ -153,7 +153,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.85rem',
-                  fontWeight: 700,
+                  fontWeight: 300,
                   color: '#f5f0e8',
                   letterSpacing: '0.02em',
                 }}
@@ -163,7 +163,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.8rem',
-                  fontWeight: 600,
+                  fontWeight: 300,
                   color: '#f5f0e8',
                 }}
               >
@@ -182,7 +182,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.6rem',
-                  fontWeight: 700,
+                  fontWeight: 300,
                   letterSpacing: '0.08em',
                   color: s.color,
                   borderTop: `1px solid ${s.color}33`,
@@ -209,7 +209,7 @@ export default function WaveTimeline() {
         <div
           style={{
             fontSize: '0.6rem',
-            fontWeight: 700,
+            fontWeight: 300,
             letterSpacing: '0.14em',
             color: '#f5f0e8',
             marginBottom: '0.5rem',

@@ -159,7 +159,7 @@ export default function ResourcesPage() {
                   {item.label}
                 </span>
                 <div>
-                  <p className="font-montserrat text-sm font-medium mb-1">{item.title}</p>
+                  <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
                   <p className="text-sm text-prague-bone/60">{item.desc}</p>
                 </div>
               </a>
@@ -330,7 +330,7 @@ export default function ResourcesPage() {
               type="submit"
               disabled={subscribeStatus === "submitting" || !webhookUrl}
               title={!webhookUrl ? "Factory relay not configured" : undefined}
-              className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >
               {subscribeStatus === "submitting" ? "TRANSMITTING..." : "SUBSCRIBE"}
             </button>
@@ -363,7 +363,7 @@ export default function ResourcesPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             VIEW PRICING →
           </a>

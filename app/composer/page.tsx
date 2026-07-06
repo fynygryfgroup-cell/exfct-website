@@ -60,7 +60,7 @@ export default function ComposerPage() {
     if (mode === "details") {
       return (
         <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-          <h2 className="text-sm font-bold uppercase text-gray-400 tracking-wider mb-6">
+          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-6">
             Organization
           </h2>
           <div className="space-y-4">
@@ -80,7 +80,7 @@ export default function ComposerPage() {
               </div>
             ))}
           </div>
-          <h2 className="text-sm font-bold uppercase text-gray-400 tracking-wider mb-6 mt-8">
+          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-6 mt-8">
             Brand Context
           </h2>
           <div className="space-y-4">
@@ -105,7 +105,7 @@ export default function ComposerPage() {
     if (mode === "blocks") {
       return (
         <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-          <h2 className="text-sm font-bold uppercase text-gray-400 tracking-wider mb-4">
+          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-4">
             Sections
           </h2>
           <p className="text-xs text-gray-500 mb-6">
@@ -120,7 +120,7 @@ export default function ComposerPage() {
                 blocks: [],
               } as never)
             }
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-500 rounded text-sm font-medium text-white transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-500 rounded text-sm font-light text-white transition-colors"
           >
             <Plus className="w-4 h-4" /> Add Section
           </button>
@@ -129,7 +129,7 @@ export default function ComposerPage() {
     }
     return (
       <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-        <h2 className="text-sm font-bold uppercase text-gray-400 tracking-wider mb-4">
+        <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-4">
           Content
         </h2>
         <p className="text-xs text-gray-500">
@@ -155,7 +155,7 @@ export default function ComposerPage() {
                     {...register(
                       `user_inputs.content_model.sections.${sectionIndex}.label` as never
                     )}
-                    className="bg-transparent text-lg font-bold text-white border-b border-transparent hover:border-[#3c3d42] focus:border-blue-500 outline-none transition-colors px-1 py-1"
+                    className="bg-transparent text-lg font-light text-white border-b border-transparent hover:border-[#3c3d42] focus:border-blue-500 outline-none transition-colors px-1 py-1"
                   />
                   <button
                     type="button"
@@ -178,7 +178,7 @@ export default function ComposerPage() {
           </div>
         </div>
         <div className="w-96 bg-[#1a1b1e] border-l border-[#2c2d32] overflow-y-auto p-4">
-          <h3 className="text-xs font-bold uppercase text-gray-500 tracking-wider mb-3">
+          <h3 className="text-xs font-light uppercase text-gray-500 tracking-wider mb-3">
             Live JSON Preview
           </h3>
           <pre className="text-[10px] text-gray-400 font-montserrat overflow-x-auto whitespace-pre-wrap break-all">

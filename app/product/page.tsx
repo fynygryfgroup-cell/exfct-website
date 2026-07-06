@@ -51,7 +51,7 @@ export default function ProductPage() {
 
           <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
             <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
                 1,095-DAY IMMUTABLE RETENTION
               </p>
               <p className="text-sm text-white/50">
@@ -59,7 +59,7 @@ export default function ProductPage() {
               </p>
             </div>
             <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
                 CRYPTOGRAPHIC PROOF AT INFERENCE
               </p>
               <p className="text-sm text-white/50">
@@ -67,7 +67,7 @@ export default function ProductPage() {
               </p>
             </div>
             <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
                 FORENSIC ARTIFACT EXPORT
               </p>
               <p className="text-sm text-white/50">
@@ -75,7 +75,7 @@ export default function ProductPage() {
               </p>
             </div>
             <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
                 AUDIT TRAIL CONTINUITY
               </p>
               <p className="text-sm text-white/50">
@@ -104,7 +104,7 @@ export default function ProductPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* CARD 1: COMMUNITY S */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY S</h3>
@@ -134,7 +134,7 @@ export default function ProductPage() {
 
             {/* CARD 2: COMMUNITY M */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY M</h3>
@@ -159,7 +159,7 @@ export default function ProductPage() {
 
             {/* CARD 3: COMMUNITY L */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY L</h3>
@@ -185,7 +185,7 @@ export default function ProductPage() {
 
             {/* CARD 4: FORENSIC */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase mb-4">
+              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD+
               </p>
               <h3 className="text-2xl font-light mb-4">FORENSIC</h3>
@@ -236,7 +236,7 @@ export default function ProductPage() {
             {/* INTERCEPTOR CORE CARD */}
             <div className="border border-[#e6ce7e]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase">
+                <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase">
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
@@ -280,7 +280,7 @@ export default function ProductPage() {
             {/* INTERCEPTOR EU CARD */}
             <div className="border border-[#355663]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#355663] text-xs font-medium tracking-wider uppercase">
+                <p className="text-[#355663] text-xs font-light tracking-wider uppercase">
                   ENFORCEMENT - EU
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#355663]/30 text-[#355663]">
@@ -394,14 +394,14 @@ export default function ProductPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#e6ce7e]/20">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]"></th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY S</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY M</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">INTERCEPTOR CORE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">DEDICATED</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN VAULT</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]"></th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY S</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY M</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">INTERCEPTOR CORE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">DEDICATED</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN VAULT</th>
                 </tr>
               </thead>
               <tbody>

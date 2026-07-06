@@ -6,10 +6,10 @@ export default function ExposurePage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-6">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-6">
             EXPOSURE
           </p>
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
             Map Your Regulatory Exposure.
           </h1>
           <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
@@ -21,10 +21,10 @@ export default function ExposurePage() {
       {/* SECTION 2: EXPOSURE ASSESSMENT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
             EXPOSURE ASSESSMENT
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-12 text-center leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Which Regulations Apply to You?
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -99,9 +99,9 @@ export default function ExposurePage() {
               }
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6">
-                <p className="text-[#e6ce7e] text-xl font-bold mb-4">{item.category}</p>
+                <p className="text-[#e6ce7e] text-xl font-light mb-4">{item.category}</p>
                 <p className="text-[#f5f0e8]/60 mb-4">{item.desc}</p>
-                <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-2">
+                <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-2">
                   KEY QUESTIONS
                 </p>
                 <ul className="space-y-1 text-sm text-[#f5f0e8]/60 list-disc list-inside mb-4">
@@ -109,7 +109,7 @@ export default function ExposurePage() {
                     <li key={j}>{q}</li>
                   ))}
                 </ul>
-                <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-2">
+                <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-2">
                   COMPLIANCE IMPLICATIONS
                 </p>
                 <ul className="space-y-1 text-sm text-[#e6ce7e] list-disc list-inside">
@@ -126,10 +126,10 @@ export default function ExposurePage() {
       {/* SECTION 3: REGULATORY TIMELINE */}
       <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
             REGULATORY TIMELINE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-12 text-center leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             When Do These Regulations Take Effect?
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -174,19 +174,19 @@ export default function ExposurePage() {
               <div key={i} className="border border-[#355663] p-6">
                 <div className="flex items-start gap-6">
                   <div className="flex-shrink-0">
-                    <p className="text-[#e6ce7e] text-2xl font-bold">{item.wave}</p>
+                    <p className="text-[#e6ce7e] text-2xl font-light">{item.wave}</p>
                     <p className="text-sm text-[#355663]">{item.date}</p>
                   </div>
                   <div className="flex-1">
                     <p className="text-[#f5f0e8]/60 mb-4">{item.desc}</p>
-                    <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-2">
+                    <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-2">
                       AFFECTED ORGANIZATIONS
                     </p>
                     <p className="text-sm text-[#f5f0e8]/60 mb-2">{item.affected}</p>
-                    <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-1">
+                    <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-1">
                       URGENCY
                     </p>
-                    <p className="text-sm font-bold" style={{ color: item.urgencyColor }}>
+                    <p className="text-sm font-light" style={{ color: item.urgencyColor }}>
                       {item.urgency}
                     </p>
                   </div>
@@ -200,10 +200,10 @@ export default function ExposurePage() {
       {/* SECTION 4: EXPOSURE MATRIX */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
             EXPOSURE MATRIX
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-12 text-center leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Your Industry + Jurisdiction = Your Exposure.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -214,16 +214,16 @@ export default function ExposurePage() {
             <table className="w-full min-w-max border border-[#355663]">
               <thead>
                 <tr>
-                  <th className="border border-[#355663] p-4 text-left text-[#e6ce7e] text-sm font-medium tracking-wider uppercase">
+                  <th className="border border-[#355663] p-4 text-left text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
                     INDUSTRY / JURISDICTION
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-medium tracking-wider uppercase">
+                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
                     EU
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-medium tracking-wider uppercase">
+                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
                     US
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-medium tracking-wider uppercase">
+                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
                     GLOBAL
                   </th>
                 </tr>
@@ -240,7 +240,7 @@ export default function ExposurePage() {
                   { industry: 'Media/Entertainment', eu: 'LOW (EU AI Act transparency)', us: 'LOW (State AI laws)', global: 'LOW-MEDIUM' }
                 ].map((row, i) => (
                   <tr key={i}>
-                    <td className="border border-[#355663] p-4 text-[#f5f0e8]/60 font-medium">{row.industry}</td>
+                    <td className="border border-[#355663] p-4 text-[#f5f0e8]/60 font-light">{row.industry}</td>
                     <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.eu}</td>
                     <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.us}</td>
                     <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.global}</td>
@@ -259,10 +259,10 @@ export default function ExposurePage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             UNDERSTAND YOUR EXPOSURE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Knowledge Is the First Step. Action Is the Next.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
@@ -270,7 +270,7 @@ export default function ExposurePage() {
           </p>
           <a 
             href="/vanguard"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
           >
             BEGIN ONBOARDING →
           </a>

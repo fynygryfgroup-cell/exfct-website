@@ -15,7 +15,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={`max-w-3xl ${className}`}>
-      <h2 className="font-montserrat text-[36px] md:text-[48px] font-normal leading-[1.1] text-prague-bone">
+      <h2 className="font-montserrat text-[36px] md:text-[48px] font-normal uppercase tracking-[0.1em] leading-[1.1] text-prague-bone">
         {headline}
       </h2>
       {accentRule && (

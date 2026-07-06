@@ -18,13 +18,13 @@ export default function InterceptorPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="/pricing?tab=interceptor"
-              className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+              className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
             >
               REVIEW INTERCEPTOR PRICING →
             </a>
             <a
               href="/architecture"
-              className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+              className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
             >
               SEE THE ARCHITECTURE →
             </a>
@@ -341,7 +341,7 @@ export default function InterceptorPage() {
           </p>
           <a
             href="/pricing#interceptor"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             ACTIVATE INTERCEPTOR →
           </a>

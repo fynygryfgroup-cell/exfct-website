@@ -325,7 +325,7 @@ export default function VanguardPage() {
                 type="submit"
                 disabled={status === "submitting" || !webhookUrl}
                 title={!webhookUrl ? "Factory relay not configured" : undefined}
-                className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === "submitting" ? "TRANSMITTING..." : "SUBMIT APPLICATION →"}
               </button>
@@ -356,7 +356,7 @@ export default function VanguardPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             VIEW PRICING →
           </a>

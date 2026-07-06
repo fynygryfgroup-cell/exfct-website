@@ -15,14 +15,14 @@ const HeadingEditor = ({
   const { register } = useFormContext<GenerationRequest>();
   return (
     <div className="space-y-2">
-      <label className="text-xs font-bold uppercase text-gray-400">
+      <label className="text-xs font-light uppercase text-gray-400">
         Heading Text
       </label>
       <input
         {...register(
           `user_inputs.content_model.sections.${sectionIndex}.blocks.${index}.content`
         )}
-        className="w-full bg-[#2c2d32] border border-[#3c3d42] rounded p-3 text-lg font-bold text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+        className="w-full bg-[#2c2d32] border border-[#3c3d42] rounded p-3 text-lg font-light text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
         placeholder="Enter a powerful headline..."
       />
     </div>
@@ -39,7 +39,7 @@ const RichTextEditor = ({
   const { register } = useFormContext<GenerationRequest>();
   return (
     <div className="space-y-2">
-      <label className="text-xs font-bold uppercase text-gray-400">
+      <label className="text-xs font-light uppercase text-gray-400">
         Body Content (Markdown)
       </label>
       <textarea
@@ -67,7 +67,7 @@ const ListBlockEditor = ({
   });
   return (
     <div className="space-y-3">
-      <label className="text-xs font-bold uppercase text-gray-400">
+      <label className="text-xs font-light uppercase text-gray-400">
         List Items
       </label>
       <div className="space-y-2 pl-2 border-l-2 border-[#3c3d42]">
@@ -122,7 +122,7 @@ const BlockWrapper = ({
         <div className="flex items-center gap-2">
           <GripVertical className="w-4 h-4 text-gray-600 cursor-grab" />
           {iconMap[blockType]}
-          <span className="text-xs font-bold uppercase text-gray-400 tracking-wider">
+          <span className="text-xs font-light uppercase text-gray-400 tracking-wider">
             {blockType.replace("_", " ")}
           </span>
         </div>

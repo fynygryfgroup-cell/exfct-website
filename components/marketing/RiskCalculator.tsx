@@ -288,7 +288,7 @@ export default function RiskCalculator() {
               ) : (
                 <a
                   href="/vanguard"
-                  className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
+                  className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
                 >
                   DEPLOY THIS CONFIGURATION →
                 </a>

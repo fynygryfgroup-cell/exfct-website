@@ -51,20 +51,20 @@ const getIndicatorStyle = (status: StatusType): React.CSSProperties => {
 };
 const getDateStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
-  return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 700, color: style.accent, letterSpacing: '0.05em' };
+  return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 300, color: style.accent, letterSpacing: '0.05em' };
 };
-const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 600, color: '#f5f0e8', letterSpacing: '0.02em' };
+const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 300, color: '#f5f0e8', letterSpacing: '0.02em' };
 const getJurisdictionStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
-  return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', color: '#0f1f2a', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
+  return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.1em', color: '#0f1f2a', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
 };
 const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#f5f0e8', lineHeight: 1.5, flexGrow: 1 };
 const getStatusLabelStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
-  return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em', color: style.accent, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
+  return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.12em', color: style.accent, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
 };
 const coverageContainerStyle: React.CSSProperties = { padding: '1rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '6px' };
-const coverageTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', color: '#f5f0e8', marginBottom: '0.75rem', textTransform: 'uppercase' };
+const coverageTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 300, letterSpacing: '0.14em', color: '#f5f0e8', marginBottom: '0.75rem', textTransform: 'uppercase' };
 const coverageBarContainerStyle: React.CSSProperties = { height: '3px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.5rem' };
 const coverageBarStyle: React.CSSProperties = { height: '100%', width: '100%', background: 'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 30%, #355663 30%, #355663 100%)', borderRadius: '2px' };
 const coverageLabelStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.55rem', color: '#355663', letterSpacing: '0.06em' };

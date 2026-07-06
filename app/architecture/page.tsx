@@ -7,10 +7,10 @@ export default function ArchitecturePage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-6">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-6">
             THE ARCHITECTURE
           </p>
-          <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
             Infrastructure-Level Sovereignty.
           </h1>
           <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
@@ -24,10 +24,10 @@ export default function ArchitecturePage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+              <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
                 CORE PRINCIPLES
               </p>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+              <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
                 Four Pillars of Sovereign AI.
               </h2>
               <p className="text-[#f5f0e8]/60 mb-12">
@@ -63,7 +63,7 @@ export default function ArchitecturePage() {
               }
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6">
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">{item.title}</p>
+                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
                 <p className="text-sm text-[#f5f0e8]/60 leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -74,10 +74,10 @@ export default function ArchitecturePage() {
       {/* SECTION 3: THE VLT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             THE VERIFIED LEDGER TECHNOLOGY
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             1,095-Day Anchor. Every Interaction. Immutably Recorded.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-3xl">
@@ -86,15 +86,15 @@ export default function ArchitecturePage() {
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-bold mb-2">1,095 DAYS</p>
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">1,095 DAYS</p>
               <p className="text-sm text-[#f5f0e8]/60">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-bold mb-2">SHA3-256</p>
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
               <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, Fips 202 compliant</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-bold mb-2">REAL-TIME</p>
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>
               <p className="text-sm text-[#f5f0e8]/60">No batch processing. No latency on the evidentiary chain.</p>
             </div>
           </div>
@@ -104,10 +104,10 @@ export default function ArchitecturePage() {
       {/* SECTION 4: INTERCEPTOR ARCHITECTURE */}
       <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             INTERCEPTOR ARCHITECTURE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             The Enforcement Gateway.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
@@ -144,9 +144,9 @@ export default function ArchitecturePage() {
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6">
                 <div className="flex items-start gap-6">
-                  <span className="text-[#e6ce7e] text-2xl font-bold flex-shrink-0">{item.num}</span>
+                  <span className="text-[#e6ce7e] text-2xl font-light flex-shrink-0">{item.num}</span>
                   <div>
-                    <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">{item.title}</p>
+                    <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">{item.title}</p>
                     <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
                   </div>
                 </div>
@@ -159,10 +159,10 @@ export default function ArchitecturePage() {
       {/* SECTION 5: DATA FLOW */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             DATA FLOW
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             How Information Moves Through the System.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
@@ -186,10 +186,10 @@ export default function ArchitecturePage() {
       {/* SECTION 6: COMPLIANCE MAPPING */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             COMPLIANCE MAPPING
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Structural Coverage. Not Aspirational.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
@@ -215,13 +215,13 @@ export default function ArchitecturePage() {
               }
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6">
-                <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-4">{item.jurisdiction}</p>
+                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-4">{item.jurisdiction}</p>
                 <ul className="space-y-2 mb-4">
                   {item.articles.map((article, j) => (
                     <li key={j} className="text-sm text-[#f5f0e8]/60 list-disc list-inside ml-4">{article}</li>
                   ))}
                 </ul>
-                <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase">{item.coverage}</p>
+                <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase">{item.coverage}</p>
               </div>
             ))}
           </div>
@@ -232,10 +232,10 @@ export default function ArchitecturePage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
+          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
             READY TO BUILD
           </p>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
+          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             The Architecture Is Available Now.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
@@ -243,7 +243,7 @@ export default function ArchitecturePage() {
           </p>
           <a 
             href="/vanguard"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
           >
             BEGIN ONBOARDING →
           </a>
