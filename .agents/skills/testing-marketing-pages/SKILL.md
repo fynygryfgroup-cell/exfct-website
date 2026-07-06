@@ -27,7 +27,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - `/resources` — Documentation, API Reference, Case Studies, Whitepapers, Newsletter signup
 - `/interceptor` — INTERCEPTOR pricing ($5K/mo + $60K/yr + $800/system), Lago codes
 - `/contact` — Contact form with 4 fields (name, email, org, message)
-- `/vanguard` — Vanguard application form with 6 fields
+- `/vanguard` — Vanguard page with external "SUBMIT APPLICATION →" link to Nextcloud form (no inline form fields)
 
 ### Prague Architecture Token Verification
 - Background: `prague-obsidian` (#0f1f2a), `prague-obsidian-light` (#142838)
@@ -66,10 +66,11 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - Only visible on marketing routes, never on portal routes
 
 ### Form Webhook Fallback
-- All forms use `process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL`
+- Contact and newsletter forms use `process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL`
 - When env var is missing: submit button gets `title="Factory relay not configured"`, button becomes disabled after first click, text "Factory relay not configured." appears below form
-- When env var is set: forms POST to `${URL}/rtfct-contact`, `${URL}/rtfct-vanguard`, `${URL}/rtfct-subscribe`
-- Success messages: "Message transmitted" (contact), "Application received. Sovereign review in progress." (vanguard), "Encrypted to the wire." (newsletter)
+- When env var is set: forms POST to `${URL}/rtfct-contact`, `${URL}/rtfct-subscribe`
+- Success messages: "Message transmitted" (contact), "Encrypted to the wire." (newsletter)
+- **Vanguard** no longer has an inline form — it links externally to `https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW` (Nextcloud form, opens in new tab). The Nextcloud server may not be reachable from all networks — verify the link URL is correct and `target="_blank"` is set rather than expecting the form page to load.
 
 ### RiskCalculator (/pricing?calculator=true)
 - Only renders when `?calculator=true` query param is present
