@@ -115,7 +115,7 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 3: ARCHITECTURE DIAGRAM PLACEHOLDER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             ARCHITECTURE
@@ -327,7 +327,7 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 5: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">

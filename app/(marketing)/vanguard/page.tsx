@@ -105,7 +105,7 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 3: VANGUARD STRUCTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             CONSORTIUM STRUCTURE
@@ -165,7 +165,7 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 5: CURRENT STATUS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
@@ -342,7 +342,7 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">

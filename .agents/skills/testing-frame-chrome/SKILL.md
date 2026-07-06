@@ -64,6 +64,30 @@ Expected mobile values:
 - Left nav: hidden
 - Right rail: hidden
 
+## Typography Verification (Montserrat-only, weight ceiling, ultra-thin wordmarks)
+The brand directive may lock fonts to Montserrat weights 100–400 only (no bold/medium/semibold anywhere) with ultra-thin wordmarks. To verify computed styles WITHOUT opening devtools (keeps recordings clean), drive the already-running Chrome via its CDP endpoint (`http://localhost:29229`) from a Node script — `playwright`/`puppeteer` may not be installed, but Node 20+ has a global `WebSocket`, which is enough:
+```js
+// node /tmp/fontcheck.mjs
+const list = await (await fetch('http://localhost:29229/json')).json();
+const page = list.find(t => t.type==='page' && t.url.includes('localhost:3000')) || list.find(t=>t.type==='page');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+const expr = `(() => {
+  const els=[...document.querySelectorAll('body *')].filter(e=>(e.textContent||'').trim().length && e.offsetParent!==null);
+  const bad=els.filter(e=>parseInt(getComputedStyle(e).fontWeight)>=500);
+  const fams=new Set(els.slice(0,400).map(e=>getComputedStyle(e).fontFamily));
+  const wm=document.querySelector('[aria-label="RTFCT"]');
+  return JSON.stringify({badCount:bad.length, families:[...fams],
+    wmChildren: wm?[...wm.querySelectorAll('*')].map(e=>getComputedStyle(e).fontWeight):[]});
+})()`;
+ws.onopen=()=>ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:expr,returnByValue:true}}));
+ws.onmessage=m=>{const d=JSON.parse(m.data); if(d.id===1){console.log(d.result?.result?.value); ws.close(); process.exit(0);}};
+setTimeout(()=>{console.log('TIMEOUT');process.exit(1);},8000);
+```
+Expected (weights 100–400 directive): `badCount: 0`; every family string is `Montserrat...` (no Times/Hanken/Courier/serif/monospace); wordmark glyph weights all `100`/`200`. Note: `next/font` only loading weights 100–400 means even a stray `font-bold` class cannot render >400 — but still assert `badCount:0` at runtime to catch inline `fontWeight` styles. Reminder: a monospace ban breaks column alignment in terminal/`<pre>` panels — that is an expected tradeoff, flag it rather than reverting.
+
+## Slider frame-count check
+For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame count. To assert an exact count (e.g. 8, not a stale 9), press `ArrowDown` past the last frame and confirm the counter caps (does not wrap or advance). Slide order/labels are readable from the button `aria-label`s (`Go to slide N: THE X`) in the DOM without navigating.
+
 ## Interactive Testing
 
 ### Hamburger (left icon in control bar)

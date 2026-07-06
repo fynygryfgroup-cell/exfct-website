@@ -57,7 +57,7 @@ export default function WhyRtfctPage() {
       </section>
 
       {/* SECTION 2: SOVEREIGN INFRASTRUCTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-6 order-2 lg:order-1">

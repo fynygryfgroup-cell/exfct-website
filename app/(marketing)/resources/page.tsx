@@ -111,7 +111,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 3: API REFERENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             API REFERENCE
@@ -224,7 +224,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 5: WHITEPAPERS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             WHITEPAPERS
@@ -349,7 +349,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">

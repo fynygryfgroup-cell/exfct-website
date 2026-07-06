@@ -97,7 +97,7 @@ export default function RiskCalculator() {
   const isSovereignVault = plan.tier === "Sovereign Vault"
 
   return (
-    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
       <div className="max-w-4xl mx-auto">
         <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
           CONFIGURATION TOOL

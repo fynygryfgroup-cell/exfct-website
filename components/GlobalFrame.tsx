@@ -3,7 +3,6 @@ import { useState, useRef, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, MoreVertical } from 'lucide-react'
-import { isGlobalFrameExcluded } from '@/lib/routes'
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -23,15 +22,15 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [identityOpen])
 
-  if (isHome || isGlobalFrameExcluded(pathname)) {
+  if (isHome) {
     return <>{children}</>
   }
   
   return (
     <div className="relative min-h-screen bg-[#0f1f2a]">
-      {/* Top Bar - 96px */}
+      {/* Top Bar - 108px static */}
       <div 
-        className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100]" 
+        className="fixed top-0 left-0 right-0 h-[108px] max-h-[108px] overflow-hidden z-[100]" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -56,7 +55,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <div 
         className="fixed left-0 right-0 h-[48px] z-[45] flex items-center justify-between px-4 lg:hidden"
         style={{
-          bottom: '72px',
+          bottom: '120px',
           background: '#f5f0e8',
           borderTop: '1px solid rgba(53, 86, 99, 1.0)',
         }}
@@ -99,7 +98,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       
       {/* Left Bar - 240px (hidden on mobile) */}
       <div 
-        className="fixed top-[96px] left-0 bottom-0 w-[240px] z-[99] hidden lg:block" 
+        className="fixed top-[108px] left-0 bottom-0 w-[240px] z-[99] hidden lg:block" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -122,8 +121,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                 <li key={item.label} className="relative">
                   <Link 
                     href={item.href}
-                    className={`block text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
-                    style={{ letterSpacing: '0.18em' }}
+                    className={`block font-montserrat text-[11px] tracking-[0.12em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-prague-bone/60 hover:text-[#e6ce7e] transition-colors duration-200'}`}
+                    style={{ letterSpacing: '0.12em', fontWeight: 200 }}
                   >
                     {item.label}
                   </Link>
@@ -146,8 +145,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                 <li key={item.label} className="relative">
                   <Link 
                     href={item.href}
-                    className={`block text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
-                    style={{ letterSpacing: '0.18em' }}
+                    className={`block font-montserrat text-[11px] tracking-[0.12em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-prague-bone/60 hover:text-[#e6ce7e] transition-colors duration-200'}`}
+                    style={{ letterSpacing: '0.12em', fontWeight: 200 }}
                   >
                     {item.label}
                   </Link>
@@ -171,7 +170,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
+        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '108px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
           <nav className="flex flex-col items-center gap-6" onClick={(e) => e.stopPropagation()}>
             {[
               { label: 'PRODUCT', href: '/product' },
@@ -214,9 +213,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
       )}
       
-      {/* Bottom Bar - 72px mobile, 120px desktop */}
+      {/* Bottom Bar - 120px static */}
       <div 
-        className="fixed bottom-0 left-0 right-0 h-[72px] lg:h-[120px] max-h-[72px] lg:max-h-[120px] overflow-hidden z-[100]" 
+        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]" 
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -237,7 +236,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       
       {/* Right Bar - Sovereign Access Rail - 72px (hidden on mobile) */}
       <div 
-        className="fixed top-[96px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center"
+        className="fixed top-[108px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -318,7 +317,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       </div>
       
       {/* Content Area - mb accounts for bottom frame + control bar on mobile */}
-      <div className="pt-[96px] pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
+      <div className="pt-[108px] pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
         {children}
       </div>
     </div>

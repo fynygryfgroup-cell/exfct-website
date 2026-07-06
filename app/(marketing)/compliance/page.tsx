@@ -50,7 +50,7 @@ export default function CompliancePage() {
       </section>
 
       {/* SEC COMPLIANCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             SECURITIES AND EXCHANGE COMMISSION
@@ -102,7 +102,7 @@ export default function CompliancePage() {
       </section>
 
       {/* STATE RIA COMPLIANCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             STATE-REGISTERED INVESTMENT ADVISERS
@@ -154,7 +154,7 @@ export default function CompliancePage() {
       </section>
 
       {/* ROADMAP TEASER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             REGULATORY ROADMAP
