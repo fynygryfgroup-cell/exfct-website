@@ -17,7 +17,7 @@ export default function CTAButton({
   className = "",
 }: CTAButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center px-8 py-3 font-body text-[13px] font-normal tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer"
+    "inline-flex items-center justify-center px-8 py-3 font-montserrat text-[13px] font-normal tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer"
 
   const variantStyles =
     variant === "filled"

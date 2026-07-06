@@ -13,7 +13,7 @@ export default function MetaText({
 }: MetaTextProps) {
   return (
     <Tag
-      className={`font-meta text-[11px] uppercase tracking-[0.12em] text-prague-bone/50 ${className}`}
+      className={`font-montserrat text-[11px] uppercase tracking-[0.12em] text-prague-bone/50 ${className}`}
     >
       {children}
     </Tag>

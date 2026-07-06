@@ -20,11 +20,12 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["Montserrat", "sans-serif"],
-        // Prague Architecture Typography
-        display: ["'Times New Roman'", "Times", "serif"],
-        body: ["Montserrat", "sans-serif"],
-        meta: ["'Courier New'", "Courier", "monospace"],
+        // Montserrat-only typography (all display/body/meta collapse to one family).
+        montserrat: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        sans: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        display: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        body: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        meta: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
       },
       spacing: {
         "top-frame": "96px",

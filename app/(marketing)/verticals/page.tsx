@@ -37,17 +37,17 @@ const verticals = [
 
 export default function VerticalsPage() {
   return (
-    <main className="bg-prague-obsidian text-prague-bone font-body">
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* HERO */}
       <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             VERTICALS
           </p>
-          <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
             Vertical Solutions
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
+          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
             Each industry carries specific evidentiary and compliance requirements. RTFCT meets them structurally with purpose-built enforcement layers.
           </p>
         </div>
@@ -59,9 +59,9 @@ export default function VerticalsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
               <div key={v.name} className="border border-prague-slate/30 p-8 flex flex-col">
-                <h3 className="font-display text-2xl font-normal mb-3">{v.name}</h3>
+                <h3 className="font-montserrat text-2xl font-normal mb-3">{v.name}</h3>
 
-                <span className="inline-block self-start mb-6 px-3 py-1 font-meta text-[10px] tracking-wider uppercase border border-prague-gold text-prague-gold">
+                <span className="inline-block self-start mb-6 px-3 py-1 font-montserrat text-[10px] tracking-wider uppercase border border-prague-gold text-prague-gold">
                   {v.tier}
                 </span>
 
@@ -70,7 +70,7 @@ export default function VerticalsPage() {
                 </p>
 
                 <div className="mb-6">
-                  <p className="font-meta text-[10px] tracking-wider uppercase text-prague-slate mb-2">
+                  <p className="font-montserrat text-[10px] tracking-wider uppercase text-prague-slate mb-2">
                     PRIMARY REGULATIONS
                   </p>
                   <ul className="space-y-1">
@@ -85,7 +85,7 @@ export default function VerticalsPage() {
 
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center justify-center px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
+                  className="inline-flex items-center justify-center px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
                 >
                   VIEW PRICING →
                 </Link>
@@ -99,10 +99,10 @@ export default function VerticalsPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             FIND YOUR VERTICAL
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Your Industry. Your Compliance. Structurally Covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -110,7 +110,7 @@ export default function VerticalsPage() {
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING →
           </Link>

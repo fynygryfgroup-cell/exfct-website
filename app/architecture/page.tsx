@@ -3,7 +3,7 @@ import TerminalPanel from '@/components/TerminalPanel'
 
 export default function ArchitecturePage() {
   return (
-    <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
@@ -13,7 +13,7 @@ export default function ArchitecturePage() {
           <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
             Infrastructure-Level Sovereignty.
           </h1>
-          <p className="text-xl lg:text-2xl text-[#aaaaaa] mb-12 max-w-3xl mx-auto">
+          <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
             Not Software-Level Compliance. The Interceptor sits between your applications and AI systems, enforcing policy at inference time.
           </p>
         </div>
@@ -30,7 +30,7 @@ export default function ArchitecturePage() {
               <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
                 Four Pillars of Sovereign AI.
               </h2>
-              <p className="text-[#aaaaaa] mb-12">
+              <p className="text-[#f5f0e8]/60 mb-12">
                 These are not features. They are architectural invariants that define what it means to have sovereign AI infrastructure.
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function ArchitecturePage() {
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6">
                 <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">{item.title}</p>
-                <p className="text-sm text-[#aaaaaa] leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-[#f5f0e8]/60 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -80,29 +80,29 @@ export default function ArchitecturePage() {
           <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
             1,095-Day Anchor. Every Interaction. Immutably Recorded.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-3xl">
+          <p className="text-[#f5f0e8]/60 mb-12 max-w-3xl">
             The VLT creates a cryptographically sealed, court-ready record of every AI decision and response your systems generate. Not a log file. Not a dashboard export. A structural evidentiary chain.
           </p>
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-bold mb-2">1,095 DAYS</p>
-              <p className="text-sm text-[#aaaaaa]">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
+              <p className="text-sm text-[#f5f0e8]/60">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-bold mb-2">SHA3-256</p>
-              <p className="text-sm text-[#aaaaaa]">Cryptographic signing standard per artifact, Fips 202 compliant</p>
+              <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, Fips 202 compliant</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-bold mb-2">REAL-TIME</p>
-              <p className="text-sm text-[#aaaaaa]">No batch processing. No latency on the evidentiary chain.</p>
+              <p className="text-sm text-[#f5f0e8]/60">No batch processing. No latency on the evidentiary chain.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 4: INTERCEPTOR ARCHITECTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-[#111111]">
+      <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#355663] text-sm font-medium tracking-wider uppercase mb-4">
             INTERCEPTOR ARCHITECTURE
@@ -110,7 +110,7 @@ export default function ArchitecturePage() {
           <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
             The Enforcement Gateway.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl">
+          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             The Interceptor is not a monitoring tool. It is an enforcement gateway that sits in the request path between your applications and your AI systems.
           </p>
           
@@ -147,7 +147,7 @@ export default function ArchitecturePage() {
                   <span className="text-[#e6ce7e] text-2xl font-bold flex-shrink-0">{item.num}</span>
                   <div>
                     <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-2">{item.title}</p>
-                    <p className="text-sm text-[#aaaaaa]">{item.desc}</p>
+                    <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
                   </div>
                 </div>
               </div>
@@ -165,7 +165,7 @@ export default function ArchitecturePage() {
           <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
             How Information Moves Through the System.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl">
+          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             Every interaction follows the same path. There are no backdoors. There are no exceptions.
           </p>
           
@@ -175,7 +175,7 @@ export default function ArchitecturePage() {
               '↓',
               'EVIDENTIARY ARTIFACT → CRYPTOGRAPHIC SIGNING → R2 VAULT → 1,095-DAY ANCHOR'
             ].map((text, i) => (
-              <p key={i} className="font-mono text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
+              <p key={i} className="font-montserrat text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
                 {text}
               </p>
             ))}
@@ -192,7 +192,7 @@ export default function ArchitecturePage() {
           <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
             Structural Coverage. Not Aspirational.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl">
+          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             The architecture is designed to structurally meet regulatory obligations, not aspirationally address them through policy documents and manual processes.
           </p>
           
@@ -218,7 +218,7 @@ export default function ArchitecturePage() {
                 <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-4">{item.jurisdiction}</p>
                 <ul className="space-y-2 mb-4">
                   {item.articles.map((article, j) => (
-                    <li key={j} className="text-sm text-[#aaaaaa] list-disc list-inside ml-4">{article}</li>
+                    <li key={j} className="text-sm text-[#f5f0e8]/60 list-disc list-inside ml-4">{article}</li>
                   ))}
                 </ul>
                 <p className="text-[#e6ce7e] text-xs font-medium tracking-wider uppercase">{item.coverage}</p>
@@ -238,12 +238,12 @@ export default function ArchitecturePage() {
           <h2 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight">
             The Architecture Is Available Now.
           </h2>
-          <p className="text-[#aaaaaa] mb-12 max-w-2xl mx-auto">
+          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
             Sovereign Vault onboarding includes dedicated infrastructure provisioning, VLT initialization, and policy mapping against your active regulatory obligations.
           </p>
           <a 
-            href="/product"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            href="/vanguard"
+            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING →
           </a>

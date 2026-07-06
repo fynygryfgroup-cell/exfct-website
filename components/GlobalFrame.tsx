@@ -28,7 +28,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   }
   
   return (
-    <div className="relative min-h-screen bg-[#090909]">
+    <div className="relative min-h-screen bg-[#0f1f2a]">
       {/* Top Bar - 96px */}
       <div 
         className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100]" 
@@ -88,7 +88,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                 href="/login"
                 onClick={() => setIdentityOpen(false)}
                 className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
-                style={{ fontFamily: "'Courier New', Courier, monospace", letterSpacing: '0.04em' }}
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: '0.04em' }}
               >
                 LOGIN
               </Link>
@@ -119,14 +119,15 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             ].map((item) => {
               const isActive = pathname === item.href
               return (
-                <li key={item.label}>
+                <li key={item.label} className="relative">
                   <Link 
                     href={item.href}
-                    className={`text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e] border-l-2 border-[#e6ce7e] pl-[32px]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
+                    className={`block text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
                     style={{ letterSpacing: '0.18em' }}
                   >
                     {item.label}
                   </Link>
+                  {isActive && <span className="absolute top-0 bottom-0 w-[2px] bg-[#e6ce7e]" style={{ right: '0px' }} aria-hidden="true" />}
                 </li>
               )
             })}
@@ -142,14 +143,15 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             ].map((item) => {
               const isActive = pathname === item.href
               return (
-                <li key={item.label}>
+                <li key={item.label} className="relative">
                   <Link 
                     href={item.href}
-                    className={`text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e] border-l-2 border-[#e6ce7e] pl-[32px]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
+                    className={`block text-[11px] font-light tracking-[0.18em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-white text-opacity-45 hover:text-[#e6ce7e] transition-colors duration-200'}`}
                     style={{ letterSpacing: '0.18em' }}
                   >
                     {item.label}
                   </Link>
+                  {isActive && <span className="absolute top-0 bottom-0 w-[2px] bg-[#e6ce7e]" style={{ right: '0px' }} aria-hidden="true" />}
                 </li>
               )
             })}
@@ -169,7 +171,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#090909]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
+        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
           <nav className="flex flex-col items-center gap-6" onClick={(e) => e.stopPropagation()}>
             {[
               { label: 'PRODUCT', href: '/product' },
@@ -257,7 +259,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             <Link
               key={item.label}
               href={item.href}
-              className="font-meta text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+              className="font-montserrat text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
               style={{ letterSpacing: '0.04em' }}
             >
               {item.label}
@@ -280,35 +282,35 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         <div className="mb-[16px] flex flex-col items-center gap-[3px]">
           <Link
             href="/privacy"
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
             style={{ letterSpacing: '0.04em' }}
           >
             PRIVACY
           </Link>
           <Link
             href="/terms"
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
             style={{ letterSpacing: '0.04em' }}
           >
             TERMS
           </Link>
           {/* Provenance Rule */}
-          <div style={{ width: '32px', height: '1px', background: 'rgba(53, 86, 99, 0.4)', margin: '6px 0' }} />
+          <div style={{ width: '32px', height: '1px', background: 'rgba(245, 240, 232, 0.35)', margin: '6px 0' }} />
           <span
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center"
-            style={{ letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
+            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
+            style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
           >
             LLC
           </span>
           <span
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center"
-            style={{ letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
+            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
+            style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
           >
             CIVITAS
           </span>
           <span
-            className="font-meta text-[10px] leading-[1.25] uppercase text-center"
-            style={{ letterSpacing: '0.04em', color: 'rgba(53, 86, 99, 0.6)' }}
+            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
+            style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
           >
             &copy; 2026
           </span>

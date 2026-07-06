@@ -59,7 +59,7 @@ export default function GlobalSidebar({ collapsed, onToggle }: GlobalSidebarProp
                 }`}
               >
                 <span className="flex-shrink-0">{link.icon}</span>
-                <span className="font-body text-[12px] font-light tracking-[0.06em] uppercase">
+                <span className="font-montserrat text-[12px] font-light tracking-[0.06em] uppercase">
                   {link.label}
                 </span>
               </Link>

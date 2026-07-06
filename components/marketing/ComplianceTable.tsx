@@ -19,7 +19,7 @@ export default function ComplianceTable({
             {headers.map((header, i) => (
               <th
                 key={i}
-                className="px-4 py-3 text-left font-meta text-[11px] uppercase tracking-[0.12em] text-prague-gold"
+                className="px-4 py-3 text-left font-montserrat text-[11px] uppercase tracking-[0.12em] text-prague-gold"
               >
                 {header}
               </th>
@@ -35,7 +35,7 @@ export default function ComplianceTable({
               {row.map((cell, cellIndex) => (
                 <td
                   key={cellIndex}
-                  className="px-4 py-3 font-body text-[14px] font-light text-prague-bone/80"
+                  className="px-4 py-3 font-montserrat text-[14px] font-light text-prague-bone/80"
                 >
                   {cell}
                 </td>

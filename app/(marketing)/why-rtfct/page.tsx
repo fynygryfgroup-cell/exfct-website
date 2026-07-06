@@ -4,17 +4,17 @@ import Link from "next/link"
 
 export default function WhyRtfctPage() {
   return (
-    <main className="bg-prague-obsidian text-prague-bone font-body">
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* HERO */}
       <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             WHY RTFCT
           </p>
-          <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
             Why RTFCT?
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
+          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
             Trust architecture for evidence-based governance. Not aspirational policy documents. Not dashboard exports. Structural proof that your AI systems operate within the bounds of law.
           </p>
         </div>
@@ -25,10 +25,10 @@ export default function WhyRtfctPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                 IMMUTABLE RECORDS
               </p>
-              <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
                 1,095-Day Evidentiary Chain
               </h2>
               <p className="text-prague-bone/60 mb-6">
@@ -40,15 +40,15 @@ export default function WhyRtfctPage() {
             </div>
             <div className="space-y-6">
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">CRYPTOGRAPHIC SIGNING</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CRYPTOGRAPHIC SIGNING</p>
                 <p className="text-prague-bone/60 text-sm">SHA3-256 hash of every inference request, response, and policy evaluation. Independently verifiable. Zero-trust architecture.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">IMMUTABLE STORAGE</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">IMMUTABLE STORAGE</p>
                 <p className="text-prague-bone/60 text-sm">1,095-day (3-year) retention in append-only R2 vault. Exceeds EU AI Act maximum requirements by 12 months.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">CHAIN OF CUSTODY</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CHAIN OF CUSTODY</p>
                 <p className="text-prague-bone/60 text-sm">Complete provenance from inference request to signed artifact. Every step documented, every hand-off recorded.</p>
               </div>
             </div>
@@ -62,23 +62,23 @@ export default function WhyRtfctPage() {
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-6 order-2 lg:order-1">
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">INTERCEPTOR GATEWAY</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">INTERCEPTOR GATEWAY</p>
                 <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your compliance matrix before it reaches the AI system.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">ACTIVE BLOCKING</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">ACTIVE BLOCKING</p>
                 <p className="text-prague-bone/60 text-sm">Non-compliant interactions are blocked before the AI system responds. Not detected after the fact. Blocked in real-time.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>
                 <p className="text-prague-bone/60 text-sm">Sovereign Vault tier provides single-tenant infrastructure with full data residency control. Your data never leaves your jurisdiction.</p>
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                 SOVEREIGN INFRASTRUCTURE
               </p>
-              <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
                 Infrastructure-Level Enforcement
               </h2>
               <p className="text-prague-bone/60 mb-6">
@@ -95,10 +95,10 @@ export default function WhyRtfctPage() {
       {/* SECTION 3: REGULATORY WAVES */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             REGULATORY WAVES
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
             The Enforcement Timeline Is Not Theoretical
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
@@ -138,14 +138,14 @@ export default function WhyRtfctPage() {
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/30 p-6 flex flex-col md:flex-row gap-6">
                 <div className="md:w-48 flex-shrink-0">
-                  <p className="text-prague-gold font-meta text-sm tracking-wider uppercase">{item.wave}</p>
-                  <p className="font-display text-xl font-normal mt-1">{item.date}</p>
-                  <span className="inline-block mt-2 px-2 py-1 font-meta text-[9px] tracking-wider uppercase border border-prague-gold text-prague-gold">
+                  <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">{item.wave}</p>
+                  <p className="font-montserrat text-xl font-normal mt-1">{item.date}</p>
+                  <span className="inline-block mt-2 px-2 py-1 font-montserrat text-[9px] tracking-wider uppercase border border-prague-gold text-prague-gold">
                     {item.status}
                   </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-display text-xl font-normal mb-2">{item.title}</h3>
+                  <h3 className="font-montserrat text-xl font-normal mb-2">{item.title}</h3>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
                 </div>
               </div>
@@ -158,10 +158,10 @@ export default function WhyRtfctPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             THE CHOICE
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Structural Compliance Before Enforcement Begins.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -169,7 +169,7 @@ export default function WhyRtfctPage() {
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-medium"
           >
             VIEW PRICING →
           </Link>

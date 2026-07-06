@@ -181,7 +181,7 @@ export default function ComposerPage() {
           <h3 className="text-xs font-bold uppercase text-gray-500 tracking-wider mb-3">
             Live JSON Preview
           </h3>
-          <pre className="text-[10px] text-gray-400 font-mono overflow-x-auto whitespace-pre-wrap break-all">
+          <pre className="text-[10px] text-gray-400 font-montserrat overflow-x-auto whitespace-pre-wrap break-all">
             {JSON.stringify(watch(), null, 2)}
           </pre>
         </div>

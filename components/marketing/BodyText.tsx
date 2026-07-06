@@ -13,8 +13,8 @@ export default function BodyText({
 }: BodyTextProps) {
   return (
     <Tag
-      className={`font-body leading-[1.6] text-prague-bone/80 ${className}`}
-      style={{ fontWeight: 260 }}
+      className={`font-montserrat leading-[1.6] text-prague-bone/80 ${className}`}
+      style={{ fontWeight: 400 }}
     >
       {children}
     </Tag>

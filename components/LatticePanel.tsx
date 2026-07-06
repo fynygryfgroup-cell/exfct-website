@@ -20,7 +20,7 @@ export default function LatticePanel() {
     [[560,490],[615,545]],
   ]
   return (
-    <div className="w-full h-full bg-[#040d10] flex items-center justify-center overflow-hidden">
+    <div className="w-full h-full bg-[#0f1f2a] flex items-center justify-center overflow-hidden">
       <svg viewBox="0 0 880 640" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
         <defs>
           <filter id="glow">
@@ -29,10 +29,10 @@ export default function LatticePanel() {
           </filter>
         </defs>
         {[...Array(13)].map((_,i) => (
-          <line key={`h${i}`} x1="0" y1={i*54} x2="880" y2={i*54} stroke="#1a3a47" strokeWidth="0.5"/>
+          <line key={`h${i}`} x1="0" y1={i*54} x2="880" y2={i*54} stroke="#355663" strokeWidth="0.5"/>
         ))}
         {[...Array(17)].map((_,i) => (
-          <line key={`v${i}`} x1={i*54} y1="0" x2={i*54} y2="640" stroke="#1a3a47" strokeWidth="0.5"/>
+          <line key={`v${i}`} x1={i*54} y1="0" x2={i*54} y2="640" stroke="#355663" strokeWidth="0.5"/>
         ))}
         {edges.map(([[x1,y1],[x2,y2]],i) => (
           <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#e6ce7e" strokeWidth="0.6" strokeOpacity="0.2"/>
@@ -45,9 +45,9 @@ export default function LatticePanel() {
             <circle cx={x} cy={y} r="3" fill="#e6ce7e" fillOpacity="0.85"/>
           </g>
         ))}
-        <text x="430" y="210" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">SHA3-256: a8f2c1d4...</text>
-        <text x="385" y="318" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">VERIFIED: 14,847</text>
-        <text x="340" y="468" fontFamily="monospace" fontSize="10" fill="#e6ce7e" fillOpacity="0.35">ANCHOR: 1095d</text>
+        <text x="430" y="210" fontFamily="var(--font-montserrat), Montserrat, sans-serif" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">SHA3-256: a8f2c1d4...</text>
+        <text x="385" y="318" fontFamily="var(--font-montserrat), Montserrat, sans-serif" fontSize="10" fill="#e6ce7e" fillOpacity="0.45">VERIFIED: 14,847</text>
+        <text x="340" y="468" fontFamily="var(--font-montserrat), Montserrat, sans-serif" fontSize="10" fill="#e6ce7e" fillOpacity="0.35">ANCHOR: 1095d</text>
       </svg>
     </div>
   )

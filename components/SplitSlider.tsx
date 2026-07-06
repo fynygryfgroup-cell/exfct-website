@@ -21,63 +21,55 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: 0,
-    label: 'THE COMPLIANCE STORM',
-    headline: 'This Is Not a Single Deadline.',
-    subhead: 'It Is Fourteen. And Counting.',
-    body: 'Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028. The organizations that survive this are already building the forensic record that proves good-faith compliance - before enforcement begins.',
-    cta: { text: 'Map Your Exposure', href: '/product' },
-    panel: 'enforcement-timeline',
-  },
-  {
-    id: 1,
     label: 'THE PARADIGM',
     headline: 'The Era of Aspirational Governance Is Over.',
-    body: 'Colorado SB 26-189. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
+    body: 'Colorado SB 24-205. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
     cta: { text: 'Understand the Risk', href: '/product' },
     panel: 'photo-dawn',
   },
   {
+    id: 1,
+    label: 'THE COMPLIANCE STORM',
+    headline: 'This Is Not a Single Deadline.',
+    subhead: 'It Is Fourteen. And Counting.',
+    body: "Colorado's SB 24-205 is already in effect. Texas and California are next. And the EU AI Act applies to any AI system used in the EU, with fines up to €35M or 7% of revenue. Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028.",
+    cta: { text: 'Map Your Exposure', href: '/product' },
+    panel: 'enforcement-timeline',
+  },
+  {
     id: 2,
-    label: 'THE VLT',
-    headline: 'The 1,095-Day Anchor. Every Interaction. Cryptographically Sealed.',
-    body: 'The Verified Ledger Technology creates an immutable, court-ready record of every AI decision and response. Not a dashboard. Not a policy document. Structural architecture. 1,095-day anchor - matching the EU AI Act maximum logging requirement for Annex I high-risk systems, exceeding the Annex III floor by 12 months.',
-    cta: { text: 'See the Architecture', href: '/product#vlt' },
-    panel: 'lattice',
-  },
-  {
-    id: 3,
-    label: 'INTERNAL DOGFOODING',
-    headline: 'We Build With It. We Run On It.',
-    body: 'RTFCT governs its own AI systems in production. Every agent interaction inside our substrate is logged, cryptographically verified, and court-ready. This is not a demo environment.',
-    cta: { text: 'See the Portal', href: '/product#portal' },
-    panel: 'photo-portal',
-  },
-  {
-    id: 4,
-    label: 'THE ROADMAP',
-    headline: 'Three Horizons. One Sovereign Architecture.',
-    body: 'From VLT foundation to jurisdictional expansion. Every release milestone is mapped to regulatory enforcement dates - not internal velocity targets.',
-    cta: { text: 'View Full Roadmap', href: '/roadmap' },
-    panel: 'roadmap',
-  },
-  {
-    id: 5,
-    label: 'THE VERTICALS',
-    headline: 'Built for Industries Where Failure Has Consequences.',
-    body: 'Healthcare. Legal. Finance. Government. Each vertical carries specific evidentiary and compliance requirements. RTFCT meets them structurally, not aspirationally.',
-    cta: { text: 'Find Your Vertical', href: '/product#verticals' },
-    panel: 'verticals',
-  },
-  {
-    id: 6,
     label: 'THE ARCHITECTURE',
     headline: 'Infrastructure-Level Sovereignty. Not Software-Level Compliance.',
     body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Active policy enforcement at inference time. This is not a SaaS add-on.',
-    cta: { text: 'Read the Architecture', href: '/product#architecture' },
+    cta: { text: 'Read the Architecture', href: '/architecture' },
     panel: 'terminal',
   },
   {
-    id: 7,
+    id: 3,
+    label: 'THE VLT',
+    headline: 'The 1,095-Day Anchor. Every Interaction. Cryptographically Sealed.',
+    body: 'The Verified Ledger Technology creates an immutable, court-ready record of every AI decision and response. Not a dashboard. Not a policy document. Structural architecture. 1,095-day anchor - exceeding the EU AI Act maximum logging requirement for Annex I high-risk systems.',
+    cta: { text: 'See the Architecture', href: '/architecture#vlt' },
+    panel: 'lattice',
+  },
+  {
+    id: 4,
+    label: 'THE VERTICALS',
+    headline: 'Built for Industries Where Failure Has Consequences.',
+    body: 'Healthcare. Legal. Finance. Government. Each vertical carries specific evidentiary and compliance requirements. RTFCT meets them structurally, not aspirationally.',
+    cta: { text: 'Find Your Vertical', href: '/verticals' },
+    panel: 'verticals',
+  },
+  {
+    id: 5,
+    label: 'THE GLOBAL STANDARD',
+    headline: "The EU AI Act Isn't Just European. It's Everywhere.",
+    body: 'The EU AI Act is the global benchmark for AI compliance. It applies to any AI system used in the EU - regardless of where your company is based. With fines up to €35M or 7% of global revenue, non-compliance isn’t an option. RTFCT’s Sovereign Vault + Interceptor EU delivers risk-tier classification (Annex I-III), conformity assessments (automated + audit-ready), GDPR AI provisions (data residency, consent management), and 1,095-day retention exceeding EU requirements.',
+    cta: { text: 'See EU AI Act Coverage', href: '/eu-coverage' },
+    panel: 'eu-globe',
+  },
+  {
+    id: 6,
     label: 'THE VANGUARD',
     headline: 'Founding Status. Locked Pricing. Direct Influence.',
     body: "The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members do not wait for the roadmap. They build it.",
@@ -85,10 +77,10 @@ const SLIDES: Slide[] = [
     panel: 'photo-momentum',
   },
   {
-    id: 8,
+    id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-Time Enforcement Launches July 2026.',
-    body: 'The Interceptor is the first commercial AI enforcement gateway. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact. Interceptor Core covers US ADMT. Interceptor EU covers EU high-risk enforcement.',
+    headline: 'Real-Time Enforcement. US and EU. July 2026.',
+    body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
     cta: { text: 'Join the Waitlist', href: '/interceptor' },
     panel: 'countdown',
   },
@@ -96,11 +88,35 @@ const SLIDES: Slide[] = [
 
 type PanelType = Slide['panel']
 
+// RFT-128 1B: RTFCT wordmark weight ramp — R:140 T:220 F:300 C:380 T:460.
+// Montserrat weight ramp (Montserrat ships 300–700 in this build).
+const WORDMARK_RAMP: { ch: string; weight: number }[] = [
+  { ch: 'R', weight: 300 },
+  { ch: 'T', weight: 400 },
+  { ch: 'F', weight: 500 },
+  { ch: 'C', weight: 600 },
+  { ch: 'T', weight: 700 },
+]
+
+function Wordmark({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <span
+      className={'font-montserrat leading-none select-none ' + (className ?? '')}
+      style={{ letterSpacing: '0.04em', color: '#f5f0e8', ...style }}
+      aria-label="RTFCT"
+    >
+      {WORDMARK_RAMP.map((l, i) => (
+        <span key={i} style={{ fontWeight: l.weight }}>{l.ch}</span>
+      ))}
+    </span>
+  )
+}
+
 function TextContent({ s }: { s: Slide }) {
   return (
-    <div className="w-full h-full flex items-center justify-center px-12 lg:px-20 bg-[#090909]">
+    <div className="w-full h-full flex items-center justify-center px-12 lg:px-20 bg-[#0f1f2a]">
       <div className="w-full max-w-md">
-        <p className="font-mono text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
+        <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
           {s.label}
         </p>
         <h2 className="font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-bold text-white leading-[1.15] mb-6">
@@ -116,7 +132,7 @@ function TextContent({ s }: { s: Slide }) {
         </p>
         <a
           href={s.cta.href}
-          className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] uppercase text-[#e6ce7e] border border-[#e6ce7e]/25 px-7 py-3.5 transition-colors duration-300 hover:bg-[#e6ce7e]/5 hover:border-[#e6ce7e]/50"
+          className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#e6ce7e] border border-[#e6ce7e]/25 px-7 py-3.5 transition-colors duration-300 hover:bg-[#e6ce7e]/5 hover:border-[#e6ce7e]/50"
         >
           {s.cta.text}
           <span className="opacity-50 text-base leading-none">&rarr;</span>
@@ -152,7 +168,7 @@ function RoadmapPanel() {
       ],
     },
     {
-      label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#7aaec0',
+      label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#f5f0e8',
       items: [
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
@@ -172,13 +188,13 @@ function RoadmapPanel() {
     },
   ]
   return (
-    <div className="w-full h-full bg-[#090909] flex items-center justify-center px-10 py-12">
+    <div className="w-full h-full bg-[#0f1f2a] flex items-center justify-center px-10 py-12">
       <div className="grid grid-cols-3 gap-6 w-full max-w-2xl">
         {cols.map(c => (
           <div key={c.label} className="flex flex-col" style={{ borderTop: '2px solid ' + c.accent }}>
             <div className="pt-4 mb-5">
               <div className="font-sans text-xs font-bold tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
-              <div className="font-mono text-[10px] text-white/30 mt-1">{c.sub}</div>
+              <div className="font-montserrat text-[10px] text-white/30 mt-1">{c.sub}</div>
             </div>
             {c.items.map((item, i) => (
               <div key={i} className="flex items-start gap-2 mb-3">
@@ -203,15 +219,15 @@ function VerticalsPanel() {
     { name: 'EDUCATION', reg: 'FERPA / State AI Acts', risk: 'Accreditation risk', eta: '2027' },
   ]
   return (
-    <div className="w-full h-full bg-[#090909] flex items-center justify-center px-10 py-12">
+    <div className="w-full h-full bg-[#0f1f2a] flex items-center justify-center px-10 py-12">
       <div className="w-full max-w-xl">
         <div className="grid grid-cols-2 gap-3">
           {rows.map(r => (
-            <div key={r.name} className="border border-[#1a3a47] p-4 transition-colors duration-300 hover:border-[#e6ce7e]/30">
+            <div key={r.name} className="border border-[#355663] p-4 transition-colors duration-300 hover:border-[#e6ce7e]/30">
               <div className="font-sans text-[10px] font-bold tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
-              <div className="font-mono text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
-              <div className="font-mono text-[10px] text-red-400/60 mb-3">{r.risk}</div>
-              <span className="font-mono text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
+              <div className="font-montserrat text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
+              <div className="font-montserrat text-[10px] text-[#e6ce7e]/70 mb-3">{r.risk}</div>
+              <span className="font-montserrat text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
             </div>
           ))}
         </div>
@@ -228,7 +244,7 @@ function CountdownPanel() {
     { label: 'STATUS', val: 'OPEN' },
   ]
   return (
-    <div className="w-full h-full bg-[#090909] flex flex-col items-center justify-center px-10">
+    <div className="w-full h-full bg-[#0f1f2a] flex flex-col items-center justify-center px-10">
       <div className="w-full max-w-md">
         <div className="border-t border-b border-[#e6ce7e]/15 py-8 mb-10 overflow-hidden">
           <div
@@ -247,7 +263,7 @@ function CountdownPanel() {
         <div className="grid grid-cols-2 gap-5">
           {stats.map(s => (
             <div key={s.label} className="border-l-2 border-[#355663] pl-4">
-              <div className="font-mono text-[9px] text-white/25 tracking-[0.15em] uppercase mb-1">{s.label}</div>
+              <div className="font-montserrat text-[9px] text-white/25 tracking-[0.15em] uppercase mb-1">{s.label}</div>
               <div className="font-sans text-sm font-bold text-white tracking-widest">{s.val}</div>
             </div>
           ))}
@@ -257,21 +273,65 @@ function CountdownPanel() {
   )
 }
 
+function EUPanel() {
+  // EU flag motif (12-star circle) + globe, Institutional Slate + Sovereign Gold.
+  const stars = Array.from({ length: 12 })
+  return (
+    <div
+      className="w-full h-full flex items-center justify-center relative overflow-hidden"
+      style={{ background: 'radial-gradient(ellipse at 50% 45%, #355663 0%, #0f1f2a 60%, #0f1f2a 100%)' }}
+    >
+      <svg viewBox="0 0 320 320" className="w-[70%] max-w-[360px]" aria-hidden="true">
+        <defs>
+          <radialGradient id="euGlobe" cx="42%" cy="38%" r="70%">
+            <stop offset="0%" stopColor="#355663" />
+            <stop offset="70%" stopColor="#0f1f2a" />
+            <stop offset="100%" stopColor="#0f1f2a" />
+          </radialGradient>
+        </defs>
+        {/* Globe */}
+        <circle cx="160" cy="160" r="110" fill="url(#euGlobe)" stroke="#355663" strokeWidth="1" />
+        {/* Longitude / latitude lines */}
+        {[40, 80, 120, 160, 200, 240, 280].map((y) => (
+          <ellipse key={'lat' + y} cx="160" cy="160" rx="110" ry={Math.max(6, 110 - Math.abs(160 - y))} fill="none" stroke="#355663" strokeOpacity="0.35" strokeWidth="0.6" transform={`translate(0 ${y - 160})`} />
+        ))}
+        {[30, 60, 90, 120].map((rx) => (
+          <ellipse key={'lon' + rx} cx="160" cy="160" rx={rx} ry="110" fill="none" stroke="#355663" strokeOpacity="0.35" strokeWidth="0.6" />
+        ))}
+        {/* EU 12-star ring in Sovereign Gold */}
+        {stars.map((_, i) => {
+          const angle = (i / 12) * Math.PI * 2 - Math.PI / 2
+          const cx = 160 + Math.cos(angle) * 78
+          const cy = 160 + Math.sin(angle) * 78
+          return (
+            <text key={i} x={cx} y={cy + 5} textAnchor="middle" fontSize="18" fill="#e6ce7e">★</text>
+          )
+        })}
+      </svg>
+      {/* Overlays (vc018): EU AI ACT top-left Gold, Global Standard bottom-right Slate, Fines center Bone */}
+      <span className="absolute top-8 left-8 font-montserrat text-[11px] tracking-[0.24em] uppercase text-[#e6ce7e]">EU AI ACT</span>
+      <span className="absolute bottom-8 right-8 font-montserrat text-[11px] tracking-[0.24em] uppercase text-[#355663]">Global Standard</span>
+      <span className="absolute left-1/2 -translate-x-1/2 bottom-16 font-montserrat text-[12px] tracking-[0.1em] text-[#f5f0e8]/80 whitespace-nowrap">Fines: €35M or 7% Revenue</span>
+    </div>
+  )
+}
+
 function RightPanel({ panel }: { panel: PanelType }) {
   switch (panel) {
+    case 'eu-globe':   return <EUPanel />
     case 'photo-dawn':
       return <PhotoPanel
-        gradient="radial-gradient(ellipse at 35% 65%, #1e1200 0%, #0b0e06 45%, #090909 100%)"
+        gradient="radial-gradient(ellipse at 35% 65%, #355663 0%, #0f1f2a 45%, #0f1f2a 100%)"
         src="/assets/slides/slide-01-dawn.jpg"
       />
     case 'photo-portal':
       return <PhotoPanel
-        gradient="radial-gradient(ellipse at 60% 40%, #0c2230 0%, #091820 50%, #090909 100%)"
+        gradient="radial-gradient(ellipse at 60% 40%, #355663 0%, #0f1f2a 50%, #0f1f2a 100%)"
         src="/assets/slides/slide-03-portal.jpg"
       />
     case 'photo-momentum':
       return <PhotoPanel
-        gradient="linear-gradient(145deg, #0a1828 0%, #090909 55%, #0e1f1a 100%)"
+        gradient="linear-gradient(145deg, #355663 0%, #0f1f2a 55%, #0f1f2a 100%)"
         src="/assets/slides/slide-07-momentum.jpg"
       />
     case 'lattice':    return <LatticePanel />
@@ -300,6 +360,7 @@ export default function SplitSlider() {
   const N = SLIDES.length
   const [cur, setCur] = useState(0)
   const [anim, setAnim] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const lock = useRef(false)
 
   const goTo = useCallback((idx: number) => {
@@ -338,7 +399,7 @@ export default function SplitSlider() {
 
   return (
     <div
-      className="relative w-full h-screen overflow-hidden bg-[#090909]"
+      className="relative w-full h-screen overflow-hidden bg-[#0f1f2a]"
       onTouchStart={e => { ty0.current = e.touches[0].clientY }}
       onTouchEnd={e => {
         const d = ty0.current - e.changedTouches[0].clientY
@@ -367,55 +428,99 @@ export default function SplitSlider() {
         </div>
       </div>
 
-      <nav className="absolute right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3" aria-label="Slide navigation">
-        <div className="flex flex-col gap-3">
+      {/* RFT-128 1C: Frame — top bar 96px, bottom bar 48px, NO side rails. */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[96px] z-30 flex items-start pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, rgba(15,31,42,0.85) 0%, rgba(15,31,42,0) 100%)' }}
+      >
+        <a href="/" className="pointer-events-auto pl-6" style={{ marginTop: 0 }} aria-label="RTFCT home">
+          <Wordmark style={{ fontSize: '54px', filter: 'drop-shadow(0 0 12px rgba(230,206,126,0.2))' }} />
+        </a>
+      </div>
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[48px] z-30 flex items-end pointer-events-none"
+        style={{ background: 'linear-gradient(to top, rgba(15,31,42,0.85) 0%, rgba(15,31,42,0) 100%)' }}
+      >
+        <span
+          className="pl-6 font-montserrat leading-none select-none"
+          style={{ fontSize: '40px', fontWeight: 700, letterSpacing: '0.12em', color: '#f5f0e8', filter: 'drop-shadow(0 0 12px rgba(53,86,99,0.4))' }}
+        >
+          CIVITAS
+        </span>
+      </div>
+
+      {/* RFT-128 1D: Navigation cluster — dots + BYPASS, right 32px, vertical center. */}
+      <div className="absolute z-40 flex flex-col items-center gap-4" style={{ right: '32px', top: '50%', transform: 'translateY(-50%)' }}>
+        <div
+          className="flex flex-col items-center gap-3 py-4 px-2.5 rounded-full"
+          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)' }}
+          aria-label="Slide navigation"
+        >
           {SLIDES.map((s, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              aria-label={'Go to slide ' + (i+1) + ': ' + s.label}
+              aria-label={'Go to slide ' + (i + 1) + ': ' + s.label}
               className="group relative flex items-center justify-center"
             >
               <span
-                className="block rounded-full transition-all duration-300"
+                className="block rounded-full transition-all duration-300 group-hover:bg-[#e6ce7e]"
                 style={{
-                  width: i === cur ? '6px' : '4px',
-                  height: i === cur ? '6px' : '4px',
-                  backgroundColor: i === cur ? '#e6ce7e' : 'rgba(255,255,255,0.2)',
+                  width: i === cur ? '7px' : '5px',
+                  height: i === cur ? '7px' : '5px',
+                  backgroundColor: i === cur ? '#e6ce7e' : 'rgba(245,240,232,0.3)',
                   boxShadow: i === cur ? '0 0 8px rgba(230,206,126,0.5)' : 'none',
                 }}
               />
             </button>
           ))}
         </div>
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
+          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
+          aria-label="Open navigation menu"
+        >
+          BYPASS &raquo;
+        </button>
+      </div>
 
-        <div 
-          className="w-[16px] h-[1px] mx-auto"
-          style={{ backgroundColor: 'rgba(53, 86, 99, 0.35)' }}
-        />
-
-        <div className="flex flex-col gap-3">
-          {INTERIOR_NAV.map((item, i) => (
-            <button
-              key={item.key}
-              onClick={() => window.location.href = item.key}
-              aria-label={'Go to ' + item.label + ' page'}
-              className="group relative flex items-center justify-center"
-            >
-              <span
-                className="block w-[8px] h-[8px] rounded-[1px] bg-white/15 transition-all duration-300 group-hover:bg-[#e6ce7e] group-hover:shadow-[0_0_10px_rgba(230,206,126,0.4)]"
-              />
-              <span className="absolute right-full mr-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                <span className="bg-[#090909] border border-[#355663] px-3 py-1.5 text-[10px] font-medium tracking-wider uppercase text-[#e6ce7e] whitespace-nowrap">
-                  {item.label}
-                </span>
-              </span>
-            </button>
-          ))}
+      {/* Bypass overlay */}
+      {menuOpen && (
+        <div
+          className="absolute inset-0 z-50 flex flex-col items-center justify-center"
+          style={{ background: 'rgba(15,31,42,0.94)', backdropFilter: 'blur(6px)' }}
+          onClick={() => setMenuOpen(false)}
+        >
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="absolute top-8 right-8 font-montserrat text-[11px] tracking-[0.18em] uppercase text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
+            aria-label="Close menu"
+          >
+            CLOSE ×
+          </button>
+          <nav className="flex flex-col items-center gap-7" onClick={(e) => e.stopPropagation()}>
+            {[
+              { label: 'LOGIN', href: '/login' },
+              { label: 'DEMO', href: '/demo' },
+              { label: 'APPLY', href: '/vanguard' },
+              { label: 'CONTACT', href: '/contact' },
+              { label: 'VERTICALS', href: '/verticals' },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="font-montserrat text-[clamp(1.8rem,4vw,3rem)] tracking-[0.06em] text-[#f5f0e8]/80 hover:text-[#e6ce7e] transition-colors duration-200"
+                style={{ fontWeight: 600 }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
-      </nav>
+      )}
 
-      <div className="absolute bottom-8 left-12 z-20 font-mono text-[10px] tracking-[0.1em] text-white/20 select-none">
+      <div className="absolute bottom-3 right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none">
         <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>
         <span className="mx-2 opacity-50">/</span>
         <span>{String(N).padStart(2,'0')}</span>

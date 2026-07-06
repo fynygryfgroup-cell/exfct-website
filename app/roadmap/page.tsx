@@ -3,7 +3,7 @@ import WaveTimeline from '@/components/WaveTimeline'
 
 export default function RoadmapPage() {
   return (
-    <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
@@ -28,10 +28,10 @@ export default function RoadmapPage() {
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             The Compliance Storm Timeline.
           </h2>
-          <p className="text-[#aaaaaa] mb-8 max-w-3xl mx-auto text-center">
+          <p className="text-[#f5f0e8]/60 mb-8 max-w-3xl mx-auto text-center">
             Four waves of regulatory enforcement between August 2026 and August 2028.
           </p>
-          <p className="text-[#aaaaaa] mb-16 max-w-3xl mx-auto text-center text-sm leading-relaxed">
+          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center text-sm leading-relaxed">
             While competitors recalibrate their &ldquo;high-risk readiness&rdquo; messaging after the 16-month delay, August 2, 2026 remains immovable: Transparency and Disclosure (Article 50). The organizations that started their 1,095-day anchor on August 2nd do not scramble in December 2027. They testify.
           </p>
           
@@ -55,9 +55,9 @@ export default function RoadmapPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">REGULATORY WAVE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">RTFCT COVERAGE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">STATUS</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">REGULATORY WAVE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">RTFCT COVERAGE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">STATUS</th>
                 </tr>
               </thead>
               <tbody>
@@ -103,7 +103,7 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 4: BUILD PRINCIPLES */}
-      <section className="py-20 px-8 lg:px-20 bg-[#111111]">
+      <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4 text-center">
             BUILD PRINCIPLES
@@ -111,7 +111,7 @@ export default function RoadmapPage() {
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             How We Build.
           </h2>
-          <p className="text-[#aaaaaa] mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
             These principles guide every decision about what we build and when we ship it.
           </p>
           
@@ -141,7 +141,7 @@ export default function RoadmapPage() {
               <div key={i} className="border border-[#355663] p-6 text-center">
                 <p className="text-[#e6ce7e] text-2xl font-bold mb-4">{item.num}</p>
                 <p className="text-[#e6ce7e] text-sm font-medium tracking-wider uppercase mb-3">{item.title}</p>
-                <p className="text-sm text-[#aaaaaa]">{item.desc}</p>
+                <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -160,7 +160,7 @@ export default function RoadmapPage() {
           </h2>
           <a 
             href="/pricing"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#090909] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-medium"
           >
             BEGIN ONBOARDING
             <span className="ml-2">&rarr;</span>

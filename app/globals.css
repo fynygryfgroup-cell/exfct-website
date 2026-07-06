@@ -7,9 +7,9 @@
 }
 
 html, body {
-  background: #090909;
+  background: #0f1f2a;
   color: white;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
   margin: 0;
   padding: 0;
 }

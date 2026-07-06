@@ -182,7 +182,12 @@ describe('GlobalFrame', () => {
     );
     const productLink = screen.getByText('PRODUCT');
     expect(productLink.className).toContain('text-[#e6ce7e]');
-    expect(productLink.className).toContain('border-l-2');
+    // 2E: active state must NOT push text (no left border / padding shift).
+    expect(productLink.className).not.toContain('border-l-2');
+    // Active state uses a right-edge 2px gold bar sibling instead.
+    const goldBar = productLink.parentElement?.querySelector('span[aria-hidden="true"]');
+    expect(goldBar).not.toBeNull();
+    expect((goldBar as HTMLElement).className).toContain('bg-[#e6ce7e]');
   });
 
   it('does not highlight inactive nav links', () => {

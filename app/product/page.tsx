@@ -11,7 +11,7 @@ export default function ProductPage() {
   }
 
   return (
-    <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
@@ -278,12 +278,12 @@ export default function ProductPage() {
             </div>
 
             {/* INTERCEPTOR EU CARD */}
-            <div className="border border-[#7aaec0]/50 p-8 flex flex-col">
+            <div className="border border-[#355663]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#7aaec0] text-xs font-medium tracking-wider uppercase">
+                <p className="text-[#355663] text-xs font-medium tracking-wider uppercase">
                   ENFORCEMENT - EU
                 </p>
-                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#7aaec0]/30 text-[#7aaec0]">
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#355663]/30 text-[#355663]">
                   ENFORCEMENT-READY MAY 2027
                 </span>
               </div>
@@ -303,7 +303,7 @@ export default function ProductPage() {
               </div>
               <a
                 href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#7aaec0] text-[#7aaec0] hover:bg-[#7aaec0]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#355663] text-[#355663] hover:bg-[#355663]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EU EARLY ACCESS LIST
                 <span className="opacity-50">&rarr;</span>
@@ -394,14 +394,14 @@ export default function ProductPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#e6ce7e]/20">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]"></th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY S</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY M</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">COMMUNITY L</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">FORENSIC</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">INTERCEPTOR CORE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">DEDICATED</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#090909]">SOVEREIGN VAULT</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]"></th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY S</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY M</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">INTERCEPTOR CORE</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">DEDICATED</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-medium tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN VAULT</th>
                 </tr>
               </thead>
               <tbody>
