@@ -102,11 +102,13 @@ describe('SplitSlider', () => {
 
   it('renders slide content for each navigated slide', () => {
     render(<SplitSlider />);
-    // Navigate to slide 2
+    // Frame 1 (index 0) is THE PARADIGM; ArrowDown advances to frame 2 (index 1) = THE COMPLIANCE STORM.
+    expect(screen.getByText('01')).toBeInTheDocument();
     act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
     act(() => { jest.advanceTimersByTime(1000); });
-    // Slide 2 label should be visible (THE PARADIGM)
-    expect(screen.getByText('THE PARADIGM')).toBeInTheDocument();
+    expect(screen.getByText('02')).toBeInTheDocument();
+    // All labels render in the DOM (translated off-screen); assert the storm frame's label exists.
+    expect(screen.getByText('THE COMPLIANCE STORM')).toBeInTheDocument();
   });
 
   it('handles touch navigation', () => {

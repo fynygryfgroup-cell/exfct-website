@@ -26,7 +26,7 @@ export default function TerminalPanel() {
   const cls: Record<LT,string> = {
     cmt: 'text-[#355663]',
     cmd: 'text-[#e6ce7e]',
-    ok: 'text-[#2d5a27]',
+    ok: 'text-[#f5f0e8]',
     warn: 'text-[#e6ce7e]/80',
     dim: 'text-white/50',
     blank:'',
