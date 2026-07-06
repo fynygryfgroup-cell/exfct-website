@@ -13,7 +13,7 @@ type ViewMode = "blocks" | "content" | "details";
 
 export default function ComposerPage() {
   const [mode, setMode] = useState<ViewMode>("blocks");
-  const defaultValues = createDefaultRequest();
+  const [defaultValues] = useState(() => createDefaultRequest());
 
   const methods = useForm({
     defaultValues,
