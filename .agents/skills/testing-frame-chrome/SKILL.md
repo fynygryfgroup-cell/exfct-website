@@ -28,7 +28,7 @@ Use browser console to measure frame dimensions:
 const allFixed = document.querySelectorAll('[class*="fixed"]');
 let bottomBar = null, controlBar = null;
 allFixed.forEach(el => {
-  if (el.className.includes('bottom-0') && el.className.includes('h-[72px]')) bottomBar = el;
+  if (el.className.includes('bottom-0') && el.className.includes('h-[120px]')) bottomBar = el;
   if (el.className.includes('h-[48px]') && el.className.includes('lg:hidden')) controlBar = el;
 });
 console.log('BOTTOM BAR HEIGHT:', bottomBar?.getBoundingClientRect().height); // expect 120
@@ -37,8 +37,8 @@ console.log('CONTROL BAR DISPLAY:', controlBar ? getComputedStyle(controlBar).di
 ```
 
 Expected desktop values:
-- Top frame: 96px, RTFCT wordmark <=72px
-- Bottom frame: 120px, CIVITAS wordmark <=96px
+- Top frame: **108px** (static), RTFCT wordmark <=72px
+- Bottom frame: **120px** (static), CIVITAS wordmark <=96px
 - Left nav: 240px, visible
 - Right rail: 72px, visible (Sovereign Access Rail)
 - Control bar: hidden (display: none)
@@ -53,9 +53,9 @@ wmctrl -r :ACTIVE: -e 0,50,30,560,1100   # ~560px wide window → <1024px viewpo
 Then hard-reload. Restore with `wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz`.
 
 Expected mobile values:
-- Top frame: 96px (unchanged, brand signature)
-- Bottom frame: **72px**, CIVITAS wordmark **48px**
-- Control bar: **48px**, positioned at `bottom: 72px`
+- Top frame: **108px** (static, same as desktop)
+- Bottom frame: **120px** (static, same as desktop), CIVITAS wordmark **48px**
+- Control bar: **48px**, positioned at `bottom: 120px` (floats above the 120px footer). Content area uses `pb-[168px]` on mobile (120 footer + 48 control bar) so nothing is clipped; `lg:pb-[120px]` on desktop where the control bar is hidden.
   - Background: `#f5f0e8` (Bone White) = `rgb(245, 240, 232)`
   - Border-top: 1px solid Sovereign Slate
   - Left icon: hamburger (Menu icon, 24px)
@@ -105,16 +105,16 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 - Only one menu open at a time (opening one closes the other)
 - **Click-outside closes it**: a `mousedown` listener + `identityRef` closes the dropdown when clicking anywhere outside. Verify by opening ⋮ then clicking the page body — the LOGIN link should disappear from the DOM.
 
-## Route reconciliation (sovereign frame)
-Left-nav routes render INSIDE GlobalFrame — do NOT expect a layout swap when navigating between them. Source of truth: `lib/routes.ts` `GLOBAL_FRAME_EXCLUDED_ROUTES` (only `/resources`, `/interceptor`, `/test-page` are excluded). Both `GlobalFrame.tsx` and `app/(marketing)/layout.tsx` import `isGlobalFrameExcluded` so no route gets double chrome.
-- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right 72px Access Rail) must persist.
-- `/` (homepage) and the 3 excluded routes render WITHOUT GlobalFrame chrome.
+## Route reconciliation (single global template)
+SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` is the sole chrome for every route EXCEPT the homepage `/`. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome) and `GlobalFrame.tsx` only bypasses `isHome`. There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` now render inside GlobalFrame like every other interior page.
+- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right 72px Access Rail) must persist.
+- ONLY `/` (homepage, immersive slider) renders WITHOUT GlobalFrame chrome.
 
 ### Top-bar logo
 Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.
 
 ### Right-rail hover (desktop)
-Access/provenance links use pure CSS `text-[#355663]/60 hover:text-[#e6ce7e]`. Hovered link computes `rgb(230,206,126)` (#e6ce7e gold); resting links `rgba(53,86,99,0.6)`; color self-resets on mouse-out (no stuck JS hover).
+Access/provenance links use pure CSS `hover:text-[#e6ce7e]`. Hovered link computes `rgb(230,206,126)` (#e6ce7e gold); resting provenance links are Bone White at 60% `rgba(245,240,232,0.6)`; color self-resets on mouse-out (no stuck JS hover).
 
 ## Key Files
 - `components/GlobalFrame.tsx` — main frame layout component

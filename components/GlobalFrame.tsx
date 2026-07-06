@@ -317,7 +317,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       </div>
       
       {/* Content Area - mb accounts for bottom frame + control bar on mobile */}
-      <div className="pt-[108px] pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
+      <div className="pt-[108px] pb-[168px] lg:pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
         {children}
       </div>
     </div>

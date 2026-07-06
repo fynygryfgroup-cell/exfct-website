@@ -62,7 +62,7 @@ describe('GlobalFrame', () => {
     expect(screen.getByText('PRODUCT')).toBeInTheDocument();
   });
 
-  it('renders children directly on excluded routes (no frame)', () => {
+  it('renders the single global frame on all interior routes, including formerly-excluded ones', () => {
     mockPathname = '/resources';
     render(
       <GlobalFrame>
@@ -70,7 +70,9 @@ describe('GlobalFrame', () => {
       </GlobalFrame>
     );
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
+    // Consolidation: /resources, /interceptor, /test-page now inherit GlobalFrame.
+    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
+    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
   });
 
   it('wraps the top-bar logo in a link to the homepage', () => {
@@ -198,7 +200,7 @@ describe('GlobalFrame', () => {
       </GlobalFrame>
     );
     const architectureLink = screen.getByText('ARCHITECTURE');
-    expect(architectureLink.className).toContain('text-opacity-45');
+    expect(architectureLink.className).toContain('text-prague-bone/60');
     expect(architectureLink.className).not.toContain('border-l-2');
   });
 
