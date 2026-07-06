@@ -13,7 +13,7 @@ type ViewMode = "blocks" | "content" | "details";
 
 export default function ComposerPage() {
   const [mode, setMode] = useState<ViewMode>("blocks");
-  const defaultValues = createDefaultRequest();
+  const [defaultValues] = useState(() => createDefaultRequest());
 
   const methods = useForm({
     defaultValues,
@@ -35,6 +35,7 @@ export default function ComposerPage() {
       request_meta: {
         ...defaultValues.request_meta,
         request_id: crypto.randomUUID?.() || `req-${Date.now()}`,
+        idempotency_key: crypto.randomUUID?.() || `idem-${Date.now()}`,
         submitted_at: new Date().toISOString(),
       },
     };
