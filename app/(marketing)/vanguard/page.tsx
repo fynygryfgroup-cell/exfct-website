@@ -1,49 +1,4 @@
-"use client"
-
-import { useState, useRef } from "react"
-
 export default function VanguardPage() {
-  const [formData, setFormData] = useState({
-    orgName: "",
-    contactName: "",
-    email: "",
-    role: "",
-    useCase: "",
-    estimatedRecordsPerMonth: "",
-  })
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
-  const abortRef = useRef<AbortController | null>(null)
-
-  const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!webhookUrl) {
-      setStatus("disabled")
-      return
-    }
-    setStatus("submitting")
-    abortRef.current = new AbortController()
-    const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
-    try {
-      const res = await fetch(`${webhookUrl}/rtfct-vanguard`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-        signal: abortRef.current.signal,
-      })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      clearTimeout(timeout)
-      setStatus("success")
-    } catch {
-      clearTimeout(timeout)
-      setStatus("error")
-    }
-  }
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
@@ -219,125 +174,14 @@ export default function VanguardPage() {
             Submit your organization details below. We review applications within five business days.
           </p>
 
-          {status === "success" ? (
-            <div className="border border-prague-gold p-12 text-center">
-              <p className="font-montserrat text-2xl font-normal mb-4 text-prague-gold">
-                Application received.
-              </p>
-              <p className="text-prague-bone/60">
-                Sovereign review in progress. We will respond within five business days.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                    Organization Name
-                  </label>
-                  <input
-                    type="text"
-                    name="orgName"
-                    required
-                    value={formData.orgName}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                    Contact Name
-                  </label>
-                  <input
-                    type="text"
-                    name="contactName"
-                    required
-                    value={formData.contactName}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                    Role / Title
-                  </label>
-                  <input
-                    type="text"
-                    name="role"
-                    required
-                    value={formData.role}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                  Use Case
-                </label>
-                <textarea
-                  name="useCase"
-                  required
-                  rows={4}
-                  value={formData.useCase}
-                  onChange={handleChange}
-                  placeholder="Describe your AI systems, compliance challenges, and what you hope to achieve with the Vanguard program."
-                  className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
-                />
-              </div>
-              <div>
-                <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
-                  Estimated Records / Month
-                </label>
-                <select
-                  name="estimatedRecordsPerMonth"
-                  required
-                  value={formData.estimatedRecordsPerMonth}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-prague-obsidian border border-prague-slate/40 text-prague-bone font-montserrat text-sm focus:border-prague-gold focus:outline-none transition-colors"
-                >
-                  <option value="">Select range</option>
-                  <option value="0-10k">0 - 10,000</option>
-                  <option value="10k-50k">10,000 - 50,000</option>
-                  <option value="50k-150k">50,000 - 150,000</option>
-                  <option value="150k-300k">150,000 - 300,000</option>
-                  <option value="300k-1M">300,000 - 1,000,000</option>
-                  <option value="1M+">1,000,000+</option>
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                disabled={status === "submitting" || !webhookUrl}
-                title={!webhookUrl ? "Factory relay not configured" : undefined}
-                className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {status === "submitting" ? "TRANSMITTING..." : "SUBMIT APPLICATION →"}
-              </button>
-
-              {status === "error" && (
-                <p className="font-montserrat text-sm text-red-400 text-center">Relay offline. Try again.</p>
-              )}
-              {status === "disabled" && (
-                <p className="font-montserrat text-sm text-prague-bone/40 text-center">Factory relay not configured.</p>
-              )}
-            </form>
-          )}
+          <a
+            href="https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block w-full max-w-2xl mx-auto px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light text-center"
+          >
+            SUBMIT APPLICATION &rarr;
+          </a>
         </div>
       </section>
 
