@@ -42,11 +42,21 @@ Push your branch and check the Cloudflare Pages deployment. The preview URL form
 4. Click "+ Add Item" — second bullet input appears
 5. Verify JSON preview shows `"block_type": "list"` with `"items"` array
 
+### Test 4: request_meta regenerates per export (idempotency)
+The live JSON preview renders `watch()` (form state, initialized once at mount), so it shows mount-time `request_id`/`idempotency_key` — NOT the per-export values. Those are only generated inside `onExport`, so you MUST verify against downloaded files, not the preview.
+1. Type any heading, click "Export JSON" (file #1)
+2. Edit the heading (e.g. append text), click "Export JSON" again (file #2)
+3. Compare the two downloaded files. Expect: `request_meta.idempotency_key`, `request_id`, and `submitted_at` all DIFFER between exports (both UUIDs valid), while file #2 reflects the live edit. Identical keys ⇒ per-export regeneration is broken.
+
 ## Key Assertions
 - Exported JSON must pass Zod schema validation (all 10 top-level keys present)
 - `request_id` and `idempotency_key` are valid UUIDs
-- Export generates fresh `request_meta` (new IDs and timestamp) on each export
+- Export generates fresh `request_meta` (new IDs and timestamp) on each export — verify by diffing two downloaded files, not the live preview
 - Live JSON preview updates reactively as form fields change
+
+## Gotchas
+- **Download filename collision:** Chrome does NOT overwrite `PROJ-2026.json` on a second export — it saves `PROJ-2026 (1).json`. When exporting twice, read BOTH filenames from `~/Downloads/`; a naive `cp PROJ-2026.json` twice will copy the same (first) file and give a false "keys identical" failure.
+- Quick diff helper: `node -e '...'` requiring both files and comparing `request_meta` fields is faster/more reliable than eyeballing.
 
 ## Devin Secrets Needed
 None — no authentication required for the Composer page.
