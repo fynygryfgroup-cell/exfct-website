@@ -25,6 +25,10 @@ module.exports = {
         display: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
         body: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
         meta: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
+        // Scoped exception: monospace is permitted ONLY for pre-formatted /
+        // code / terminal / ASCII content where fixed-width alignment matters.
+        // Brand text (headings, body, nav, wordmarks) stays Montserrat.
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       spacing: {
         "top-frame": "108px",

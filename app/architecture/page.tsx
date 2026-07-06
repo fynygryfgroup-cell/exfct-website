@@ -175,7 +175,7 @@ export default function ArchitecturePage() {
               '↓',
               'EVIDENTIARY ARTIFACT → CRYPTOGRAPHIC SIGNING → R2 VAULT → 1,095-DAY ANCHOR'
             ].map((text, i) => (
-              <p key={i} className="font-montserrat text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
+              <p key={i} className="font-mono text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
                 {text}
               </p>
             ))}

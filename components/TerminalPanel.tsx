@@ -40,7 +40,7 @@ export default function TerminalPanel() {
           <div className="w-3 h-3 rounded-full bg-[#2d5a27]"/>
           <span className="ml-3 font-montserrat text-[10px] text-white/25">rtfct-interceptor — bash</span>
         </div>
-        <div className="p-5 font-montserrat text-[11px] leading-[1.65]">
+        <div className="p-5 font-mono text-[11px] leading-[1.65]">
           {lines.map((l, i) => (
             <div key={i} className={cls[l.t]}>{l.s || '\u00a0'}</div>
           ))}
