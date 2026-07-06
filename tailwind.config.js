@@ -30,7 +30,7 @@ module.exports = {
         "top-frame": "96px",
         "bottom-frame": "120px",
         "left-frame": "240px",
-        "right-frame": "48px",
+        "right-frame": "72px",
       },
     },
   },
