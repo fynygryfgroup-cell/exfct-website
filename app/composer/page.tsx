@@ -35,6 +35,7 @@ export default function ComposerPage() {
       request_meta: {
         ...defaultValues.request_meta,
         request_id: crypto.randomUUID?.() || `req-${Date.now()}`,
+        idempotency_key: crypto.randomUUID?.() || `idem-${Date.now()}`,
         submitted_at: new Date().toISOString(),
       },
     };
