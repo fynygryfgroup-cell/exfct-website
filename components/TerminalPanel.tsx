@@ -26,19 +26,19 @@ export default function TerminalPanel() {
   const cls: Record<LT,string> = {
     cmt: 'text-[#355663]',
     cmd: 'text-[#e6ce7e]',
-    ok: 'text-emerald-400/70',
-    warn: 'text-amber-400/80',
+    ok: 'text-[#f5f0e8]',
+    warn: 'text-[#e6ce7e]/80',
     dim: 'text-white/50',
     blank:'',
   }
   return (
-    <div className="w-full h-full bg-[#090909] flex items-center justify-center px-10 py-12">
-      <div className="w-full max-w-xl border border-[#1a3a47]">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-[#1a3a47] bg-[#0a1a20]/60">
-          <div className="w-3 h-3 rounded-full bg-red-500/50"/>
-          <div className="w-3 h-3 rounded-full bg-amber-500/50"/>
-          <div className="w-3 h-3 rounded-full bg-emerald-500/50"/>
-          <span className="ml-3 font-mono text-[10px] text-white/25">rtfct-interceptor — bash</span>
+    <div className="w-full h-full bg-[#0f1f2a] flex items-center justify-center px-10 py-12">
+      <div className="w-full max-w-xl border border-[#355663]">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-[#355663] bg-[#0f1f2a]/60">
+          <div className="w-3 h-3 rounded-full bg-[#355663]"/>
+          <div className="w-3 h-3 rounded-full bg-[#e6ce7e]/60"/>
+          <div className="w-3 h-3 rounded-full bg-[#2d5a27]"/>
+          <span className="ml-3 font-montserrat text-[10px] text-white/25">rtfct-interceptor — bash</span>
         </div>
         <div className="p-5 font-mono text-[11px] leading-[1.65]">
           {lines.map((l, i) => (

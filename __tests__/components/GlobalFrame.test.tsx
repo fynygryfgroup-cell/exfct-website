@@ -62,7 +62,7 @@ describe('GlobalFrame', () => {
     expect(screen.getByText('PRODUCT')).toBeInTheDocument();
   });
 
-  it('renders children directly on excluded routes (no frame)', () => {
+  it('renders the single global frame on all interior routes, including formerly-excluded ones', () => {
     mockPathname = '/resources';
     render(
       <GlobalFrame>
@@ -70,7 +70,9 @@ describe('GlobalFrame', () => {
       </GlobalFrame>
     );
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
+    // Consolidation: /resources, /interceptor, /test-page now inherit GlobalFrame.
+    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
+    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
   });
 
   it('wraps the top-bar logo in a link to the homepage', () => {
@@ -182,7 +184,12 @@ describe('GlobalFrame', () => {
     );
     const productLink = screen.getByText('PRODUCT');
     expect(productLink.className).toContain('text-[#e6ce7e]');
-    expect(productLink.className).toContain('border-l-2');
+    // 2E: active state must NOT push text (no left border / padding shift).
+    expect(productLink.className).not.toContain('border-l-2');
+    // Active state uses a right-edge 2px gold bar sibling instead.
+    const goldBar = productLink.parentElement?.querySelector('span[aria-hidden="true"]');
+    expect(goldBar).not.toBeNull();
+    expect((goldBar as HTMLElement).className).toContain('bg-[#e6ce7e]');
   });
 
   it('does not highlight inactive nav links', () => {
@@ -193,7 +200,7 @@ describe('GlobalFrame', () => {
       </GlobalFrame>
     );
     const architectureLink = screen.getByText('ARCHITECTURE');
-    expect(architectureLink.className).toContain('text-opacity-45');
+    expect(architectureLink.className).toContain('text-prague-bone/60');
     expect(architectureLink.className).not.toContain('border-l-2');
   });
 

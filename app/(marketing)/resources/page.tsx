@@ -36,17 +36,17 @@ export default function ResourcesPage() {
   }
 
   return (
-    <main className="bg-prague-obsidian text-prague-bone font-body">
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* SECTION 1: HERO */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             RESOURCES
           </p>
-          <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
             Resources
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
+          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             Technical documentation, regulatory analysis, and architectural guidance for organizations building structural AI compliance.
           </p>
         </div>
@@ -55,10 +55,10 @@ export default function ResourcesPage() {
       {/* SECTION 2: DOCUMENTATION */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             DOCUMENTATION
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
             Architecture and Implementation
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -94,13 +94,13 @@ export default function ResourcesPage() {
                 href={item.href}
                 className="border border-prague-slate/40 p-6 flex flex-col hover:border-prague-gold/50 transition-colors duration-200"
               >
-                <p className="text-prague-slate font-meta text-xs tracking-wider uppercase mb-3">
+                <p className="text-prague-slate font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.category}
                 </p>
-                <h3 className="font-display text-lg font-normal mb-3">{item.title}</h3>
+                <h3 className="font-montserrat text-lg font-normal mb-3">{item.title}</h3>
                 <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
                 <div className="border-t border-prague-slate/20 pt-4">
-                  <span className="font-meta text-xs text-prague-gold tracking-wider uppercase">
+                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
                     {item.type}
                   </span>
                 </div>
@@ -111,12 +111,12 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 3: API REFERENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             API REFERENCE
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
             Build with Structural Compliance
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -155,11 +155,11 @@ export default function ResourcesPage() {
                 href={item.href}
                 className="border border-prague-slate/40 p-4 flex items-start gap-4 hover:border-prague-gold/50 transition-colors duration-200"
               >
-                <span className="font-meta text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
+                <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
                   {item.label}
                 </span>
                 <div>
-                  <p className="font-body text-sm font-medium mb-1">{item.title}</p>
+                  <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
                   <p className="text-sm text-prague-bone/60">{item.desc}</p>
                 </div>
               </a>
@@ -171,10 +171,10 @@ export default function ResourcesPage() {
       {/* SECTION 4: CASE STUDIES */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             CASE STUDIES
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
             Structural Compliance in Practice
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -203,15 +203,15 @@ export default function ResourcesPage() {
               },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
-                <p className="text-prague-gold font-meta text-xs tracking-wider uppercase mb-3">
+                <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
-                <h3 className="font-display text-lg font-normal mb-3">{item.title}</h3>
+                <h3 className="font-montserrat text-lg font-normal mb-3">{item.title}</h3>
                 <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
                 <div className="border-t border-prague-slate/20 pt-4">
                   <div className="flex flex-wrap gap-3">
                     {item.metrics.map((metric, j) => (
-                      <span key={j} className="font-meta text-[10px] text-prague-bone/50 tracking-wider uppercase border border-prague-slate/30 px-2 py-1">
+                      <span key={j} className="font-montserrat text-[10px] text-prague-bone/50 tracking-wider uppercase border border-prague-slate/30 px-2 py-1">
                         {metric}
                       </span>
                     ))}
@@ -224,12 +224,12 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 5: WHITEPAPERS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             WHITEPAPERS
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
             Regulatory Intelligence
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -279,21 +279,21 @@ export default function ResourcesPage() {
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="font-meta text-xs text-prague-gold tracking-wider uppercase">
+                      <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
                         {item.jurisdiction}
                       </span>
-                      <span className="font-meta text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-slate/30 px-2 py-0.5">
+                      <span className="font-montserrat text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-slate/30 px-2 py-0.5">
                         {item.status}
                       </span>
-                      <span className="font-meta text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-gold/30 px-2 py-0.5">
+                      <span className="font-montserrat text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-gold/30 px-2 py-0.5">
                         PDF DOWNLOAD
                       </span>
                     </div>
-                    <h3 className="font-display text-xl font-normal mb-2">{item.title}</h3>
+                    <h3 className="font-montserrat text-xl font-normal mb-2">{item.title}</h3>
                     <p className="text-sm text-prague-bone/60">{item.desc}</p>
                   </div>
                   <div className="md:text-right flex-shrink-0">
-                    <p className="font-meta text-xs text-prague-bone/40 tracking-wider uppercase">
+                    <p className="font-montserrat text-xs text-prague-bone/40 tracking-wider uppercase">
                       {item.date}
                     </p>
                   </div>
@@ -307,10 +307,10 @@ export default function ResourcesPage() {
       {/* SECTION 6: NEWSLETTER SIGNUP */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Stay Ahead of Enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -324,38 +324,38 @@ export default function ResourcesPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={subscribeStatus === "submitting" || !webhookUrl}
               title={!webhookUrl ? "Factory relay not configured" : undefined}
-              className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >
               {subscribeStatus === "submitting" ? "TRANSMITTING..." : "SUBSCRIBE"}
             </button>
           </form>
 
           {subscribeStatus === "success" && (
-            <p className="font-meta text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
+            <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="font-meta text-sm text-red-400 mt-4">Relay offline. Try again.</p>
+            <p className="font-montserrat text-sm text-red-400 mt-4">Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
-            <p className="font-meta text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
+            <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
           )}
         </div>
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             GET STARTED
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Ready to Build Structural Compliance?
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -363,7 +363,7 @@ export default function ResourcesPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             VIEW PRICING →
           </a>

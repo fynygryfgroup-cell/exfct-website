@@ -5,17 +5,17 @@ import ComplianceTable from "@/components/marketing/ComplianceTable"
 
 export default function CompliancePage() {
   return (
-    <main className="bg-prague-obsidian text-prague-bone font-body">
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* HERO */}
       <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             COMPLIANCE
           </p>
-          <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
             Compliance Architecture
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
+          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
             Structural compliance mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof.
           </p>
         </div>
@@ -24,10 +24,10 @@ export default function CompliancePage() {
       {/* THE COMPLIANCE DIVIDE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             THE COMPLIANCE DIVIDE
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
             Aspirational vs. Structural
           </h2>
 
@@ -50,12 +50,12 @@ export default function CompliancePage() {
       </section>
 
       {/* SEC COMPLIANCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             SECURITIES AND EXCHANGE COMMISSION
           </p>
-          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
             SEC AI Compliance
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -78,10 +78,10 @@ export default function CompliancePage() {
       {/* FINRA COMPLIANCE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             FINANCIAL INDUSTRY REGULATORY AUTHORITY
           </p>
-          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
             FINRA AI Oversight
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -102,12 +102,12 @@ export default function CompliancePage() {
       </section>
 
       {/* STATE RIA COMPLIANCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             STATE-REGISTERED INVESTMENT ADVISERS
           </p>
-          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
             State RIA AI Requirements
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -130,10 +130,10 @@ export default function CompliancePage() {
       {/* MUNICIPAL COMPLIANCE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             MUNICIPAL AND PUBLIC SECTOR
           </p>
-          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
             Municipal AI Governance
           </h2>
           <p className="text-prague-bone/60 mb-8">
@@ -154,12 +154,12 @@ export default function CompliancePage() {
       </section>
 
       {/* ROADMAP TEASER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             REGULATORY ROADMAP
           </p>
-          <h2 className="font-display text-3xl lg:text-4xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
             Enforcement Is Accelerating. We Are Ahead of It.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -167,7 +167,7 @@ export default function CompliancePage() {
           </p>
           <Link
             href="/roadmap"
-            className="inline-block px-10 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
+            className="inline-block px-10 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
           >
             VIEW REGULATORY ROADMAP →
           </Link>
@@ -178,10 +178,10 @@ export default function CompliancePage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             STRUCTURAL COMPLIANCE
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Stop Writing Policy Documents. Start Enforcing Them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -189,7 +189,7 @@ export default function CompliancePage() {
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             VIEW PRICING →
           </Link>

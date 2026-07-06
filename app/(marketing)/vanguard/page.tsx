@@ -46,17 +46,17 @@ export default function VanguardPage() {
   }
 
   return (
-    <main className="bg-prague-obsidian text-prague-bone font-body">
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* SECTION 1: HERO */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             THE VANGUARD
           </p>
-          <h1 className="font-display text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
             Seven Seats. Direct Influence. Closed Application.
           </h1>
-          <p className="font-body text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
+          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Interceptor roadmap.
           </p>
         </div>
@@ -67,10 +67,10 @@ export default function VanguardPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                 WHAT IS THE VANGUARD
               </p>
-              <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
                 A Governing Consortium, Not an Early Access Program.
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -93,7 +93,7 @@ export default function VanguardPage() {
                 },
               ].map((item, i) => (
                 <div key={i}>
-                  <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
+                  <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
                     {item.label}
                   </p>
                   <p className="text-prague-bone/60">{item.desc}</p>
@@ -105,12 +105,12 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 3: VANGUARD STRUCTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             CONSORTIUM STRUCTURE
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
             How the Vanguard Operates.
           </h2>
 
@@ -121,8 +121,8 @@ export default function VanguardPage() {
               { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign Vault. There are no additional fees, no premium pricing, no upsells." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
-                <p className="text-prague-gold font-display text-4xl font-normal mb-4">{item.num}</p>
-                <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
+                <p className="text-prague-gold font-montserrat text-4xl font-normal mb-4">{item.num}</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
                   {item.label}
                 </p>
                 <p className="text-sm text-prague-bone/60">{item.desc}</p>
@@ -135,10 +135,10 @@ export default function VanguardPage() {
       {/* SECTION 4: MEMBER BENEFITS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             MEMBER BENEFITS
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-12 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
             What Vanguard Members Receive.
           </h2>
 
@@ -152,9 +152,9 @@ export default function VanguardPage() {
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
                 <div className="flex items-start gap-6">
-                  <span className="text-prague-gold font-display text-2xl font-normal flex-shrink-0">{item.num}</span>
+                  <span className="text-prague-gold font-montserrat text-2xl font-normal flex-shrink-0">{item.num}</span>
                   <div>
-                    <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">{item.title}</p>
+                    <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">{item.title}</p>
                     <p className="text-prague-bone/60">{item.desc}</p>
                   </div>
                 </div>
@@ -165,25 +165,25 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 5: CURRENT STATUS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                 CURRENT STATUS
               </p>
-              <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
                 Five Seats Remaining.
               </h2>
               <p className="text-prague-bone/60 mb-8">
                 As of June 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
-              <p className="text-prague-gold font-display text-xl font-normal tracking-wider uppercase">
+              <p className="text-prague-gold font-montserrat text-xl font-normal tracking-wider uppercase">
                 WAVE 1 CLOSES AUGUST 2, 2026
               </p>
             </div>
             <div>
-              <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                 QUALIFICATION CRITERIA
               </p>
               <div className="space-y-6">
@@ -194,7 +194,7 @@ export default function VanguardPage() {
                   { label: "COMMITMENT", desc: "Must commit to Sovereign Vault tier for minimum 12 months. Must participate in quarterly roadmap reviews." },
                 ].map((item, i) => (
                   <div key={i}>
-                    <p className="text-prague-gold font-meta text-sm tracking-wider uppercase mb-2">
+                    <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
                       {item.label}
                     </p>
                     <p className="text-prague-bone/60">{item.desc}</p>
@@ -209,10 +209,10 @@ export default function VanguardPage() {
       {/* SECTION 6: APPLICATION FORM */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto">
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             APPLICATION
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
             Apply for the Vanguard Cohort
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
@@ -221,7 +221,7 @@ export default function VanguardPage() {
 
           {status === "success" ? (
             <div className="border border-prague-gold p-12 text-center">
-              <p className="font-display text-2xl font-normal mb-4 text-prague-gold">
+              <p className="font-montserrat text-2xl font-normal mb-4 text-prague-gold">
                 Application received.
               </p>
               <p className="text-prague-bone/60">
@@ -232,7 +232,7 @@ export default function VanguardPage() {
             <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                     Organization Name
                   </label>
                   <input
@@ -241,11 +241,11 @@ export default function VanguardPage() {
                     required
                     value={formData.orgName}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                     Contact Name
                   </label>
                   <input
@@ -254,13 +254,13 @@ export default function VanguardPage() {
                     required
                     value={formData.contactName}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
               </div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                     Email
                   </label>
                   <input
@@ -269,11 +269,11 @@ export default function VanguardPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                  <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                     Role / Title
                   </label>
                   <input
@@ -282,12 +282,12 @@ export default function VanguardPage() {
                     required
                     value={formData.role}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
               </div>
               <div>
-                <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                   Use Case
                 </label>
                 <textarea
@@ -297,11 +297,11 @@ export default function VanguardPage() {
                   value={formData.useCase}
                   onChange={handleChange}
                   placeholder="Describe your AI systems, compliance challenges, and what you hope to achieve with the Vanguard program."
-                  className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-body text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
+                  className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
                 />
               </div>
               <div>
-                <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
+                <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2">
                   Estimated Records / Month
                 </label>
                 <select
@@ -309,7 +309,7 @@ export default function VanguardPage() {
                   required
                   value={formData.estimatedRecordsPerMonth}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-prague-obsidian border border-prague-slate/40 text-prague-bone font-body text-sm focus:border-prague-gold focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 bg-prague-obsidian border border-prague-slate/40 text-prague-bone font-montserrat text-sm focus:border-prague-gold focus:outline-none transition-colors"
                 >
                   <option value="">Select range</option>
                   <option value="0-10k">0 - 10,000</option>
@@ -325,16 +325,16 @@ export default function VanguardPage() {
                 type="submit"
                 disabled={status === "submitting" || !webhookUrl}
                 title={!webhookUrl ? "Factory relay not configured" : undefined}
-                className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === "submitting" ? "TRANSMITTING..." : "SUBMIT APPLICATION →"}
               </button>
 
               {status === "error" && (
-                <p className="font-meta text-sm text-red-400 text-center">Relay offline. Try again.</p>
+                <p className="font-montserrat text-sm text-red-400 text-center">Relay offline. Try again.</p>
               )}
               {status === "disabled" && (
-                <p className="font-meta text-sm text-prague-bone/40 text-center">Factory relay not configured.</p>
+                <p className="font-montserrat text-sm text-prague-bone/40 text-center">Factory relay not configured.</p>
               )}
             </form>
           )}
@@ -342,13 +342,13 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             JOIN THE CONSORTIUM
           </p>
-          <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 leading-tight">
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
             Shape the Future of AI Compliance.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -356,11 +356,11 @@ export default function VanguardPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
           >
             VIEW PRICING →
           </a>
-          <p className="font-meta text-sm text-prague-bone/40 mt-6">
+          <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
             Access is negotiated during Sovereign Vault onboarding. Five seats remaining.
           </p>
         </div>

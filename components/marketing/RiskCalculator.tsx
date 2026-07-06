@@ -97,12 +97,12 @@ export default function RiskCalculator() {
   const isSovereignVault = plan.tier === "Sovereign Vault"
 
   return (
-    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian-light">
+    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
       <div className="max-w-4xl mx-auto">
-        <p className="text-prague-slate font-meta text-sm tracking-wider uppercase mb-4 text-center">
+        <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
           CONFIGURATION TOOL
         </p>
-        <h2 className="font-display text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
+        <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
           Risk / Pricing Calculator
         </h2>
         <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
@@ -113,10 +113,10 @@ export default function RiskCalculator() {
           {/* Slider: Monthly Records */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <label className="font-meta text-xs text-prague-bone/50 tracking-wider uppercase">
+              <label className="font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase">
                 Estimated Monthly Records
               </label>
-              <span className="font-meta text-sm text-prague-gold tracking-wider">
+              <span className="font-montserrat text-sm text-prague-gold tracking-wider">
                 {formatNumber(records)}
               </span>
             </div>
@@ -130,15 +130,15 @@ export default function RiskCalculator() {
               className="w-full h-1 bg-prague-slate/30 appearance-none cursor-pointer accent-prague-gold [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-prague-gold [&::-webkit-slider-thumb]:rounded-none [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:bg-prague-gold [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-none"
             />
             <div className="flex justify-between mt-1">
-              <span className="font-meta text-[10px] text-prague-bone/30">10k</span>
-              <span className="font-meta text-[10px] text-prague-bone/30">10M</span>
+              <span className="font-montserrat text-[10px] text-prague-bone/30">10k</span>
+              <span className="font-montserrat text-[10px] text-prague-bone/30">10M</span>
             </div>
           </div>
 
           {/* Toggle: Need Interceptor */}
           <div>
             <div className="flex items-center justify-between">
-              <label className="font-meta text-xs text-prague-bone/50 tracking-wider uppercase">
+              <label className="font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase">
                 Need INTERCEPTOR?
               </label>
               <button
@@ -164,10 +164,10 @@ export default function RiskCalculator() {
           {needInterceptor && (
             <div>
               <div className="flex items-center justify-between mb-3">
-                <label className="font-meta text-xs text-prague-bone/50 tracking-wider uppercase">
+                <label className="font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase">
                   Number of AI Systems
                 </label>
-                <span className="font-meta text-sm text-prague-gold tracking-wider">
+                <span className="font-montserrat text-sm text-prague-gold tracking-wider">
                   {interceptorSystems}
                 </span>
               </div>
@@ -181,21 +181,21 @@ export default function RiskCalculator() {
                 className="w-full h-1 bg-prague-slate/30 appearance-none cursor-pointer accent-prague-gold [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-prague-gold [&::-webkit-slider-thumb]:rounded-none [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:bg-prague-gold [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-none"
               />
               <div className="flex justify-between mt-1">
-                <span className="font-meta text-[10px] text-prague-bone/30">1</span>
-                <span className="font-meta text-[10px] text-prague-bone/30">50</span>
+                <span className="font-montserrat text-[10px] text-prague-bone/30">1</span>
+                <span className="font-montserrat text-[10px] text-prague-bone/30">50</span>
               </div>
             </div>
           )}
 
           {/* Select: Billing Interval */}
           <div>
-            <label className="block font-meta text-xs text-prague-bone/50 tracking-wider uppercase mb-3">
+            <label className="block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-3">
               Preferred Billing Interval
             </label>
             <div className="flex gap-4">
               <button
                 onClick={() => setBillingInterval("monthly")}
-                className={`flex-1 px-4 py-3 border font-body text-sm tracking-wider uppercase transition-colors duration-200 ${
+                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${
                   billingInterval === "monthly"
                     ? "border-prague-gold text-prague-gold"
                     : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
@@ -205,7 +205,7 @@ export default function RiskCalculator() {
               </button>
               <button
                 onClick={() => setBillingInterval("yearly")}
-                className={`flex-1 px-4 py-3 border font-body text-sm tracking-wider uppercase transition-colors duration-200 ${
+                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${
                   billingInterval === "yearly"
                     ? "border-prague-gold text-prague-gold"
                     : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
@@ -222,26 +222,26 @@ export default function RiskCalculator() {
         <div className="mt-12 border-2 border-prague-gold p-8">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="font-meta text-xs text-prague-gold tracking-wider uppercase mb-1">
+              <p className="font-montserrat text-xs text-prague-gold tracking-wider uppercase mb-1">
                 RECOMMENDED PLAN
               </p>
-              <p className="font-display text-3xl font-normal">{result.planName}</p>
+              <p className="font-montserrat text-3xl font-normal">{result.planName}</p>
             </div>
             <div className="text-right">
-              <p className="font-meta text-[10px] text-prague-bone/30 tracking-wider uppercase">
+              <p className="font-montserrat text-[10px] text-prague-bone/30 tracking-wider uppercase">
                 Lago Plan Code
               </p>
-              <p className="font-meta text-sm text-prague-bone/40">{result.planCode}</p>
+              <p className="font-montserrat text-sm text-prague-bone/40">{result.planCode}</p>
             </div>
           </div>
 
           <div className="border-t border-prague-slate/20 pt-6 space-y-4">
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <p className="font-meta text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
+                <p className="font-montserrat text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
                   RECORD Plan
                 </p>
-                <p className="font-meta text-sm text-prague-bone/60">
+                <p className="font-montserrat text-sm text-prague-bone/60">
                   {billingInterval === "monthly"
                     ? `${formatCurrency(result.recordMonthly)}/mo`
                     : `${formatCurrency(result.recordYearly)}/yr`}
@@ -249,10 +249,10 @@ export default function RiskCalculator() {
               </div>
               {needInterceptor && (
                 <div>
-                  <p className="font-meta text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
+                  <p className="font-montserrat text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
                     INTERCEPTOR Add-on
                   </p>
-                  <p className="font-meta text-sm text-prague-bone/60">
+                  <p className="font-montserrat text-sm text-prague-bone/60">
                     {billingInterval === "monthly"
                       ? `${formatCurrency(result.interceptorMonthly)}/mo`
                       : `${formatCurrency(result.interceptorYearly)}/yr`}
@@ -260,10 +260,10 @@ export default function RiskCalculator() {
                 </div>
               )}
               <div>
-                <p className="font-meta text-[10px] text-prague-gold tracking-wider uppercase mb-1">
+                <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">
                   TOTAL
                 </p>
-                <p className="font-display text-xl font-normal text-prague-gold">
+                <p className="font-montserrat text-xl font-normal text-prague-gold">
                   {billingInterval === "monthly"
                     ? `${formatCurrency(result.totalMonthly)}/mo`
                     : `${formatCurrency(result.totalYearly)}/yr`}
@@ -272,7 +272,7 @@ export default function RiskCalculator() {
             </div>
 
             {billingInterval === "yearly" && result.totalMonthly > 0 && (
-              <p className="font-meta text-xs text-prague-bone/40">
+              <p className="font-montserrat text-xs text-prague-bone/40">
                 {Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)}% savings vs monthly billing. Estimated monthly equivalent: {formatCurrency(result.totalYearly / 12)}/mo
               </p>
             )}
@@ -281,14 +281,14 @@ export default function RiskCalculator() {
               {isSovereignVault ? (
                 <a
                   href="/contact"
-                  className="inline-block w-full text-center px-8 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-body text-sm tracking-wider uppercase"
+                  className="inline-block w-full text-center px-8 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
                 >
                   CONTACT SALES →
                 </a>
               ) : (
                 <a
-                  href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
-                  className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-body text-sm tracking-wider uppercase font-medium"
+                  href="/vanguard"
+                  className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
                 >
                   DEPLOY THIS CONFIGURATION →
                 </a>

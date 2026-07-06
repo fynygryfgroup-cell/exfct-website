@@ -33,7 +33,7 @@ const ModeButton = ({
 }) => (
   <button
     onClick={onClick}
-    className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-all ${
+    className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-light transition-all ${
       active
         ? "bg-[#3c3d42] text-white shadow-sm"
         : "text-gray-400 hover:text-white hover:bg-[#2c2d32]"
@@ -62,7 +62,7 @@ const ActionButton = ({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-all ${styles[variant]}`}
+      className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-light transition-all ${styles[variant]}`}
     >
       {children}
     </button>
@@ -80,9 +80,9 @@ export const FoxstarLayout = ({
     <div className="flex flex-col h-screen bg-[#1a1b1e] text-gray-100 font-sans">
       <header className="h-16 bg-[#25262b] border-b border-[#2c2d32] flex items-center justify-between px-6 shrink-0">
         <div className="flex items-center gap-8">
-          <div className="text-xl font-bold tracking-tight flex items-center gap-2">
+          <div className="text-xl font-light tracking-tight flex items-center gap-2">
             <Settings className="w-6 h-6 text-white" />
-            <span className="uppercase text-sm tracking-wider font-semibold">
+            <span className="uppercase text-sm tracking-wider font-light">
               The Composer
             </span>
           </div>
@@ -107,7 +107,7 @@ export const FoxstarLayout = ({
             />
           </div>
         </div>
-        <div className="text-sm font-medium text-gray-500 uppercase tracking-widest">
+        <div className="text-sm font-light text-gray-500 uppercase tracking-widest">
           composer / generation-request.v1
         </div>
         <div className="flex items-center gap-2">

@@ -53,9 +53,9 @@ const WAVES: Wave[] = [
 ];
 
 const STATUS_CONFIG: Record<WaveStatus, { color: string; bg: string; label: string }> = {
-  imminent: { color: '#E85D04', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
-  upcoming: { color: '#C9A84C', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
-  future:   { color: '#6B7280', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
+  imminent: { color: '#e6ce7e', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
+  upcoming: { color: '#e6ce7e', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
+  future:   { color: '#355663', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
 };
 
 const JX_BADGE: Record<string, { label: string; color: string }> = {
@@ -118,7 +118,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.6rem',
-                    fontWeight: 700,
+                    fontWeight: 300,
                     letterSpacing: '0.12em',
                     color: s.color,
                   }}
@@ -128,7 +128,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.55rem',
-                    fontWeight: 700,
+                    fontWeight: 300,
                     letterSpacing: '0.1em',
                     color: '#fff',
                     background: j.color,
@@ -141,7 +141,7 @@ export default function WaveTimeline() {
                 <span
                   style={{
                     fontSize: '0.55rem',
-                    fontWeight: 600,
+                    fontWeight: 300,
                     letterSpacing: '0.1em',
                     color: s.color,
                     marginLeft: 'auto',
@@ -153,8 +153,8 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.85rem',
-                  fontWeight: 700,
-                  color: '#F5F5F0',
+                  fontWeight: 300,
+                  color: '#f5f0e8',
                   letterSpacing: '0.02em',
                 }}
               >
@@ -163,8 +163,8 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.8rem',
-                  fontWeight: 600,
-                  color: '#E2E8F0',
+                  fontWeight: 300,
+                  color: '#f5f0e8',
                 }}
               >
                 {w.title}
@@ -172,7 +172,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.65rem',
-                  color: '#94A3B8',
+                  color: '#f5f0e8',
                   lineHeight: 1.5,
                   flexGrow: 1,
                 }}
@@ -182,7 +182,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.6rem',
-                  fontWeight: 700,
+                  fontWeight: 300,
                   letterSpacing: '0.08em',
                   color: s.color,
                   borderTop: `1px solid ${s.color}33`,
@@ -209,9 +209,9 @@ export default function WaveTimeline() {
         <div
           style={{
             fontSize: '0.6rem',
-            fontWeight: 700,
+            fontWeight: 300,
             letterSpacing: '0.14em',
-            color: '#94A3B8',
+            color: '#f5f0e8',
             marginBottom: '0.5rem',
           }}
         >
@@ -230,7 +230,7 @@ export default function WaveTimeline() {
               height: '100%',
               width: '100%',
               background:
-                'linear-gradient(to right, #E85D04 0%, #C9A84C 33%, #C9A84C 66%, #6B7280 100%)',
+                'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 33%, #e6ce7e 66%, #355663 100%)',
               borderRadius: '2px',
             }}
           />
@@ -247,7 +247,7 @@ export default function WaveTimeline() {
               key={w.wave}
               style={{
                 fontSize: '0.55rem',
-                color: '#64748B',
+                color: '#355663',
                 letterSpacing: '0.06em',
               }}
             >

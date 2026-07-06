@@ -33,22 +33,22 @@ export default function PricingCard({
       } ${className}`}
     >
       {/* Tier name */}
-      <span className="font-meta text-[10px] uppercase tracking-[0.15em] text-prague-gold">
+      <span className="font-montserrat text-[10px] uppercase tracking-[0.15em] text-prague-gold">
         {tier}
       </span>
 
       {/* Price */}
       <div className="mt-4 flex items-baseline gap-1">
-        <span className="font-display text-[36px] text-prague-bone">{price}</span>
+        <span className="font-montserrat text-[36px] text-prague-bone">{price}</span>
         {period && (
-          <span className="font-body text-[14px] font-light text-prague-bone/50">
+          <span className="font-montserrat text-[14px] font-light text-prague-bone/50">
             {period}
           </span>
         )}
       </div>
 
       {/* Description */}
-      <p className="mt-3 font-body text-[14px] font-light leading-[1.5] text-prague-bone/60">
+      <p className="mt-3 font-montserrat text-[14px] font-light leading-[1.5] text-prague-bone/60">
         {description}
       </p>
 
@@ -60,7 +60,7 @@ export default function PricingCard({
         {features.map((feature, i) => (
           <li
             key={i}
-            className="flex items-start gap-2 font-body text-[13px] font-light text-prague-bone/70"
+            className="flex items-start gap-2 font-montserrat text-[13px] font-light text-prague-bone/70"
           >
             <span className="mt-1 w-[6px] h-[6px] rounded-full bg-prague-gold flex-shrink-0" />
             {feature}

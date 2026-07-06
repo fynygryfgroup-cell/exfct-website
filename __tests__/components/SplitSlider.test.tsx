@@ -25,31 +25,44 @@ describe('SplitSlider', () => {
 
   it('renders the total slide count', () => {
     render(<SplitSlider />);
-    // 9 slides, displayed as '09'
-    expect(screen.getByText('09')).toBeInTheDocument();
+    // 8 slides, displayed as '08'
+    expect(screen.getByText('08')).toBeInTheDocument();
   });
 
-  it('renders 9 navigation dots', () => {
+  it('renders 8 navigation dots', () => {
     render(<SplitSlider />);
     const buttons = screen.getAllByRole('button', { name: /Go to slide/i });
-    expect(buttons).toHaveLength(9);
+    expect(buttons).toHaveLength(8);
   });
 
-  it('renders interior navigation items', () => {
+  it('opens the BYPASS overlay with access links', () => {
     render(<SplitSlider />);
-    const interiorButtons = screen.getAllByRole('button', { name: /Go to .* page/i });
-    expect(interiorButtons).toHaveLength(5);
+    act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
+    ['LOGIN', 'DEMO', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    });
   });
 
   it('renders the first slide text content', () => {
     render(<SplitSlider />);
-    expect(screen.getByText('THE COMPLIANCE STORM')).toBeInTheDocument();
-    expect(screen.getByText('This Is Not a Single Deadline.')).toBeInTheDocument();
+    expect(screen.getByText('THE PARADIGM')).toBeInTheDocument();
+    expect(screen.getByText('The Era of Aspirational Governance Is Over.')).toBeInTheDocument();
   });
 
   it('renders CTA link for the active slide', () => {
     render(<SplitSlider />);
-    expect(screen.getByText('Map Your Exposure')).toBeInTheDocument();
+    expect(screen.getByText('Understand the Risk')).toBeInTheDocument();
+  });
+
+  it('includes the EU AI Act (Global Standard) slide', () => {
+    render(<SplitSlider />);
+    expect(screen.getByText('THE GLOBAL STANDARD')).toBeInTheDocument();
+    expect(screen.getByText(/The EU AI Act Isn't Just European/)).toBeInTheDocument();
+  });
+
+  it('does not include the dogfooding slide', () => {
+    render(<SplitSlider />);
+    expect(screen.queryByText('INTERNAL DOGFOODING')).not.toBeInTheDocument();
   });
 
   it('navigates to next slide via keyboard ArrowDown', () => {
@@ -89,11 +102,13 @@ describe('SplitSlider', () => {
 
   it('renders slide content for each navigated slide', () => {
     render(<SplitSlider />);
-    // Navigate to slide 2
+    // Frame 1 (index 0) is THE PARADIGM; ArrowDown advances to frame 2 (index 1) = THE COMPLIANCE STORM.
+    expect(screen.getByText('01')).toBeInTheDocument();
     act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
     act(() => { jest.advanceTimersByTime(1000); });
-    // Slide 2 label should be visible (THE PARADIGM)
-    expect(screen.getByText('THE PARADIGM')).toBeInTheDocument();
+    expect(screen.getByText('02')).toBeInTheDocument();
+    // All labels render in the DOM (translated off-screen); assert the storm frame's label exists.
+    expect(screen.getByText('THE COMPLIANCE STORM')).toBeInTheDocument();
   });
 
   it('handles touch navigation', () => {

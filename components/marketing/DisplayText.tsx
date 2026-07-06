@@ -13,8 +13,8 @@ export default function DisplayText({
 }: DisplayTextProps) {
   return (
     <Tag
-      className={`font-display font-normal leading-[1.1] text-prague-bone ${className}`}
-      style={{ fontWeight: 460 }}
+      className={`font-montserrat font-light leading-[1.1] text-prague-bone ${className}`}
+      style={{ fontWeight: 300, letterSpacing: '0.04em' }}
     >
       {children}
     </Tag>
