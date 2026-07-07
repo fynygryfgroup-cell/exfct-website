@@ -76,6 +76,7 @@ export default function VanguardPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (status === "submitting") return
     const requiredText: [keyof typeof form, string][] = [
       ["full_name", "Full Name"],
       ["organization", "Organization"],
