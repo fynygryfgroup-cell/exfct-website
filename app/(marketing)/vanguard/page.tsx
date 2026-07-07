@@ -42,12 +42,21 @@ const initialForm = {
 export default function VanguardPage() {
   const [form, setForm] = useState(initialForm)
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [errorMsg, setErrorMsg] = useState("")
   const abortRef = useRef<AbortController | null>(null)
+
+  function clearError() {
+    if (status === "error") {
+      setStatus("idle")
+      setErrorMsg("")
+    }
+  }
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    clearError()
   }
 
   function toggleFramework(value: string) {
@@ -57,12 +66,36 @@ export default function VanguardPage() {
         ? prev.frameworks.filter((f) => f !== value)
         : [...prev.frameworks, value],
     }))
+    clearError()
+  }
+
+  function fail(message: string) {
+    setErrorMsg(message)
+    setStatus("error")
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    const requiredText: [keyof typeof form, string][] = [
+      ["full_name", "Full Name"],
+      ["organization", "Organization"],
+      ["email", "Email"],
+      ["phone", "Phone"],
+      ["budget_range", "budget range"],
+      ["primary_vertical", "primary vertical"],
+      ["evidence_retention", "evidence retention period"],
+    ]
+    const missing = requiredText.find(([key]) => !String(form[key]).trim())
+    if (missing) {
+      fail(`Please complete the ${missing[1]} field.`)
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      fail("Please enter a valid email address.")
+      return
+    }
     if (form.frameworks.length === 0) {
-      setStatus("error")
+      fail("Select at least one regulatory framework.")
       return
     }
     setStatus("submitting")
@@ -85,7 +118,7 @@ export default function VanguardPage() {
       setForm(initialForm)
     } catch {
       clearTimeout(timeout)
-      setStatus("error")
+      fail("Transmission failed. Use the secure form below or try again.")
     }
   }
 
@@ -273,7 +306,7 @@ export default function VanguardPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-8">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="full_name" className={labelClass}>Full Name</label>
@@ -435,11 +468,9 @@ export default function VanguardPage() {
                   {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
                 </button>
 
-                {status === "error" && (
+                {status === "error" && errorMsg && (
                   <p className="font-montserrat text-sm text-red-400 mt-4 text-center tracking-wider uppercase">
-                    {form.frameworks.length === 0
-                      ? "Select at least one regulatory framework."
-                      : "Transmission failed. Use the secure form below or try again."}
+                    {errorMsg}
                   </p>
                 )}
               </div>
