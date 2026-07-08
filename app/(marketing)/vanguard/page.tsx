@@ -6,7 +6,7 @@ const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
 const WEBHOOK_URL = `${
-  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "https://helix.fynygryfgroup.com/webhook"
+  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "http://170.75.162.149:5678/webhook"
 }/vanguard-lead`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
@@ -28,15 +28,15 @@ const labelClass =
 const selectClass = `${inputClass} appearance-none cursor-pointer`
 
 const initialForm = {
-  full_name: "",
+  fullName: "",
   organization: "",
   email: "",
   phone: "",
-  frameworks: [] as string[],
-  budget_range: "",
-  primary_vertical: "",
-  evidence_retention: "",
-  referral_source: "",
+  regulatoryFrameworks: [] as string[],
+  budget: "",
+  vertical: "",
+  retention: "",
+  referral: "",
 }
 
 export default function VanguardPage() {
@@ -62,9 +62,9 @@ export default function VanguardPage() {
   function toggleFramework(value: string) {
     setForm((prev) => ({
       ...prev,
-      frameworks: prev.frameworks.includes(value)
-        ? prev.frameworks.filter((f) => f !== value)
-        : [...prev.frameworks, value],
+      regulatoryFrameworks: prev.regulatoryFrameworks.includes(value)
+        ? prev.regulatoryFrameworks.filter((f) => f !== value)
+        : [...prev.regulatoryFrameworks, value],
     }))
     clearError()
   }
@@ -78,13 +78,13 @@ export default function VanguardPage() {
     e.preventDefault()
     if (status === "submitting") return
     const requiredText: [keyof typeof form, string][] = [
-      ["full_name", "Full Name"],
+      ["fullName", "Full Name"],
       ["organization", "Organization"],
       ["email", "Email"],
       ["phone", "Phone"],
-      ["budget_range", "budget range"],
-      ["primary_vertical", "primary vertical"],
-      ["evidence_retention", "evidence retention period"],
+      ["budget", "budget range"],
+      ["vertical", "primary vertical"],
+      ["retention", "evidence retention period"],
     ]
     const missing = requiredText.find(([key]) => !String(form[key]).trim())
     if (missing) {
@@ -95,7 +95,7 @@ export default function VanguardPage() {
       fail("Please enter a valid email address.")
       return
     }
-    if (form.frameworks.length === 0) {
+    if (form.regulatoryFrameworks.length === 0) {
       fail("Select at least one regulatory framework.")
       return
     }
@@ -105,7 +105,10 @@ export default function VanguardPage() {
     try {
       const res = await fetch(WEBHOOK_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-RTFCT-Source": "rtfct-website-vanguard",
+        },
         body: JSON.stringify({
           source: "rtfct-website-vanguard",
           timestamp: new Date().toISOString(),
@@ -113,8 +116,11 @@ export default function VanguardPage() {
         }),
         signal: abortRef.current.signal,
       })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
+      if (!res.ok) {
+        fail("Submission failed. Please verify your information.")
+        return
+      }
       setStatus("success")
       setForm(initialForm)
     } catch {
@@ -310,13 +316,13 @@ export default function VanguardPage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="full_name" className={labelClass}>Full Name</label>
+                  <label htmlFor="fullName" className={labelClass}>Full Name</label>
                   <input
-                    id="full_name"
+                    id="fullName"
                     type="text"
-                    name="full_name"
+                    name="fullName"
                     required
-                    value={form.full_name}
+                    value={form.fullName}
                     onChange={handleChange}
                     className={inputClass}
                   />
@@ -365,7 +371,7 @@ export default function VanguardPage() {
                 </legend>
                 <div className="grid sm:grid-cols-2 gap-3 mt-2">
                   {FRAMEWORKS.map((fw) => {
-                    const checked = form.frameworks.includes(fw)
+                    const checked = form.regulatoryFrameworks.includes(fw)
                     return (
                       <label
                         key={fw}
@@ -377,7 +383,7 @@ export default function VanguardPage() {
                       >
                         <input
                           type="checkbox"
-                          name="frameworks"
+                          name="regulatoryFrameworks"
                           value={fw}
                           checked={checked}
                           onChange={() => toggleFramework(fw)}
@@ -392,14 +398,14 @@ export default function VanguardPage() {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="budget_range" className={labelClass}>
+                  <label htmlFor="budget" className={labelClass}>
                     Annual technology/compliance budget range
                   </label>
                   <select
-                    id="budget_range"
-                    name="budget_range"
+                    id="budget"
+                    name="budget"
                     required
-                    value={form.budget_range}
+                    value={form.budget}
                     onChange={handleChange}
                     className={selectClass}
                   >
@@ -410,14 +416,14 @@ export default function VanguardPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="primary_vertical" className={labelClass}>
+                  <label htmlFor="vertical" className={labelClass}>
                     Primary vertical
                   </label>
                   <select
-                    id="primary_vertical"
-                    name="primary_vertical"
+                    id="vertical"
+                    name="vertical"
                     required
-                    value={form.primary_vertical}
+                    value={form.vertical}
                     onChange={handleChange}
                     className={selectClass}
                   >
@@ -428,14 +434,14 @@ export default function VanguardPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="evidence_retention" className={labelClass}>
+                  <label htmlFor="retention" className={labelClass}>
                     What evidence retention period do you require?
                   </label>
                   <select
-                    id="evidence_retention"
-                    name="evidence_retention"
+                    id="retention"
+                    name="retention"
                     required
-                    value={form.evidence_retention}
+                    value={form.retention}
                     onChange={handleChange}
                     className={selectClass}
                   >
@@ -446,14 +452,14 @@ export default function VanguardPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="referral_source" className={labelClass}>
+                  <label htmlFor="referral" className={labelClass}>
                     How did you hear about RTFCT?
                   </label>
                   <input
-                    id="referral_source"
+                    id="referral"
                     type="text"
-                    name="referral_source"
-                    value={form.referral_source}
+                    name="referral"
+                    value={form.referral}
                     onChange={handleChange}
                     className={inputClass}
                   />
