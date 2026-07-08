@@ -6,7 +6,7 @@ const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
 const WEBHOOK_URL = `${
-  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "http://170.75.162.149:5678/webhook"
+  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "https://helix.fynygryfgroup.com/webhook"
 }/vanguard-lead`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
