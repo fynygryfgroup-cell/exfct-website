@@ -27,7 +27,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - `/resources` — Documentation, API Reference, Case Studies, Whitepapers, Newsletter signup
 - `/interceptor` — INTERCEPTOR pricing ($5K/mo + $60K/yr + $800/system), Lago codes
 - `/contact` — Contact form with 4 fields (name, email, org, message)
-- `/vanguard` — Vanguard page with external "SUBMIT APPLICATION →" link to Nextcloud form (no inline form fields)
+- `/vanguard` — Vanguard page with a native inline application form (POSTs to the n8n webhook) plus a preserved Nextcloud fallback link. See the `testing-vanguard-form` skill for form-specific tests.
 
 ### Prague Architecture Token Verification
 - Background: `prague-obsidian` (#0f1f2a), `prague-obsidian-light` (#142838)
@@ -70,7 +70,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - When env var is missing: submit button gets `title="Factory relay not configured"`, button becomes disabled after first click, text "Factory relay not configured." appears below form
 - When env var is set: forms POST to `${URL}/rtfct-contact`, `${URL}/rtfct-subscribe`
 - Success messages: "Message transmitted" (contact), "Encrypted to the wire." (newsletter)
-- **Vanguard** no longer has an inline form — it links externally to `https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW` (Nextcloud form, opens in new tab). The Nextcloud server may not be reachable from all networks — verify the link URL is correct and `target="_blank"` is set rather than expecting the form page to load.
+- **Vanguard** now has a native inline form that POSTs JSON to `${NEXT_PUBLIC_N8N_WEBHOOK_URL}/vanguard-lead` and shows the `APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.` success panel. Below it, a preserved fallback link ("Prefer the secure form? Open directly →") points to `https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW` (Nextcloud form, `target="_blank"`). If the webhook is unreachable, the form degrades gracefully and users fall back to that link. See the `testing-vanguard-form` skill for end-to-end form tests.
 
 ### RiskCalculator (/pricing?calculator=true)
 - Only renders when `?calculator=true` query param is present
