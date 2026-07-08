@@ -22,6 +22,33 @@ behavior and payload, point the form at a local mock:
    Next.js inlines `NEXT_PUBLIC_*` at build/serve time, so set it before starting dev.
 3. Navigate to `http://localhost:3000/vanguard`, scroll to the "APPLICATION" section.
 
+## Live endpoint testing (deployed Cloudflare Pages preview)
+The webhook is live at `https://helix.fynygryfgroup.com/webhook/vanguard-lead` (HTTPS via
+Cloudflare Tunnel). To test the real submission, use the PR's **per-deployment** preview URL
+(e.g. `https://<hash>.rtfct-website.pages.dev/vanguard`) — the branch alias
+(`devin-<n>-<branch>.rtfct-website.pages.dev`) can lag behind the newest build/edge cache, so
+grab the fresh `https://<hash>.rtfct-website.pages.dev` URL from the Cloudflare Pages bot
+comment on the PR and confirm the served CSP/bundle before testing.
+- Capture the outgoing request by wrapping `window.fetch` in the console BEFORE submitting
+  (store url/method/headers/body + resolved status on `window.__capture`). The Network tab
+  also works, but wrapping fetch reliably captures the body + final status.
+- Verify the POST returns **HTTP 200** and the payload uses camelCase keys.
+
+## CRITICAL gotcha: CSP `connect-src` must allow the webhook origin
+The site sets a strict CSP in `next.config.js` (`headers()`), including `connect-src`.
+If the webhook origin is NOT in `connect-src`, the browser HARD-BLOCKS the fetch and the
+form shows the network-failure fallback ("Transmission failed…") with `TypeError: Failed to
+fetch` in the console — even though the payload is perfect and `curl` gets 200.
+- This is NOT CORS and NOT mixed-content. Distinguish it: a `fetch(url, {mode:"no-cors"})`
+  or even a plain GET to the webhook origin will ALSO throw (CORS/mixed-content would not
+  behave this way), while top-level navigation to the origin and `curl` both work (neither
+  is subject to `connect-src`).
+- Confirm by curling the deployed page and grepping the `content-security-policy` header for
+  `connect-src`; it must list the exact webhook origin (e.g. `https://helix.fynygryfgroup.com`).
+- Fix: add the origin to `connect-src` in `next.config.js`. It must match whatever
+  `NEXT_PUBLIC_N8N_WEBHOOK_URL` resolves to at build time; if that env var changes to another
+  instance, `connect-src` must be updated too or the browser will block the submit again.
+
 ## What to verify (adversarial)
 - **Empty submit blocked**: submit with empty fields → native "Please fill out this field."
   and NO POST reaches the mock. (Form has NO `noValidate`; also has explicit JS checks.)
