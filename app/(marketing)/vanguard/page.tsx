@@ -1,4 +1,127 @@
+"use client"
+
+import { useRef, useState } from "react"
+
+const NEXTCLOUD_FORM_URL =
+  "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
+
+const WEBHOOK_URL = `${
+  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "https://helix.fynygryfgroup.com/webhook"
+}/vanguard-lead`
+
+const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
+const BUDGETS = ["<$50k", "$50k-$250k", "$250k-$1M", "$1M+"]
+const VERTICALS = [
+  "Financial Services",
+  "Healthcare",
+  "Legal",
+  "Government",
+  "Enterprise/SMB",
+  "Non-Profit",
+]
+const RETENTIONS = ["3 years", "7 years", "11 years/Permanent"]
+
+const inputClass =
+  "w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+const labelClass =
+  "block font-montserrat text-xs text-prague-gold tracking-wider uppercase mb-2"
+const selectClass = `${inputClass} appearance-none cursor-pointer`
+
+const initialForm = {
+  full_name: "",
+  organization: "",
+  email: "",
+  phone: "",
+  frameworks: [] as string[],
+  budget_range: "",
+  primary_vertical: "",
+  evidence_retention: "",
+  referral_source: "",
+}
+
 export default function VanguardPage() {
+  const [form, setForm] = useState(initialForm)
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [errorMsg, setErrorMsg] = useState("")
+  const abortRef = useRef<AbortController | null>(null)
+
+  function clearError() {
+    if (status === "error") {
+      setStatus("idle")
+      setErrorMsg("")
+    }
+  }
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    clearError()
+  }
+
+  function toggleFramework(value: string) {
+    setForm((prev) => ({
+      ...prev,
+      frameworks: prev.frameworks.includes(value)
+        ? prev.frameworks.filter((f) => f !== value)
+        : [...prev.frameworks, value],
+    }))
+    clearError()
+  }
+
+  function fail(message: string) {
+    setErrorMsg(message)
+    setStatus("error")
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (status === "submitting") return
+    const requiredText: [keyof typeof form, string][] = [
+      ["full_name", "Full Name"],
+      ["organization", "Organization"],
+      ["email", "Email"],
+      ["phone", "Phone"],
+      ["budget_range", "budget range"],
+      ["primary_vertical", "primary vertical"],
+      ["evidence_retention", "evidence retention period"],
+    ]
+    const missing = requiredText.find(([key]) => !String(form[key]).trim())
+    if (missing) {
+      fail(`Please complete the ${missing[1]} field.`)
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      fail("Please enter a valid email address.")
+      return
+    }
+    if (form.frameworks.length === 0) {
+      fail("Select at least one regulatory framework.")
+      return
+    }
+    setStatus("submitting")
+    abortRef.current = new AbortController()
+    const timeout = setTimeout(() => abortRef.current?.abort(), 15000)
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "rtfct-website-vanguard",
+          timestamp: new Date().toISOString(),
+          form_data: form,
+        }),
+        signal: abortRef.current.signal,
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      clearTimeout(timeout)
+      setStatus("success")
+      setForm(initialForm)
+    } catch {
+      clearTimeout(timeout)
+      fail("Transmission failed. Use the secure form below or try again.")
+    }
+  }
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
@@ -163,25 +286,209 @@ export default function VanguardPage() {
 
       {/* SECTION 6: APPLICATION FORM */}
       <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             APPLICATION
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
             Apply for the Vanguard Cohort
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
             Submit your organization details below. We review applications within five business days.
           </p>
 
-          <a
-            href="https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block w-full max-w-2xl mx-auto px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light text-center"
-          >
-            SUBMIT APPLICATION &rarr;
-          </a>
+          {status === "success" ? (
+            <div className="border border-prague-gold p-10 text-center">
+              <p className="text-prague-gold font-montserrat text-2xl font-normal tracking-wider uppercase mb-4">
+                APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.
+              </p>
+              <p className="text-prague-bone/60">
+                We review applications within five business days.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="full_name" className={labelClass}>Full Name</label>
+                  <input
+                    id="full_name"
+                    type="text"
+                    name="full_name"
+                    required
+                    value={form.full_name}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="organization" className={labelClass}>Organization</label>
+                  <input
+                    id="organization"
+                    type="text"
+                    name="organization"
+                    required
+                    value={form.organization}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className={labelClass}>Email</label>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    required
+                    value={form.email}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className={labelClass}>Phone</label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    required
+                    value={form.phone}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <fieldset>
+                <legend className={labelClass}>
+                  Which regulatory frameworks apply to you?
+                </legend>
+                <div className="grid sm:grid-cols-2 gap-3 mt-2">
+                  {FRAMEWORKS.map((fw) => {
+                    const checked = form.frameworks.includes(fw)
+                    return (
+                      <label
+                        key={fw}
+                        className={`flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors font-montserrat text-sm tracking-wider uppercase ${
+                          checked
+                            ? "border-prague-gold text-prague-gold"
+                            : "border-prague-slate/40 text-prague-bone/70 hover:border-prague-slate"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          name="frameworks"
+                          value={fw}
+                          checked={checked}
+                          onChange={() => toggleFramework(fw)}
+                          className="accent-prague-gold h-4 w-4"
+                        />
+                        {fw}
+                      </label>
+                    )
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="budget_range" className={labelClass}>
+                    Annual technology/compliance budget range
+                  </label>
+                  <select
+                    id="budget_range"
+                    name="budget_range"
+                    required
+                    value={form.budget_range}
+                    onChange={handleChange}
+                    className={selectClass}
+                  >
+                    <option value="" disabled className="bg-prague-obsidian">Select a range</option>
+                    {BUDGETS.map((b) => (
+                      <option key={b} value={b} className="bg-prague-obsidian">{b}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="primary_vertical" className={labelClass}>
+                    Primary vertical
+                  </label>
+                  <select
+                    id="primary_vertical"
+                    name="primary_vertical"
+                    required
+                    value={form.primary_vertical}
+                    onChange={handleChange}
+                    className={selectClass}
+                  >
+                    <option value="" disabled className="bg-prague-obsidian">Select a vertical</option>
+                    {VERTICALS.map((v) => (
+                      <option key={v} value={v} className="bg-prague-obsidian">{v}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="evidence_retention" className={labelClass}>
+                    What evidence retention period do you require?
+                  </label>
+                  <select
+                    id="evidence_retention"
+                    name="evidence_retention"
+                    required
+                    value={form.evidence_retention}
+                    onChange={handleChange}
+                    className={selectClass}
+                  >
+                    <option value="" disabled className="bg-prague-obsidian">Select a period</option>
+                    {RETENTIONS.map((r) => (
+                      <option key={r} value={r} className="bg-prague-obsidian">{r}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="referral_source" className={labelClass}>
+                    How did you hear about RTFCT?
+                  </label>
+                  <input
+                    id="referral_source"
+                    type="text"
+                    name="referral_source"
+                    value={form.referral_source}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
+                </button>
+
+                {status === "error" && errorMsg && (
+                  <p className="font-montserrat text-sm text-red-400 mt-4 text-center tracking-wider uppercase">
+                    {errorMsg}
+                  </p>
+                )}
+              </div>
+            </form>
+          )}
+
+          <p className="font-montserrat text-sm text-prague-bone/40 mt-8 text-center">
+            Prefer the secure form?{" "}
+            <a
+              href={NEXTCLOUD_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-prague-gold hover:brightness-110 transition-all underline underline-offset-4"
+            >
+              Open directly →
+            </a>
+          </p>
         </div>
       </section>
 
