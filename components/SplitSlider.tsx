@@ -325,6 +325,7 @@ export default function SplitSlider() {
   const N = SLIDES.length
   const [cur, setCur] = useState(0)
   const [anim, setAnim] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const lock = useRef(false)
 
   const goTo = useCallback((idx: number) => {
@@ -448,11 +449,53 @@ export default function SplitSlider() {
           href="/product"
           className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
           style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
-          aria-label="Exit to product"
+          aria-label="Bypass to product page"
         >
           BYPASS &raquo;
         </a>
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
+          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
+          aria-label="Open navigation menu"
+        >
+          LOGIN
+        </button>
       </div>
+
+      {menuOpen && (
+        <div
+          className="absolute inset-0 z-50 flex flex-col items-center justify-center"
+          style={{ background: 'rgba(15,31,42,0.94)', backdropFilter: 'blur(6px)' }}
+          onClick={() => setMenuOpen(false)}
+        >
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="absolute top-8 right-8 font-montserrat text-[11px] tracking-[0.18em] uppercase text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
+            aria-label="Close menu"
+          >
+            CLOSE ×
+          </button>
+          <nav className="flex flex-col items-center gap-7" onClick={(e) => e.stopPropagation()}>
+            {[
+              { label: 'LOGIN', href: '/login' },
+              { label: 'DEMO', href: '/demo' },
+              { label: 'APPLY', href: '/vanguard' },
+              { label: 'CONTACT', href: '/contact' },
+              { label: 'VERTICALS', href: '/verticals' },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="font-montserrat text-[clamp(1.8rem,4vw,3rem)] tracking-[0.06em] text-[#f5f0e8]/80 hover:text-[#e6ce7e] transition-colors duration-200"
+                style={{ fontWeight: 300 }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
 
       <div className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none">
         <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>

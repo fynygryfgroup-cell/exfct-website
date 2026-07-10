@@ -37,7 +37,16 @@ describe('SplitSlider', () => {
 
   it('routes BYPASS directly to the product page', () => {
     render(<SplitSlider />);
-    expect(screen.getByLabelText(/Exit to product/i)).toHaveAttribute('href', '/product');
+    const bypass = screen.getByLabelText(/Bypass to product page/i);
+    expect(bypass).toHaveAttribute('href', '/product');
+  });
+
+  it('opens the access overlay from the LOGIN button', () => {
+    render(<SplitSlider />);
+    act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
+    ['LOGIN', 'DEMO', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
+      expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
+    });
   });
 
   it('renders the first slide text content', () => {
