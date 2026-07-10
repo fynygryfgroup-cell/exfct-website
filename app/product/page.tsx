@@ -1,38 +1,10 @@
-"use client"
-import { useState, useEffect, useRef } from 'react'
+import ProductHeroSlide from '@/components/ProductHeroSlide'
 
 export default function ProductPage() {
-  // Smooth scroll to pricing table
-  const scrollToPricing = () => {
-    const element = document.getElementById('pricing-table')
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
-
   return (
     <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-6">
-            THE RTFCT PLATFORM
-          </p>
-          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            The infrastructure that makes AI accountability real.
-          </h1>
-          <p className="text-xl lg:text-2xl text-white/70 mb-12 max-w-3xl mx-auto">
-            Cryptographic evidence. Policy enforcement. Court-ready artifacts. Available now.
-          </p>
-          <button
-            onClick={scrollToPricing}
-            className="inline-flex items-center gap-3 px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 hover:border-[#e6ce7e]/50 transition-colors duration-300 text-sm tracking-wider uppercase"
-          >
-            REVIEW THE FULL SUITE
-            <span className="opacity-50">&rarr;</span>
-          </button>
-        </div>
-      </section>
+      {/* SECTION 1: HERO — final split-screen slide, continues from the homepage slider */}
+      <ProductHeroSlide />
 
       {/* SECTION 2: THE FOUNDATION - VLT */}
       <section className="py-20 px-8 lg:px-20">
