@@ -13,7 +13,7 @@ const recordPlans = [
     yearlyMonthlyEquiv: "$2,000",
     monthlyCode: "community_s_monthly",
     yearlyCode: "community_s_yearly",
-    description: "Entry-level structural compliance for teams beginning their AI governance journey.",
+    description: "Entry-level structural coverage for teams beginning their AI governance journey.",
   },
   {
     tier: "Community M",
@@ -23,7 +23,7 @@ const recordPlans = [
     yearlyMonthlyEquiv: "$4,000",
     monthlyCode: "community_m_monthly",
     yearlyCode: "community_m_yearly",
-    description: "Mid-tier compliance infrastructure for growing AI deployments.",
+    description: "Mid-tier coverage infrastructure for growing AI deployments.",
   },
   {
     tier: "Community L",
@@ -33,7 +33,7 @@ const recordPlans = [
     yearlyMonthlyEquiv: "$6,000",
     monthlyCode: "community_l_monthly",
     yearlyCode: "community_l_yearly",
-    description: "Full-scale community compliance for organizations with significant AI footprint.",
+    description: "Full-scale community coverage for organizations with significant AI footprint.",
   },
   {
     tier: "Forensic",
@@ -46,14 +46,24 @@ const recordPlans = [
     description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
   },
   {
-    tier: "Sovereign Vault",
-    code: "sovereign_vault",
+    tier: "Fortress",
+    code: "fortress",
+    monthlyPrice: "$18,000",
+    yearlyPrice: "$180,000",
+    yearlyMonthlyEquiv: "$15,000",
+    monthlyCode: "fortress_monthly",
+    yearlyCode: "fortress_yearly",
+    description: "Dedicated single-tenant nodes with custom retention and support commitments.",
+  },
+  {
+    tier: "Sovereign",
+    code: "sovereign",
     monthlyPrice: "$25,000",
     yearlyPrice: "$250,000",
     yearlyMonthlyEquiv: "$20,833",
-    monthlyCode: "sovereign_vault_monthly",
-    yearlyCode: "sovereign_vault_yearly",
-    description: "Single-tenant sovereign infrastructure with full data residency control.",
+    monthlyCode: "sovereign_monthly",
+    yearlyCode: "sovereign_yearly",
+    description: "Sovereign infrastructure with full residency control and Sub-Vault licensing.",
     highlighted: true,
   },
 ]
@@ -62,7 +72,6 @@ const RETENTION_ANCHOR = "1,095-Day Retention Anchor"
 
 const INTERCEPTOR_BASE_MONTHLY = 5000
 const INTERCEPTOR_PER_AI_SYSTEM_MONTHLY = 800
-const INTERCEPTOR_PER_VERTICAL_MONTHLY = 1000
 
 function formatUSD(value: number) {
   return `$${value.toLocaleString("en-US")}`
@@ -71,12 +80,10 @@ function formatUSD(value: number) {
 function InterceptorAddOn() {
   const [enabled, setEnabled] = useState(false)
   const [aiSystems, setAiSystems] = useState(1)
-  const [verticals, setVerticals] = useState(1)
 
   const monthlyTotal =
     INTERCEPTOR_BASE_MONTHLY +
-    aiSystems * INTERCEPTOR_PER_AI_SYSTEM_MONTHLY +
-    verticals * INTERCEPTOR_PER_VERTICAL_MONTHLY
+    aiSystems * INTERCEPTOR_PER_AI_SYSTEM_MONTHLY
 
   const clamp = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0)
 
@@ -85,12 +92,15 @@ function InterceptorAddOn() {
       data-plan-code="interceptor_monthly"
       data-interceptor-enabled={enabled}
       data-ai-systems={aiSystems}
-      data-verticals={verticals}
       data-monthly-total={monthlyTotal}
       className={`border p-8 transition-colors duration-300 ${
         enabled ? "border-prague-gold" : "border-prague-gold/20"
       }`}
     >
+      <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
+        PRE-ORDER · LAUNCHING JULY 2026
+      </div>
+
       <label className="flex items-center gap-4 cursor-pointer select-none">
         <input
           type="checkbox"
@@ -106,13 +116,11 @@ function InterceptorAddOn() {
       <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
         Usage-based enforcement overlay. Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
         {" + "}
-        {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system
-        {" + "}
-        {formatUSD(INTERCEPTOR_PER_VERTICAL_MONTHLY)}/mo per vertical.
+        {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system.
       </p>
 
       {enabled && (
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="mt-8 max-w-md">
           <div>
             <label className="block font-montserrat text-[11px] tracking-[0.15em] uppercase text-prague-gold mb-2">
               Connected AI Systems
@@ -126,21 +134,6 @@ function InterceptorAddOn() {
             />
             <p className="font-montserrat text-[11px] text-prague-bone/40 mt-2">
               {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo each
-            </p>
-          </div>
-          <div>
-            <label className="block font-montserrat text-[11px] tracking-[0.15em] uppercase text-prague-gold mb-2">
-              Verticals
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={verticals}
-              onChange={(e) => setVerticals(clamp(Number(e.target.value)))}
-              className="w-full bg-transparent border border-prague-gold/30 focus:border-prague-gold outline-none text-prague-bone font-montserrat px-3 py-2"
-            />
-            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-2">
-              {formatUSD(INTERCEPTOR_PER_VERTICAL_MONTHLY)}/mo each
             </p>
           </div>
         </div>
@@ -160,6 +153,9 @@ function InterceptorAddOn() {
 
       <p className="font-montserrat text-[10px] text-prague-gold tracking-[0.15em] uppercase border border-prague-gold/30 px-3 py-2 mt-8 inline-block">
         {RETENTION_ANCHOR}
+      </p>
+      <p className="mt-4 font-montserrat text-xs font-light text-prague-bone/50">
+        Sector modules: RTFCT HIPAA · RTFCT FINANCE · RTFCT LEGAL
       </p>
     </div>
   )
@@ -181,7 +177,7 @@ export default function DeployPage() {
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="font-montserrat text-5xl lg:text-6xl font-light mb-6 leading-tight">
-            Your AI Systems Are Generating Evidence Right Now.
+            Your AI systems are generating evidence right now.
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-2xl mx-auto">
             The question is whether that record is yours - or a liability waiting to be discovered.
@@ -196,7 +192,7 @@ export default function DeployPage() {
             RTFCT is not software. It is a commitment layer. Before you select a tier, an Architecture Review maps your AI inventory, regulatory exposure, and retention requirements.
           </p>
           <p className="text-lg text-prague-bone/70 leading-relaxed">
-            Every tier includes the same structural compliance guarantees. What changes is scale, isolation, and dedicated capacity.
+            Every tier includes the same structural coverage guarantees. What changes is scale, isolation, and dedicated capacity.
           </p>
         </div>
       </section>
@@ -209,7 +205,7 @@ export default function DeployPage() {
               RECORD PLANS
             </p>
             <h2 className="font-montserrat text-4xl lg:text-5xl font-light text-center mb-8">
-              Infrastructure Commitment Ladder
+              Infrastructure commitment ladder
             </h2>
 
             {/* Billing Toggle */}
@@ -292,10 +288,10 @@ export default function DeployPage() {
           </p>
           <div className="flex flex-col items-center mb-12">
             <h2 className="font-montserrat text-3xl lg:text-4xl font-light text-center">
-              Interceptor - Inference-Time Enforcement
+              Interceptor - inference-time enforcement
             </h2>
             <p className="mt-4 font-montserrat text-sm text-prague-bone/50 text-center max-w-2xl">
-              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Add it to any RECORD plan during onboarding.
+              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Add it to any passive tier during onboarding.
             </p>
           </div>
 
@@ -313,7 +309,7 @@ export default function DeployPage() {
         <div className="max-w-4xl mx-auto">
           <div className="border border-prague-gold/30 p-12 text-center">
             <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-6">
-              Vanguard Cohort - 5 Seats Remaining
+              Vanguard Cohort - 5 seats remaining
             </h2>
             <p className="text-lg text-prague-bone/60 mb-8 leading-relaxed">
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.

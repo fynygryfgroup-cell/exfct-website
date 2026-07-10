@@ -10,10 +10,10 @@ export default function EuCoveragePage() {
             EU COVERAGE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            EU AI Act Enforcement. Structurally Covered.
+            EU AI Act enforcement. Structurally covered.
           </h1>
           <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
-            Articles 12, 19, and 72. Annex I and Annex III. Full compliance at the infrastructure level.
+            Articles 12, 19, and 72. Annex I and Annex III. Full coverage at the infrastructure level.
           </p>
         </div>
       </section>
@@ -27,10 +27,10 @@ export default function EuCoveragePage() {
                 THE EU AI ACT
               </p>
               <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-                The World's First Comprehensive AI Regulation.
+                The world's first comprehensive AI regulation.
               </h2>
               <p className="text-[#f5f0e8]/60 mb-8">
-                The EU AI Act is the first comprehensive legal framework for AI. It applies to all AI systems used in the EU, regardless of where the operator is based. Non-compliance can result in fines of up to 35M EUR or 7% of global revenue.
+                The EU AI Act is the first comprehensive legal framework for AI. It applies to all AI systems used in the EU, regardless of where the operator is based. Non-coverage can result in fines of up to 35M EUR or 7% of global revenue.
               </p>
             </div>
             <div className="space-y-8">
@@ -71,7 +71,7 @@ export default function EuCoveragePage() {
             RTFCT EU COVERAGE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            How RTFCT Interceptor EU Meets the Requirements.
+            How RTFCT Interceptor EU meets the requirements.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
             RTFCT Interceptor EU extends the base Interceptor Core to provide full coverage for EU AI Act obligations. Every requirement is structurally met through infrastructure, not policy documents.
@@ -96,14 +96,14 @@ export default function EuCoveragePage() {
               {
                 article: 'ARTICLE 72',
                 title: 'POST-MARKET MONITORING',
-                requirement: 'Operators must continuously monitor AI system performance and compliance after deployment.',
-                rtfctSolution: 'Interceptor EU provides continuous monitoring with real-time alerts. Every interaction is checked for compliance, and violations are blocked automatically.',
+                requirement: 'Operators must continuously monitor AI system performance and coverage after deployment.',
+                rtfctSolution: 'Interceptor EU provides continuous monitoring with real-time alerts. Every interaction is checked for coverage, and violations are blocked automatically.',
                 coverage: 'FULL STRUCTURAL COVERAGE'
               },
               {
                 article: 'ANNEX I',
                 title: 'SAFETY-CRITICAL AI SYSTEMS',
-                requirement: 'Safety-embedded AI systems (medical devices, transportation, etc.) face the most stringent compliance requirements.',
+                requirement: 'Safety-embedded AI systems (medical devices, transportation, etc.) face the most stringent coverage requirements.',
                 rtfctSolution: 'Interceptor EU provides enhanced enforcement for Annex I systems, including additional policy checks, stricter access controls, and priority incident response.',
                 coverage: 'FULL STRUCTURAL COVERAGE (ENHANCED)'
               },
@@ -149,10 +149,10 @@ export default function EuCoveragePage() {
             ADDITIONAL FEATURES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            EU-Specific Capabilities.
+            EU-specific capabilities.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            Beyond the core EU AI Act compliance, Interceptor EU includes additional features for European organizations.
+            Beyond the core EU AI Act coverage, Interceptor EU includes additional features for European organizations.
           </p>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -169,12 +169,12 @@ export default function EuCoveragePage() {
               },
               {
                 title: 'MULTI-LINGUAL DISCLOSURES',
-                desc: 'Automatic disclosure generation in all official EU languages for Article 50 compliance.',
+                desc: 'Automatic disclosure generation in all official EU languages for Article 50 coverage.',
                 icon: '🗣️'
               },
               {
                 title: 'EU-SPECIFIC POLICY TEMPLATES',
-                desc: 'Pre-configured policy templates for EU AI Act compliance, including Annex I and Annex III categories.',
+                desc: 'Pre-configured policy templates for EU AI Act coverage, including Annex I and Annex III categories.',
                 icon: '📋'
               },
               {
@@ -183,7 +183,7 @@ export default function EuCoveragePage() {
                 icon: '📊'
               },
               {
-                title: 'CROSS-BORDER COMPLIANCE',
+                title: 'CROSS-BORDER COVERAGE',
                 desc: 'Automatic handling of cross-border AI system deployments within the EU.',
                 icon: '✈️'
               }
@@ -205,10 +205,10 @@ export default function EuCoveragePage() {
             PRICING
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Interceptor EU Investment.
+            Interceptor EU investment.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-2xl mx-auto text-center">
-            Interceptor EU is available as an add-on to any RTFCT tier. Pricing is transparent and predictable.
+            Interceptor EU is available as an add-on to any passive RTFCT tier. Pricing is transparent and predictable.
           </p>
           
           <div className="max-w-2xl mx-auto">
@@ -219,7 +219,7 @@ export default function EuCoveragePage() {
               <p className="text-5xl font-light mb-4">€7,500</p>
               <p className="text-lg text-[#f5f0e8]/60 mb-2">/ month base</p>
               <p className="text-sm text-[#355663] mb-6">+ €1,200 / month per AI system</p>
-              <p className="text-xs text-[#355663] mb-8">12-month minimum commitment. EU data residency included.</p>
+              <p className="text-xs text-[#355663] mb-8">36-month minimum commitment. EU data residency included.</p>
               <a 
                 href="/vanguard"
                 className="inline-block px-8 py-3 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
@@ -234,13 +234,13 @@ export default function EuCoveragePage() {
           </p>
           <div className="space-y-4">
             {[
-              'Full EU AI Act compliance (Articles 12, 19, 72, Annex I, Annex III)',
+              'Full EU AI Act coverage (Articles 12, 19, 72, Annex I, Annex III)',
               'EU data residency with R2 storage',
               'GDPR compatibility',
               'Multi-lingual disclosure generation',
               'EU-specific policy templates',
               'Regulatory reporting automation',
-              'Cross-border compliance handling',
+              'Cross-border coverage handling',
               'Priority EU regulatory update notifications'
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-3">
@@ -257,13 +257,13 @@ export default function EuCoveragePage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
           <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
-            EU COMPLIANCE
+            EU COVERAGE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            The EU AI Act Is Coming. Be Ready.
+            The EU AI Act is coming. Be ready.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
-            Wave 1 enforcement begins August 2, 2026. Wave 3 begins December 2, 2027. Organizations without structural EU AI Act compliance will face immediate regulatory exposure. Interceptor EU provides the infrastructure-level enforcement you need.
+            Wave 1 enforcement begins August 2, 2026. Wave 3 begins December 2, 2027. Organizations without structural EU AI Act coverage will face immediate regulatory exposure. Interceptor EU provides the infrastructure-level enforcement you need.
           </p>
           <a 
             href="/vanguard"

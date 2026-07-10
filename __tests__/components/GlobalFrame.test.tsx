@@ -135,6 +135,8 @@ describe('GlobalFrame', () => {
     expect(rtfctLogo).toBeInTheDocument();
     const civitasLogo = screen.getByAltText('CIVITAS');
     expect(civitasLogo).toBeInTheDocument();
+    expect(rtfctLogo.className).toContain('h-[67px]');
+    expect(civitasLogo.className).toContain('h-[86px]');
   });
 
   it('renders Sovereign Access Rail links', () => {

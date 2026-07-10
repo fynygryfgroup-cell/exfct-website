@@ -102,7 +102,7 @@ export default function RiskCalculator() {
         <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
           CONFIGURATION TOOL
         </p>
-        <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
+        <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
           Risk / Pricing Calculator
         </h2>
         <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
@@ -225,7 +225,7 @@ export default function RiskCalculator() {
               <p className="font-montserrat text-xs text-prague-gold tracking-wider uppercase mb-1">
                 RECOMMENDED PLAN
               </p>
-              <p className="font-montserrat text-3xl font-normal">{result.planName}</p>
+              <p className="font-montserrat text-3xl font-light">{result.planName}</p>
             </div>
             <div className="text-right">
               <p className="font-montserrat text-[10px] text-prague-bone/30 tracking-wider uppercase">
@@ -263,7 +263,7 @@ export default function RiskCalculator() {
                 <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">
                   TOTAL
                 </p>
-                <p className="font-montserrat text-xl font-normal text-prague-gold">
+                <p className="font-montserrat text-xl font-light text-prague-gold">
                   {billingInterval === "monthly"
                     ? `${formatCurrency(result.totalMonthly)}/mo`
                     : `${formatCurrency(result.totalYearly)}/yr`}

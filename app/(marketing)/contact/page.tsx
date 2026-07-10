@@ -52,11 +52,11 @@ export default function ContactPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             CONTACT
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            Begin the Conversation.
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
+            Begin the conversation.
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            RTFCT is not for everyone. If you believe your organization needs structural AI compliance, we want to hear from you.
+            RTFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
         </div>
       </section>
@@ -69,11 +69,11 @@ export default function ContactPage() {
               <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                 SEND A MESSAGE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                Direct Transmission
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                Direct transmission
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                We do not have a sales team. We do not do demos. We have conversations about mutual fit and shared commitment to structural AI compliance.
+                We do not have a sales team. We do not do demos. We have conversations about mutual fit and shared commitment to structural AI coverage.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -142,7 +142,7 @@ export default function ContactPage() {
                   <p className="font-montserrat text-sm text-prague-gold">Message transmitted.</p>
                 )}
                 {status === "error" && (
-                  <p className="font-montserrat text-sm text-red-400">Relay offline. Try again.</p>
+                  <p className="font-montserrat text-sm text-prague-gold">Relay offline. Try again.</p>
                 )}
                 {status === "disabled" && (
                   <p className="font-montserrat text-sm text-prague-bone/40">Factory relay not configured.</p>
@@ -156,7 +156,7 @@ export default function ContactPage() {
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
-                <h3 className="font-montserrat text-2xl font-normal mb-4">Sovereign Vault Onboarding</h3>
+                <h3 className="font-montserrat text-2xl font-light mb-4">Sovereign onboarding</h3>
                 <p className="text-prague-bone/60 mb-6">
                   This is the only way to begin using RTFCT Interceptor. It includes technical review, architecture assessment, and mutual fit evaluation.
                 </p>
@@ -173,7 +173,7 @@ export default function ContactPage() {
                 <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                   VANGUARD PROGRAM
                 </p>
-                <h3 className="font-montserrat text-2xl font-normal mb-4">Vanguard Cohort Application</h3>
+                <h3 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h3>
                 <p className="text-prague-bone/60 mb-6">
                   The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
                 </p>
@@ -212,11 +212,11 @@ export default function ContactPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             READY TO BEGIN
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            The Conversation Starts Here.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            The conversation starts here.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether you are ready for Sovereign Vault onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
+            Whether you are ready for Sovereign onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
           </p>
           <a
             href="/pricing"

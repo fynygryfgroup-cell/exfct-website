@@ -1,16 +1,16 @@
 import React from "react"
 
-interface ComplianceTableProps {
+interface CoverageTableProps {
   headers: string[]
   rows: string[][]
   className?: string
 }
 
-export default function ComplianceTable({
+export default function CoverageTable({
   headers,
   rows,
   className = "",
-}: ComplianceTableProps) {
+}: CoverageTableProps) {
   return (
     <div className={`w-full overflow-x-auto ${className}`}>
       <table className="w-full border-collapse">

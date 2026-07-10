@@ -1,6 +1,8 @@
 # RTFCT Website Overhaul: Full Execution Package
 
-**Corrected v1.1 - Prague Architecture CompliantFor:** CODEX Team + Anthony Leavitt **Objective:** Transform rtfct.net into a high-converting, self-service, and automated knowledge center and sales funnel. **Timeline:** 6-8 weeks (MVP in 4 weeks). **Stack:** Trae/Cursor (frontend, Next.js monorepo), n8n on Factory (automation backbone), Playwright/pdf-lib (document generation), Cloudflare (edge/storage/workers).
+**Corrected v1.1 - Prague Architecture**
+
+**For:** CODEX Team + Anthony Leavitt **Objective:** Transform rtfct.net into a high-converting, self-service, and automated knowledge center and sales funnel. **Timeline:** 6-8 weeks (MVP in 4 weeks). **Stack:** Trae/Cursor (frontend, Next.js monorepo), n8n on Factory (automation backbone), Playwright/pdf-lib (document generation), Cloudflare (edge/storage/workers).
 
 ---
 
@@ -11,7 +13,7 @@
 | Page | Purpose | Status | Dependencies | Owner |
 | --- | --- | --- | --- | --- |
 | Home | Hook visitors with split-sliders + risk calculator CTA. | To Do | Prague theme, 8 sliders, risk calculator, CTAs. | CODEX + Trae |
-| Why RTFCT | Differentiate from competitors (Aspirational vs. Structural). | To Do | Compliance divide table, feature highlights, industry use cases. | CODEX + Trae |
+| Why RTFCT | Differentiate from competitors (Aspirational vs. Structural). | To Do | Coverage divide table, feature highlights, industry use cases. | CODEX + Trae |
 | Product | Explain Interceptor, Forge, SDK Injector, Sidecar. | To Do | Architecture diagram (Mermaid.js), feature deep dives, demo video. | CODEX + Trae |
 | Pricing | 4-tier pricing + usage-based overages + risk multipliers. | To Do | Interactive calculator, tier table, fear-based CTAs, FAQs. | CODEX + Trae |
 | Contact | Capture leads (form + Early Adopter Program). | To Do | Typeform, Calendly, n8n routing. | CODEX + Trae |
@@ -20,7 +22,7 @@
 
 | Page | Purpose | Status | Dependencies | Owner |
 | --- | --- | --- | --- | --- |
-| Our Compliance | Prove credibility (self-dogfooding + transparency report). | To Do | Dashboard screenshot, usage metrics, FAQs. | CODEX + Trae |
+| Our Coverage | Prove credibility (self-dogfooding + transparency report). | To Do | Dashboard screenshot, usage metrics, FAQs. | CODEX + Trae |
 | Industry Verticals | Tailor messaging for Healthcare, Finance, Legal, Enterprise. | To Do | Industry-specific pain points, solutions, CTAs. | CODEX + Trae |
 | Roadmap | Tease Interceptor V2, industry modules, wholesale rights. | To Do | Timeline table, feature highlights, Early Adopter CTA. | CODEX + Trae |
 | Resources | Establish thought leadership (blog, whitepapers, webinars). | To Do | Gated content (Typeform), categories. | CODEX + Trae |
@@ -34,27 +36,27 @@
 
 ### Homepage
 
-**Title:** RTFCT | The Era of Aspirational Governance is Over **Meta Description:** AI compliance is not a suggestion - it is a structural requirement. RTFCT provides the cryptographic evidence substrate to prove your compliance, eliminate risk, and future-proof your business.
+**Title:** RTFCT | The Era of Aspirational Governance is Over **Meta Description:** AI coverage is not a suggestion - it is a structural requirement. RTFCT provides the cryptographic evidence substrate to prove your coverage, eliminate risk, and future-proof your business.
 
 #### Hero Section (Split-Slider 1: The Problem)
 
-**Headline:** The Era of Aspirational Governance is Over. **Subhead:** Colorado SB 24-205, Texas TRAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance is not architectural, it is insufficient. **Visual:** Broken gavel or red "FAIL" stamp on a compliance report. **CTA Button:** \[Calculate Your Risk\] (Links to risk calculator)
+**Headline:** The Era of Aspirational Governance is Over. **Subhead:** Colorado SB 24-205, Texas TRAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance is not architectural, it is insufficient. **Visual:** Broken gavel or red "FAIL" stamp on a coverage report. **CTA Button:** \[Calculate Your Risk\] (Links to risk calculator)
 
 #### Split-Slider 2: The Solution
 
-**Headline:** We Built the Structural Layer for AI Compliance. **Subhead:** RTFCT's cryptographic substrate turns compliance from a suggestion into a mathematical certainty. **Visual:** Institutional fortress architecture rendering. **CTA Button:** \[See How It Works\] (Links to Product page)
+**Headline:** We Built the Structural Layer for AI Coverage. **Subhead:** RTFCT's cryptographic substrate turns coverage from a suggestion into a mathematical certainty. **Visual:** Institutional fortress architecture rendering. **CTA Button:** \[See How It Works\] (Links to Product page)
 
 #### Split-Slider 3: Self-Dogfooding
 
-**Headline:** We Use RTFCT Ourselves. **Subhead:** Every AI interaction on this site is logged by RTFCT - because we live by our own standards. **Visual:** Screenshot of RTFCT Sovereign Interface with "Verified by RTFCT" mark. **CTA Button:** \[See Our Transparency Report\] (Links to Our Compliance page)
+**Headline:** We Use RTFCT Ourselves. **Subhead:** Every AI interaction on this site is logged by RTFCT - because we live by our own standards. **Visual:** Screenshot of RTFCT Sovereign Interface with "Verified by RTFCT" mark. **CTA Button:** \[See Our Transparency Report\] (Links to Our Coverage page)
 
 #### Split-Slider 4: The Interceptor (Roadmap Teaser)
 
-**Headline:** The Interceptor: Compliance at the Speed of AI. **Subhead:** Our active policy enforcement layer - evaluating every prompt before it reaches any AI provider. Coming soon. Be the first to know. **Visual:** Institutional gateway render or data stream diagram. **CTA Button:** \[Join the Waitlist\] (Links to Early Adopter Program)
+**Headline:** The Interceptor: Coverage at the Speed of AI. **Subhead:** Our active policy enforcement layer - evaluating every prompt before it reaches any AI provider. Coming soon. Be the first to know. **Visual:** Institutional gateway render or data stream diagram. **CTA Button:** \[Join the Waitlist\] (Links to Early Adopter Program)
 
 #### Split-Slider 5: Industry Verticals (Healthcare)
 
-**Headline:** HIPAA + AI = A Compliance Nightmare. **Subhead:** RTFCT's healthcare-specific substrate ensures PHI in AI interactions is audit-ready. **Visual:** Institutional compliance badge, clean and typographic. **CTA Button:** \[Explore Healthcare Solutions\] (Links to Industry Verticals page)
+**Headline:** HIPAA + AI = A Coverage Nightmare. **Subhead:** RTFCT's healthcare-specific substrate ensures PHI in AI interactions is audit-ready. **Visual:** Institutional coverage badge, clean and typographic. **CTA Button:** \[Explore Healthcare Solutions\] (Links to Industry Verticals page)
 
 #### Split-Slider 6: Developer-First
 
@@ -62,19 +64,19 @@
 
 #### Split-Slider 7: Early Adopter Program
 
-**Headline:** Join the Compliance Revolution. **Subhead:** Be among the first to deploy RTFCT - and shape the future of AI governance. **Visual:** Institutional editorial layout, pioneer framing. **CTA Button:** \[Apply for Early Access\] (Links to Early Adopter Program page)
+**Headline:** Join the Coverage Revolution. **Subhead:** Be among the first to deploy RTFCT - and shape the future of AI governance. **Visual:** Institutional editorial layout, pioneer framing. **CTA Button:** \[Apply for Early Access\] (Links to Early Adopter Program page)
 
 #### Split-Slider 8: Urgency
 
-**Headline:** The Compliance Window is Closing. **Subhead:** Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready? **Visual:** Institutional clock or closing door. **CTA Button:** \[Get a Compliance Audit\] (Links to Risk Calculator)
+**Headline:** The Coverage Window is Closing. **Subhead:** Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready? **Visual:** Institutional clock or closing door. **CTA Button:** \[Get a Coverage Audit\] (Links to Risk Calculator)
 
 #### Social Proof Section
 
-**Headline:** We Don't Just Talk About Compliance - We Live It. **Subhead:** RTFCT powers our own AI interactions, internal tools, and compliance workflows - so we know it works. **Visual:** Dashboard screenshot or live compliance log snippet. **CTA Button:** \[See How We Use RTFCT\] (Links to Our Compliance page)
+**Headline:** We Don't Just Talk About Coverage - We Live It. **Subhead:** RTFCT powers our own AI interactions, internal tools, and coverage workflows - so we know it works. **Visual:** Dashboard screenshot or live coverage log snippet. **CTA Button:** \[See How We Use RTFCT\] (Links to Our Coverage page)
 
 #### Final CTA Section
 
-**Headline:** Ready to Structuralize Your Compliance? **Subhead:** RTFCT is trusted by enterprises who understand that structural ethics is not optional - it is the architecture of trust. **CTA Buttons:**
+**Headline:** Ready to Structuralize Your Coverage? **Subhead:** RTFCT is trusted by enterprises who understand that structural ethics is not optional - it is the architecture of trust. **CTA Buttons:**
 
 - \[Calculate Your Risk\] (Risk Calculator)
 - \[See Pricing\] (Pricing Page)
@@ -84,15 +86,15 @@
 
 ### Why RTFCT?
 
-**Title:** Why RTFCT | The End of Aspirational Governance **Meta Description:** Aspirational governance is insufficient. RTFCT provides the structural architecture to prove compliance, eliminate risk, and future-proof your AI systems.
+**Title:** Why RTFCT | The End of Aspirational Governance **Meta Description:** Aspirational governance is insufficient. RTFCT provides the structural architecture to prove coverage, eliminate risk, and future-proof your AI systems.
 
 #### Hero Section
 
 **Headline:** Why "Reasonable Effort" Fails in 2026 **Subhead:** Regulators do not care about your policies - they care about your proof. And if you cannot prove it, you cannot defend it. **Visual:** Scale of justice - policy document on one side, cryptographic receipt on the other.
 
-#### The Compliance Divide
+#### The Coverage Divide
 
-| Aspirational Governance | Structural Compliance (RTFCT) |
+| Aspirational Governance | Structural Coverage (RTFCT) |
 | --- | --- |
 | "We have a policy." | "We have cryptographic proof." |
 | "We will audit later." | "We enforce in real time." |
@@ -106,27 +108,27 @@
 
 **Feature 1: Cryptographic LoggingHeadline:** 1,095-Day Evidentiary Records **Subhead:** Every AI interaction is immutably logged - so you are always audit-ready.
 
-**Feature 2: Real-Time Policy EnforcementHeadline:** No More "After-the-Fact" Audits **Subhead:** Our Interceptor evaluates AI interactions against your compliance policy before they complete - blocking violations before they exist.
+**Feature 2: Real-Time Policy EnforcementHeadline:** No More "After-the-Fact" Audits **Subhead:** Our Interceptor evaluates AI interactions against your coverage policy before they complete - blocking violations before they exist.
 
-**Feature 3: Asynchronous SidecarHeadline:** Zero Latency, Zero Compromise **Subhead:** Deploy institutional-grade compliance with a config change - not a platform overhaul.
+**Feature 3: Asynchronous SidecarHeadline:** Zero Latency, Zero Compromise **Subhead:** Deploy institutional-grade coverage with a config change - not a platform overhaul.
 
-**Feature 4: BYOP (Bring Your Own Policy)Headline:** Your Rules, Our Infrastructure **Subhead:** Integrate your General Counsel's compliance matrix directly into your technical perimeter.
+**Feature 4: BYOP (Bring Your Own Policy)Headline:** Your Rules, Our Infrastructure **Subhead:** Integrate your General Counsel's coverage matrix directly into your technical perimeter.
 
 **CTA Button:** \[See How It Works\] (Links to Product page)
 
 #### Who Needs RTFCT?
 
-**Industry 1: HealthcareSubhead:** HIPAA + AI = A $10M/Year Compliance Nightmare. **CTA:** \[Explore Healthcare Solutions\]
+**Industry 1: HealthcareSubhead:** HIPAA + AI = A $10M/Year Coverage Nightmare. **CTA:** \[Explore Healthcare Solutions\]
 
 **Industry 2: FinanceSubhead:** GLBA, SOX, and AI: The Trifecta of Risk. **CTA:** \[Explore Finance Solutions\]
 
 **Industry 3: LegalSubhead:** eDiscovery, Litigation Readiness, and AI Bias. **CTA:** \[Explore Legal Solutions\]
 
-**Industry 4: EnterpriseSubhead:** Cross-Industry Compliance for High-Stakes AI. **CTA:** \[Explore Enterprise Solutions\]
+**Industry 4: EnterpriseSubhead:** Cross-Industry Coverage for High-Stakes AI. **CTA:** \[Explore Enterprise Solutions\]
 
 #### Final CTA
 
-**Headline:** The Future of AI Compliance is Structural. **Subhead:** And it starts with RTFCT. **CTA Buttons:**
+**Headline:** The Future of AI Coverage is Structural. **Subhead:** And it starts with RTFCT. **CTA Buttons:**
 
 - \[Calculate Your Risk\] (Risk Calculator)
 - \[See Pricing\] (Pricing Page)
@@ -136,11 +138,11 @@
 
 ### Product Page
 
-**Title:** RTFCT Product | Cryptographic Compliance Infrastructure **Meta Description:** RTFCT's Sidecar, Interceptor, and Forge provide the structural layer for AI compliance - proving your adherence to SB 24-205, TRAIGA, AB 2013, and more.
+**Title:** RTFCT Product | Cryptographic Coverage Infrastructure **Meta Description:** RTFCT's Sidecar, Interceptor, and Forge provide the structural layer for AI coverage - proving your adherence to SB 24-205, TRAIGA, AB 2013, and more.
 
 #### Hero Section
 
-**Headline:** The Structural Layer for AI Compliance **Subhead:** RTFCT is the evidentiary substrate that integrates your legal compliance matrix with your technical perimeter. **Visual:** Architecture diagram (Sidecar -&gt; Interceptor -&gt; Forge). **CTA Button:** \[Try the Sandbox\] (Coming soon)
+**Headline:** The Structural Layer for AI Coverage **Subhead:** RTFCT is the evidentiary substrate that integrates your legal coverage matrix with your technical perimeter. **Visual:** Architecture diagram (Sidecar -&gt; Interceptor -&gt; Forge). **CTA Button:** \[Try the Sandbox\] (Coming soon)
 
 #### How It Works
 
@@ -173,7 +175,7 @@
 | Retention | 1,095 days (3 years) |
 | Integration | OpenAI, Anthropic, Mistral, Custom Models |
 | Languages | Python, JavaScript, Java, Go, and others |
-| Compliance | SB 24-205, TRAIGA, AB 2013, SB 942, HIPAA, GLBA, SOC 2, GDPR |
+| Coverage | SB 24-205, TRAIGA, AB 2013, SB 942, HIPAA, GLBA, SOC 2, GDPR |
 | Support | 24/7 Chatbot, Dedicated Slack Channel (upper tiers) |
 
 #### Final CTA
@@ -186,9 +188,9 @@
 
 ---
 
-### Our Compliance Page
+### Our Coverage Page
 
-**Title:** Our Compliance | We Use RTFCT Ourselves
+**Title:** Our Coverage | We Use RTFCT Ourselves
 
 #### Hero Section
 
@@ -214,7 +216,7 @@
 - Zero latency added to user experience.
 - 1,095-day retention for all logs.
 
-**NOTE TO CODEX:** Do not publish compliance incident counts or client volume claims until live data is available. Use structural/architectural claims only at launch.
+**NOTE TO CODEX:** Do not publish coverage incident counts or client volume claims until live data is available. Use structural/architectural claims only at launch.
 
 **CTA:** \[Download Our Full Transparency Report\] (PDF - Coming Soon)
 
@@ -222,11 +224,11 @@
 
 ### Industry Verticals Page
 
-**Title:** Industry Verticals | Tailored AI Compliance for Your Sector
+**Title:** Industry Verticals | Tailored AI Coverage for Your Sector
 
 #### Healthcare
 
-**Headline:** HIPAA + AI = A Compliance Nightmare **Pain Points:**
+**Headline:** HIPAA + AI = A Coverage Nightmare **Pain Points:**
 
 - HIPAA violations can cost $1M+ per incident.
 - Patient data in AI models requires ironclad provenance.
@@ -235,7 +237,7 @@
 **How RTFCT Helps:**
 
 - Cryptographic logging for all AI-patient interactions.
-- Real-time policy enforcement for HIPAA compliance.
+- Real-time policy enforcement for HIPAA coverage.
 - 1,095-day retention for eDiscovery requests.
 
 #### Finance
@@ -248,7 +250,7 @@
 
 **How RTFCT Helps:**
 
-- Prove compliance for every AI-driven transaction.
+- Prove coverage for every AI-driven transaction.
 - Block biased outcomes with real-time policy enforcement.
 - Automate audit readiness for GLBA, SOX, and more.
 
@@ -268,15 +270,15 @@
 
 #### Enterprise
 
-**Headline:** Cross-Industry Compliance for High-Stakes AI **Pain Points:**
+**Headline:** Cross-Industry Coverage for High-Stakes AI **Pain Points:**
 
 - Multiple regulations (SB 24-205, TRAIGA, AB 2013, SB 942) apply simultaneously.
-- High-volume AI systems require scalable compliance.
+- High-volume AI systems require scalable coverage.
 - Reputational risk is existential.
 
 **How RTFCT Helps:**
 
-- Unified compliance for all AI systems.
+- Unified coverage for all AI systems.
 - Scale from 1 to 100+ AI models.
 - Structural elimination of risk for high-stakes decisions.
 
@@ -294,7 +296,7 @@
 | Early Adopter Form | User applies. | Auto-generate proposal -&gt; Post to Slack for review. | Typeform -&gt; n8n -&gt; Slack | CODEX |
 | Contact Form | User submits inquiry. | Route to Slack/email based on tier interest. | Typeform -&gt; n8n -&gt; Slack | CODEX |
 
-**Trae Prompt:**"Create a Typeform quiz for RTFCT's risk calculator that estimates compliance risk based on AI systems, interactions, and industry. Use conditional logic to show/hide fields and output a recommended tier with pricing. Wire the submission webhook to n8n at Factory."
+**Trae Prompt:**"Create a Typeform quiz for RTFCT's risk calculator that estimates coverage risk based on AI systems, interactions, and industry. Use conditional logic to show/hide fields and output a recommended tier with pricing. Wire the submission webhook to n8n at Factory."
 
 ---
 
@@ -316,7 +318,7 @@
 | Workflow | Trigger | Action | Tools | Owner |
 | --- | --- | --- | --- | --- |
 | Usage Alerts | Client hits 80% limit. | Auto-email: "You are at 80% capacity - upgrade now." | n8n -&gt; Stripe -&gt; Email | CODEX |
-| Fault Line Reports | Monthly/quarterly. | Auto-generate compliance report -&gt; Send via email. | n8n -&gt; PDF Engine -&gt; Email | CODEX |
+| Fault Line Reports | Monthly/quarterly. | Auto-generate coverage report -&gt; Send via email. | n8n -&gt; PDF Engine -&gt; Email | CODEX |
 | Upsell Triggers | Usage spikes. | Auto-email: "You have exceeded your allocation - upgrade to Dedicated Substrate." | n8n -&gt; Stripe -&gt; Email | CODEX |
 | NPS Surveys | 7/30/90 days post-signup. | Auto-send survey -&gt; Route detractors to Calendly. | Typeform -&gt; n8n -&gt; Calendly | CODEX |
 
@@ -328,7 +330,7 @@
 | --- | --- | --- | --- | --- |
 | Personalized Videos | Onboarding/check-ins. | Auto-send Loom video (e.g., "How to configure Sub-Vaults"). | n8n -&gt; Loom -&gt; Email | CODEX |
 | Dedicated Slack Channels | Sovereign Vault client signs. | Auto-create #rtfct-\[company\] channel -&gt; Invite client team. | Slack API -&gt; n8n | CODEX |
-| Exclusive Content | Monthly. | Auto-send webinar invites, compliance law updates. | n8n -&gt; Email | CODEX |
+| Exclusive Content | Monthly. | Auto-send webinar invites, coverage law updates. | n8n -&gt; Email | CODEX |
 | Emergency Escalation | Critical issue flagged. | Auto-route to on-call via PagerDuty. | n8n -&gt; PagerDuty -&gt; Slack | CODEX |
 
 ---
@@ -347,8 +349,8 @@
 
 ### Phase 2 (Weeks 5-6): Scale & Refine
 
-1. Why RTFCT Page (Compliance divide table + feature highlights).
-2. Our Compliance Page (Self-dogfooding + transparency report - live data only).
+1. Why RTFCT Page (Coverage divide table + feature highlights).
+2. Our Coverage Page (Self-dogfooding + transparency report - live data only).
 3. Industry Verticals Page (Healthcare, Finance, Legal, Enterprise).
 4. Roadmap Page (Interceptor V2, industry modules, wholesale rights).
 5. Automation:
@@ -375,10 +377,10 @@
 | --- | --- | --- | --- |
 | RTFCT Logo (dark/light) | SVG/PNG | Scalable. Dark = Obsidian Ink bg. | To Do |
 | Color Palette | HEX | #0f1f2a (Obsidian Ink), #355663 (Sovereign Slate), #e6ce7e (Sovereign Gold), #f5f0e8 (Bone White) | LOCKED - do not alter |
-| Typography | Font files | Montserrat (weight ladder: 140/260/380/460 for body/subhead/header/display), Times New Roman (section headers), Courier New (metadata/timestamps/legal refs) | LOCKED - do not alter |
+| Typography | Font files | Montserrat only (weights 100/200/300/400 for display/navigation/headlines/body) | LOCKED - do not alter |
 | Icons | SVG | Institutional line style. No neon. No gradients. | To Do |
 | Illustrations | SVG/PNG | Architectural/structural aesthetic. No SaaS-style 3D blobs. | To Do |
-| Hero Visuals | SVG/PNG | Prague frame system (108px header / 120px footer / rigid grid). | To Do |
+| Hero Visuals | SVG/PNG | Prague frame system (96px header / 120px footer / rigid grid). | To Do |
 
 ### Content Assets
 
@@ -447,7 +449,7 @@
 
 ### What's at Stake
 
-- Revenue: RTFCT's 4-tier pricing ($36k-$250k/year and above) represents a rounding error compared to $46M-$210M in annual compliance risk exposure for enterprise clients.
+- Revenue: RTFCT's 4-tier pricing ($36k-$250k/year and above) represents a rounding error compared to $46M-$210M in annual coverage risk exposure for enterprise clients.
 - Trust: The website must prove credibility through architectural claims, self-dogfooding, and institutional aesthetic - not volume claims we cannot yet verify.
 - Scalability: n8n automation on sovereign infrastructure is non-negotiable. Every manual touchpoint is a liability at the $250k price point.
 
@@ -455,7 +457,7 @@
 
 1. Speed: Use Trae to accelerate frontend development within the Next.js monorepo.
 2. Precision: Every n8n workflow must be tested to completion before it touches a client record.
-3. Prague Compliance: Zero tolerance for color, type, or layout deviations. If it does not match the spec, it does not ship.
+3. Prague Coverage: Zero tolerance for color, type, or layout deviations. If it does not match the spec, it does not ship.
 4. Additive-Only Protocol: No existing code replaced without explicit authorization. All changes are additions or surgical edits with Linear baton-pass confirmation.
 
 ### What Has Been Delivered to CODEX

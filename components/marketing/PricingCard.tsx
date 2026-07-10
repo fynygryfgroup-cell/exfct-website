@@ -48,7 +48,7 @@ export default function PricingCard({
       </div>
 
       {/* Description */}
-      <p className="mt-3 font-montserrat text-[14px] font-light leading-[1.5] text-prague-bone/60">
+      <p className="mt-3 font-montserrat text-[14px] font-light leading-[1.7] text-prague-bone/60">
         {description}
       </p>
 

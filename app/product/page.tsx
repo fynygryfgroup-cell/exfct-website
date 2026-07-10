@@ -19,7 +19,7 @@ export default function ProductPage() {
             THE RTFCT PLATFORM
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            The Infrastructure That Makes AI Accountability Real.
+            The infrastructure that makes AI accountability real.
           </h1>
           <p className="text-xl lg:text-2xl text-white/70 mb-12 max-w-3xl mx-auto">
             Cryptographic evidence. Policy enforcement. Court-ready artifacts. Available now.
@@ -94,7 +94,7 @@ export default function ProductPage() {
               AVAILABLE NOW
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
-              Choose Your Infrastructure Commitment.
+              Choose your infrastructure commitment.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
               Every tier produces a fully valid evidentiary record. The difference is your deployment scale, node architecture, and enforcement requirements.
@@ -124,7 +124,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -149,7 +149,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -175,7 +175,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -206,7 +206,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -217,7 +217,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* SECTION 4: ENFORCEMENT TIERS - COMING JULY 2026 */}
+      {/* SECTION 4: ENFORCEMENT ADD-ON - COMING JULY 2026 */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -225,10 +225,10 @@ export default function ProductPage() {
               AVAILABLE JULY 2026
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
-              Active Enforcement. Not Just Evidence.
+              Active enforcement. Not just evidence.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
-              The Interceptor extends the RTFCT foundation into real-time policy enforcement. Where the Record tiers produce a log of what happened, the Interceptor acts at inference time - before the AI system responds. This is the difference between documentation and enforcement.
+              The Interceptor extends the RTFCT foundation into real-time policy enforcement. Where the passive tiers produce a log of what happened, the Interceptor acts at inference time - before the AI system responds. This is the difference between documentation and enforcement.
             </p>
           </div>
 
@@ -240,14 +240,14 @@ export default function ProductPage() {
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
-                  COMING JULY 2026
+                  PRE-ORDER · JULY 2026
                 </span>
               </div>
               <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
               <p className="text-3xl font-light mb-2">$5,000 / month base</p>
               <p className="text-lg font-light mb-4">+ $800 / month per AI system</p>
               <p className="text-xs text-white/40 mb-6">
-                No minimum tier required. Standalone purchasable. Layers on any existing RTFCT record tier or deploys independently.
+                Usage-based add-on. Requires a RTFCT passive tier and layers onto its VLT evidentiary record.
               </p>
               <div className="flex-grow">
                 <p className="text-sm text-white/60 mb-4">Coverage:</p>
@@ -265,11 +265,11 @@ export default function ProductPage() {
                 </ul>
                 <p className="text-sm text-white/60 mt-6">What it does not include:</p>
                 <p className="text-sm text-white/50 mt-2">
-                  Vertical regulations (HIPAA, legal privilege, financial services) are separate add-on modules available at launch.
+                  RTFCT HIPAA, RTFCT LEGAL, and RTFCT FINANCE are separate sector modules.
                 </p>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EARLY ACCESS LIST
@@ -291,7 +291,7 @@ export default function ProductPage() {
               <p className="text-3xl font-light mb-2">€7,500 / month base</p>
               <p className="text-lg font-light mb-4">+ €1,200 / month per AI system</p>
               <p className="text-xs text-white/40 mb-6">
-                12-month minimum. EU data residency included. 15% founding rate for first 10 EU customers.
+                36-month minimum. EU data residency included. 15% founding rate for first 10 EU customers.
               </p>
               <div className="flex-grow">
                 <p className="text-sm text-white/60 mb-4">Coverage:</p>
@@ -302,7 +302,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#355663] text-[#355663] hover:bg-[#355663]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EU EARLY ACCESS LIST
@@ -313,7 +313,7 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* SECTION 5: DEDICATED AND SOVEREIGN TIERS */}
+      {/* SECTION 5: FORTRESS AND SOVEREIGN TIERS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -321,7 +321,7 @@ export default function ProductPage() {
               DEDICATED INFRASTRUCTURE
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
-              When Shared Architecture Is Not an Option.
+              When shared architecture is not an option.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
               For organizations where single-tenant deployment, custom jurisdiction configuration, and dedicated node architecture are requirements, not preferences.
@@ -329,9 +329,9 @@ export default function ProductPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* DEDICATED CARD */}
+            {/* FORTRESS CARD */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-4">DEDICATED</h3>
+              <h3 className="text-2xl font-light mb-4">FORTRESS</h3>
               <p className="text-3xl font-light mb-6">$180,000 / year</p>
               <div className="flex-grow">
                 <p className="text-sm text-white/60 mb-4">What you get:</p>
@@ -344,7 +344,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -352,14 +352,14 @@ export default function ProductPage() {
               </a>
             </div>
 
-            {/* SOVEREIGN VAULT CARD */}
+            {/* SOVEREIGN CARD */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <h3 className="text-2xl font-light mb-4">SOVEREIGN VAULT</h3>
+              <h3 className="text-2xl font-light mb-4">SOVEREIGN</h3>
               <p className="text-3xl font-light mb-6">$250,000 / year</p>
               <div className="flex-grow">
                 <p className="text-sm text-white/60 mb-4">What you get:</p>
                 <ul className="space-y-2 text-sm text-white/50">
-                  <li>Everything in Dedicated</li>
+                  <li>Everything in Fortress</li>
                   <li>Custom jurisdiction configuration</li>
                   <li>White-label option</li>
                   <li>Direct architecture team access</li>
@@ -370,7 +370,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+                href="/vanguard"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -386,7 +386,7 @@ export default function ProductPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
-              Full Tier Comparison
+              Full tier comparison
             </h2>
           </div>
 
@@ -400,8 +400,8 @@ export default function ProductPage() {
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">INTERCEPTOR CORE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">DEDICATED</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN VAULT</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORTRESS</th>
+                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN</th>
                 </tr>
               </thead>
               <tbody>
@@ -510,7 +510,7 @@ export default function ProductPage() {
           </div>
 
           <p className="text-center text-[10px] text-white/40 mt-12 max-w-4xl mx-auto">
-            RTFCT infrastructure is designed to support compliance documentation. Whether specific artifacts satisfy regulatory requirements in a given jurisdiction is a legal determination. Consult qualified legal counsel for jurisdiction-specific guidance. Pricing subject to change. All tiers include full onboarding support.
+            RTFCT infrastructure is designed to support coverage documentation. Whether specific artifacts satisfy regulatory requirements in a given jurisdiction is a legal determination. Consult qualified legal counsel for jurisdiction-specific guidance. Pricing subject to change. All tiers include full onboarding support.
           </p>
         </div>
       </section>
@@ -522,10 +522,10 @@ export default function ProductPage() {
             THE VANGUARD COHORT
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Seven Seats. Founding Status. Direct Influence.
+            Seven seats. Founding status. Direct influence.
           </h2>
           <p className="text-lg text-white/60 mb-12 max-w-2xl mx-auto">
-            The Vanguard Cohort is a closed, seven-seat consortium of General Counsels and CISOs who actively shape the Interceptor roadmap. Five seats remain. Vanguard members receive founding pricing locked permanently, direct access to the build team during development, named founding status in the substrate, and Sovereign Vault as part of their membership. This is not an early adopter program. It is a seat at the table during the construction of the enforcement layer.
+            The Vanguard Cohort is a closed, seven-seat consortium of General Counsels and CISOs who actively shape the Interceptor roadmap. Five seats remain. Vanguard members receive founding pricing locked permanently, direct access to the build team during development, named founding status in the substrate, and Sovereign infrastructure as part of their membership. This is not an early adopter program. It is a seat at the table during the construction of the enforcement layer.
           </p>
 
           <p className="text-[#e6ce7e] text-5xl font-light tracking-widest mb-12">
@@ -533,7 +533,7 @@ export default function ProductPage() {
           </p>
 
           <a
-            href="mailto:anthony@fynygryfgroup.com?subject=RTFCT+VANGUARD+APPLICATION"
+            href="/vanguard"
             className="inline-block px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
           >
             APPLY FOR VANGUARD

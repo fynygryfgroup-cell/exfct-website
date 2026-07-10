@@ -35,8 +35,8 @@ const ModeButton = ({
     onClick={onClick}
     className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-light transition-all ${
       active
-        ? "bg-[#3c3d42] text-white shadow-sm"
-        : "text-gray-400 hover:text-white hover:bg-[#2c2d32]"
+        ? "bg-[#f5f0e8] text-white shadow-sm"
+        : "text-prague-bone/60 hover:text-white hover:bg-[#355663]"
     }`}
   >
     <Icon className="w-4 h-4" />
@@ -54,10 +54,10 @@ const ActionButton = ({
   variant?: "primary" | "danger" | "success" | "ghost";
 }) => {
   const styles = {
-    primary: "bg-blue-600 hover:bg-blue-500 text-white",
-    danger: "bg-red-600 hover:bg-red-500 text-white",
-    success: "bg-green-600 hover:bg-green-500 text-white",
-    ghost: "bg-transparent hover:bg-[#2c2d32] text-gray-300",
+    primary: "bg-prague-gold hover:bg-prague-gold/80 text-white",
+    danger: "bg-prague-gold hover:bg-prague-gold/80 text-white",
+    success: "bg-prague-slate hover:bg-prague-slate/80 text-white",
+    ghost: "bg-transparent hover:bg-[#355663] text-prague-bone/70",
   };
   return (
     <button
@@ -77,8 +77,8 @@ export const FoxstarLayout = ({
   setMode,
 }: FoxstarLayoutProps) => {
   return (
-    <div className="flex flex-col h-screen bg-[#1a1b1e] text-gray-100 font-sans">
-      <header className="h-16 bg-[#25262b] border-b border-[#2c2d32] flex items-center justify-between px-6 shrink-0">
+    <div className="flex flex-col h-screen bg-[#0f1f2a] text-prague-bone font-montserrat">
+      <header className="h-16 bg-[#0f1f2a] border-b border-[#355663] flex items-center justify-between px-6 shrink-0">
         <div className="flex items-center gap-8">
           <div className="text-xl font-light tracking-tight flex items-center gap-2">
             <Settings className="w-6 h-6 text-white" />
@@ -86,7 +86,7 @@ export const FoxstarLayout = ({
               The Composer
             </span>
           </div>
-          <div className="flex items-center bg-[#1a1b1e] rounded-md p-1 border border-[#2c2d32]">
+          <div className="flex items-center bg-[#0f1f2a] rounded-md p-1 border border-[#355663]">
             <ModeButton
               active={mode === "blocks"}
               onClick={() => setMode("blocks")}
@@ -107,7 +107,7 @@ export const FoxstarLayout = ({
             />
           </div>
         </div>
-        <div className="text-sm font-light text-gray-500 uppercase tracking-widest">
+        <div className="text-sm font-light text-prague-bone/40 uppercase tracking-widest">
           composer / generation-request.v1
         </div>
         <div className="flex items-center gap-2">

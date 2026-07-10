@@ -2,7 +2,7 @@ import {
   SplitSliderContainer,
   SectionHeader,
   CTAButton,
-  ComplianceTable,
+  CoverageTable,
   PricingCard,
   DisplayText,
   BodyText,
@@ -35,12 +35,12 @@ export default function TestPage() {
           </DisplayText>
 
           <DisplayText as="h2" className="text-[36px] mb-4">
-            Structural AI Compliance Infrastructure
+            Structural AI Coverage Infrastructure
           </DisplayText>
 
           <BodyText className="mb-4">
             RTFCT provides the cryptographic evidence substrate to prove your
-            compliance, eliminate risk, and future-proof your business. Every AI
+            coverage, eliminate risk, and future-proof your business. Every AI
             interaction is immutably logged for 1,095 days.
           </BodyText>
 
@@ -48,7 +48,7 @@ export default function TestPage() {
             Last updated: 2026-06-30T00:00:00Z
           </MetaText>
           <MetaText as="p">
-            Retention period: 1,095 days | Compliance: SB 24-205
+            Retention period: 1,095 days | Coverage: SB 24-205
           </MetaText>
         </section>
 
@@ -81,14 +81,14 @@ export default function TestPage() {
           </div>
         </section>
 
-        {/* Section: Compliance Table */}
+        {/* Section: Coverage Table */}
         <section className="p-8 md:p-12 border-b border-prague-slate/20">
           <MetaText as="div" className="mb-6">
-            Compliance Table Component
+            Coverage Table Component
           </MetaText>
 
-          <ComplianceTable
-            headers={["Aspirational Governance", "Structural Compliance (RTFCT)"]}
+          <CoverageTable
+            headers={["Aspirational Governance", "Structural Coverage (RTFCT)"]}
             rows={[
               ["We have a policy.", "We have cryptographic proof."],
               ["We will audit later.", "We enforce in real time."],
@@ -99,14 +99,14 @@ export default function TestPage() {
           />
 
           <div className="mt-8">
-            <ComplianceTable
+            <CoverageTable
               headers={["Feature", "Details"]}
               rows={[
                 ["Deployment", "Shared (Multi-tenant) or Isolated (Single-tenant)"],
                 ["Latency", "Zero (Asynchronous Sidecar)"],
                 ["Retention", "1,095 days (3 years)"],
                 ["Integration", "OpenAI, Anthropic, Mistral, Custom Models"],
-                ["Compliance", "SB 24-205, TRAIGA, AB 2013, SB 942, HIPAA, GLBA"],
+                ["Coverage", "SB 24-205, TRAIGA, AB 2013, SB 942, HIPAA, GLBA"],
               ]}
             />
           </div>
@@ -130,26 +130,26 @@ export default function TestPage() {
                 "Shared infrastructure",
                 "Email support",
               ]}
-              ctaLabel="Get Started"
+              ctaLabel="GET STARTED"
               ctaHref="#"
             />
             <PricingCard
-              tier="Dedicated Substrate"
+              tier="Fortress"
               price="$15,000"
               period="/mo"
-              description="For enterprises requiring isolated compliance."
+              description="For enterprises requiring isolated coverage."
               features={[
                 "Dedicated infrastructure",
                 "Real-time policy enforcement",
                 "Custom BYOP ruleset",
                 "Slack channel support",
               ]}
-              ctaLabel="Contact Sales"
+              ctaLabel="CONTACT SALES"
               ctaHref="#"
               highlighted
             />
             <PricingCard
-              tier="Sovereign Vault"
+              tier="Sovereign"
               price="$250,000"
               period="/yr"
               description="Single-tenant sovereign infrastructure."
@@ -159,21 +159,21 @@ export default function TestPage() {
                 "Personalized onboarding",
                 "PagerDuty escalation",
               ]}
-              ctaLabel="Apply Now"
+              ctaLabel="APPLY NOW"
               ctaHref="#"
             />
             <PricingCard
-              tier="Law Firm Wholesale"
+              tier="Sub-Vault"
               price="$150,000"
               period="/yr"
-              description="White-label compliance for legal practices."
+              description="White-label coverage for legal practices."
               features={[
                 "Multi-client management",
                 "eDiscovery integration",
                 "Custom branding",
                 "Wholesale licensing",
               ]}
-              ctaLabel="Request Access"
+              ctaLabel="REQUEST ACCESS"
               ctaHref="#"
             />
           </div>
@@ -201,8 +201,8 @@ export default function TestPage() {
 
             <div className="text-center max-w-2xl">
               <SectionHeader
-                headline="We Built the Structural Layer for AI Compliance"
-                subhead="RTFCT's cryptographic substrate turns compliance from a suggestion into a mathematical certainty."
+                headline="We Built the Structural Layer for AI Coverage"
+                subhead="RTFCT's cryptographic substrate turns coverage from a suggestion into a mathematical certainty."
                 accentRule
               />
               <div className="mt-8">
@@ -214,12 +214,12 @@ export default function TestPage() {
 
             <div className="text-center max-w-2xl">
               <SectionHeader
-                headline="The Compliance Window is Closing"
+                headline="The Coverage Window is Closing"
                 subhead="Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready?"
                 accentRule
               />
               <div className="mt-8">
-                <CTAButton href="#">Get a Compliance Audit</CTAButton>
+                <CTAButton href="#">Get a Coverage Audit</CTAButton>
               </div>
             </div>
           </SplitSliderContainer>

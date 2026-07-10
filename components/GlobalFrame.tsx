@@ -25,12 +25,12 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   if (isHome) {
     return <>{children}</>
   }
-  
+
   return (
     <div className="relative min-h-screen bg-[#0f1f2a]">
-      {/* Top Bar - 108px static */}
-      <div 
-        className="fixed top-0 left-0 right-0 h-[108px] max-h-[108px] overflow-hidden z-[100]" 
+      {/* Top Bar */}
+      <div
+        className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100]"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -39,20 +39,20 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           pointerEvents: 'none'
         }}
       >
-        <div className="absolute top-0 left-0 h-full flex items-center pl-6 pointer-events-auto z-[101]">
+        <div className="absolute top-0 left-0 h-full flex items-start pl-6 pointer-events-auto z-[101]">
           <Link href="/" aria-label="RTFCT home">
-            <img 
-              src="/assets/slides/RFT-wordmark-white.svg" 
-              alt="RTFCT" 
-              className="h-[72px] max-h-[72px] w-auto"
-              style={{ filter: 'drop-shadow(0 0 12px rgba(230, 206, 126, 0.25))' }}
+            <img
+              src="/assets/slides/RFT-wordmark-white.svg"
+              alt="RTFCT"
+              className="h-[67px] max-h-[67px] w-auto"
+              style={{ filter: 'drop-shadow(0 0 12px rgba(255, 255, 255, 0.14))' }}
             />
           </Link>
         </div>
       </div>
 
       {/* Mobile Control Bar - positioned above bottom frame, below 1024px only */}
-      <div 
+      <div
         className="fixed left-0 right-0 h-[48px] z-[45] flex items-center justify-between px-4 lg:hidden"
         style={{
           bottom: '120px',
@@ -79,7 +79,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
           {/* Identity Dropdown */}
           {identityOpen && (
-            <div 
+            <div
               className="absolute bottom-[48px] right-0 w-[120px] py-2 px-3 rounded shadow-lg"
               style={{ background: '#f5f0e8', border: '1px solid rgba(53, 86, 99, 0.3)' }}
             >
@@ -87,7 +87,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                 href="/login"
                 onClick={() => setIdentityOpen(false)}
                 className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: '0.04em' }}
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: '0.12em' }}
               >
                 LOGIN
               </Link>
@@ -95,10 +95,10 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           )}
         </div>
       </div>
-      
+
       {/* Left Bar - 240px (hidden on mobile) */}
-      <div 
-        className="fixed top-[108px] left-0 bottom-0 w-[240px] z-[99] hidden lg:block" 
+      <div
+        className="fixed top-[96px] left-0 bottom-[120px] w-[240px] z-[99] hidden lg:block"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -119,7 +119,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               const isActive = pathname === item.href
               return (
                 <li key={item.label} className="relative">
-                  <Link 
+                  <Link
                     href={item.href}
                     className={`block font-montserrat text-[11px] tracking-[0.12em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-prague-bone/60 hover:text-[#e6ce7e] transition-colors duration-200'}`}
                     style={{ letterSpacing: '0.12em', fontWeight: 200 }}
@@ -131,19 +131,20 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               )
             })}
           </ul>
-          
+
           <div className="mt-[24px] mb-[24px] w-[40px] h-[1px]" style={{ backgroundColor: 'rgba(53, 86, 99, 0.25)' }} />
-          
+
           <ul className="space-y-[28px]">
             {[
               { label: 'COVERAGE', href: '/coverage' },
+              { label: 'SUB-VAULTS', href: '/sub-vault' },
               { label: 'WHY RTFCT', href: '/why-rtfct' },
               { label: 'CONTACT', href: '/contact' },
             ].map((item) => {
               const isActive = pathname === item.href
               return (
                 <li key={item.label} className="relative">
-                  <Link 
+                  <Link
                     href={item.href}
                     className={`block font-montserrat text-[11px] tracking-[0.12em] uppercase ${isActive ? 'text-[#e6ce7e]' : 'text-prague-bone/60 hover:text-[#e6ce7e] transition-colors duration-200'}`}
                     style={{ letterSpacing: '0.12em', fontWeight: 200 }}
@@ -155,10 +156,10 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               )
             })}
           </ul>
-          
+
           <div className="mt-[24px] mb-[24px] w-[40px] h-[1px]" style={{ backgroundColor: 'rgba(53, 86, 99, 0.25)' }} />
-          
-          <Link 
+
+          <Link
             href="/vanguard"
             className="text-[10px] font-light tracking-[0.2em] uppercase text-[#355663] hover:text-[#e6ce7e] transition-colors duration-200"
             style={{ letterSpacing: '0.2em', pointerEvents: 'auto' }}
@@ -170,7 +171,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '108px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
+        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center justify-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
           <nav className="flex flex-col items-center gap-6" onClick={(e) => e.stopPropagation()}>
             {[
               { label: 'PRODUCT', href: '/product' },
@@ -179,6 +180,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               { label: 'VERTICALS', href: '/verticals' },
               { label: 'ROADMAP', href: '/roadmap' },
               { label: 'COVERAGE', href: '/coverage' },
+              { label: 'SUB-VAULTS', href: '/sub-vault' },
               { label: 'WHY RTFCT', href: '/why-rtfct' },
               { label: 'CONTACT', href: '/contact' },
               { label: 'VANGUARD', href: '/vanguard' },
@@ -212,10 +214,10 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           </div>
         </div>
       )}
-      
-      {/* Bottom Bar - 120px static */}
-      <div 
-        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]" 
+
+      {/* Bottom Bar */}
+      <div
+        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -224,19 +226,19 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           pointerEvents: 'none'
         }}
       >
-        <div className="absolute bottom-0 left-[24px] h-full flex items-center pointer-events-auto">
-          <img 
-            src="/assets/slides/CIV-wordmark-white.svg" 
-            alt="CIVITAS" 
-            className="h-[48px] lg:h-[96px] max-h-[48px] lg:max-h-[96px] w-auto"
+        <div className="absolute bottom-0 left-[24px] h-full flex items-end pointer-events-auto">
+          <img
+            src="/assets/slides/CIV-wordmark-white.svg"
+            alt="CIVITAS"
+            className="h-[86px] max-h-[86px] w-auto"
             style={{ filter: 'drop-shadow(0 0 14px rgba(53, 86, 99, 0.35))' }}
           />
         </div>
       </div>
-      
+
       {/* Right Bar - Sovereign Access Rail - 72px (hidden on mobile) */}
-      <div 
-        className="fixed top-[108px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center"
+      <div
+        className="fixed top-[96px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
@@ -259,7 +261,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               key={item.label}
               href={item.href}
               className="font-montserrat text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-              style={{ letterSpacing: '0.04em' }}
+              style={{ letterSpacing: '0.12em' }}
             >
               {item.label}
             </Link>
@@ -267,7 +269,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
 
         {/* VLT Pulse - Static Line */}
-        <div 
+        <div
           className="absolute left-1/2 -translate-x-1/2"
           style={{
             top: '160px',
@@ -282,14 +284,14 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           <Link
             href="/privacy"
             className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-            style={{ letterSpacing: '0.04em' }}
+            style={{ letterSpacing: '0.12em' }}
           >
             PRIVACY
           </Link>
           <Link
             href="/terms"
             className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-            style={{ letterSpacing: '0.04em' }}
+            style={{ letterSpacing: '0.12em' }}
           >
             TERMS
           </Link>
@@ -315,9 +317,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           </span>
         </div>
       </div>
-      
+
       {/* Content Area - mb accounts for bottom frame + control bar on mobile */}
-      <div className="pt-[108px] pb-[168px] lg:pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
+      <div className="pt-[96px] pb-[168px] lg:pb-[120px] min-h-screen lg:pl-[240px] lg:pr-[72px]">
         {children}
       </div>
     </div>

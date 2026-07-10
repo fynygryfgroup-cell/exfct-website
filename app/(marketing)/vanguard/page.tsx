@@ -12,7 +12,7 @@ const WEBHOOK_URL = `${
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
 const BUDGETS = ["<$50k", "$50k-$250k", "$250k-$1M", "$1M+"]
 const VERTICALS = [
-  "Financial Services",
+  "Financial services",
   "Healthcare",
   "Legal",
   "Government",
@@ -137,8 +137,8 @@ export default function VanguardPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             THE VANGUARD
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            Seven Seats. Direct Influence. Closed Application.
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
+            Seven seats. Direct influence. Closed application.
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Interceptor roadmap.
@@ -154,11 +154,11 @@ export default function VanguardPage() {
               <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                 WHAT IS THE VANGUARD
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                A Governing Consortium, Not an Early Access Program.
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                A governing consortium, not an early access program.
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                The Vanguard Cohort consists of seven General Counsels and CISOs from organizations that understand the existential stakes of AI compliance. They are not beta testers. They are co-architects.
+                The Vanguard Cohort consists of seven General Counsels and CISOs from organizations that understand the existential stakes of AI coverage. They are not beta testers. They are co-architects.
               </p>
             </div>
             <div className="space-y-8">
@@ -194,18 +194,18 @@ export default function VanguardPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             CONSORTIUM STRUCTURE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
-            How the Vanguard Operates.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+            How the Vanguard operates.
           </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { num: "07", label: "FOUNDING SEATS", desc: "Maximum of seven General Counsels and CISOs. Each seat represents one organization. No more will be added." },
-              { num: "SV", label: "SOVEREIGN VAULT REQUIRED", desc: "Vanguard membership requires the Sovereign Vault tier. This ensures dedicated infrastructure and the highest level of isolation." },
-              { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign Vault. There are no additional fees, no premium pricing, no upsells." },
+              { num: "SV", label: "SOVEREIGN VAULT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
+              { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign. There are no additional fees, no premium pricing, no upsells." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
-                <p className="text-prague-gold font-montserrat text-4xl font-normal mb-4">{item.num}</p>
+                <p className="text-prague-gold font-montserrat text-4xl font-light mb-4">{item.num}</p>
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
                   {item.label}
                 </p>
@@ -222,8 +222,8 @@ export default function VanguardPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             MEMBER BENEFITS
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
-            What Vanguard Members Receive.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            What Vanguard members receive.
           </h2>
 
           <div className="space-y-6">
@@ -236,7 +236,7 @@ export default function VanguardPage() {
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
                 <div className="flex items-start gap-6">
-                  <span className="text-prague-gold font-montserrat text-2xl font-normal flex-shrink-0">{item.num}</span>
+                  <span className="text-prague-gold font-montserrat text-2xl font-light flex-shrink-0">{item.num}</span>
                   <div>
                     <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">{item.title}</p>
                     <p className="text-prague-bone/60">{item.desc}</p>
@@ -256,13 +256,13 @@ export default function VanguardPage() {
               <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
                 CURRENT STATUS
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                Five Seats Remaining.
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                Five seats remaining.
               </h2>
               <p className="text-prague-bone/60 mb-8">
                 As of June 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
-              <p className="text-prague-gold font-montserrat text-xl font-normal tracking-wider uppercase">
+              <p className="text-prague-gold font-montserrat text-xl font-light tracking-wider uppercase">
                 WAVE 1 CLOSES AUGUST 2, 2026
               </p>
             </div>
@@ -274,8 +274,8 @@ export default function VanguardPage() {
                 {[
                   { label: "ORGANIZATION TYPE", desc: "Enterprise organizations with 500+ employees, or organizations in regulated industries (healthcare, legal, finance, government) regardless of size." },
                   { label: "AI MATURITY", desc: "Must have AI systems in production or planning to deploy within 6 months." },
-                  { label: "REGULATORY EXPOSURE", desc: "Must face significant regulatory compliance obligations (EU AI Act, US ADMT, HIPAA, SEC/FINRA, FedRAMP, etc.)." },
-                  { label: "COMMITMENT", desc: "Must commit to Sovereign Vault tier for minimum 12 months. Must participate in quarterly roadmap reviews." },
+                  { label: "REGULATORY EXPOSURE", desc: "Must face significant regulatory coverage obligations (EU AI Act, US ADMT, HIPAA, SEC/FINRA, FedRAMP, etc.)." },
+                  { label: "COMMITMENT", desc: "Must commit to Sovereign tier for minimum 12 months. Must participate in quarterly roadmap reviews." },
                 ].map((item, i) => (
                   <div key={i}>
                     <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
@@ -296,8 +296,8 @@ export default function VanguardPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             APPLICATION
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
-            Apply for the Vanguard Cohort
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+            Apply for the Vanguard cohort
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
             Submit your organization details below. We review applications within five business days.
@@ -305,7 +305,7 @@ export default function VanguardPage() {
 
           {status === "success" ? (
             <div className="border border-prague-gold p-10 text-center">
-              <p className="text-prague-gold font-montserrat text-2xl font-normal tracking-wider uppercase mb-4">
+              <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">
                 APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.
               </p>
               <p className="text-prague-bone/60">
@@ -399,7 +399,7 @@ export default function VanguardPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="budget" className={labelClass}>
-                    Annual technology/compliance budget range
+                    Annual technology/coverage budget range
                   </label>
                   <select
                     id="budget"
@@ -476,7 +476,7 @@ export default function VanguardPage() {
                 </button>
 
                 {status === "error" && errorMsg && (
-                  <p className="font-montserrat text-sm text-red-400 mt-4 text-center tracking-wider uppercase">
+                  <p className="font-montserrat text-sm text-prague-gold mt-4 text-center tracking-wider uppercase">
                     {errorMsg}
                   </p>
                 )}
@@ -505,11 +505,11 @@ export default function VanguardPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             JOIN THE CONSORTIUM
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Shape the Future of AI Compliance.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Shape the future of AI coverage.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the compliance storm - they will define how it is weathered.
+            Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
           </p>
           <a
             href="/pricing"
@@ -518,7 +518,7 @@ export default function VanguardPage() {
             VIEW PRICING →
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
-            Access is negotiated during Sovereign Vault onboarding. Five seats remaining.
+            Access is negotiated during Sovereign onboarding. Five seats remaining.
           </p>
         </div>
       </section>

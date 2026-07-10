@@ -27,7 +27,7 @@ const WAVES: Wave[] = [
     wave: 2,
     date: 'JAN 1, 2027',
     jurisdiction: 'US',
-    title: 'US ADMT Compliance',
+    title: 'US ADMT Coverage',
     subtitle: 'Colorado SB 26-189 + California CCPA Automated Decision-Making',
     product: 'Interceptor Core',
     status: 'upcoming',
@@ -173,7 +173,7 @@ export default function WaveTimeline() {
                 style={{
                   fontSize: '0.65rem',
                   color: '#f5f0e8',
-                  lineHeight: 1.5,
+                  lineHeight: 1.7,
                   flexGrow: 1,
                 }}
               >

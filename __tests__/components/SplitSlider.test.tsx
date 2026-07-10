@@ -35,29 +35,26 @@ describe('SplitSlider', () => {
     expect(buttons).toHaveLength(8);
   });
 
-  it('opens the BYPASS overlay with access links', () => {
+  it('routes BYPASS directly to the product page', () => {
     render(<SplitSlider />);
-    act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
-    ['LOGIN', 'DEMO', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
-    });
+    expect(screen.getByLabelText(/Exit to product/i)).toHaveAttribute('href', '/product');
   });
 
   it('renders the first slide text content', () => {
     render(<SplitSlider />);
     expect(screen.getByText('THE PARADIGM')).toBeInTheDocument();
-    expect(screen.getByText('The Era of Aspirational Governance Is Over.')).toBeInTheDocument();
+    expect(screen.getByText('The era of aspirational governance is over.')).toBeInTheDocument();
   });
 
   it('renders CTA link for the active slide', () => {
     render(<SplitSlider />);
-    expect(screen.getByText('Understand the Risk')).toBeInTheDocument();
+    expect(screen.getByText('UNDERSTAND THE RISK')).toBeInTheDocument();
   });
 
   it('includes the EU AI Act (Global Standard) slide', () => {
     render(<SplitSlider />);
     expect(screen.getByText('THE GLOBAL STANDARD')).toBeInTheDocument();
-    expect(screen.getByText(/The EU AI Act Isn't Just European/)).toBeInTheDocument();
+    expect(screen.getByText(/The EU AI Act isn't just European/)).toBeInTheDocument();
   });
 
   it('does not include the dogfooding slide', () => {
@@ -102,13 +99,13 @@ describe('SplitSlider', () => {
 
   it('renders slide content for each navigated slide', () => {
     render(<SplitSlider />);
-    // Frame 1 (index 0) is THE PARADIGM; ArrowDown advances to frame 2 (index 1) = THE COMPLIANCE STORM.
+    // Frame 1 (index 0) is THE PARADIGM; ArrowDown advances to frame 2 (index 1) = THE COVERAGE STORM.
     expect(screen.getByText('01')).toBeInTheDocument();
     act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
     act(() => { jest.advanceTimersByTime(1000); });
     expect(screen.getByText('02')).toBeInTheDocument();
     // All labels render in the DOM (translated off-screen); assert the storm frame's label exists.
-    expect(screen.getByText('THE COMPLIANCE STORM')).toBeInTheDocument();
+    expect(screen.getByText('THE COVERAGE STORM')).toBeInTheDocument();
   });
 
   it('handles touch navigation', () => {

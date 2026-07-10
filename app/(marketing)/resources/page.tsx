@@ -2,6 +2,41 @@
 
 import { useState, useRef } from "react"
 
+const comparisonRows = [
+  {
+    capability: "Inference-time enforcement",
+    rtfct: "Native blocking and policy evaluation",
+    oneTrust: "Governance workflow",
+    normAi: "Regulatory analysis",
+    credoAi: "Governance controls",
+    ibm: "Risk and controls management",
+  },
+  {
+    capability: "Cryptographic evidence chain",
+    rtfct: "SHA3-256 at inference",
+    oneTrust: "Documented records",
+    normAi: "Mapped requirements",
+    credoAi: "Assessment records",
+    ibm: "Operational audit trail",
+  },
+  {
+    capability: "Retention anchor",
+    rtfct: "1,095-day VLT minimum",
+    oneTrust: "Policy configured",
+    normAi: "Not core",
+    credoAi: "Policy configured",
+    ibm: "Repository configured",
+  },
+  {
+    capability: "Deployment posture",
+    rtfct: "Sovereign nodes available",
+    oneTrust: "Cloud platform",
+    normAi: "Cloud platform",
+    credoAi: "Cloud platform",
+    ibm: "Enterprise platform",
+  },
+]
+
 export default function ResourcesPage() {
   const [email, setEmail] = useState("")
   const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
@@ -43,33 +78,100 @@ export default function ResourcesPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             RESOURCES
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
             Resources
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            Technical documentation, regulatory analysis, and architectural guidance for organizations building structural AI compliance.
+            Technical documentation, regulatory analysis, and architectural guidance for organizations building structural AI coverage.
           </p>
         </div>
       </section>
 
+      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            COMPETITIVE COMPARISON
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Evidence infrastructure compared with governance platforms.
+          </h2>
+          <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
+            The distinction is architectural: RTFCT evaluates and records at
+            inference time. Conventional governance platforms organize policy,
+            risk, and assessment work around the system.
+          </p>
+
+          <div className="mt-12 overflow-x-auto">
+            <table className="min-w-[1000px] w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-prague-gold/40">
+                  {[
+                    "CAPABILITY",
+                    "RTFCT",
+                    "ONETRUST",
+                    "NORM AI",
+                    "CREDO AI",
+                    "IBM OPENPAGES",
+                  ].map((heading) => (
+                    <th
+                      key={heading}
+                      className="p-4 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold"
+                    >
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr
+                    key={row.capability}
+                    className="border-b border-prague-slate/30"
+                  >
+                    <th className="p-4 font-montserrat text-sm font-light text-white">
+                      {row.capability}
+                    </th>
+                    <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
+                      {row.rtfct}
+                    </td>
+                    <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
+                      {row.oneTrust}
+                    </td>
+                    <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
+                      {row.normAi}
+                    </td>
+                    <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
+                      {row.credoAi}
+                    </td>
+                    <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
+                      {row.ibm}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 2: DOCUMENTATION */}
-      <section className="py-20 px-8 lg:px-20">
+      <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             DOCUMENTATION
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
-            Architecture and Implementation
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Architecture and implementation
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Deep technical resources for understanding how RTFCT Interceptor enforces compliance at the infrastructure level.
+            Deep technical resources for understanding how RTFCT Interceptor enforces coverage at the infrastructure level.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 category: "ARCHITECTURE",
-                title: "Interceptor Technical Architecture",
+                title: "Interceptor technical architecture",
                 desc: "How inference-time enforcement works at the infrastructure level. Gateway topology, signing flow, and vault integration.",
                 type: "WHITEPAPER",
                 href: "#",
@@ -83,7 +185,7 @@ export default function ResourcesPage() {
               },
               {
                 category: "CRYPTOGRAPHY",
-                title: "Evidentiary Chain Specification",
+                title: "Evidentiary chain specification",
                 desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for court-ready artifacts.",
                 type: "SPECIFICATION",
                 href: "#",
@@ -97,7 +199,7 @@ export default function ResourcesPage() {
                 <p className="text-prague-slate font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.category}
                 </p>
-                <h3 className="font-montserrat text-lg font-normal mb-3">{item.title}</h3>
+                <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
                 <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
                 <div className="border-t border-prague-slate/20 pt-4">
                   <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
@@ -110,14 +212,43 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <section id="sector-briefs" className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            SECTOR BRIEFS
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Enforcement intelligence by operating sector.
+          </h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["MUNICIPAL", "Public records, procurement, and constituent AI"],
+              ["STATE", "ADMT statutes and agency procurement controls"],
+              ["FINANCIAL", "SEC, FINRA, DORA, and supervised communications"],
+              ["HEALTHCARE", "HIPAA privacy, security, and PHI enforcement"],
+              ["LEGAL", "Privilege, matter isolation, and evidentiary export"],
+            ].map(([sector, focus]) => (
+              <article key={sector} className="border border-prague-slate/40 p-6">
+                <p className="font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
+                  {sector}
+                </p>
+                <p className="mt-3 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
+                  {focus}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 3: API REFERENCE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             API REFERENCE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
-            Build with Structural Compliance
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Build with structural coverage
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
             Technical resources for engineering teams integrating RTFCT Interceptor into existing AI infrastructure.
@@ -126,25 +257,25 @@ export default function ResourcesPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                title: "Interceptor API Reference",
+                title: "Interceptor API reference",
                 desc: "Complete API documentation for programmatic interaction with the Interceptor enforcement gateway and VLT storage layer.",
                 label: "API DOCS",
                 href: "#",
               },
               {
-                title: "SDK Documentation",
+                title: "SDK documentation",
                 desc: "Official SDKs for Python, Node.js, and Go. Type-safe interfaces for Interceptor gateway integration.",
                 label: "SDK",
                 href: "#",
               },
               {
-                title: "Webhook Configuration",
-                desc: "Configure real-time event notifications for policy violations, blocking decisions, and compliance alerts.",
+                title: "Webhook configuration",
+                desc: "Configure real-time event notifications for policy violations, blocking decisions, and coverage alerts.",
                 label: "WEBHOOKS",
                 href: "#",
               },
               {
-                title: "Terraform Provider",
+                title: "Terraform provider",
                 desc: "Infrastructure-as-code provider for declarative Interceptor deployment and policy management.",
                 label: "IAC",
                 href: "#",
@@ -169,44 +300,44 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 4: CASE STUDIES */}
-      <section className="py-20 px-8 lg:px-20">
+      <section id="case-studies" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             CASE STUDIES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
-            Structural Compliance in Practice
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Structural coverage in practice
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            How organizations use RTFCT Interceptor to achieve structural compliance before enforcement begins.
+            How organizations use RTFCT Interceptor to achieve structural coverage before enforcement begins.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 vertical: "HEALTHCARE",
-                title: "Regional Health System: HIPAA-Compliant AI Deployment",
-                outcome: "Achieved structural HIPAA compliance for AI-assisted clinical documentation across 12 facilities. Zero PHI exposure incidents.",
+                title: "Regional health system: HIPAA-covered AI deployment",
+                outcome: "Achieved structural HIPAA coverage for AI-assisted clinical documentation across 12 facilities. Zero PHI exposure incidents.",
                 metrics: ["12 facilities covered", "1.2M inferences/month", "0 PHI exposures"],
               },
               {
                 vertical: "LEGAL",
-                title: "AM Law 100 Firm: Client Confidentiality at Scale",
+                title: "AM Law 100 firm: client confidentiality at scale",
                 outcome: "Deployed inference-time enforcement for AI legal research tools. Complete client matter isolation with cryptographic proof.",
-                metrics: ["4,200+ matters isolated", "98% faster compliance audit", "Court-ready artifacts"],
+                metrics: ["4,200+ matters isolated", "98% faster coverage audit", "Court-ready artifacts"],
               },
               {
                 vertical: "FINANCIAL SERVICES",
-                title: "Regional Bank: SEC/FINRA Compliance for AI Advisory",
-                outcome: "Structural compliance for AI-powered investment advisory tools. Automated regulatory reporting and market abuse detection.",
-                metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 compliance"],
+                title: "Regional bank: SEC/FINRA coverage for AI advisory",
+                outcome: "Structural coverage for AI-powered investment advisory tools. Automated regulatory reporting and market abuse detection.",
+                metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 coverage"],
               },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
-                <h3 className="font-montserrat text-lg font-normal mb-3">{item.title}</h3>
+                <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
                 <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
                 <div className="border-t border-prague-slate/20 pt-4">
                   <div className="flex flex-wrap gap-3">
@@ -224,13 +355,13 @@ export default function ResourcesPage() {
       </section>
 
       {/* SECTION 5: WHITEPAPERS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section id="white-papers" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             WHITEPAPERS
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 leading-tight">
-            Regulatory Intelligence
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+            Regulatory intelligence
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
             Downloadable analysis and interpretation of AI regulations across jurisdictions. Updated as enforcement frameworks evolve.
@@ -248,7 +379,7 @@ export default function ResourcesPage() {
               },
               {
                 jurisdiction: "US STATE LAWS",
-                title: "Multi-State AI Compliance Matrix",
+                title: "Multi-state AI coverage matrix",
                 desc: "Comprehensive mapping of Colorado SB 26-189, California CCPA ADM, Texas TRAIGA, and emerging state AI laws.",
                 date: "2026-Q2",
                 status: "CURRENT",
@@ -264,7 +395,7 @@ export default function ResourcesPage() {
               },
               {
                 jurisdiction: "FINANCIAL",
-                title: "SEC, FINRA, and DORA: AI Compliance for Financial Services",
+                title: "SEC, FINRA, and DORA: AI coverage for financial services",
                 desc: "Regulatory requirements for AI systems in financial services. Trade surveillance, market abuse detection, and regulatory reporting obligations.",
                 date: "2026-Q1",
                 status: "CURRENT",
@@ -289,7 +420,7 @@ export default function ResourcesPage() {
                         PDF DOWNLOAD
                       </span>
                     </div>
-                    <h3 className="font-montserrat text-xl font-normal mb-2">{item.title}</h3>
+                    <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
                     <p className="text-sm text-prague-bone/60">{item.desc}</p>
                   </div>
                   <div className="md:text-right flex-shrink-0">
@@ -310,8 +441,8 @@ export default function ResourcesPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Stay Ahead of Enforcement
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Stay ahead of enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Regulatory updates, technical briefings, and enforcement timeline analysis. Delivered when it matters.
@@ -340,7 +471,7 @@ export default function ResourcesPage() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="font-montserrat text-sm text-red-400 mt-4">Relay offline. Try again.</p>
+            <p className="font-montserrat text-sm text-prague-gold mt-4">Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
@@ -355,11 +486,11 @@ export default function ResourcesPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             GET STARTED
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Ready to Build Structural Compliance?
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Ready to build structural coverage?
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Access full documentation and begin your Architecture Review. Sovereign Vault onboarding includes dedicated technical support for integration.
+            Access full documentation and begin your Architecture Review. Sovereign onboarding includes dedicated technical support for integration.
           </p>
           <a
             href="/pricing"
