@@ -189,7 +189,7 @@ export default function ProductPage() {
                 PASSIVE RECORD+
               </p>
               <h3 className="text-2xl font-light mb-4">FORENSIC</h3>
-              <p className="text-3xl font-light mb-6">$96,000 / year</p>
+              <p className="text-3xl font-light mb-6">$120,000 / year</p>
               <p className="text-xs text-white/40 mb-6">Billed annually.</p>
               <div className="flex-grow">
                 <p className="text-sm text-white/60 mb-4">What you get:</p>
@@ -410,7 +410,7 @@ export default function ProductPage() {
                   <td className="p-4 text-white">$24k/yr</td>
                   <td className="p-4 text-white">$48k/yr</td>
                   <td className="p-4 text-white">$72k/yr</td>
-                  <td className="p-4 text-white">$96k/yr</td>
+                  <td className="p-4 text-white">$120k/yr</td>
                   <td className="p-4 text-white">$5k/mo + $800/system</td>
                   <td className="p-4 text-white">$180k/yr</td>
                   <td className="p-4 text-white">$250k/yr</td>
