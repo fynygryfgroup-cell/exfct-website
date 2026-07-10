@@ -136,7 +136,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           
           <ul className="space-y-[28px]">
             {[
-              { label: 'COMPLIANCE', href: '/compliance' },
+              { label: 'COVERAGE', href: '/coverage' },
               { label: 'WHY RTFCT', href: '/why-rtfct' },
               { label: 'CONTACT', href: '/contact' },
             ].map((item) => {
@@ -178,7 +178,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               { label: 'DEPLOY', href: '/pricing' },
               { label: 'VERTICALS', href: '/verticals' },
               { label: 'ROADMAP', href: '/roadmap' },
-              { label: 'COMPLIANCE', href: '/compliance' },
+              { label: 'COVERAGE', href: '/coverage' },
               { label: 'WHY RTFCT', href: '/why-rtfct' },
               { label: 'CONTACT', href: '/contact' },
               { label: 'VANGUARD', href: '/vanguard' },

@@ -107,7 +107,7 @@ describe('GlobalFrame', () => {
         <div>content</div>
       </GlobalFrame>
     );
-    const secondaryLinks = ['COMPLIANCE', 'WHY RTFCT', 'CONTACT'];
+    const secondaryLinks = ['COVERAGE', 'WHY RTFCT', 'CONTACT'];
     secondaryLinks.forEach((label) => {
       const matches = screen.getAllByText(label);
       expect(matches.length).toBeGreaterThanOrEqual(1);
@@ -213,7 +213,7 @@ describe('GlobalFrame', () => {
     );
     const productLink = screen.getByText('PRODUCT').closest('a');
     expect(productLink).toHaveAttribute('href', '/product');
-    const complianceLink = screen.getByText('COMPLIANCE').closest('a');
-    expect(complianceLink).toHaveAttribute('href', '/compliance');
+    const coverageLink = screen.getByText('COVERAGE').closest('a');
+    expect(coverageLink).toHaveAttribute('href', '/coverage');
   });
 });

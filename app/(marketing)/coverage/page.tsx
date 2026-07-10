@@ -3,7 +3,7 @@
 import Link from "next/link"
 import ComplianceTable from "@/components/marketing/ComplianceTable"
 
-export default function CompliancePage() {
+export default function CoveragePage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       {/* HERO */}

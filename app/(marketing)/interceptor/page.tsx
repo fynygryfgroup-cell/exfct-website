@@ -245,7 +245,7 @@ export default function InterceptorPage() {
             Interceptor Pricing
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            Interceptor is available as an add-on to any RECORD plan. Base pricing includes the enforcement gateway. Per-system pricing scales with your AI infrastructure.
+            The Interceptor is a usage-based enforcement overlay, not a standalone tier. Base pricing includes the enforcement gateway. Usage scales with your connected AI systems and verticals.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -259,7 +259,7 @@ export default function InterceptorPage() {
                 <span className="text-base font-light text-prague-bone/50 ml-1">base / mo</span>
               </p>
               <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                + $800 per connected AI system
+                + $800/mo per AI system · + $1,000/mo per vertical
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
                 <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
@@ -282,7 +282,7 @@ export default function InterceptorPage() {
                 <span className="text-base font-light text-prague-bone/50 ml-1">base / yr</span>
               </p>
               <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                + $9,600 per connected AI system / yr
+                + $9,600/yr per AI system · + $12,000/yr per vertical
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
                 <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
@@ -322,6 +322,9 @@ export default function InterceptorPage() {
                 ))}
               </tbody>
             </table>
+            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-6">
+              Configurations above show AI-system usage only. Each vertical adds $1,000/mo ($12,000/yr) on top of the totals shown.
+            </p>
           </div>
         </div>
       </section>
