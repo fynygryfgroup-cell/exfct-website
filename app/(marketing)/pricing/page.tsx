@@ -38,23 +38,12 @@ const recordPlans = [
   {
     tier: "Forensic",
     code: "forensic",
-    monthlyPrice: "$9,600",
-    yearlyPrice: "$96,000",
-    yearlyMonthlyEquiv: "$8,000",
+    monthlyPrice: "$12,000",
+    yearlyPrice: "$120,000",
+    yearlyMonthlyEquiv: "$10,000",
     monthlyCode: "forensic_monthly",
     yearlyCode: "forensic_yearly",
     description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
-  },
-  {
-    tier: "Dedicated",
-    code: "dedicated",
-    monthlyPrice: "$18,000",
-    yearlyPrice: "$180,000",
-    yearlyMonthlyEquiv: "$15,000",
-    monthlyCode: "dedicated_monthly",
-    yearlyCode: "dedicated_yearly",
-    description: "Isolated infrastructure with dedicated capacity and priority support.",
-    highlighted: true,
   },
   {
     tier: "Sovereign Vault",
@@ -65,8 +54,116 @@ const recordPlans = [
     monthlyCode: "sovereign_vault_monthly",
     yearlyCode: "sovereign_vault_yearly",
     description: "Single-tenant sovereign infrastructure with full data residency control.",
+    highlighted: true,
   },
 ]
+
+const RETENTION_ANCHOR = "1,095-Day Retention Anchor"
+
+const INTERCEPTOR_BASE_MONTHLY = 5000
+const INTERCEPTOR_PER_AI_SYSTEM_MONTHLY = 800
+const INTERCEPTOR_PER_VERTICAL_MONTHLY = 1000
+
+function formatUSD(value: number) {
+  return `$${value.toLocaleString("en-US")}`
+}
+
+function InterceptorAddOn() {
+  const [enabled, setEnabled] = useState(false)
+  const [aiSystems, setAiSystems] = useState(1)
+  const [verticals, setVerticals] = useState(1)
+
+  const monthlyTotal =
+    INTERCEPTOR_BASE_MONTHLY +
+    aiSystems * INTERCEPTOR_PER_AI_SYSTEM_MONTHLY +
+    verticals * INTERCEPTOR_PER_VERTICAL_MONTHLY
+
+  const clamp = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0)
+
+  return (
+    <div
+      data-plan-code="interceptor_monthly"
+      data-interceptor-enabled={enabled}
+      data-ai-systems={aiSystems}
+      data-verticals={verticals}
+      data-monthly-total={monthlyTotal}
+      className={`border p-8 transition-colors duration-300 ${
+        enabled ? "border-prague-gold" : "border-prague-gold/20"
+      }`}
+    >
+      <label className="flex items-center gap-4 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={enabled}
+          onChange={(e) => setEnabled(e.target.checked)}
+          className="h-4 w-4 accent-prague-gold"
+        />
+        <span className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
+          Add Interceptor Enforcement Overlay
+        </span>
+      </label>
+
+      <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
+        Usage-based enforcement overlay. Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
+        {" + "}
+        {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system
+        {" + "}
+        {formatUSD(INTERCEPTOR_PER_VERTICAL_MONTHLY)}/mo per vertical.
+      </p>
+
+      {enabled && (
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label className="block font-montserrat text-[11px] tracking-[0.15em] uppercase text-prague-gold mb-2">
+              Connected AI Systems
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={aiSystems}
+              onChange={(e) => setAiSystems(clamp(Number(e.target.value)))}
+              className="w-full bg-transparent border border-prague-gold/30 focus:border-prague-gold outline-none text-prague-bone font-montserrat px-3 py-2"
+            />
+            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-2">
+              {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo each
+            </p>
+          </div>
+          <div>
+            <label className="block font-montserrat text-[11px] tracking-[0.15em] uppercase text-prague-gold mb-2">
+              Verticals
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={verticals}
+              onChange={(e) => setVerticals(clamp(Number(e.target.value)))}
+              className="w-full bg-transparent border border-prague-gold/30 focus:border-prague-gold outline-none text-prague-bone font-montserrat px-3 py-2"
+            />
+            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-2">
+              {formatUSD(INTERCEPTOR_PER_VERTICAL_MONTHLY)}/mo each
+            </p>
+          </div>
+        </div>
+      )}
+
+      {enabled && (
+        <div className="mt-8 border-t border-prague-gold/20 pt-6 flex items-baseline justify-between">
+          <span className="font-montserrat text-sm tracking-[0.1em] uppercase text-prague-bone/60">
+            Interceptor Total
+          </span>
+          <span data-testid="interceptor-total" className="font-montserrat text-3xl font-light text-prague-gold">
+            {formatUSD(monthlyTotal)}
+            <span className="text-base text-prague-bone/50 ml-1">/ mo</span>
+          </span>
+        </div>
+      )}
+
+      <p className="font-montserrat text-[10px] text-prague-gold tracking-[0.15em] uppercase border border-prague-gold/30 px-3 py-2 mt-8 inline-block">
+        {RETENTION_ANCHOR}
+      </p>
+    </div>
+  )
+}
 
 function CalculatorGate() {
   const searchParams = useSearchParams()
@@ -165,8 +262,11 @@ export default function DeployPage() {
                     Billed monthly. Switch to yearly and save 17%.
                   </p>
                 )}
-                <p className="text-sm text-prague-bone/50 mb-8 flex-grow">
+                <p className="text-sm text-prague-bone/50 mb-6 flex-grow">
                   {plan.description}
+                </p>
+                <p className="font-montserrat text-[10px] text-prague-gold tracking-[0.15em] uppercase border border-prague-gold/30 px-3 py-2 mb-8">
+                  {RETENTION_ANCHOR}
                 </p>
                 <a
                   href="/vanguard"
@@ -194,39 +294,12 @@ export default function DeployPage() {
             <h2 className="font-montserrat text-3xl lg:text-4xl font-light text-center">
               Interceptor - Inference-Time Enforcement
             </h2>
-            <span className="mt-4 font-montserrat text-[11px] tracking-[0.2em] uppercase text-prague-gold border border-prague-gold/40 px-3 py-1">
-              Interceptor Core - Pre-Order · US + EU (one platform)
-            </span>
+            <p className="mt-4 font-montserrat text-sm text-prague-bone/50 text-center max-w-2xl">
+              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Add it to any RECORD plan during onboarding.
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div
-              data-plan-code="interceptor_monthly"
-              className="border border-prague-gold/20 bg-transparent p-8"
-            >
-              <h3 className="font-montserrat text-xl font-light mb-2">Monthly</h3>
-              <p className="font-montserrat text-2xl font-light mb-1">
-                $5,000<span className="text-base font-light text-prague-bone/50"> base / mo</span>
-              </p>
-              <p className="font-montserrat text-sm text-prague-bone/40 mb-4">+ $800 per connected AI system</p>
-              <p className="text-sm text-prague-bone/50">
-                Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
-              </p>
-            </div>
-            <div
-              data-plan-code="interceptor_yearly"
-              className="border border-prague-gold/20 bg-transparent p-8"
-            >
-              <h3 className="font-montserrat text-xl font-light mb-2">Yearly</h3>
-              <p className="font-montserrat text-2xl font-light mb-1">
-                $60,000<span className="text-base font-light text-prague-bone/50"> base / yr</span>
-              </p>
-              <p className="font-montserrat text-sm text-prague-bone/40 mb-4">+ $9,600 per connected AI system / yr</p>
-              <p className="text-sm text-prague-bone/50">
-                Real-time policy enforcement at inference time. Blocks non-compliant interactions before the AI system responds.
-              </p>
-            </div>
-          </div>
+
+          <InterceptorAddOn />
         </div>
       </section>
 

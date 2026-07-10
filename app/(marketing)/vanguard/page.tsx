@@ -309,7 +309,7 @@ export default function VanguardPage() {
                 APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.
               </p>
               <p className="text-prague-bone/60">
-                We review applications within five business days.
+                Your application enters the Portal Development / Beta Testing cohort. We review applications within five business days.
               </p>
             </div>
           ) : (

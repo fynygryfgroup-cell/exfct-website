@@ -2,6 +2,15 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: '/compliance',
+        destination: '/coverage',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return []
     return [
