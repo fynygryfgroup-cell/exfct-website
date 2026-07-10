@@ -10,7 +10,7 @@ export default function ExposurePage() {
             EXPOSURE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Map Your Regulatory Exposure.
+            Map your regulatory exposure.
           </h1>
           <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
             Understand which AI regulations apply to your organization and when they take effect.
@@ -25,10 +25,10 @@ export default function ExposurePage() {
             EXPOSURE ASSESSMENT
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Which Regulations Apply to You?
+            Which regulations apply to you?
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            AI compliance is not one-size-fits-all. Your exposure depends on your jurisdiction, industry, AI use cases, and system classifications. Use this assessment to understand your specific obligations.
+            AI coverage is not one-size-fits-all. Your exposure depends on your jurisdiction, industry, AI use cases, and system classifications. Use this assessment to understand your specific obligations.
           </p>
           
           <div className="space-y-8">
@@ -51,7 +51,7 @@ export default function ExposurePage() {
               },
               {
                 category: 'INDUSTRY',
-                desc: 'Certain industries have additional AI compliance requirements beyond general regulations.',
+                desc: 'Certain industries have additional AI coverage requirements beyond general regulations.',
                 questions: [
                   'Are you in healthcare?',
                   'Are you in legal services?',
@@ -59,15 +59,15 @@ export default function ExposurePage() {
                   'Are you a government contractor?'
                 ],
                 implications: [
-                  'HIPAA and other healthcare regulations add additional AI compliance requirements',
-                  'ABA Rules and legal ethics requirements add additional AI compliance requirements',
-                  'SEC, FINRA, DORA, and other financial regulations add additional AI compliance requirements',
-                  'FedRAMP, EO 14110, and other government requirements add additional AI compliance requirements'
+                  'HIPAA and other healthcare regulations add additional AI coverage requirements',
+                  'ABA Rules and legal ethics requirements add additional AI coverage requirements',
+                  'SEC, FINRA, DORA, and other financial regulations add additional AI coverage requirements',
+                  'FedRAMP, EO 14110, and other government requirements add additional AI coverage requirements'
                 ]
               },
               {
                 category: 'AI USE CASES',
-                desc: 'Certain AI use cases are classified as high-risk and face stricter compliance requirements.',
+                desc: 'Certain AI use cases are classified as high-risk and face stricter coverage requirements.',
                 questions: [
                   'Do you use AI for credit scoring or lending decisions?',
                   'Do you use AI for medical diagnosis or treatment recommendations?',
@@ -77,13 +77,13 @@ export default function ExposurePage() {
                 implications: [
                   'Credit scoring and lending AI may be classified as high-risk under EU AI Act and US regulations',
                   'Medical AI is classified as high-risk under EU AI Act Annex III',
-                  'Legal AI may have special compliance requirements under ABA Rules',
+                  'Legal AI may have special coverage requirements under ABA Rules',
                   'Employment AI may be classified as high-risk under EU AI Act and US regulations'
                 ]
               },
               {
                 category: 'AI SYSTEM CLASSIFICATION',
-                desc: 'How your AI systems are classified determines your compliance obligations.',
+                desc: 'How your AI systems are classified determines your coverage obligations.',
                 questions: [
                   'Do you develop or deploy high-risk AI systems?',
                   'Do you use third-party AI systems?',
@@ -91,9 +91,9 @@ export default function ExposurePage() {
                   'Do you use general-purpose AI systems?'
                 ],
                 implications: [
-                  'High-risk AI system operators have the most stringent compliance obligations',
-                  'Users of high-risk AI systems have compliance obligations',
-                  'Modifying AI systems may make you an operator with full compliance obligations',
+                  'High-risk AI system operators have the most stringent coverage obligations',
+                  'Users of high-risk AI systems have coverage obligations',
+                  'Modifying AI systems may make you an operator with full coverage obligations',
                   'General-purpose AI systems may still be subject to transparency and disclosure requirements'
                 ]
               }
@@ -110,7 +110,7 @@ export default function ExposurePage() {
                   ))}
                 </ul>
                 <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-2">
-                  COMPLIANCE IMPLICATIONS
+                  COVERAGE IMPLICATIONS
                 </p>
                 <ul className="space-y-1 text-sm text-[#e6ce7e] list-disc list-inside">
                   {item.implications.map((imp, j) => (
@@ -130,10 +130,10 @@ export default function ExposurePage() {
             REGULATORY TIMELINE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            When Do These Regulations Take Effect?
+            When do these regulations take effect?
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            AI compliance is not a future problem. It is happening now, in waves. Understanding the timeline is critical to understanding your urgency.
+            AI coverage is not a future problem. It is happening now, in waves. Understanding the timeline is critical to understanding your urgency.
           </p>
           
           <div className="space-y-6">
@@ -149,7 +149,7 @@ export default function ExposurePage() {
               {
                 wave: 'WAVE 2',
                 date: 'JANUARY 1, 2027',
-                desc: 'US ADMT compliance. Colorado SB 26-189 and California CCPA Automated Decision-Making rules become enforceable.',
+                desc: 'US ADMT coverage. Colorado SB 26-189 and California CCPA Automated Decision-Making rules become enforceable.',
                 affected: 'Organizations operating in Colorado and California using AI for automated decisions',
                 urgency: 'HIGH',
                 urgencyColor: '#e6ce7e'
@@ -204,10 +204,10 @@ export default function ExposurePage() {
             EXPOSURE MATRIX
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Your Industry + Jurisdiction = Your Exposure.
+            Your industry + jurisdiction = your exposure.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            This matrix shows the compliance exposure for common industry and jurisdiction combinations. Find your cell to understand your likely obligations.
+            This matrix shows the coverage exposure for common industry and jurisdiction combinations. Find your cell to understand your likely obligations.
           </p>
           
           <div className="overflow-x-auto">
@@ -263,14 +263,14 @@ export default function ExposurePage() {
             UNDERSTAND YOUR EXPOSURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Knowledge Is the First Step. Action Is the Next.
+            Knowledge is the first step. Action is the next.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
-            Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural compliance for all four waves of enforcement.
+            Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural coverage for all four waves of enforcement.
           </p>
           <a 
             href="/vanguard"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
           >
             BEGIN ONBOARDING →
           </a>

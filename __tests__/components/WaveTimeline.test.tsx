@@ -22,7 +22,7 @@ describe('WaveTimeline', () => {
   it('renders wave titles', () => {
     render(<WaveTimeline />);
     expect(screen.getByText('EU Transparency')).toBeInTheDocument();
-    expect(screen.getByText('US ADMT Compliance')).toBeInTheDocument();
+    expect(screen.getByText('US ADMT Coverage')).toBeInTheDocument();
     expect(screen.getByText('EU High-Risk Enforcement')).toBeInTheDocument();
     expect(screen.getByText('EU Safety-Critical')).toBeInTheDocument();
   });
@@ -30,8 +30,8 @@ describe('WaveTimeline', () => {
   it('renders status labels', () => {
     render(<WaveTimeline />);
     expect(screen.getByText('IMMINENT')).toBeInTheDocument();
-    const incomingLabels = screen.getAllByText('INCOMING');
-    expect(incomingLabels).toHaveLength(2);
+    const upcomingLabels = screen.getAllByText('UPCOMING');
+    expect(upcomingLabels).toHaveLength(2);
     expect(screen.getByText('HORIZON')).toBeInTheDocument();
   });
 

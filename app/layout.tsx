@@ -11,9 +11,9 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: 'RTFCT',
-  description: 'The Structural Layer for AI Compliance',
+  description: 'The Structural Layer for AI Coverage',
   openGraph: {
-    title: 'RTFCT - The Structural Layer for AI Compliance',
+    title: 'RTFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
     url: 'https://rtfct.io',
     siteName: 'RTFCT',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RTFCT - The Structural Layer for AI Compliance',
+    title: 'RTFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
     images: ['https://rtfct.io/assets/slides/RFT-wordmark-white.svg'],
   },

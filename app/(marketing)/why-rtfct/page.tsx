@@ -11,7 +11,7 @@ export default function WhyRtfctPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             WHY RTFCT
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
             Why RTFCT?
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
@@ -28,14 +28,14 @@ export default function WhyRtfctPage() {
               <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                 IMMUTABLE RECORDS
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                1,095-Day Evidentiary Chain
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                1,095-day evidentiary chain
               </h2>
               <p className="text-prague-bone/60 mb-6">
                 Every AI interaction is cryptographically signed with SHA3-256 at the moment it occurs. Once sealed, the record cannot be altered, deleted, or disputed. This is not logging. This is court-ready evidence.
               </p>
               <p className="text-prague-bone/60">
-                When regulators or litigators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. RTFCT provides mathematical proof of compliance, not aspirational claims.
+                When regulators or litigators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. RTFCT provides mathematical proof of coverage, not aspirational claims.
               </p>
             </div>
             <div className="space-y-6">
@@ -63,29 +63,29 @@ export default function WhyRtfctPage() {
             <div className="space-y-6 order-2 lg:order-1">
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">INTERCEPTOR GATEWAY</p>
-                <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your compliance matrix before it reaches the AI system.</p>
+                <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your coverage matrix before it reaches the AI system.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">ACTIVE BLOCKING</p>
-                <p className="text-prague-bone/60 text-sm">Non-compliant interactions are blocked before the AI system responds. Not detected after the fact. Blocked in real-time.</p>
+                <p className="text-prague-bone/60 text-sm">Non-covered interactions are blocked before the AI system responds. Not detected after the fact. Blocked in real-time.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>
-                <p className="text-prague-bone/60 text-sm">Sovereign Vault tier provides single-tenant infrastructure with full data residency control. Your data never leaves your jurisdiction.</p>
+                <p className="text-prague-bone/60 text-sm">Sovereign tier provides single-tenant infrastructure with full data residency control. Your data never leaves your jurisdiction.</p>
               </div>
             </div>
             <div className="order-1 lg:order-2">
               <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                 SOVEREIGN INFRASTRUCTURE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-                Infrastructure-Level Enforcement
+              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                Infrastructure-level enforcement
               </h2>
               <p className="text-prague-bone/60 mb-6">
-                RTFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Interceptor gateway evaluates every inference request against your compliance policy matrix in real-time.
+                RTFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Interceptor gateway evaluates every inference request against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60">
-                Compliance is not a feature you enable. It is architecture you deploy. When enforcement is structural, violations become impossible rather than merely detectable.
+                Coverage is not a feature you enable. It is architecture you deploy. When enforcement is structural, violations become impossible rather than merely detectable.
               </p>
             </div>
           </div>
@@ -98,11 +98,11 @@ export default function WhyRtfctPage() {
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             REGULATORY WAVES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 text-center leading-tight">
-            The Enforcement Timeline Is Not Theoretical
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+            The enforcement timeline is not theoretical
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            AI compliance enforcement is arriving in waves. Organizations without structural compliance will face regulatory exposure at each stage. RTFCT ensures you are enforcement-ready before each wave arrives.
+            AI coverage enforcement is arriving in waves. Organizations without structural coverage will face regulatory exposure at each stage. RTFCT ensures you are enforcement-ready before each wave arrives.
           </p>
 
           <div className="space-y-6">
@@ -111,7 +111,7 @@ export default function WhyRtfctPage() {
                 wave: "WAVE 1",
                 date: "August 2, 2026",
                 title: "EU AI Act - Prohibited Practices & GPAI Transparency",
-                desc: "Banned AI practices take effect. General-purpose AI providers must meet transparency and copyright obligations. Organizations deploying high-risk AI systems must begin compliance documentation.",
+                desc: "Banned AI practices take effect. General-purpose AI providers must meet transparency and copyright obligations. Organizations deploying high-risk AI systems must begin coverage documentation.",
                 status: "ACTIVE DEADLINE",
               },
               {
@@ -125,7 +125,7 @@ export default function WhyRtfctPage() {
                 wave: "WAVE 3",
                 date: "2026-2028",
                 title: "US State ADMT Laws - Colorado, California, Texas",
-                desc: "Colorado SB 26-189 (effective), California CCPA ADM provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional compliance requirements for automated decision-making.",
+                desc: "Colorado SB 26-189 (effective), California CCPA ADM provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
                 status: "ROLLING ENFORCEMENT",
               },
               {
@@ -139,13 +139,13 @@ export default function WhyRtfctPage() {
               <div key={i} className="border border-prague-slate/30 p-6 flex flex-col md:flex-row gap-6">
                 <div className="md:w-48 flex-shrink-0">
                   <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">{item.wave}</p>
-                  <p className="font-montserrat text-xl font-normal mt-1">{item.date}</p>
+                  <p className="font-montserrat text-xl font-light mt-1">{item.date}</p>
                   <span className="inline-block mt-2 px-2 py-1 font-montserrat text-[9px] tracking-wider uppercase border border-prague-gold text-prague-gold">
                     {item.status}
                   </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-montserrat text-xl font-normal mb-2">{item.title}</h3>
+                  <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
                 </div>
               </div>
@@ -161,15 +161,15 @@ export default function WhyRtfctPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             THE CHOICE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Structural Compliance Before Enforcement Begins.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Structural coverage before enforcement begins.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            The era of aspirational governance is over. The era of structural compliance has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
+            The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
           >
             VIEW PRICING →
           </Link>

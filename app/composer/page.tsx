@@ -59,8 +59,8 @@ export default function ComposerPage() {
   const renderSidebar = () => {
     if (mode === "details") {
       return (
-        <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-6">
+        <div className="w-80 bg-[#0f1f2a] border-r border-[#355663] p-6 overflow-y-auto">
+          <h2 className="text-sm font-light uppercase text-prague-bone/60 tracking-wider mb-6">
             Organization
           </h2>
           <div className="space-y-4">
@@ -72,15 +72,15 @@ export default function ComposerPage() {
               { label: "Project Code", name: "organization.project_code" },
             ].map((field) => (
               <div key={field.name} className="space-y-1">
-                <label className="text-xs text-gray-500">{field.label}</label>
+                <label className="text-xs text-prague-bone/40">{field.label}</label>
                 <input
                   {...register(field.name as never)}
-                  className="w-full bg-[#1a1b1e] border border-[#3c3d42] rounded p-2 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full bg-[#0f1f2a] border border-[#f5f0e8] rounded p-2 text-sm text-white focus:ring-2 focus:ring-prague-gold outline-none"
                 />
               </div>
             ))}
           </div>
-          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-6 mt-8">
+          <h2 className="text-sm font-light uppercase text-prague-bone/60 tracking-wider mb-6 mt-8">
             Brand Context
           </h2>
           <div className="space-y-4">
@@ -91,10 +91,10 @@ export default function ComposerPage() {
               { label: "Locale", name: "brand_context.locale" },
             ].map((field) => (
               <div key={field.name} className="space-y-1">
-                <label className="text-xs text-gray-500">{field.label}</label>
+                <label className="text-xs text-prague-bone/40">{field.label}</label>
                 <input
                   {...register(field.name as never)}
-                  className="w-full bg-[#1a1b1e] border border-[#3c3d42] rounded p-2 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full bg-[#0f1f2a] border border-[#f5f0e8] rounded p-2 text-sm text-white focus:ring-2 focus:ring-prague-gold outline-none"
                 />
               </div>
             ))}
@@ -104,11 +104,11 @@ export default function ComposerPage() {
     }
     if (mode === "blocks") {
       return (
-        <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-          <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-4">
+        <div className="w-80 bg-[#0f1f2a] border-r border-[#355663] p-6 overflow-y-auto">
+          <h2 className="text-sm font-light uppercase text-prague-bone/60 tracking-wider mb-4">
             Sections
           </h2>
-          <p className="text-xs text-gray-500 mb-6">
+          <p className="text-xs text-prague-bone/40 mb-6">
             Add sections to your content model. Each section holds blocks.
           </p>
           <button
@@ -120,7 +120,7 @@ export default function ComposerPage() {
                 blocks: [],
               } as never)
             }
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-500 rounded text-sm font-light text-white transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-prague-gold hover:bg-prague-gold/80 rounded text-sm font-light text-white transition-colors"
           >
             <Plus className="w-4 h-4" /> Add Section
           </button>
@@ -128,11 +128,11 @@ export default function ComposerPage() {
       );
     }
     return (
-      <div className="w-80 bg-[#25262b] border-r border-[#2c2d32] p-6 overflow-y-auto">
-        <h2 className="text-sm font-light uppercase text-gray-400 tracking-wider mb-4">
+      <div className="w-80 bg-[#0f1f2a] border-r border-[#355663] p-6 overflow-y-auto">
+        <h2 className="text-sm font-light uppercase text-prague-bone/60 tracking-wider mb-4">
           Content
         </h2>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-prague-bone/40">
           Select a block in the canvas to edit its content.
         </p>
       </div>
@@ -143,24 +143,24 @@ export default function ComposerPage() {
     <FormProvider {...methods}>
       <FoxstarLayout mode={mode} setMode={setMode} onExport={onExport}>
         {renderSidebar()}
-        <div className="flex-1 bg-[#1a1b1e] overflow-y-auto p-8">
+        <div className="flex-1 bg-[#0f1f2a] overflow-y-auto p-8">
           <div className="max-w-3xl mx-auto space-y-6">
             {sectionFields.map((section, sectionIndex) => (
               <div
                 key={section.id}
-                className="bg-[#25262b] border border-[#2c2d32] rounded-lg p-6"
+                className="bg-[#0f1f2a] border border-[#355663] rounded-lg p-6"
               >
                 <div className="flex items-center justify-between mb-4">
                   <input
                     {...register(
                       `user_inputs.content_model.sections.${sectionIndex}.label` as never
                     )}
-                    className="bg-transparent text-lg font-light text-white border-b border-transparent hover:border-[#3c3d42] focus:border-blue-500 outline-none transition-colors px-1 py-1"
+                    className="bg-transparent text-lg font-light text-white border-b border-transparent hover:border-[#f5f0e8] focus:border-prague-gold outline-none transition-colors px-1 py-1"
                   />
                   <button
                     type="button"
                     onClick={() => removeSection(sectionIndex)}
-                    className="text-gray-500 hover:text-red-400 transition-colors"
+                    className="text-prague-bone/40 hover:text-prague-gold transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -169,7 +169,7 @@ export default function ComposerPage() {
               </div>
             ))}
             {sectionFields.length === 0 && (
-              <div className="text-center text-gray-500 py-12 border-2 border-dashed border-[#2c2d32] rounded-lg">
+              <div className="text-center text-prague-bone/40 py-12 border-2 border-dashed border-[#355663] rounded-lg">
                 <p className="text-sm">
                   Use the sidebar to add sections, then click into a section to add blocks.
                 </p>
@@ -177,11 +177,11 @@ export default function ComposerPage() {
             )}
           </div>
         </div>
-        <div className="w-96 bg-[#1a1b1e] border-l border-[#2c2d32] overflow-y-auto p-4">
-          <h3 className="text-xs font-light uppercase text-gray-500 tracking-wider mb-3">
+        <div className="w-96 bg-[#0f1f2a] border-l border-[#355663] overflow-y-auto p-4">
+          <h3 className="text-xs font-light uppercase text-prague-bone/40 tracking-wider mb-3">
             Live JSON Preview
           </h3>
-          <pre className="text-[10px] text-gray-400 font-mono overflow-x-auto whitespace-pre-wrap break-all">
+          <pre className="text-[10px] text-prague-bone/60 font-montserrat overflow-x-auto whitespace-pre-wrap break-all">
             {JSON.stringify(watch(), null, 2)}
           </pre>
         </div>

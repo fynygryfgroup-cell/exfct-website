@@ -41,6 +41,26 @@ html, body {
   color: #f5f0e8;
   font-family: var(--font-montserrat), Montserrat, sans-serif;
   font-weight: 300;
+  line-height: 1.7;
   margin: 0;
   padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 300;
+}
+
+button, input, textarea, select {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+}
+
+p, li {
+  line-height: 1.7 !important;
+}
+
+nav a, nav button {
+  font-weight: 300;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
 }

@@ -37,10 +37,10 @@ export default function TerminalPanel() {
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[#355663] bg-[#0f1f2a]/60">
           <div className="w-3 h-3 rounded-full bg-[#355663]"/>
           <div className="w-3 h-3 rounded-full bg-[#e6ce7e]/60"/>
-          <div className="w-3 h-3 rounded-full bg-[#2d5a27]"/>
+          <div className="w-3 h-3 rounded-full bg-[#2d5a27] animate-pulse"/>
           <span className="ml-3 font-montserrat text-[10px] text-white/25">rtfct-interceptor — bash</span>
         </div>
-        <div className="p-5 font-mono text-[11px] leading-[1.65]">
+        <div className="p-5 font-montserrat text-[11px] leading-[1.65]">
           {lines.map((l, i) => (
             <div key={i} className={cls[l.t]}>{l.s || '\u00a0'}</div>
           ))}

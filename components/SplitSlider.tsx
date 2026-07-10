@@ -22,94 +22,71 @@ const SLIDES: Slide[] = [
   {
     id: 0,
     label: 'THE PARADIGM',
-    headline: 'The Era of Aspirational Governance Is Over.',
+    headline: 'The era of aspirational governance is over.',
     body: 'Colorado SB 24-205. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
-    cta: { text: 'Understand the Risk', href: '/product' },
+    cta: { text: 'UNDERSTAND THE RISK', href: '/product' },
     panel: 'photo-dawn',
   },
   {
     id: 1,
-    label: 'THE COMPLIANCE STORM',
-    headline: 'This Is Not a Single Deadline.',
-    subhead: 'It Is Fourteen. And Counting.',
+    label: 'THE COVERAGE STORM',
+    headline: 'This is not a single deadline.',
+    subhead: 'It is fourteen. And counting.',
     body: "Colorado's SB 24-205 is already in effect. Texas and California are next. And the EU AI Act applies to any AI system used in the EU, with fines up to €35M or 7% of revenue. Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028.",
-    cta: { text: 'Map Your Exposure', href: '/product' },
+    cta: { text: 'MAP YOUR EXPOSURE', href: '/product' },
     panel: 'enforcement-timeline',
   },
   {
     id: 2,
     label: 'THE ARCHITECTURE',
-    headline: 'Infrastructure-Level Sovereignty. Not Software-Level Compliance.',
+    headline: 'Infrastructure-level sovereignty. Not software-level coverage.',
     body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Active policy enforcement at inference time. This is not a SaaS add-on.',
-    cta: { text: 'Read the Architecture', href: '/architecture' },
+    cta: { text: 'READ THE ARCHITECTURE', href: '/architecture' },
     panel: 'terminal',
   },
   {
     id: 3,
     label: 'THE VLT',
-    headline: 'The 1,095-Day Anchor. Every Interaction. Cryptographically Sealed.',
+    headline: 'The 1,095-day anchor. Every interaction. Cryptographically sealed.',
     body: 'The Verified Ledger Technology creates an immutable, court-ready record of every AI decision and response. Not a dashboard. Not a policy document. Structural architecture. 1,095-day anchor - exceeding the EU AI Act maximum logging requirement for Annex I high-risk systems.',
-    cta: { text: 'See the Architecture', href: '/architecture#vlt' },
+    cta: { text: 'SEE THE ARCHITECTURE', href: '/architecture#vlt' },
     panel: 'lattice',
   },
   {
     id: 4,
     label: 'THE VERTICALS',
-    headline: 'Built for Industries Where Failure Has Consequences.',
-    body: 'Healthcare. Legal. Finance. Government. Each vertical carries specific evidentiary and compliance requirements. RTFCT meets them structurally, not aspirationally.',
-    cta: { text: 'Find Your Vertical', href: '/verticals' },
+    headline: 'Built for industries where failure has consequences.',
+    body: 'Healthcare. Legal. Finance. Government. Each vertical carries specific evidentiary and coverage requirements. RTFCT meets them structurally, not aspirationally.',
+    cta: { text: 'FIND YOUR VERTICAL', href: '/verticals' },
     panel: 'verticals',
   },
   {
     id: 5,
     label: 'THE GLOBAL STANDARD',
-    headline: "The EU AI Act Isn't Just European. It's Everywhere.",
-    body: 'The EU AI Act is the global benchmark for AI compliance. It applies to any AI system used in the EU - regardless of where your company is based. With fines up to €35M or 7% of global revenue, non-compliance isn’t an option. RTFCT’s Sovereign Vault + Interceptor EU delivers risk-tier classification (Annex I-III), conformity assessments (automated + audit-ready), GDPR AI provisions (data residency, consent management), and 1,095-day retention exceeding EU requirements.',
-    cta: { text: 'See EU AI Act Coverage', href: '/eu-coverage' },
+    headline: "The EU AI Act isn't just European. It's everywhere.",
+    body: 'The EU AI Act is the global benchmark for AI coverage. It applies to any AI system used in the EU - regardless of where your company is based. With fines up to €35M or 7% of global revenue, uncovered operation isn’t an option. RTFCT’s Sovereign + Interceptor EU delivers risk-tier classification (Annex I-III), conformity assessments (automated + audit-ready), GDPR AI provisions (data residency, consent management), and 1,095-day retention exceeding EU requirements.',
+    cta: { text: 'SEE EU AI ACT COVERAGE', href: '/eu-coverage' },
     panel: 'eu-globe',
   },
   {
     id: 6,
     label: 'THE VANGUARD',
-    headline: 'Founding Status. Locked Pricing. Direct Influence.',
+    headline: 'Founding status. Locked pricing. Direct influence.',
     body: "The Vanguard Cohort is an application-only consortium of seven General Counsels and CISOs who actively shape the Interceptor roadmap. Their front-line intelligence on enterprise AI breach attempts becomes the signal that keeps the infrastructure ahead of the regulatory curve. Members do not wait for the roadmap. They build it.",
-    cta: { text: 'Apply for Vanguard', href: '/vanguard' },
+    cta: { text: 'APPLY FOR VANGUARD', href: '/vanguard' },
     panel: 'photo-momentum',
   },
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-Time Enforcement. US and EU. July 2026.',
-    body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy compliance checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
-    cta: { text: 'Join the Waitlist', href: '/interceptor' },
+    headline: 'Real-time enforcement. US and EU. July 2026.',
+    body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
+    cta: { text: 'PRE-ORDER INTERCEPTOR', href: '/interceptor' },
     panel: 'countdown',
   },
 ]
 
 type PanelType = Slide['panel']
-
-// Wordmark: ultra-thin Montserrat (100/200), uniform hairline treatment.
-const WORDMARK_RAMP: { ch: string; weight: number }[] = [
-  { ch: 'R', weight: 100 },
-  { ch: 'T', weight: 100 },
-  { ch: 'F', weight: 200 },
-  { ch: 'C', weight: 200 },
-  { ch: 'T', weight: 200 },
-]
-
-function Wordmark({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <span
-      className={'font-montserrat leading-none select-none ' + (className ?? '')}
-      style={{ letterSpacing: '0.04em', color: '#f5f0e8', ...style }}
-      aria-label="RTFCT"
-    >
-      {WORDMARK_RAMP.map((l, i) => (
-        <span key={i} style={{ fontWeight: l.weight }}>{l.ch}</span>
-      ))}
-    </span>
-  )
-}
 
 function TextContent({ s }: { s: Slide }) {
   return (
@@ -118,11 +95,11 @@ function TextContent({ s }: { s: Slide }) {
         <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
           {s.label}
         </p>
-        <h2 className="font-sans text-[clamp(1.5rem,2.6vw,2.6rem)] font-light text-white leading-[1.15] mb-6">
+        <h2 className="font-montserrat text-[clamp(1.5rem,2.6vw,2.6rem)] font-light text-white leading-[1.15] mb-6">
           {s.headline}
         </h2>
         {s.subhead && (
-          <p className="font-sans text-[clamp(1rem,1.8vw,1.4rem)] text-white/70 leading-relaxed mb-6">
+          <p className="font-montserrat text-[clamp(1rem,1.8vw,1.4rem)] text-white/70 leading-relaxed mb-6">
             {s.subhead}
           </p>
         )}
@@ -192,7 +169,7 @@ function RoadmapPanel() {
         {cols.map(c => (
           <div key={c.label} className="flex flex-col" style={{ borderTop: '2px solid ' + c.accent }}>
             <div className="pt-4 mb-5">
-              <div className="font-sans text-xs font-light tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
+              <div className="font-montserrat text-xs font-light tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
               <div className="font-montserrat text-[10px] text-white/30 mt-1">{c.sub}</div>
             </div>
             {c.items.map((item, i) => (
@@ -223,7 +200,7 @@ function VerticalsPanel() {
         <div className="grid grid-cols-2 gap-3">
           {rows.map(r => (
             <div key={r.name} className="border border-[#355663] p-4 transition-colors duration-300 hover:border-[#e6ce7e]/30">
-              <div className="font-sans text-[10px] font-light tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
+              <div className="font-montserrat text-[10px] font-light tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
               <div className="font-montserrat text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
               <div className="font-montserrat text-[10px] text-[#e6ce7e]/70 mb-3">{r.risk}</div>
               <span className="font-montserrat text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
@@ -247,13 +224,13 @@ function CountdownPanel() {
       <div className="w-full max-w-md">
         <div className="border-t border-b border-[#e6ce7e]/15 py-8 mb-10 overflow-hidden">
           <div
-            className="font-sans font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
+            className="font-montserrat font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             JULY
           </div>
           <div
-            className="font-sans font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
+            className="font-montserrat font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
             2026
@@ -263,7 +240,7 @@ function CountdownPanel() {
           {stats.map(s => (
             <div key={s.label} className="border-l-2 border-[#355663] pl-4">
               <div className="font-montserrat text-[9px] text-white/25 tracking-[0.15em] uppercase mb-1">{s.label}</div>
-              <div className="font-sans text-sm font-light text-white tracking-widest">{s.val}</div>
+              <div className="font-montserrat text-sm font-light text-white tracking-widest">{s.val}</div>
             </div>
           ))}
         </div>
@@ -344,17 +321,6 @@ function RightPanel({ panel }: { panel: PanelType }) {
   }
 }
 
-// Interior navigation labels for the 5 interior pages
-type InteriorPage = 'product' | 'architecture' | 'pricing' | 'verticals' | 'roadmap'
-
-const INTERIOR_NAV: { key: InteriorPage; label: string }[] = [
-  { key: 'product', label: 'PRODUCT' },
-  { key: 'architecture', label: 'ARCHITECTURE' },
-  { key: 'pricing', label: 'PRICING' },
-  { key: 'verticals', label: 'VERTICALS' },
-  { key: 'roadmap', label: 'ROADMAP' },
-]
-
 export default function SplitSlider() {
   const N = SLIDES.length
   const [cur, setCur] = useState(0)
@@ -427,28 +393,33 @@ export default function SplitSlider() {
         </div>
       </div>
 
-      {/* RFT-128 1C: Frame — top bar 96px, bottom bar 48px, NO side rails. */}
+      {/* Universal frame */}
       <div
         className="absolute top-0 left-0 right-0 h-[96px] z-30 flex items-start pointer-events-none"
-        style={{ background: 'linear-gradient(to bottom, rgba(15,31,42,0.85) 0%, rgba(15,31,42,0) 100%)' }}
+        style={{ background: 'rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(12px)' }}
       >
-        <a href="/" className="pointer-events-auto pl-6" style={{ marginTop: 0 }} aria-label="RTFCT home">
-          <Wordmark style={{ fontSize: '54px', filter: 'drop-shadow(0 0 12px rgba(230,206,126,0.2))' }} />
+        <a href="/" className="pointer-events-auto pl-6" aria-label="RTFCT home">
+          <img
+            src="/assets/slides/RFT-wordmark-white.svg"
+            alt="RTFCT"
+            className="h-[67px] max-h-[67px] w-auto"
+            style={{ filter: 'drop-shadow(0 0 12px rgba(255,255,255,0.14))' }}
+          />
         </a>
       </div>
       <div
-        className="absolute bottom-0 left-0 right-0 h-[48px] z-30 flex items-end pointer-events-none"
-        style={{ background: 'linear-gradient(to top, rgba(15,31,42,0.85) 0%, rgba(15,31,42,0) 100%)' }}
+        className="absolute bottom-0 left-0 right-0 h-[120px] z-30 flex items-end pointer-events-none"
+        style={{ background: 'rgba(0,0,0,0.4)', borderTop: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(12px)' }}
       >
-        <span
-          className="pl-6 font-montserrat leading-none select-none"
-          style={{ fontSize: '40px', fontWeight: 200, letterSpacing: '0.12em', color: '#f5f0e8', filter: 'drop-shadow(0 0 12px rgba(53,86,99,0.4))' }}
-        >
-          CIVITAS
-        </span>
+        <img
+          src="/assets/slides/CIV-wordmark-white.svg"
+          alt="CIVITAS"
+          className="ml-6 h-[86px] max-h-[86px] w-auto"
+          style={{ filter: 'drop-shadow(0 0 14px rgba(53,86,99,0.35))' }}
+        />
       </div>
 
-      {/* RFT-128 1D: Navigation cluster — dots + BYPASS (product) + LOGIN, right 32px, vertical center. */}
+      {/* Navigation cluster */}
       <div className="absolute z-40 flex flex-col items-center gap-4" style={{ right: '32px', top: '50%', transform: 'translateY(-50%)' }}>
         <div
           className="flex flex-col items-center gap-3 py-4 px-2.5 rounded-full"
@@ -492,7 +463,6 @@ export default function SplitSlider() {
         </button>
       </div>
 
-      {/* Bypass overlay */}
       {menuOpen && (
         <div
           className="absolute inset-0 z-50 flex flex-col items-center justify-center"
@@ -527,7 +497,7 @@ export default function SplitSlider() {
         </div>
       )}
 
-      <div className="absolute bottom-3 right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none">
+      <div className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none">
         <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>
         <span className="mx-2 opacity-50">/</span>
         <span>{String(N).padStart(2,'0')}</span>

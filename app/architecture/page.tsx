@@ -11,10 +11,10 @@ export default function ArchitecturePage() {
             THE ARCHITECTURE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Infrastructure-Level Sovereignty.
+            Infrastructure-level sovereignty.
           </h1>
           <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
-            Not Software-Level Compliance. The Interceptor sits between your applications and AI systems, enforcing policy at inference time.
+            Not Software-Level Coverage. The Interceptor sits between your applications and AI systems, enforcing policy at inference time.
           </p>
         </div>
       </section>
@@ -28,7 +28,7 @@ export default function ArchitecturePage() {
                 CORE PRINCIPLES
               </p>
               <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-                Four Pillars of Sovereign AI.
+                Four pillars of sovereign AI.
               </h2>
               <p className="text-[#f5f0e8]/60 mb-12">
                 These are not features. They are architectural invariants that define what it means to have sovereign AI infrastructure.
@@ -58,7 +58,7 @@ export default function ArchitecturePage() {
               },
               {
                 title: 'INFERENCE-TIME ENFORCEMENT',
-                desc: 'Policy compliance is checked before the AI system responds. Violations are blocked. Evidence is generated. This happens in milliseconds, every time.',
+                desc: 'Policy coverage is checked before the AI system responds. Violations are blocked. Evidence is generated. This happens in milliseconds, every time.',
                 color: '#e6ce7e'
               }
             ].map((item, i) => (
@@ -78,7 +78,7 @@ export default function ArchitecturePage() {
             THE VERIFIED LEDGER TECHNOLOGY
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            1,095-Day Anchor. Every Interaction. Immutably Recorded.
+            1,095-day anchor. Every interaction. Immutably recorded.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-3xl">
             The VLT creates a cryptographically sealed, court-ready record of every AI decision and response your systems generate. Not a log file. Not a dashboard export. A structural evidentiary chain.
@@ -91,7 +91,7 @@ export default function ArchitecturePage() {
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
-              <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, Fips 202 compliant</p>
+              <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, FIPS 202 compliant</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>
@@ -108,7 +108,7 @@ export default function ArchitecturePage() {
             INTERCEPTOR ARCHITECTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            The Enforcement Gateway.
+            The enforcement gateway.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             The Interceptor is not a monitoring tool. It is an enforcement gateway that sits in the request path between your applications and your AI systems.
@@ -134,7 +134,7 @@ export default function ArchitecturePage() {
               {
                 num: '04',
                 title: 'RESPONSE INTERCEPTION',
-                desc: 'The AI system response is intercepted. It is logged, timestamped, signed, and evaluated for compliance. Disclosure requirements are automatically appended.'
+                desc: 'The AI system response is intercepted. It is logged, timestamped, signed, and evaluated for coverage. Disclosure requirements are automatically appended.'
               },
               {
                 num: '05',
@@ -163,7 +163,7 @@ export default function ArchitecturePage() {
             DATA FLOW
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            How Information Moves Through the System.
+            How information moves through the system.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             Every interaction follows the same path. There are no backdoors. There are no exceptions.
@@ -175,7 +175,7 @@ export default function ArchitecturePage() {
               '↓',
               'EVIDENTIARY ARTIFACT → CRYPTOGRAPHIC SIGNING → R2 VAULT → 1,095-DAY ANCHOR'
             ].map((text, i) => (
-              <p key={i} className="font-mono text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
+              <p key={i} className="font-montserrat text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
                 {text}
               </p>
             ))}
@@ -183,14 +183,14 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      {/* SECTION 6: COMPLIANCE MAPPING */}
+      {/* SECTION 6: COVERAGE MAPPING */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
-            COMPLIANCE MAPPING
+            COVERAGE MAPPING
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Structural Coverage. Not Aspirational.
+            Structural coverage. Not aspirational.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl">
             The architecture is designed to structurally meet regulatory obligations, not aspirationally address them through policy documents and manual processes.
@@ -236,14 +236,14 @@ export default function ArchitecturePage() {
             READY TO BUILD
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            The Architecture Is Available Now.
+            The architecture is available now.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
-            Sovereign Vault onboarding includes dedicated infrastructure provisioning, VLT initialization, and policy mapping against your active regulatory obligations.
+            Sovereign onboarding includes dedicated infrastructure provisioning, VLT initialization, and policy mapping against your active regulatory obligations.
           </p>
           <a 
             href="/vanguard"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
           >
             BEGIN ONBOARDING →
           </a>

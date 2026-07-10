@@ -1,5 +1,38 @@
-"use client"
-import WaveTimeline from '@/components/WaveTimeline'
+const horizons = [
+  {
+    name: "NOW",
+    period: "Q3 2026",
+    items: [
+      "VLT Foundation",
+      "Interceptor Core - US State AI laws",
+      "Evidentiary Export",
+      "Community Substrate",
+      "Vanguard Cohort",
+    ],
+  },
+  {
+    name: "NEAR",
+    period: "Q4 2026-Q1 2027",
+    items: [
+      "Interceptor EU",
+      "Interceptor HIPAA",
+      "Interceptor Legal",
+      "Interceptor Financial",
+      "White-label partner program",
+    ],
+  },
+  {
+    name: "HORIZON",
+    period: "2027+",
+    items: [
+      "Sovereign Vault",
+      "Interceptor Federal (FedRAMP/CMMC/ITAR)",
+      "International jurisdictions (UK, Canada, Brazil)",
+      "AI agent chain-of-custody",
+      "Open evidentiary standard",
+    ],
+  },
+]
 
 export default function RoadmapPage() {
   return (
@@ -11,7 +44,7 @@ export default function RoadmapPage() {
             ROADMAP
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            The Enforcement Calendar.
+            The enforcement calendar.
           </h1>
           <p className="text-xl lg:text-2xl text-white/70 mb-12 max-w-3xl mx-auto">
             These are not projections. These are statutory dates. Every organization deploying AI in these jurisdictions will face one or more of these waves.
@@ -19,24 +52,46 @@ export default function RoadmapPage() {
         </div>
       </section>
 
-      {/* SECTION 2: REGULATORY WAVE TIMELINE */}
+      {/* SECTION 2: THREE HORIZONS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4 text-center">
-            REGULATORY WAVES
+            THREE HORIZONS
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            The Compliance Storm Timeline.
+            Build what enforcement requires, when it requires it.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-8 max-w-3xl mx-auto text-center">
-            Four waves of regulatory enforcement between August 2026 and August 2028.
+            Delivery is organized against statutory pressure: foundation now,
+            sector expansion near, and sovereign jurisdictional coverage on the
+            horizon.
           </p>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center text-sm leading-relaxed">
-            While competitors recalibrate their &ldquo;high-risk readiness&rdquo; messaging after the 16-month delay, August 2, 2026 remains immovable: Transparency and Disclosure (Article 50). The organizations that started their 1,095-day anchor on August 2nd do not scramble in December 2027. They testify.
-          </p>
-          
-          <div className="max-w-4xl mx-auto">
-            <WaveTimeline />
+
+          <div className="mt-16 grid gap-6 lg:grid-cols-3">
+            {horizons.map((horizon) => (
+              <article
+                key={horizon.name}
+                className="border border-[#355663] bg-[#0f1f2a] p-8"
+              >
+                <p className="text-[#e6ce7e] text-xs font-light tracking-[0.18em] uppercase">
+                  {horizon.name}
+                </p>
+                <h3 className="mt-3 text-2xl font-light text-white">
+                  {horizon.period}
+                </h3>
+                <ul className="mt-8 space-y-4 border-t border-[#355663]/50 pt-6">
+                  {horizon.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 text-sm font-light leading-relaxed text-[#f5f0e8]/70"
+                    >
+                      <span className="text-[#e6ce7e]">—</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -48,7 +103,7 @@ export default function RoadmapPage() {
             RTFCT COVERAGE POSTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Coverage Against Each Wave.
+            Coverage against each wave.
           </h2>
           
           <div className="overflow-x-auto">
@@ -64,12 +119,12 @@ export default function RoadmapPage() {
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">Available Now</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · JULY 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">US ADMT - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">Available Now</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · JULY 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
@@ -83,17 +138,17 @@ export default function RoadmapPage() {
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">HIPAA AI Enforcement</td>
-                  <td className="p-4 text-white">Interceptor HIPAA</td>
+                  <td className="p-4 text-white">RTFCT HIPAA</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
                 <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">SEC/FINRA AI Compliance</td>
-                  <td className="p-4 text-white">Interceptor Finance</td>
+                  <td className="p-4 text-white/80">SEC/FINRA AI Coverage</td>
+                  <td className="p-4 text-white">RTFCT FINANCE</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">ABA AI Rules - Legal</td>
-                  <td className="p-4 text-white">Interceptor Legal</td>
+                  <td className="p-4 text-white">RTFCT LEGAL</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
               </tbody>
@@ -109,7 +164,7 @@ export default function RoadmapPage() {
             BUILD PRINCIPLES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            How We Build.
+            How we build.
           </h2>
           <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
             These principles guide every decision about what we build and when we ship it.
@@ -125,7 +180,7 @@ export default function RoadmapPage() {
               {
                 num: '02',
                 title: 'STRUCTURAL FIRST',
-                desc: 'Every feature must provide structural compliance, not just aspirational governance. If it cannot be enforced at inference time, we do not build it.'
+                desc: 'Every feature must provide structural coverage, not just aspirational governance. If it cannot be enforced at inference time, we do not build it.'
               },
               {
                 num: '03',
@@ -135,7 +190,7 @@ export default function RoadmapPage() {
               {
                 num: '04',
                 title: 'BACKWARDS COMPATIBLE',
-                desc: 'Existing customers automatically inherit new compliance coverage. No migration required. No disruption to your evidentiary chain.'
+                desc: 'Existing customers automatically inherit new coverage. No migration required. No disruption to your evidentiary chain.'
               }
             ].map((item, i) => (
               <div key={i} className="border border-[#355663] p-6 text-center">
@@ -160,7 +215,7 @@ export default function RoadmapPage() {
           </h2>
           <a 
             href="/pricing"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-[#e6ce7e]/90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
           >
             BEGIN ONBOARDING
             <span className="ml-2">&rarr;</span>

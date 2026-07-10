@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from 'react'
 
 const LETTERS = [
-  { char: 'R', weight: 140 },
-  { char: 'T', weight: 220 },
+  { char: 'R', weight: 100 },
+  { char: 'T', weight: 200 },
   { char: 'F', weight: 300 },
-  { char: 'C', weight: 380 },
-  { char: 'T', weight: 460 },
+  { char: 'C', weight: 300 },
+  { char: 'T', weight: 400 },
 ]
 const LETTER_MS = 130
 const HOLD_MS = 500
@@ -47,8 +47,8 @@ export default function Preloader({ onComplete }: Props) {
             className="font-['Montserrat',sans-serif] text-7xl md:text-9xl select-none tracking-[0.15em]"
             style={{
               fontWeight: l.weight,
-              color: i <= lit ? '#e6ce7e' : '#0f1f2a',
-              textShadow: i <= lit ? '0 0 60px rgba(230,206,126,0.25)' : 'none',
+              color: i <= lit ? '#FFFFFF' : '#0f1f2a',
+              textShadow: i <= lit ? '0 0 60px rgba(255,255,255,0.18)' : 'none',
               transition: 'color 60ms ease, text-shadow 60ms ease',
             }}
           >

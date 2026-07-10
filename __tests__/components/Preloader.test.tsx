@@ -25,7 +25,7 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(0); });
     const r = screen.getByText('R');
     // R (index 0) should be lit since setTimeout fires at 0ms
-    expect(r.style.color).toBe('rgb(230, 206, 126)');
+    expect(r.style.color).toBe('rgb(255, 255, 255)');
   });
 
   it('progressively lights up letters over time', () => {
@@ -37,12 +37,12 @@ describe('Preloader', () => {
     // After 130ms, second letter (T, index 1) should light up
     act(() => { jest.advanceTimersByTime(130); });
     const tLetters = screen.getAllByText('T');
-    expect(tLetters[0].style.color).toBe('rgb(230, 206, 126)');
+    expect(tLetters[0].style.color).toBe('rgb(255, 255, 255)');
 
     // After another 130ms (260ms total), F (index 2) should light up
     act(() => { jest.advanceTimersByTime(130); });
     const f = screen.getByText('F');
-    expect(f.style.color).toBe('rgb(230, 206, 126)');
+    expect(f.style.color).toBe('rgb(255, 255, 255)');
   });
 
   it('calls onComplete after animation finishes', () => {

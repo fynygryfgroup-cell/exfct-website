@@ -4,33 +4,33 @@ import Link from "next/link"
 
 const verticals = [
   {
-    name: "Municipal Government",
-    description: "AI-powered constituent services, permitting, and public safety systems require transparent, auditable governance. RTFCT provides FOIA-ready artifact generation and public records compliance for municipal AI deployments.",
+    name: "Municipal government",
+    description: "AI-powered constituent services, permitting, and public safety systems require transparent, auditable governance. RTFCT provides FOIA-ready artifact generation and public records coverage for municipal AI deployments.",
     tier: "Community S",
     regulations: ["State public records laws", "Local AI ordinances", "EO 14110", "NIST AI RMF"],
   },
   {
-    name: "State Agency",
-    description: "State-level AI deployments face multi-framework compliance obligations from procurement standards to ADMT laws. RTFCT automates jurisdiction-specific enforcement across Colorado SB 26-189, California CCPA, and Texas TRAIGA.",
+    name: "State agency",
+    description: "State-level AI deployments face multi-framework coverage obligations from procurement standards to ADMT laws. RTFCT automates jurisdiction-specific enforcement across Colorado SB 26-189, California CCPA, and Texas TRAIGA.",
     tier: "Community M",
     regulations: ["Colorado SB 26-189", "California CCPA ADM", "Texas TRAIGA", "StateRAMP"],
   },
   {
-    name: "Financial Services",
+    name: "Financial services",
     description: "SEC, FINRA, and DORA requirements demand real-time supervision of AI-driven trading, advisory, and communication tools. RTFCT provides structural enforcement with market abuse detection and 1,095-day immutable record retention.",
-    tier: "Dedicated",
+    tier: "Fortress",
     regulations: ["SEC Investment Advisers Act", "FINRA Rule 4511", "DORA (EU)", "MiFID II"],
   },
   {
     name: "Healthcare",
-    description: "HIPAA compliance for AI systems requires PHI detection, redaction, and access logging at inference time. RTFCT structurally enforces privacy rules before AI responses are delivered, with breach notification automation.",
+    description: "HIPAA coverage for AI systems requires PHI detection, redaction, and access logging at inference time. RTFCT structurally enforces privacy rules before AI responses are delivered, with breach notification automation.",
     tier: "Forensic",
     regulations: ["HIPAA Security Rule", "HIPAA Privacy Rule", "Colorado SB 26-189", "HITECH Act"],
   },
   {
     name: "Legal / Forensics",
     description: "Attorney-client privilege, conflict detection, and court-ready evidentiary packages demand the highest standard of AI governance. RTFCT provides client matter isolation with sub-vault architecture and legal hold automation.",
-    tier: "Sovereign Vault",
+    tier: "Sovereign",
     regulations: ["ABA Model Rules", "State Bar regulations", "eDiscovery standards", "FRE 901/902"],
   },
 ]
@@ -44,12 +44,60 @@ export default function VerticalsPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
             VERTICALS
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            Vertical Solutions
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
+            Sector intelligence
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Each industry carries specific evidentiary and compliance requirements. RTFCT meets them structurally with purpose-built enforcement layers.
+            Each industry carries specific evidentiary and coverage requirements. RTFCT meets them structurally with purpose-built enforcement layers.
           </p>
+        </div>
+      </section>
+
+      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            INTELLIGENCE LIBRARY
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Evidence, analysis, and architecture for each sector.
+          </h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: "WHITE PAPERS",
+                detail: "Jurisdictional analysis and enforcement timelines.",
+                href: "/resources#white-papers",
+              },
+              {
+                label: "SECTOR BRIEFS",
+                detail: "Operational exposure mapped by regulated sector.",
+                href: "/resources#sector-briefs",
+              },
+              {
+                label: "ARCHITECTURE DEEP-DIVES",
+                detail: "Gateway, VLT, and sovereign node specifications.",
+                href: "/resources#architecture-deep-dives",
+              },
+              {
+                label: "CASE STUDIES",
+                detail: "Institutional deployment patterns and outcomes.",
+                href: "/resources#case-studies",
+              },
+            ].map((resource) => (
+              <Link
+                key={resource.label}
+                href={resource.href}
+                className="border border-prague-slate/40 p-6 transition-colors hover:border-prague-gold"
+              >
+                <p className="font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
+                  {resource.label}
+                </p>
+                <p className="mt-4 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
+                  {resource.detail}
+                </p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -59,7 +107,7 @@ export default function VerticalsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
               <div key={v.name} className="border border-prague-slate/30 p-8 flex flex-col">
-                <h3 className="font-montserrat text-2xl font-normal mb-3">{v.name}</h3>
+                <h3 className="font-montserrat text-2xl font-light mb-3">{v.name}</h3>
 
                 <span className="inline-block self-start mb-6 px-3 py-1 font-montserrat text-[10px] tracking-wider uppercase border border-prague-gold text-prague-gold">
                   {v.tier}
@@ -84,10 +132,10 @@ export default function VerticalsPage() {
                 </div>
 
                 <Link
-                  href="/pricing"
+                  href="/resources#sector-briefs"
                   className="inline-flex items-center justify-center px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
                 >
-                  VIEW PRICING →
+                  READ SECTOR BRIEF →
                 </Link>
               </div>
             ))}
@@ -102,17 +150,17 @@ export default function VerticalsPage() {
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
             FIND YOUR VERTICAL
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Your Industry. Your Compliance. Structurally Covered.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Your sector. Your coverage. Structurally covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural compliance for industries where failure has consequences.
+            Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural coverage for industries where failure has consequences.
           </p>
           <Link
-            href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+            href="/resources"
+            className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
           >
-            BEGIN ONBOARDING →
+            OPEN INTELLIGENCE LIBRARY →
           </Link>
         </div>
       </section>

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import ComplianceTable from "@/components/marketing/ComplianceTable"
+import CoverageTable from "@/components/marketing/CoverageTable"
 
 export default function CoveragePage() {
   return (
@@ -10,29 +10,29 @@ export default function CoveragePage() {
       <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
-            COMPLIANCE
+            COVERAGE
           </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-normal mb-6 leading-tight">
-            Compliance Architecture
+          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
+            Coverage architecture
           </h1>
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Structural compliance mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof.
+            Structural coverage mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof.
           </p>
         </div>
       </section>
 
-      {/* THE COMPLIANCE DIVIDE */}
+      {/* THE COVERAGE DIVIDE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            THE COMPLIANCE DIVIDE
+            THE COVERAGE DIVIDE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-12 text-center leading-tight">
-            Aspirational vs. Structural
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+            Aspirational vs. structural
           </h2>
 
-          <ComplianceTable
-            headers={["Aspirational Governance", "Structural Compliance (RTFCT)"]}
+          <CoverageTable
+            headers={["Aspirational Governance", "Structural Coverage (RTFCT)"]}
             rows={[
               ['"We have a policy."', '"We have cryptographic proof."'],
               ['"We will audit later."', '"We enforce in real time."'],
@@ -44,25 +44,25 @@ export default function CoveragePage() {
           />
 
           <p className="text-prague-bone/60 mt-8 max-w-3xl mx-auto text-center">
-            The divide is clear. On one side: hope. On the other: mathematical certainty. RTFCT provides the structural architecture to prove compliance, not just promise it.
+            The divide is clear. On one side: hope. On the other: mathematical certainty. RTFCT provides the structural architecture to prove coverage, not just promise it.
           </p>
         </div>
       </section>
 
-      {/* SEC COMPLIANCE */}
+      {/* SEC COVERAGE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             SECURITIES AND EXCHANGE COMMISSION
           </p>
-          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
-            SEC AI Compliance
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
+            SEC AI coverage
           </h2>
           <p className="text-prague-bone/60 mb-8">
             The SEC requires investment advisers and broker-dealers to maintain books and records demonstrating compliance with fiduciary duties when using AI-driven tools. RTFCT provides structural coverage.
           </p>
 
-          <ComplianceTable
+          <CoverageTable
             headers={["Requirement", "SEC Rule", "RTFCT Coverage"]}
             rows={[
               ["AI-assisted investment advice documentation", "Investment Advisers Act Sec. 204", "Automated: Every AI interaction logged with SHA3-256 signature"],
@@ -75,20 +75,20 @@ export default function CoveragePage() {
         </div>
       </section>
 
-      {/* FINRA COMPLIANCE */}
+      {/* FINRA COVERAGE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             FINANCIAL INDUSTRY REGULATORY AUTHORITY
           </p>
-          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
-            FINRA AI Oversight
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
+            FINRA AI oversight
           </h2>
           <p className="text-prague-bone/60 mb-8">
-            FINRA member firms using AI for customer-facing activities must maintain comprehensive supervision and documentation. RTFCT automates the compliance infrastructure that FINRA expects.
+            FINRA member firms using AI for customer-facing activities must maintain comprehensive supervision and documentation. RTFCT automates the coverage infrastructure that FINRA expects.
           </p>
 
-          <ComplianceTable
+          <CoverageTable
             headers={["Requirement", "FINRA Rule", "RTFCT Coverage"]}
             rows={[
               ["Books and records retention", "Rule 4511", "Automated: Cryptographically sealed records with 1,095-day anchor"],
@@ -101,51 +101,51 @@ export default function CoveragePage() {
         </div>
       </section>
 
-      {/* STATE RIA COMPLIANCE */}
+      {/* STATE RIA COVERAGE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             STATE-REGISTERED INVESTMENT ADVISERS
           </p>
-          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
-            State RIA AI Requirements
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
+            State RIA AI requirements
           </h2>
           <p className="text-prague-bone/60 mb-8">
-            State-registered investment advisers face AI compliance requirements from both state securities regulators and emerging ADMT laws. RTFCT provides multi-jurisdictional structural coverage.
+            State-registered investment advisers face AI coverage requirements from both state securities regulators and emerging ADMT laws. RTFCT provides multi-jurisdictional structural coverage.
           </p>
 
-          <ComplianceTable
+          <CoverageTable
             headers={["Requirement", "Regulation", "RTFCT Coverage"]}
             rows={[
               ["AI transparency to clients", "State Uniform Securities Act", "Automated: Art. 50-equivalent disclosure at system layer"],
               ["Automated decision-making disclosure", "Colorado SB 26-189", "Automated: Policy enforcement with mandatory disclosure appending"],
               ["AI governance documentation", "California CCPA ADM", "Automated: Complete evidentiary chain of all AI interactions"],
               ["AI risk assessment", "Texas TRAIGA", "Automated: Real-time risk evaluation at inference time"],
-              ["Multi-state compliance", "Various state AI laws", "Automated: Jurisdiction detection and state-specific policy enforcement"],
+              ["Multi-state coverage", "Various state AI laws", "Automated: Jurisdiction detection and state-specific policy enforcement"],
             ]}
           />
         </div>
       </section>
 
-      {/* MUNICIPAL COMPLIANCE */}
+      {/* MUNICIPAL COVERAGE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             MUNICIPAL AND PUBLIC SECTOR
           </p>
-          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
-            Municipal AI Governance
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
+            Municipal AI governance
           </h2>
           <p className="text-prague-bone/60 mb-8">
-            Municipal governments deploying AI for constituent services, permitting, and public safety face unique accountability requirements. RTFCT provides the structural compliance infrastructure that public trust demands.
+            Municipal governments deploying AI for constituent services, permitting, and public safety face unique accountability requirements. RTFCT provides the structural coverage infrastructure that public trust demands.
           </p>
 
-          <ComplianceTable
+          <CoverageTable
             headers={["Requirement", "Framework", "RTFCT Coverage"]}
             rows={[
               ["Public records retention for AI decisions", "State public records laws", "Automated: 1,095-day immutable storage with FOIA-ready artifact generation"],
               ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
-              ["Procurement AI compliance", "FedRAMP / StateRAMP", "Path: FedRAMP-ready infrastructure in development"],
+              ["Procurement AI coverage", "FedRAMP / StateRAMP", "Path: FedRAMP-ready infrastructure in development"],
               ["Bias and equity auditing", "EO 14110 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
               ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
             ]}
@@ -159,11 +159,11 @@ export default function CoveragePage() {
           <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
             REGULATORY ROADMAP
           </p>
-          <h2 className="font-montserrat text-3xl lg:text-4xl font-normal mb-8 leading-tight">
-            Enforcement Is Accelerating. We Are Ahead of It.
+          <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-8 leading-tight">
+            Enforcement is accelerating. We are ahead of it.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            RTFCT continuously maps emerging regulatory requirements to structural enforcement capabilities. As new frameworks take effect, your compliance infrastructure evolves automatically.
+            RTFCT continuously maps emerging regulatory requirements to structural enforcement capabilities. As new frameworks take effect, your coverage infrastructure evolves automatically.
           </p>
           <Link
             href="/roadmap"
@@ -179,17 +179,17 @@ export default function CoveragePage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
-            STRUCTURAL COMPLIANCE
+            STRUCTURAL COVERAGE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-normal mb-8 leading-tight">
-            Stop Writing Policy Documents. Start Enforcing Them.
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Stop writing policy documents. Start enforcing them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
           </p>
           <Link
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
           >
             VIEW PRICING →
           </Link>

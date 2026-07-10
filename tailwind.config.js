@@ -7,7 +7,6 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        void: "#090909",
         institutional: "#355663",
         gold: "#e6ce7e",
         // Prague Architecture Design System
@@ -25,13 +24,10 @@ module.exports = {
         display: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
         body: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
         meta: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
-        // Scoped exception: monospace is permitted ONLY for pre-formatted /
-        // code / terminal / ASCII content where fixed-width alignment matters.
-        // Brand text (headings, body, nav, wordmarks) stays Montserrat.
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        mono: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
       },
       spacing: {
-        "top-frame": "108px",
+        "top-frame": "96px",
         "bottom-frame": "120px",
         "left-frame": "240px",
         "right-frame": "72px",

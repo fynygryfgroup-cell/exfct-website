@@ -22,7 +22,7 @@ const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 9, date: 'DEC 2, 2027', title: 'EU AI Act Annex III', jurisdiction: 'EU', description: 'Full high-risk AI operator obligations', status: 'upcoming' },
   { id: 10, date: 'AUG 2, 2028', title: 'EU AI Act Annex I', jurisdiction: 'EU', description: 'Safety-embedded AI systems full enforcement', status: 'upcoming' },
   { id: 11, date: '2027', title: 'FedRAMP / EO 14110', jurisdiction: 'US-FED', description: 'Federal AI governance and risk management requirements', status: 'upcoming' },
-  { id: 12, date: 'Q1 2027', title: 'SEC / FINRA / DORA', jurisdiction: 'US-EU', description: 'Financial sector AI compliance and operational resilience', status: 'upcoming' },
+  { id: 12, date: 'Q1 2027', title: 'SEC / FINRA / DORA', jurisdiction: 'US-EU', description: 'Financial sector AI coverage and operational resilience', status: 'upcoming' },
   { id: 13, date: '2027', title: 'HIPAA AI Requirements', jurisdiction: 'US-FED', description: 'Healthcare AI privacy and security obligations', status: 'upcoming' },
   { id: 14, date: '2027', title: 'State AI Acts', jurisdiction: 'US-STATE', description: 'Multiple state-level AI governance laws coming online', status: 'upcoming' },
 ];
@@ -58,7 +58,7 @@ const getJurisdictionStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.1em', color: '#0f1f2a', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
 };
-const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#f5f0e8', lineHeight: 1.5, flexGrow: 1 };
+const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#f5f0e8', lineHeight: 1.7, flexGrow: 1 };
 const getStatusLabelStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.12em', color: style.accent, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
