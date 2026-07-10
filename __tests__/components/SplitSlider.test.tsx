@@ -35,11 +35,17 @@ describe('SplitSlider', () => {
     expect(buttons).toHaveLength(8);
   });
 
-  it('opens the BYPASS overlay with access links', () => {
+  it('points the BYPASS button to the product page', () => {
+    render(<SplitSlider />);
+    const bypass = screen.getByLabelText(/Bypass to product page/i);
+    expect(bypass).toHaveAttribute('href', '/product');
+  });
+
+  it('opens the access overlay from the LOGIN button', () => {
     render(<SplitSlider />);
     act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
     ['LOGIN', 'DEMO', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     });
   });
 

@@ -448,7 +448,7 @@ export default function SplitSlider() {
         </span>
       </div>
 
-      {/* RFT-128 1D: Navigation cluster — dots + BYPASS, right 32px, vertical center. */}
+      {/* RFT-128 1D: Navigation cluster — dots + BYPASS (product) + LOGIN, right 32px, vertical center. */}
       <div className="absolute z-40 flex flex-col items-center gap-4" style={{ right: '32px', top: '50%', transform: 'translateY(-50%)' }}>
         <div
           className="flex flex-col items-center gap-3 py-4 px-2.5 rounded-full"
@@ -474,13 +474,21 @@ export default function SplitSlider() {
             </button>
           ))}
         </div>
+        <a
+          href="/product"
+          className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
+          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
+          aria-label="Bypass to product page"
+        >
+          BYPASS &raquo;
+        </a>
         <button
           onClick={() => setMenuOpen(true)}
           className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
           style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
           aria-label="Open navigation menu"
         >
-          BYPASS &raquo;
+          LOGIN
         </button>
       </div>
 
