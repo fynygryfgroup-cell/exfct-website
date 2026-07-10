@@ -62,8 +62,22 @@ CSP can break the site if too restrictive. Check:
 ### Interior Pages (`/product`, `/architecture`, `/roadmap`, etc.)
 - GlobalFrame layout: RTFCT logo top bar + left sidebar navigation
 - Active page highlighted with gold indicator in sidebar
-- Sidebar links: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COMPLIANCE, WHY RTFCT, CONTACT
+- Sidebar links: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COVERAGE, WHY RTFCT, CONTACT
+  - Note: `/compliance` was renamed to `/coverage` (308 permanent redirect in `next.config.js`). `/compliance` should still resolve by redirecting; verify with `curl -sI .../compliance | grep -i '^HTTP\|^location'`.
 - "APPLY FOR VANGUARD" link at bottom of sidebar
+
+## Production domain vs Pages deployment (verify deployment finalization)
+
+The apex domain (`rtfct.net`) and the Pages project alias (`rtfct-website.pages.dev`) can diverge — the apex may be bound to a stale/older origin. When a task asks to verify the live site reflects the latest `main` deployment, check BOTH and compare route-by-route:
+
+```bash
+for r in / /pricing /vanguard /coverage /interceptor /product; do
+  printf "%-12s apex=" "$r"; curl -sI "https://rtfct.net$r" | grep -i '^HTTP' | tr -d '\r'
+  printf "             pages="; curl -sI "https://rtfct-website.pages.dev$r" | grep -i '^HTTP' | tr -d '\r'
+done
+```
+
+Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every deep route**, while `rtfct-website.pages.dev` served them all 200. Diagnostic tell: the current Pages deployment emits `x-nextjs-prerender: 1` on prerendered routes; if the apex responses lack that header, the apex is pointing at a different origin. This is a Cloudflare custom-domain/binding issue (fix in the Cloudflare dashboard: re-point the custom domain to the current Pages project's production deployment, or remove a stale Worker/route), NOT a code bug in the PR. Flag it to the user rather than editing code.
 
 ## Known Issues
 
