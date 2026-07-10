@@ -96,7 +96,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -121,7 +121,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -147,7 +147,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -178,7 +178,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -212,7 +212,7 @@ export default function ProductPage() {
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
-                  PRE-ORDER · JULY 2026
+                  AVAILABLE NOW
                 </span>
               </div>
               <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
@@ -241,10 +241,10 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="/vanguard"
+                href="/interceptor"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
-                JOIN THE EARLY ACCESS LIST
+                SUBSCRIBE TO INTERCEPTOR
                 <span className="opacity-50">&rarr;</span>
               </a>
             </div>
@@ -316,7 +316,7 @@ export default function ProductPage() {
                 </ul>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -342,7 +342,7 @@ export default function ProductPage() {
                 </p>
               </div>
               <a
-                href="/vanguard"
+                href="/contact"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING

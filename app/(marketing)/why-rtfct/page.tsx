@@ -116,7 +116,7 @@ export default function WhyRtfctPage() {
               },
               {
                 wave: "WAVE 2",
-                date: "August 2, 2027",
+                date: "December 2, 2027",
                 title: "EU AI Act - High-Risk Systems & Full Enforcement",
                 desc: "Full conformity requirements for high-risk AI systems. Mandatory risk management, data governance, technical documentation, human oversight, and post-market monitoring obligations.",
                 status: "12 MONTHS",

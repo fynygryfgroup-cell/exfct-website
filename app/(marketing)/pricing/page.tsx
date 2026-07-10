@@ -98,7 +98,7 @@ function InterceptorAddOn() {
       }`}
     >
       <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
-        PRE-ORDER · LAUNCHING JULY 2026
+        AVAILABLE NOW
       </div>
 
       <label className="flex items-center gap-4 cursor-pointer select-none">
@@ -265,7 +265,7 @@ export default function DeployPage() {
                   {RETENTION_ANCHOR}
                 </p>
                 <a
-                  href="/vanguard"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
                 >
                   BEGIN ONBOARDING →

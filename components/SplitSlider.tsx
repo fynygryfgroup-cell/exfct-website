@@ -82,7 +82,7 @@ const SLIDES: Slide[] = [
     label: 'THE INTERCEPTOR',
     headline: 'Real-time enforcement. US and EU. July 2026.',
     body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
-    cta: { text: 'PRE-ORDER INTERCEPTOR', href: '/interceptor' },
+    cta: { text: 'SUBSCRIBE TO INTERCEPTOR', href: '/interceptor' },
     panel: 'countdown',
   },
 ]

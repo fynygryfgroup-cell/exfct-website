@@ -260,7 +260,7 @@ export default function VanguardPage() {
                 Five seats remaining.
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                As of June 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
+                Current as of July 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
               <p className="text-prague-gold font-montserrat text-xl font-light tracking-wider uppercase">
                 WAVE 1 CLOSES AUGUST 2, 2026
