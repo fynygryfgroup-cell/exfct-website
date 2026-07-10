@@ -30,7 +30,7 @@ export default function EuCoveragePage() {
                 The world's first comprehensive AI regulation.
               </h2>
               <p className="text-[#f5f0e8]/60 mb-8">
-                The EU AI Act is the first comprehensive legal framework for AI. It applies to all AI systems used in the EU, regardless of where the operator is based. Non-coverage can result in fines of up to 35M EUR or 7% of global revenue.
+                The EU AI Act is the first comprehensive legal framework for AI. It applies to all AI systems used in the EU, regardless of where the operator is based. Non-compliance can result in fines of up to 35M EUR or 7% of global revenue.
               </p>
             </div>
             <div className="space-y-8">

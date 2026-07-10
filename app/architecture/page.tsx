@@ -91,7 +91,7 @@ export default function ArchitecturePage() {
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
-              <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, Fips 202 covered</p>
+              <p className="text-sm text-[#f5f0e8]/60">Cryptographic signing standard per artifact, FIPS 202 compliant</p>
             </div>
             <div className="border-t-2 border-[#e6ce7e] pt-6">
               <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>

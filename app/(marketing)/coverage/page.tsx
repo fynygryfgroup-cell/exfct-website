@@ -59,7 +59,7 @@ export default function CoveragePage() {
             SEC AI coverage
           </h2>
           <p className="text-prague-bone/60 mb-8">
-            The SEC requires investment advisers and broker-dealers to maintain books and records demonstrating coverage with fiduciary duties when using AI-driven tools. RTFCT provides structural coverage.
+            The SEC requires investment advisers and broker-dealers to maintain books and records demonstrating compliance with fiduciary duties when using AI-driven tools. RTFCT provides structural coverage.
           </p>
 
           <CoverageTable

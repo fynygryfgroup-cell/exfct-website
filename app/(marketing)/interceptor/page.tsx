@@ -75,7 +75,7 @@ export default function InterceptorPage() {
                 Interceptor sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Interceptor, where it is evaluated against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Non-covered requests are blocked before the AI system responds. Covered requests are logged with cryptographic signatures and forwarded. Every interaction generates a court-ready evidentiary artifact.
+                Requests that violate policy are blocked before the AI system responds. Requests that pass policy evaluation are logged with cryptographic signatures and forwarded. Every interaction generates a court-ready evidentiary artifact.
               </p>
               <div className="border-l-2 border-prague-gold pl-6">
                 <p className="text-prague-bone/80 italic">
@@ -188,7 +188,7 @@ export default function InterceptorPage() {
               {
                 label: "FROM STOP TO STEER",
                 narrative: "Interceptor Rewrite Engine",
-                desc: "When a policy triggers, the system does not just block. It rewrites the prompt to coverage and resubmits. Self-correction, not rejection.",
+                desc: "When a policy triggers, the system does not just block. It rewrites the prompt to comply and resubmits. Self-correction, not rejection.",
               },
               {
                 label: "SOVEREIGN NODES",
@@ -263,7 +263,7 @@ export default function InterceptorPage() {
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
                 <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of non-covered requests</p>
+                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
                 <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
                 <p className="text-sm text-prague-bone/60">Billed monthly. No long-term commitment.</p>
               </div>
@@ -286,7 +286,7 @@ export default function InterceptorPage() {
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
                 <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of non-covered requests</p>
+                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
                 <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
                 <p className="text-sm text-prague-bone/60">36-month commitment. Priority support SLA.</p>
               </div>
