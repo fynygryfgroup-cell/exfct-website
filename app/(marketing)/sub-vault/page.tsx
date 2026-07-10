@@ -19,9 +19,9 @@ const childVaults = [
   },
   {
     name: "Civic Transit Authority",
-    status: "Retention Expiring",
-    audit: "2026-06-17 11:48 UTC",
-    retention: "118 days remaining",
+    status: "Coverage Active",
+    audit: "2026-07-09 16:22 UTC",
+    retention: "1,067 days remaining",
   },
 ]
 
@@ -251,12 +251,15 @@ export default function SubVaultPage() {
                       </p>
                     </div>
                     <StatusBadge status={vault.status} />
-                    <a
-                      href="/#"
-                      className="inline-flex items-center justify-center border border-prague-gold bg-transparent px-5 py-3 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-gold transition-colors hover:bg-prague-gold/5"
+                    <button
+                      type="button"
+                      disabled
+                      title="Vault detail view coming soon"
+                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 border border-prague-slate/60 bg-transparent px-5 py-3 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-bone/50"
                     >
-                      VIEW VAULT
-                    </a>
+                      <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
+                      VIEW VAULT · COMING SOON
+                    </button>
                   </article>
                 ))}
               </div>
