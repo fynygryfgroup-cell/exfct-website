@@ -91,7 +91,7 @@ export default function InterceptorPage() {
                 },
                 {
                   label: "ACTIVE BLOCKING",
-                  desc: "Non-covered interactions are blocked in real-time. Not detected after the fact. Not flagged for review. Blocked.",
+                  desc: "Policy-violating interactions are blocked in real-time. Not detected after the fact. Not flagged for review. Blocked.",
                 },
                 {
                   label: "CRYPTOGRAPHIC SIGNING",

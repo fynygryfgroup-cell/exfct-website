@@ -31,11 +31,11 @@ export default function TestPage() {
           </MetaText>
 
           <DisplayText as="h1" className="text-[48px] mb-4">
-            The Era of Aspirational Governance is Over
+            The era of aspirational governance is over
           </DisplayText>
 
           <DisplayText as="h2" className="text-[36px] mb-4">
-            Structural AI Coverage Infrastructure
+            Structural AI coverage infrastructure
           </DisplayText>
 
           <BodyText className="mb-4">
@@ -59,7 +59,7 @@ export default function TestPage() {
           </MetaText>
 
           <SectionHeader
-            headline="Why Reasonable Effort Fails in 2026"
+            headline="Why reasonable effort fails in 2026"
             subhead="Regulators do not care about your policies - they care about your proof. And if you cannot prove it, you cannot defend it."
             accentRule
           />
@@ -120,10 +120,10 @@ export default function TestPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <PricingCard
-              tier="Community Substrate"
-              price="$3,000"
-              period="/mo"
-              description="For startups building responsibly with AI."
+              tier="Community S"
+              price="$24,000"
+              period="/yr"
+              description="Entry-level structural coverage for small AI inventories."
               features={[
                 "Cryptographic logging",
                 "1,095-day retention",
@@ -135,8 +135,8 @@ export default function TestPage() {
             />
             <PricingCard
               tier="Fortress"
-              price="$15,000"
-              period="/mo"
+              price="$180,000"
+              period="/yr"
               description="For enterprises requiring isolated coverage."
               features={[
                 "Dedicated infrastructure",
@@ -163,17 +163,17 @@ export default function TestPage() {
               ctaHref="#"
             />
             <PricingCard
-              tier="Sub-Vault"
-              price="$150,000"
+              tier="Forensic"
+              price="$120,000"
               period="/yr"
-              description="White-label coverage for legal practices."
+              description="Framework-mapped evidence for regulated institutions."
               features={[
-                "Multi-client management",
-                "eDiscovery integration",
-                "Custom branding",
-                "Wholesale licensing",
+                "Court-ready artifacts",
+                "Framework mapping",
+                "Forensic export",
+                "1,095-day retention",
               ]}
-              ctaLabel="REQUEST ACCESS"
+              ctaLabel="BEGIN ONBOARDING"
               ctaHref="#"
             />
           </div>
@@ -190,7 +190,7 @@ export default function TestPage() {
           <SplitSliderContainer>
             <div className="text-center max-w-2xl">
               <SectionHeader
-                headline="The Era of Aspirational Governance is Over"
+                headline="The era of aspirational governance is over"
                 subhead="Colorado SB 24-205, Texas TRAIGA, and California's AB 2013 have closed the window for reasonable effort."
                 accentRule
               />
@@ -201,7 +201,7 @@ export default function TestPage() {
 
             <div className="text-center max-w-2xl">
               <SectionHeader
-                headline="We Built the Structural Layer for AI Coverage"
+                headline="We built the structural layer for AI coverage"
                 subhead="RTFCT's cryptographic substrate turns coverage from a suggestion into a mathematical certainty."
                 accentRule
               />
@@ -214,7 +214,7 @@ export default function TestPage() {
 
             <div className="text-center max-w-2xl">
               <SectionHeader
-                headline="The Coverage Window is Closing"
+                headline="The coverage window is closing"
                 subhead="Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready?"
                 accentRule
               />
