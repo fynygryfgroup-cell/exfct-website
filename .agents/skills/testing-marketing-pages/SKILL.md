@@ -49,7 +49,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - Tiers: Community S/M/L, Forensic, Fortress, Sovereign
 - Monthly prices: $2,400/$4,800/$7,200/$12,000/$18,000/$25,000
 - Yearly prices: $24,000/$48,000/$72,000/$120,000/$180,000/$250,000
-- Yearly monthly-equivalent: $2,000/$4,000/$6,000/$8,000/$15,000/$20,833
+- Yearly monthly-equivalent: $2,000/$4,000/$6,000/$10,000/$15,000/$20,833
 - Toggle switches between monthly and yearly correctly
 - Monthly shows "Billed monthly. Switch to yearly and save 17%."
 - Yearly shows "$X / month equivalent"
