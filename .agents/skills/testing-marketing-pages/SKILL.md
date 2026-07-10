@@ -46,8 +46,9 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 
 ### Pricing Page
 - Default billing period (yearly or monthly)
-- Monthly prices: $2,400/$4,800/$7,200/$9,600/$18,000/$25,000
-- Yearly prices: $24,000/$48,000/$72,000/$96,000/$180,000/$250,000
+- Tiers: Community S/M/L, Forensic, Fortress, Sovereign
+- Monthly prices: $2,400/$4,800/$7,200/$12,000/$18,000/$25,000
+- Yearly prices: $24,000/$48,000/$72,000/$120,000/$180,000/$250,000
 - Yearly monthly-equivalent: $2,000/$4,000/$6,000/$8,000/$15,000/$20,833
 - Toggle switches between monthly and yearly correctly
 - Monthly shows "Billed monthly. Switch to yearly and save 17%."
@@ -78,7 +79,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - Default result: Community S / community_s_yearly / $24,000/yr
 - With Interceptor ON (1 system, yearly): $84,800/yr ($24K + $60K + $800)
 - Savings % is dynamic (not hardcoded 17%) — changes based on Interceptor config
-- Record tier mapping: 0-10k=Community S, 10k-50k=Community M, 50k-150k=Community L, 150k-300k=Forensic, 300k+=Dedicated/Sovereign Vault
+- Record tier mapping: 0-10k=Community S, 10k-50k=Community M, 50k-150k=Community L, 150k-300k=Forensic, 300k+=Fortress/Sovereign
 - Interceptor pricing: $5K/mo base + $800/system (monthly), $60K/yr base + $800/system (yearly)
 
 ## Common Issues
@@ -86,7 +87,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - Cloudflare Pages preview URLs might not resolve with standard branch-name patterns — fall back to `npm run dev` locally for reliable testing
 - The `[VANGUARD_INTAKE_URL]` placeholder in pricing CTAs is intentional — not a bug
 - Portal pages (/product, /roadmap, etc.) use a different layout (GlobalFrame) — layout transition between marketing and portal is architectural/intentional
-- `/product` carries its OWN hardcoded pricing (tier cards + "Full Tier Comparison" table) that is SEPARATE from `/pricing`. When pricing/taxonomy changes, both surfaces must be updated in lockstep — a `/pricing` edit alone leaves `/product` stale. Current taxonomy (keep in sync): Community S/M/L $24k/$48k/$72k, Forensic $120k, Sovereign Vault $250k, and Interceptor Core as a usage-based add-on ($5k/mo base + $800/mo per AI system + $1,000/mo per vertical). There is NO "Dedicated" tier. To verify, grep `app/product/page.tsx` for stale values like `$96,000` or `$180,000` and confirm the comparison table header has no `DEDICATED` column.
+- `/product` carries its OWN hardcoded pricing (tier cards + "Full Tier Comparison" table) that is SEPARATE from `/pricing`. When pricing/taxonomy changes, both surfaces must be updated in lockstep — a `/pricing` edit alone leaves `/product` stale. Current taxonomy (keep in sync): Community S/M/L $24k/$48k/$72k, Forensic $120k, Fortress $180k, Sovereign $250k, and Interceptor Core as a usage-based add-on ($5k/mo base + $800/mo per AI system). Note the tier names evolved: the old "Dedicated" tier is now "Fortress" and "Sovereign Vault" is now "Sovereign". To verify, grep `app/product/page.tsx` for stale values like `$96,000` and confirm the tier cards / comparison table use `FORTRESS` and `SOVEREIGN` (not `DEDICATED` / `SOVEREIGN VAULT`).
 - ESLint configuration conflict may cause `npm run lint` to fail — this is environmental, not code-related
 - When navigating between pages with and without query params in Next.js client-side routing, the URL bar may not update immediately — use sidebar links or full page navigation to ensure clean URL state
 - `NEXT_PUBLIC_` env vars are inlined at build time — do NOT use `typeof window !== "undefined"` guards, as this causes hydration mismatches
