@@ -34,7 +34,7 @@ export default function ArchitecturePage() {
                 These are not features. They are architectural invariants that define what it means to have sovereign AI infrastructure.
               </p>
             </div>
-            <div className="w-96 h-64">
+            <div className="w-full">
               <TerminalPanel />
             </div>
           </div>
