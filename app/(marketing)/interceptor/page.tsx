@@ -18,7 +18,7 @@ export default function InterceptorPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="/pricing?tab=interceptor"
-              className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
             >
               REVIEW INTERCEPTOR PRICING →
             </a>

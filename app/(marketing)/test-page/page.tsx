@@ -68,16 +68,16 @@ export default function TestPage() {
         {/* Section: CTA Buttons */}
         <section className="p-8 md:p-12 border-b border-prague-slate/20">
           <MetaText as="div" className="mb-6">
-            CTA Button Variants
+            CTA BUTTONS
           </MetaText>
 
           <div className="flex flex-wrap gap-4">
             <CTAButton href="#">Calculate Your Risk</CTAButton>
-            <CTAButton href="#" variant="outlined">
+            <CTAButton href="#">
               See Pricing
             </CTAButton>
-            <CTAButton variant="filled">Book a Demo</CTAButton>
-            <CTAButton variant="outlined">View Developer Docs</CTAButton>
+            <CTAButton>Book a Demo</CTAButton>
+            <CTAButton>View Developer Docs</CTAButton>
           </div>
         </section>
 
@@ -206,7 +206,7 @@ export default function TestPage() {
                 accentRule
               />
               <div className="mt-8">
-                <CTAButton href="#" variant="outlined">
+                <CTAButton href="#">
                   See How It Works
                 </CTAButton>
               </div>

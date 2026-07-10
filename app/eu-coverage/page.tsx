@@ -222,7 +222,7 @@ export default function EuCoveragePage() {
               <p className="text-xs text-[#355663] mb-8">36-month minimum commitment. EU data residency included.</p>
               <a 
                 href="/vanguard"
-                className="inline-block px-8 py-3 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
+                className="inline-block border border-[#e6ce7e] bg-transparent px-8 py-3 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
               >
                 BEGIN ONBOARDING →
               </a>
@@ -267,7 +267,7 @@ export default function EuCoveragePage() {
           </p>
           <a 
             href="/vanguard"
-            className="inline-block px-10 py-4 bg-[#e6ce7e] text-[#0f1f2a] hover:bg-opacity-90 transition-colors duration-300 text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
           >
             BEGIN ONBOARDING →
           </a>

@@ -461,7 +461,7 @@ export default function ResourcesPage() {
               type="submit"
               disabled={subscribeStatus === "submitting" || !webhookUrl}
               title={!webhookUrl ? "Factory relay not configured" : undefined}
-              className="px-8 py-3 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="whitespace-nowrap border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {subscribeStatus === "submitting" ? "TRANSMITTING..." : "SUBSCRIBE"}
             </button>
@@ -471,7 +471,7 @@ export default function ResourcesPage() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="font-montserrat text-sm text-prague-gold mt-4">Relay offline. Try again.</p>
+            <p className="mt-4 border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
@@ -494,7 +494,7 @@ export default function ResourcesPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
           >
             VIEW PRICING →
           </a>

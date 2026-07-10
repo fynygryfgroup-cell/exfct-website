@@ -4,7 +4,6 @@ import Link from "next/link"
 interface CTAButtonProps {
   children: React.ReactNode
   href?: string
-  variant?: "filled" | "outlined"
   onClick?: () => void
   className?: string
 }
@@ -18,10 +17,10 @@ export default function CTAButton({
   const baseStyles =
     "inline-flex items-center justify-center px-8 py-3 font-montserrat text-[13px] font-light tracking-[0.15em] uppercase transition-all duration-200 cursor-pointer"
 
-  const variantStyles =
+  const ctaStyles =
     "border border-prague-gold bg-transparent text-prague-gold hover:bg-prague-gold/10"
 
-  const combinedStyles = `${baseStyles} ${variantStyles} ${className}`
+  const combinedStyles = `${baseStyles} ${ctaStyles} ${className}`
 
   if (href) {
     const isInternal = href.startsWith("/")

@@ -64,12 +64,3 @@ nav a, nav button {
   letter-spacing: 0.12em !important;
   text-transform: uppercase;
 }
-
-main a[class*="uppercase"],
-main button[class*="uppercase"] {
-  border: 1px solid #e6ce7e !important;
-  background: transparent !important;
-  color: #e6ce7e !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.15em !important;
-}

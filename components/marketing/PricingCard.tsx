@@ -69,10 +69,7 @@ export default function PricingCard({
       </ul>
 
       {/* CTA */}
-      <CTAButton
-        href={ctaHref}
-        variant={highlighted ? "filled" : "outlined"}
-      >
+      <CTAButton href={ctaHref}>
         {ctaLabel}
       </CTAButton>
     </div>

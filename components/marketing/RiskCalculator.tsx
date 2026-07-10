@@ -14,9 +14,9 @@ const planTiers: PlanRecommendation[] = [
   { tier: "Community S", monthlyCode: "community_s_monthly", yearlyCode: "community_s_yearly", monthlyPrice: 2400, yearlyPrice: 24000 },
   { tier: "Community M", monthlyCode: "community_m_monthly", yearlyCode: "community_m_yearly", monthlyPrice: 4800, yearlyPrice: 48000 },
   { tier: "Community L", monthlyCode: "community_l_monthly", yearlyCode: "community_l_yearly", monthlyPrice: 7200, yearlyPrice: 72000 },
-  { tier: "Forensic", monthlyCode: "forensic_monthly", yearlyCode: "forensic_yearly", monthlyPrice: 9600, yearlyPrice: 96000 },
-  { tier: "Dedicated", monthlyCode: "dedicated_monthly", yearlyCode: "dedicated_yearly", monthlyPrice: 18000, yearlyPrice: 180000 },
-  { tier: "Sovereign Vault", monthlyCode: "sovereign_vault_monthly", yearlyCode: "sovereign_vault_yearly", monthlyPrice: 25000, yearlyPrice: 250000 },
+  { tier: "Forensic", monthlyCode: "forensic_monthly", yearlyCode: "forensic_yearly", monthlyPrice: 12000, yearlyPrice: 120000 },
+  { tier: "Fortress", monthlyCode: "fortress_monthly", yearlyCode: "fortress_yearly", monthlyPrice: 18000, yearlyPrice: 180000 },
+  { tier: "Sovereign", monthlyCode: "sovereign_monthly", yearlyCode: "sovereign_yearly", monthlyPrice: 25000, yearlyPrice: 250000 },
 ]
 
 function recommendPlan(records: number): PlanRecommendation {
@@ -94,7 +94,7 @@ export default function RiskCalculator() {
     return Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)
   }, [result.totalMonthly, result.totalYearly])
 
-  const isSovereignVault = plan.tier === "Sovereign Vault"
+  const isSovereign = plan.tier === "Sovereign"
 
   return (
     <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
@@ -278,7 +278,7 @@ export default function RiskCalculator() {
             )}
 
             <div className="pt-4">
-              {isSovereignVault ? (
+              {isSovereign ? (
                 <a
                   href="/contact"
                   className="inline-block w-full text-center px-8 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
@@ -288,7 +288,7 @@ export default function RiskCalculator() {
               ) : (
                 <a
                   href="/vanguard"
-                  className="inline-block w-full text-center px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+                  className="inline-block w-full border border-prague-gold bg-transparent px-8 py-4 text-center font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
                 >
                   DEPLOY THIS CONFIGURATION →
                 </a>

@@ -470,14 +470,14 @@ export default function VanguardPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full px-8 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
                 </button>
 
                 {status === "error" && errorMsg && (
-                  <p className="font-montserrat text-sm text-prague-gold mt-4 text-center tracking-wider uppercase">
-                    {errorMsg}
+                  <p className="mt-4 border-l border-prague-gold pl-3 text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
+                    ERROR · {errorMsg}
                   </p>
                 )}
               </div>
@@ -513,7 +513,7 @@ export default function VanguardPage() {
           </p>
           <a
             href="/pricing"
-            className="inline-block px-10 py-4 bg-prague-gold text-prague-obsidian hover:brightness-110 transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
+            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
           >
             VIEW PRICING →
           </a>
