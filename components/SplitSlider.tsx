@@ -1,5 +1,6 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import WaveTimeline from './WaveTimeline';
 import LatticePanel from './LatticePanel';
 import TerminalPanel from './TerminalPanel';
@@ -326,7 +327,16 @@ export default function SplitSlider() {
   const [cur, setCur] = useState(0)
   const [anim, setAnim] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [exiting, setExiting] = useState(false)
   const lock = useRef(false)
+  const router = useRouter()
+
+  const bypassToProduct = useCallback((e: React.MouseEvent) => {
+    e.preventDefault()
+    if (exiting) return
+    setExiting(true)
+    setTimeout(() => router.push('/product'), 420)
+  }, [exiting, router])
 
   const goTo = useCallback((idx: number) => {
     if (lock.current || idx === cur || idx < 0 || idx >= N) return
@@ -365,6 +375,10 @@ export default function SplitSlider() {
   return (
     <div
       className="relative w-full h-screen overflow-hidden bg-[#0f1f2a]"
+      style={{
+        opacity: exiting ? 0 : 1,
+        transition: `opacity 380ms ${EASE}`,
+      }}
       onTouchStart={e => { ty0.current = e.touches[0].clientY }}
       onTouchEnd={e => {
         const d = ty0.current - e.changedTouches[0].clientY
@@ -447,6 +461,7 @@ export default function SplitSlider() {
         </div>
         <a
           href="/product"
+          onClick={bypassToProduct}
           className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
           style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
           aria-label="Bypass to product page"
