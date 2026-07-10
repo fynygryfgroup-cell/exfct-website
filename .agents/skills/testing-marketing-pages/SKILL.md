@@ -86,6 +86,7 @@ RTFCT marketing pages live under `app/(marketing)/` route group with a shared la
 - Cloudflare Pages preview URLs might not resolve with standard branch-name patterns — fall back to `npm run dev` locally for reliable testing
 - The `[VANGUARD_INTAKE_URL]` placeholder in pricing CTAs is intentional — not a bug
 - Portal pages (/product, /roadmap, etc.) use a different layout (GlobalFrame) — layout transition between marketing and portal is architectural/intentional
+- `/product` carries its OWN hardcoded pricing (tier cards + "Full Tier Comparison" table) that is SEPARATE from `/pricing`. When pricing/taxonomy changes, both surfaces must be updated in lockstep — a `/pricing` edit alone leaves `/product` stale. Current taxonomy (keep in sync): Community S/M/L $24k/$48k/$72k, Forensic $120k, Sovereign Vault $250k, and Interceptor Core as a usage-based add-on ($5k/mo base + $800/mo per AI system + $1,000/mo per vertical). There is NO "Dedicated" tier. To verify, grep `app/product/page.tsx` for stale values like `$96,000` or `$180,000` and confirm the comparison table header has no `DEDICATED` column.
 - ESLint configuration conflict may cause `npm run lint` to fail — this is environmental, not code-related
 - When navigating between pages with and without query params in Next.js client-side routing, the URL bar may not update immediately — use sidebar links or full page navigation to ensure clean URL state
 - `NEXT_PUBLIC_` env vars are inlined at build time — do NOT use `typeof window !== "undefined"` guards, as this causes hydration mismatches
