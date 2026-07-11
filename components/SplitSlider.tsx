@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
     id: 1,
     label: 'THE COVERAGE STORM',
     headline: 'This is not a single deadline.',
-    subhead: 'It is fourteen. And counting.',
+    subhead: 'It is thirteen. And counting.',
     body: "Colorado's SB 24-205 is already in effect. Texas and California are next. And the EU AI Act applies to any AI system used in the EU, with fines up to €35M or 7% of revenue. Wave 1 arrives August 2, 2026. Wave 4 carries full EU enforcement through 2028.",
     cta: { text: 'MAP YOUR EXPOSURE', href: '/product' },
     panel: 'enforcement-timeline',
