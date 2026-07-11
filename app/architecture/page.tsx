@@ -205,7 +205,7 @@ export default function ArchitecturePage() {
               },
               {
                 jurisdiction: 'US ADMT',
-                articles: ['Colorado SB 26-189', 'California CCPA ADM', 'Texas TRAIGA'],
+                articles: ['Colorado SB 24-205', 'California AB 2013', 'Texas TRAIGA'],
                 coverage: 'FULL - Active enforcement at inference time'
               },
               {

@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
     id: 0,
     label: 'THE PARADIGM',
     headline: 'The era of aspirational governance is over.',
-    body: 'Colorado SB 24-205. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
+    body: 'Colorado SB 24-205. Texas TRAIGA. California AB 2013. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
     cta: { text: 'UNDERSTAND THE RISK', href: '/product' },
     panel: 'photo-dawn',
   },
@@ -188,7 +188,7 @@ function RoadmapPanel() {
 
 function VerticalsPanel() {
   const rows = [
-    { name: 'HEALTHCARE', reg: 'HIPAA / SB 26-189', risk: '$1.9M avg fine', eta: 'Q4 2026' },
+    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
     { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
     { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
     { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },

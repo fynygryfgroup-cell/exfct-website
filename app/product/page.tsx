@@ -167,7 +167,7 @@ export default function ProductPage() {
                 <p className="text-sm text-white/60 mb-4">What you get:</p>
                 <ul className="space-y-2 text-sm text-white/50">
                   <li>Full forensic artifact suite</li>
-                  <li>Framework-mapped artifacts (TRAIGA, EU AI Act Art. 12/19/72, Colorado SB 26-189, California CCPA ADM)</li>
+                  <li>Framework-mapped artifacts (TRAIGA, EU AI Act Art. 12/19/72, Colorado SB 24-205, California AB 2013)</li>
                   <li>Priority export</li>
                   <li>Legal-hold tooling</li>
                   <li>Unlimited system coverage</li>
@@ -194,7 +194,7 @@ export default function ProductPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
-              AVAILABLE JULY 2026
+              AVAILABLE NOW
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
               Active enforcement. Not just evidence.
@@ -393,7 +393,7 @@ export default function ProductPage() {
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
-                  <td className="p-4 text-white">July 2026</td>
+                  <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
                 </tr>

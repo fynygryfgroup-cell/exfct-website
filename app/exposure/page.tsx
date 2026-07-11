@@ -149,7 +149,7 @@ export default function ExposurePage() {
               {
                 wave: 'WAVE 2',
                 date: 'JANUARY 1, 2027',
-                desc: 'US ADMT coverage. Colorado SB 26-189 and California CCPA Automated Decision-Making rules become enforceable.',
+                desc: 'US ADMT coverage. Colorado SB 24-205 and California CCPA Automated Decision-Making rules become enforceable.',
                 affected: 'Organizations operating in Colorado and California using AI for automated decisions',
                 urgency: 'HIGH',
                 urgencyColor: '#e6ce7e'

@@ -119,13 +119,13 @@ export default function WhyRtfctPage() {
                 date: "December 2, 2027",
                 title: "EU AI Act - High-Risk Systems & Full Enforcement",
                 desc: "Full conformity requirements for high-risk AI systems. Mandatory risk management, data governance, technical documentation, human oversight, and post-market monitoring obligations.",
-                status: "12 MONTHS",
+                status: "17 MONTHS",
               },
               {
                 wave: "WAVE 3",
                 date: "2026-2028",
                 title: "US State ADMT Laws - Colorado, California, Texas",
-                desc: "Colorado SB 26-189 (effective), California CCPA ADM provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
+                desc: "Colorado SB 24-205 (effective), California AB 2013 provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
                 status: "ROLLING ENFORCEMENT",
               },
               {
