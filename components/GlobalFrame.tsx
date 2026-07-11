@@ -29,9 +29,13 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     if (stored === '1') setCollapsed(true)
   }, [])
 
-  useEffect(() => {
-    window.localStorage.setItem('rtfct-nav-collapsed', collapsed ? '1' : '0')
-  }, [collapsed])
+  // Persist only on an explicit user toggle so the mount-time default never
+  // clobbers the stored preference before the restore effect applies it.
+  const toggleCollapsed = () => {
+    const next = !collapsed
+    setCollapsed(next)
+    window.localStorage.setItem('rtfct-nav-collapsed', next ? '1' : '0')
+  }
 
   // Keep the group containing the active route expanded on navigation.
   useEffect(() => {
@@ -135,7 +139,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         activePath={pathname}
         collapsed={collapsed}
         openGroups={openGroups}
-        onToggleCollapse={() => setCollapsed((c) => !c)}
+        onToggleCollapse={toggleCollapsed}
         onToggleGroup={toggleGroup}
       />
 
