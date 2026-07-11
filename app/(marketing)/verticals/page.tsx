@@ -41,7 +41,7 @@ export default function VerticalsPage() {
       {/* HERO */}
       <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
             VERTICALS
           </p>
           <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -118,7 +118,7 @@ export default function VerticalsPage() {
                 </p>
 
                 <div className="mb-6">
-                  <p className="font-montserrat text-[10px] tracking-wider uppercase text-prague-slate mb-2">
+                  <p className="font-montserrat text-[10px] tracking-wider uppercase text-prague-bronze-deep mb-2">
                     PRIMARY REGULATIONS
                   </p>
                   <ul className="space-y-1">
@@ -147,7 +147,7 @@ export default function VerticalsPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             FIND YOUR VERTICAL
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">

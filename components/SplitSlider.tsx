@@ -93,7 +93,7 @@ function TextContent({ s }: { s: Slide }) {
   return (
     <div className="w-full h-full flex items-center justify-center px-12 lg:px-20 bg-[#0f1f2a]">
       <div className="w-full max-w-md">
-        <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
+        <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#c4a35a] uppercase mb-6">
           {s.label}
         </p>
         <h2 className="font-montserrat text-[clamp(1.5rem,2.6vw,2.6rem)] font-light text-white leading-[1.15] mb-6">
@@ -135,7 +135,7 @@ function PhotoPanel({ gradient, src }: { gradient: string; src: string }) {
 function RoadmapPanel() {
   const cols = [
     {
-      label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e',
+      label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e', text: '#e6ce7e',
       items: [
         'VLT Foundation (1,095-day anchor)',
         'Interceptor Core - US State AI laws',
@@ -145,7 +145,7 @@ function RoadmapPanel() {
       ],
     },
     {
-      label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#f5f0e8',
+      label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#f5f0e8', text: '#f5f0e8',
       items: [
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
@@ -154,7 +154,7 @@ function RoadmapPanel() {
       ],
     },
     {
-      label: 'HORIZON', sub: '2027+', accent: '#355663',
+      label: 'HORIZON', sub: '2027+', accent: '#355663', text: '#c4a35a',
       items: [
         'Sovereign Vault (dedicated infra)',
         'Government vertical (FedRAMP path)',
@@ -170,7 +170,7 @@ function RoadmapPanel() {
         {cols.map(c => (
           <div key={c.label} className="flex flex-col" style={{ borderTop: '2px solid ' + c.accent }}>
             <div className="pt-4 mb-5">
-              <div className="font-montserrat text-xs font-light tracking-[0.22em] uppercase" style={{ color: c.accent }}>{c.label}</div>
+              <div className="font-montserrat text-xs font-light tracking-[0.22em] uppercase" style={{ color: c.text }}>{c.label}</div>
               <div className="font-montserrat text-[10px] text-white/30 mt-1">{c.sub}</div>
             </div>
             {c.items.map((item, i) => (
@@ -204,7 +204,7 @@ function VerticalsPanel() {
               <div className="font-montserrat text-[10px] font-light tracking-[0.2em] text-[#e6ce7e] mb-2">{r.name}</div>
               <div className="font-montserrat text-[10px] text-white/40 mb-1 leading-relaxed">{r.reg}</div>
               <div className="font-montserrat text-[10px] text-[#e6ce7e]/70 mb-3">{r.risk}</div>
-              <span className="font-montserrat text-[9px] text-[#355663] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
+              <span className="font-montserrat text-[9px] text-[#a0906a] border border-[#355663]/50 px-2 py-0.5">{r.eta}</span>
             </div>
           ))}
         </div>
@@ -285,9 +285,9 @@ function EUPanel() {
           )
         })}
       </svg>
-      {/* Overlays (vc018): EU AI ACT top-left Gold, Global Standard bottom-right Slate, Fines center Bone */}
+      {/* Overlays (vc018): EU AI ACT top-left Gold, Global Standard bottom-right Bronze, Fines center Bone */}
       <span className="absolute top-8 left-8 font-montserrat text-[11px] tracking-[0.24em] uppercase text-[#e6ce7e]">EU AI ACT</span>
-      <span className="absolute bottom-8 right-8 font-montserrat text-[11px] tracking-[0.24em] uppercase text-[#355663]">Global Standard</span>
+      <span className="absolute bottom-8 right-8 font-montserrat text-[11px] tracking-[0.24em] uppercase text-[#c4a35a]">Global Standard</span>
       <span className="absolute left-1/2 -translate-x-1/2 bottom-16 font-montserrat text-[12px] tracking-[0.1em] text-[#f5f0e8]/80 whitespace-nowrap">Fines: €35M or 7% Revenue</span>
     </div>
   )

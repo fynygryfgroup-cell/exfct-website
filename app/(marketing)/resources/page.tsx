@@ -84,7 +84,7 @@ export default function ResourcesPage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
             RESOURCES
           </p>
           <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -166,7 +166,7 @@ export default function ResourcesPage() {
       {/* SECTION 2: DOCUMENTATION */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             DOCUMENTATION
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
@@ -204,7 +204,7 @@ export default function ResourcesPage() {
                 "border border-prague-slate/40 p-6 flex flex-col"
               const body = (
                 <>
-                  <p className="text-prague-slate font-montserrat text-xs tracking-wider uppercase mb-3">
+                  <p className="text-prague-bronze font-montserrat text-xs tracking-wider uppercase mb-3">
                     {item.category}
                   </p>
                   <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
@@ -267,7 +267,7 @@ export default function ResourcesPage() {
       {/* SECTION 3: API REFERENCE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             API REFERENCE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
@@ -343,7 +343,7 @@ export default function ResourcesPage() {
       {/* SECTION 4: CASE STUDIES */}
       <section id="case-studies" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             CASE STUDIES
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
@@ -398,7 +398,7 @@ export default function ResourcesPage() {
       {/* SECTION 5: WHITEPAPERS */}
       <section id="white-papers" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             WHITEPAPERS
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
@@ -494,7 +494,7 @@ export default function ResourcesPage() {
       {/* SECTION 6: NEWSLETTER SIGNUP */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             INTELLIGENCE DISPATCH
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -539,7 +539,7 @@ export default function ResourcesPage() {
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             GET STARTED
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">

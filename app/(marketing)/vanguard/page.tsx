@@ -134,7 +134,7 @@ export default function VanguardPage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
             THE VANGUARD
           </p>
           <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -151,7 +151,7 @@ export default function VanguardPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                 WHAT IS THE VANGUARD
               </p>
               <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -191,7 +191,7 @@ export default function VanguardPage() {
       {/* SECTION 3: VANGUARD STRUCTURE */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             CONSORTIUM STRUCTURE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -219,7 +219,7 @@ export default function VanguardPage() {
       {/* SECTION 4: MEMBER BENEFITS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             MEMBER BENEFITS
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
@@ -253,7 +253,7 @@ export default function VanguardPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                 CURRENT STATUS
               </p>
               <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -293,7 +293,7 @@ export default function VanguardPage() {
       {/* SECTION 6: APPLICATION FORM */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-3xl mx-auto">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             APPLICATION
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
@@ -502,7 +502,7 @@ export default function VanguardPage() {
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             JOIN THE CONSORTIUM
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">

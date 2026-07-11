@@ -52,10 +52,10 @@ const WAVES: Wave[] = [
   },
 ];
 
-const STATUS_CONFIG: Record<WaveStatus, { color: string; bg: string; label: string }> = {
-  imminent: { color: '#e6ce7e', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
-  upcoming: { color: '#e6ce7e', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
-  future:   { color: '#355663', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
+const STATUS_CONFIG: Record<WaveStatus, { color: string; text: string; bg: string; label: string }> = {
+  imminent: { color: '#e6ce7e', text: '#e6ce7e', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
+  upcoming: { color: '#e6ce7e', text: '#e6ce7e', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
+  future:   { color: '#355663', text: '#c4a35a', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
 };
 
 const JX_BADGE: Record<string, { label: string; color: string }> = {
@@ -120,7 +120,7 @@ export default function WaveTimeline() {
                     fontSize: '0.6rem',
                     fontWeight: 300,
                     letterSpacing: '0.12em',
-                    color: s.color,
+                    color: s.text,
                   }}
                 >
                   WAVE {w.wave}
@@ -143,7 +143,7 @@ export default function WaveTimeline() {
                     fontSize: '0.55rem',
                     fontWeight: 300,
                     letterSpacing: '0.1em',
-                    color: s.color,
+                    color: s.text,
                     marginLeft: 'auto',
                   }}
                 >
@@ -184,7 +184,7 @@ export default function WaveTimeline() {
                   fontSize: '0.6rem',
                   fontWeight: 300,
                   letterSpacing: '0.08em',
-                  color: s.color,
+                  color: s.text,
                   borderTop: `1px solid ${s.color}33`,
                   paddingTop: '0.4rem',
                   marginTop: '0.2rem',
@@ -247,7 +247,7 @@ export default function WaveTimeline() {
               key={w.wave}
               style={{
                 fontSize: '0.55rem',
-                color: '#355663',
+                color: '#a0906a',
                 letterSpacing: '0.06em',
               }}
             >

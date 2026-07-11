@@ -7,7 +7,7 @@ export default function ArchitecturePage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-6">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-6">
             THE ARCHITECTURE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -24,7 +24,7 @@ export default function ArchitecturePage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
                 CORE PRINCIPLES
               </p>
               <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -74,7 +74,7 @@ export default function ArchitecturePage() {
       {/* SECTION 3: THE VLT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             THE VERIFIED LEDGER TECHNOLOGY
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -104,7 +104,7 @@ export default function ArchitecturePage() {
       {/* SECTION 4: INTERCEPTOR ARCHITECTURE */}
       <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             INTERCEPTOR ARCHITECTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -159,7 +159,7 @@ export default function ArchitecturePage() {
       {/* SECTION 5: DATA FLOW */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             DATA FLOW
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -175,7 +175,7 @@ export default function ArchitecturePage() {
               '↓',
               'EVIDENTIARY ARTIFACT → CRYPTOGRAPHIC SIGNING → R2 VAULT → 1,095-DAY ANCHOR'
             ].map((text, i) => (
-              <p key={i} className="font-montserrat text-[10px] tracking-wider uppercase text-[#355663] leading-relaxed">
+              <p key={i} className="font-montserrat text-[10px] tracking-wider uppercase text-[#c4a35a] leading-relaxed">
                 {text}
               </p>
             ))}
@@ -186,7 +186,7 @@ export default function ArchitecturePage() {
       {/* SECTION 6: COVERAGE MAPPING */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             COVERAGE MAPPING
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -232,7 +232,7 @@ export default function ArchitecturePage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             READY TO BUILD
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
