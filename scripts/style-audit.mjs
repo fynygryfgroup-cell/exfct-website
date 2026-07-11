@@ -23,8 +23,8 @@ const ALLOWED_HEX = new Set([
   '#355663', // Slate
   '#e6ce7e', // Gold (Premium / Sovereign Gold — hover, active, LIVE)
   '#f5f0e8', // Bone
-  '#c4a35a', // Bronze Gold — default nav/link color (Bronze Hierarchy, RFT-143)
-  '#a0906a', // Deep Bronze — block headers + non-live / coming-soon links
+  '#c4a35a', // Bronze Gold — default nav/link color + secondary body text (RFT-143/RFT-144)
+  '#a0906a', // Deep Bronze — block headers, non-live/coming-soon links, tertiary metadata (RFT-143/RFT-144)
   '#2d5a27', // Emerald — Interceptor pulse indicators ONLY
   '#fff',
   '#ffffff',

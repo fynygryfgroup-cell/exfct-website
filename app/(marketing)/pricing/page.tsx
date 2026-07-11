@@ -201,7 +201,7 @@ export default function DeployPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col items-center mb-16">
-            <p className="font-montserrat text-sm text-prague-slate tracking-wider uppercase mb-6">
+            <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6">
               RECORD PLANS
             </p>
             <h2 className="font-montserrat text-4xl lg:text-5xl font-light text-center mb-8">
@@ -283,7 +283,7 @@ export default function DeployPage() {
       {/* SECTION 4: INTERCEPTOR ADD-ON */}
       <section id="interceptor" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto">
-          <p className="font-montserrat text-sm text-prague-slate tracking-wider uppercase mb-6 text-center">
+          <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6 text-center">
             ADD-ON
           </p>
           <div className="flex flex-col items-center mb-12">

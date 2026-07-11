@@ -230,7 +230,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                   key={item.label}
                   href={item.href}
                   onClick={() => setIdentityOpen(false)}
-                  className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+                  className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#0f1f2a]/60 hover:text-[#e6ce7e]"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: '0.12em' }}
                 >
                   {item.label}

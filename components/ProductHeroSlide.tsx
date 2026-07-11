@@ -49,7 +49,7 @@ export default function ProductHeroSlide() {
         <div className="w-full lg:w-1/2 min-h-[50vh] lg:min-h-screen" style={half('-100%')}>
           <div className="w-full h-full flex items-center justify-center px-8 lg:px-20 py-20">
             <div className="w-full max-w-md">
-              <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#355663] uppercase mb-6">
+              <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#c4a35a] uppercase mb-6">
                 THE RTFCT PLATFORM
               </p>
               <h1 className="font-montserrat text-[clamp(1.75rem,3.4vw,3.25rem)] font-light text-white leading-[1.12] mb-6">

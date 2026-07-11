@@ -10,7 +10,7 @@ export default function ProductPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
               THE EVIDENCE SUBSTRATE
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -62,7 +62,7 @@ export default function ProductPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
               AVAILABLE NOW
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -193,7 +193,7 @@ export default function ProductPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
               AVAILABLE NOW
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -252,10 +252,10 @@ export default function ProductPage() {
             {/* INTERCEPTOR EU CARD */}
             <div className="border border-[#355663]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#355663] text-xs font-light tracking-wider uppercase">
+                <p className="text-[#c4a35a] text-xs font-light tracking-wider uppercase">
                   ENFORCEMENT - EU
                 </p>
-                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#355663]/30 text-[#355663]">
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#355663]/30 text-[#c4a35a]">
                   ENFORCEMENT-READY MAY 2027
                 </span>
               </div>
@@ -275,7 +275,7 @@ export default function ProductPage() {
               </div>
               <a
                 href="/vanguard"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#355663] text-[#355663] hover:bg-[#355663]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#355663] text-[#c4a35a] hover:bg-[#355663]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EU EARLY ACCESS LIST
                 <span className="opacity-50">&rarr;</span>
@@ -289,7 +289,7 @@ export default function ProductPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
               DEDICATED INFRASTRUCTURE
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -493,7 +493,7 @@ export default function ProductPage() {
       {/* SECTION 7: VANGUARD */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
             THE VANGUARD COHORT
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">

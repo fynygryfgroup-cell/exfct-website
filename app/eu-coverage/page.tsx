@@ -6,7 +6,7 @@ export default function EuCoveragePage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-6">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-6">
             EU COVERAGE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -23,7 +23,7 @@ export default function EuCoveragePage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
                 THE EU AI ACT
               </p>
               <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -67,7 +67,7 @@ export default function EuCoveragePage() {
       {/* SECTION 3: RTFCT EU COVERAGE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
             RTFCT EU COVERAGE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -119,7 +119,7 @@ export default function EuCoveragePage() {
                 <div className="flex items-start gap-6">
                   <div className="flex-shrink-0">
                     <p className="text-[#e6ce7e] text-2xl font-light">{item.article}</p>
-                    <p className="text-sm text-[#355663]">{item.title}</p>
+                    <p className="text-sm text-[#a0906a]">{item.title}</p>
                   </div>
                   <div className="flex-1">
                     <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">
@@ -130,7 +130,7 @@ export default function EuCoveragePage() {
                       RTFCT SOLUTION
                     </p>
                     <p className="text-[#f5f0e8]/60 mb-4">{item.rtfctSolution}</p>
-                    <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-1">
+                    <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-1">
                       COVERAGE
                     </p>
                     <p className="text-[#e6ce7e] text-sm font-light">{item.coverage}</p>
@@ -145,7 +145,7 @@ export default function EuCoveragePage() {
       {/* SECTION 4: ADDITIONAL FEATURES */}
       <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
             ADDITIONAL FEATURES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -201,7 +201,7 @@ export default function EuCoveragePage() {
       {/* SECTION 5: PRICING */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
             PRICING
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -218,8 +218,8 @@ export default function EuCoveragePage() {
               </p>
               <p className="text-5xl font-light mb-4">€7,500</p>
               <p className="text-lg text-[#f5f0e8]/60 mb-2">/ month base</p>
-              <p className="text-sm text-[#355663] mb-6">+ €1,200 / month per AI system</p>
-              <p className="text-xs text-[#355663] mb-8">36-month minimum commitment. EU data residency included.</p>
+              <p className="text-sm text-[#a0906a] mb-6">+ €1,200 / month per AI system</p>
+              <p className="text-xs text-[#a0906a] mb-8">36-month minimum commitment. EU data residency included.</p>
               <a 
                 href="/vanguard"
                 className="inline-block border border-[#e6ce7e] bg-transparent px-8 py-3 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
@@ -229,7 +229,7 @@ export default function EuCoveragePage() {
             </div>
           </div>
           
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4 mt-16 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 mt-16 text-center">
             WHAT IS INCLUDED
           </p>
           <div className="space-y-4">
@@ -256,7 +256,7 @@ export default function EuCoveragePage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             EU COVERAGE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
