@@ -305,13 +305,13 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
                             <button
                               onClick={() => toggleGroup(entry.label)}
                               aria-expanded={open}
-                              className={`relative w-full flex items-center gap-[10px] py-[7px] pl-[32px] pr-[16px] text-[13px] transition-colors duration-200 ${linkColorClass(childActive)}`}
+                              className={`relative w-full flex items-center gap-[10px] py-[7px] pl-[32px] pr-[16px] text-[13px] transition-colors duration-200 ${linkColorClass(active || childActive)}`}
                               style={{ fontWeight: 400, letterSpacing: '0.04em' }}
                             >
                               <Icon size={15} strokeWidth={1.5} />
                               <span className="flex-1 text-left">{entry.label}</span>
                               <ChevronDown size={13} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
-                              {childActive && (
+                              {(active || childActive) && (
                                 <span className="absolute left-0 top-0 bottom-0 w-[1px]" style={{ background: PREMIUM_GOLD }} aria-hidden="true" />
                               )}
                             </button>
