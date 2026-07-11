@@ -22,7 +22,7 @@ describe('WaveTimeline', () => {
   it('renders wave titles', () => {
     render(<WaveTimeline />);
     expect(screen.getByText('EU Transparency')).toBeInTheDocument();
-    expect(screen.getByText('US ADMT Coverage')).toBeInTheDocument();
+    expect(screen.getByText('US State AI Laws Coverage')).toBeInTheDocument();
     expect(screen.getByText('EU High-Risk Enforcement')).toBeInTheDocument();
     expect(screen.getByText('EU Safety-Critical')).toBeInTheDocument();
   });

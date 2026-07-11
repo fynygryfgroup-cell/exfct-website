@@ -16,7 +16,6 @@ const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 3, date: 'JAN 1, 2026', title: 'California AI Laws', jurisdiction: 'US-CA', description: 'SB 53, AB 2013, SB 942 - Frontier AI transparency and watermarking', status: 'active' },
   { id: 4, date: 'FEB 2026', title: 'Illinois AI Video Interview Act', jurisdiction: 'US-IL', description: 'Employer consent for AI interview analysis', status: 'active' },
   { id: 5, date: 'AUG 2025', title: 'EU AI Act GPAI', jurisdiction: 'EU', description: 'General Purpose AI systemic risk obligations', status: 'active' },
-  { id: 6, date: 'JAN 1, 2027', title: 'Colorado SB 26-189', jurisdiction: 'US-CO', description: 'ADMT pre-use notices, adverse-outcome explanations, human review rights', status: 'imminent' },
   { id: 7, date: 'JAN 1, 2027', title: 'California CCPA ADM', jurisdiction: 'US-CA', description: 'Automated decision-making consumer opt-outs and pre-use notices', status: 'imminent' },
   { id: 8, date: 'JAN 1, 2027', title: 'Colorado Chatbot Safety Law', jurisdiction: 'US-CO', description: 'SB 26-1263 - Chatbot transparency and safety requirements', status: 'imminent' },
   { id: 9, date: 'DEC 2, 2027', title: 'EU AI Act Annex III', jurisdiction: 'EU', description: 'Full high-risk AI operator obligations', status: 'upcoming' },
@@ -89,7 +88,7 @@ export default function EnforcementTimelinePanel() {
     <div style={containerStyle}>
       <div style={headerStyle}>
         <span style={headerTitleStyle}>ENFORCEMENT TIMELINE</span>
-        <span style={headerSubtitleStyle}>14 Jurisdictional Deadlines</span>
+        <span style={headerSubtitleStyle}>13 Jurisdictional Deadlines</span>
       </div>
       <div ref={containerRef} style={scrollContainerStyle}>
         {ENFORCEMENT_EVENTS.map((event) => {

@@ -204,8 +204,8 @@ export default function ArchitecturePage() {
                 coverage: 'FULL - Automated at infrastructure level'
               },
               {
-                jurisdiction: 'US ADMT',
-                articles: ['Colorado SB 26-189', 'California CCPA ADM', 'Texas TRAIGA'],
+                jurisdiction: 'US State AI Laws',
+                articles: ['Colorado SB 24-205', 'California AB 2013', 'Texas TRAIGA'],
                 coverage: 'FULL - Active enforcement at inference time'
               },
               {

@@ -11,9 +11,9 @@ const verticals = [
   },
   {
     name: "State agency",
-    description: "State-level AI deployments face multi-framework coverage obligations from procurement standards to ADMT laws. RTFCT automates jurisdiction-specific enforcement across Colorado SB 26-189, California CCPA, and Texas TRAIGA.",
+    description: "State-level AI deployments face multi-framework coverage obligations from procurement standards to ADMT laws. RTFCT automates jurisdiction-specific enforcement across Colorado SB 24-205, California CCPA, and Texas TRAIGA.",
     tier: "Community M",
-    regulations: ["Colorado SB 26-189", "California CCPA ADM", "Texas TRAIGA", "StateRAMP"],
+    regulations: ["Colorado SB 24-205", "California AB 2013", "Texas TRAIGA", "StateRAMP"],
   },
   {
     name: "Financial services",
@@ -25,7 +25,7 @@ const verticals = [
     name: "Healthcare",
     description: "HIPAA coverage for AI systems requires PHI detection, redaction, and access logging at inference time. RTFCT structurally enforces privacy rules before AI responses are delivered, with breach notification automation.",
     tier: "Forensic",
-    regulations: ["HIPAA Security Rule", "HIPAA Privacy Rule", "Colorado SB 26-189", "HITECH Act"],
+    regulations: ["HIPAA Security Rule", "HIPAA Privacy Rule", "Colorado SB 24-205", "HITECH Act"],
   },
   {
     name: "Legal / Forensics",

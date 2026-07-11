@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
     id: 0,
     label: 'THE PARADIGM',
     headline: 'The era of aspirational governance is over.',
-    body: 'Colorado SB 24-205. Texas TRAIGA. California CCPA ADM. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
+    body: 'Colorado SB 24-205. Texas TRAIGA. California AB 2013. EU AI Act Article 50 transparency begins August 2, 2026. The window for experimental, unregulated enterprise AI has closed.',
     cta: { text: 'UNDERSTAND THE RISK', href: '/product' },
     panel: 'photo-dawn',
   },
@@ -80,9 +80,9 @@ const SLIDES: Slide[] = [
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-time enforcement. US and EU. July 2026.',
+    headline: 'Real-time enforcement. US and EU. Live now.',
     body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
-    cta: { text: 'PRE-ORDER INTERCEPTOR', href: '/interceptor' },
+    cta: { text: 'SUBSCRIBE TO INTERCEPTOR', href: '/interceptor' },
     panel: 'countdown',
   },
 ]
@@ -188,7 +188,7 @@ function RoadmapPanel() {
 
 function VerticalsPanel() {
   const rows = [
-    { name: 'HEALTHCARE', reg: 'HIPAA / SB 26-189', risk: '$1.9M avg fine', eta: 'Q4 2026' },
+    { name: 'HEALTHCARE', reg: 'HIPAA / SB 24-205', risk: '$1.9M avg fine', eta: 'Q4 2026' },
     { name: 'LEGAL', reg: 'ABA Rules / TRAIGA', risk: 'Disbarment exposure', eta: 'Q4 2026' },
     { name: 'FINANCE', reg: 'SEC / FINRA / DORA', risk: '$2.4M avg fine', eta: 'Q1 2027' },
     { name: 'GOVERNMENT', reg: 'FedRAMP / EO 14110', risk: 'Contract loss', eta: '2027' },
@@ -215,7 +215,7 @@ function VerticalsPanel() {
 
 function CountdownPanel() {
   const stats = [
-    { label: 'INTERCEPTOR LAUNCH', val: 'JULY 2026' },
+    { label: 'INTERCEPTOR', val: 'LIVE NOW' },
     { label: 'VANGUARD SEATS', val: '7 MAX' },
     { label: 'FOUNDING PRICE', val: 'LOCKED' },
     { label: 'STATUS', val: 'OPEN' },
@@ -228,13 +228,13 @@ function CountdownPanel() {
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            JULY
+            LIVE
           </div>
           <div
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            2026
+            NOW
           </div>
         </div>
         <div className="grid grid-cols-2 gap-5">

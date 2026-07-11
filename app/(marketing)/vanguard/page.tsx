@@ -260,7 +260,7 @@ export default function VanguardPage() {
                 Five seats remaining.
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                As of June 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
+                Current as of July 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
               <p className="text-prague-gold font-montserrat text-xl font-light tracking-wider uppercase">
                 WAVE 1 CLOSES AUGUST 2, 2026
@@ -274,7 +274,7 @@ export default function VanguardPage() {
                 {[
                   { label: "ORGANIZATION TYPE", desc: "Enterprise organizations with 500+ employees, or organizations in regulated industries (healthcare, legal, finance, government) regardless of size." },
                   { label: "AI MATURITY", desc: "Must have AI systems in production or planning to deploy within 6 months." },
-                  { label: "REGULATORY EXPOSURE", desc: "Must face significant regulatory coverage obligations (EU AI Act, US ADMT, HIPAA, SEC/FINRA, FedRAMP, etc.)." },
+                  { label: "REGULATORY EXPOSURE", desc: "Must face significant regulatory coverage obligations (EU AI Act, US State AI Laws, HIPAA, SEC/FINRA, FedRAMP, etc.)." },
                   { label: "COMMITMENT", desc: "Must commit to Sovereign tier for minimum 12 months. Must participate in quarterly roadmap reviews." },
                 ].map((item, i) => (
                   <div key={i}>

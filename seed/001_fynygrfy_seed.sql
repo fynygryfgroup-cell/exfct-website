@@ -12,7 +12,7 @@ INSERT INTO epoch_markers (
     enforcement_date, is_active, created_at
 ) VALUES
     ('epoch-w1-2026', 1, 'AUG-2-2026', 'EU AI Act Art. 50 Transparency', 1754107200, 1, 1751468400),
-    ('epoch-w2-2027', 2, 'JAN-1-2027', 'US ADMT / Colorado SB 26-189', 1762024800, 1, 1751468400),
+    ('epoch-w2-2027', 2, 'JAN-1-2027', 'US State AI Laws / Colorado SB 24-205', 1762024800, 1, 1751468400),
     ('epoch-w3-2027', 3, 'DEC-2-2027', 'EU AI Act Annex III High-Risk', 1764228000, 1, 1751468400),
     ('epoch-w4-2028', 4, 'AUG-2-2028', 'EU Full Enforcement', 1754107200, 1, 1751468400);
 

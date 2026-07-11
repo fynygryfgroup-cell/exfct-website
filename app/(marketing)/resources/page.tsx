@@ -421,7 +421,7 @@ export default function ResourcesPage() {
               {
                 jurisdiction: "US STATE LAWS",
                 title: "Multi-state AI coverage matrix",
-                desc: "Comprehensive mapping of Colorado SB 26-189, California CCPA ADM, Texas TRAIGA, and emerging state AI laws.",
+                desc: "Comprehensive mapping of Colorado SB 24-205, California AB 2013, Texas TRAIGA, and emerging state AI laws.",
                 date: "2026-Q2",
                 status: "CURRENT",
                 href: null,

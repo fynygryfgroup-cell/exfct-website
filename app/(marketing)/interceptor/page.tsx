@@ -45,7 +45,7 @@ export default function InterceptorPage() {
             </p>
             <p>
               <span className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">January 1, 2027:</span>{" "}
-              US ADMT. The gate is active enforcement.
+              US State AI Laws. The gate is active enforcement.
             </p>
             <p>
               <span className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">December 2, 2027:</span>{" "}
@@ -239,7 +239,7 @@ export default function InterceptorPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            PRE-ORDER · LAUNCHING JULY 2026
+            AVAILABLE NOW
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
             Interceptor pricing
@@ -340,13 +340,13 @@ export default function InterceptorPage() {
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Interceptor launches in July 2026 as an add-on to any passive tier. Pre-order enforcement before Wave 1 arrives.
+            Interceptor is available now as an add-on to any passive tier. Deploy enforcement before Wave 1 arrives.
           </p>
           <a
             href="/pricing#interceptor"
             className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
           >
-            PRE-ORDER INTERCEPTOR →
+            SUBSCRIBE TO INTERCEPTOR →
           </a>
         </div>
       </section>

@@ -119,12 +119,12 @@ export default function RoadmapPage() {
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · JULY 2026</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">AVAILABLE NOW</td>
                 </tr>
                 <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">US ADMT - Colorado/California (Jan 2027)</td>
+                  <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · JULY 2026</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">AVAILABLE NOW</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
