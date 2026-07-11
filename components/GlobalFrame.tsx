@@ -13,6 +13,7 @@ import SovereignNav, {
   PREMIUM_GOLD,
 } from './SovereignNav'
 import AccessRail from './AccessRail'
+import { isSliderConverting } from './sliderConversion'
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -54,7 +55,12 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [identityOpen])
 
-  if (isHome) {
+  // During a slider-originated quiet conversion the URL is /product but the
+  // homepage SplitSlider is still mounted and owns the converted surface. Keep
+  // bypassing so the tree structure is unchanged and the slider isn't remounted.
+  const sliderConverting = pathname === '/product' && isSliderConverting()
+
+  if (isHome || sliderConverting) {
     return <>{children}</>
   }
 

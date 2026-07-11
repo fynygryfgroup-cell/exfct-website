@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import GlobalFrame from '@/components/GlobalFrame';
+import { setSliderConverting } from '@/components/sliderConversion';
 
 let mockPathname = '/';
 jest.mock('next/navigation', () => ({
@@ -42,6 +43,7 @@ const renderAt = (path: string) => {
 describe('GlobalFrame', () => {
   afterEach(() => {
     mockPathname = '/';
+    setSliderConverting(false);
     window.localStorage.clear();
   });
 
@@ -50,6 +52,23 @@ describe('GlobalFrame', () => {
     expect(screen.getByTestId('child')).toBeInTheDocument();
     expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
     expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
+  });
+
+  // The slider's quiet conversion pushes /product while remaining mounted. The
+  // frame must keep bypassing during that window, otherwise it re-wraps the tree
+  // and remounts the slider, destroying the in-progress conversion.
+  it('bypasses the frame on /product while a slider conversion is active', () => {
+    setSliderConverting(true);
+    renderAt('/product');
+    expect(screen.getByTestId('child')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Collapse navigation')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
+  });
+
+  it('renders the full frame on a direct /product visit (no conversion)', () => {
+    renderAt('/product');
+    expect(screen.getByTestId('child')).toBeInTheDocument();
+    expect(screen.getByLabelText('Collapse navigation')).toBeInTheDocument();
   });
 
   it('renders the four institutional block headers on interior routes', () => {
