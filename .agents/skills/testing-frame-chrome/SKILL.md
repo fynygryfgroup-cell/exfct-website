@@ -11,14 +11,14 @@ description: Test the RTFCT 4-frame chrome architecture and mobile responsive be
 2. Navigate to any page (e.g. `/product`) — frames render on ALL routes
 
 ### Troubleshooting: page renders unstyled (no Tailwind)
-If the page loads with default blue/underlined links and frames are NOT fixed-positioned, Tailwind likely isn't compiling. This is usually a **stale `.next` dev cache**, not a code bug. Verify + fix:
+If the page loads with default blue/underlined links and frames are NOT fixed-positioned, Tailwind likely isn't compiling. This is usually a **stale/clobbered `.next` dev cache**, not a code bug. A common cause: running `npm run build` (production) while `npm run dev` is still running overwrites the dev server's `.next`, so subsequently-loaded routes render unstyled. Verify + fix:
 ```bash
 # served stylesheet should be tens of KB, not ~9 bytes
 curl -s "http://localhost:3000/_next/static/css/app/layout.css" | wc -c
-# fix: clear cache and restart
-pkill -f "next dev"; rm -rf .next; npm run dev
+# fix: clear cache and restart (use setsid so the server survives the shell)
+pkill -f "next dev"; rm -rf .next; setsid bash -c 'npm run dev > /tmp/nextdev.log 2>&1' < /dev/null & disown
 ```
-Confirm recovery by reloading and checking a nav link's computed color is NOT `rgb(0,0,238)` (browser default).
+Confirm recovery by reloading and checking a nav link's computed color is NOT `rgb(0,0,238)` (browser default). Tip: dev compiles routes lazily, so a route can flash unstyled on its very first load — pre-warm routes with `curl` (or just reload once) before recording. Never run `npm run build` against a live dev server you are testing.
 
 ## Desktop Verification (>=1024px viewport)
 
@@ -39,9 +39,19 @@ console.log('CONTROL BAR DISPLAY:', controlBar ? getComputedStyle(controlBar).di
 Expected desktop values:
 - Top frame: **108px** (static), RTFCT wordmark <=72px
 - Bottom frame: **120px** (static), CIVITAS wordmark <=96px
-- Left nav: 240px, visible
+- Left nav: **280px expanded / 72px collapsed** (see Tiered Nav below), visible
 - Right rail: 72px, visible (Sovereign Access Rail)
 - Control bar: hidden (display: none)
+
+### Tiered institutional nav (RFT-144)
+The left nav is a grouped, collapsible control panel (not a flat link list). Structure may evolve, but as of RFT-144:
+- **Four block headers** in Deep Bronze, ALL CAPS, Montserrat 300: `CORE INFRASTRUCTURE`, `VERTICAL ENFORCEMENT`, `ECOSYSTEM & INTEL`, `GOVERNANCE & ACCESS`.
+- Link colors follow the Bronze Hierarchy: default Bronze Gold `#c4a35a`, hover/active Premium Gold `#e6ce7e`, non-live/coming-soon Deep Bronze `#a0906a`. No Slate text on links.
+- Active route: 1px Premium-Gold **left** border bar, no background fill.
+- Status indicators: 6px gold dot next to Sovereign Vault; bordered micro-badge (e.g. `PRE-ORDER`) next to non-live items like Interceptor Core.
+- `Verticals` and `Legal` are **accordions** on desktop (`<button aria-expanded>`); clicking toggles the child list (Verticals → Legal/Healthcare/Finance/Government/EU Standard; Legal → Privacy/Terms/MSA/Cancellation/Safe Harbor). The accordion auto-expands the group containing the active route.
+- **Collapse toggle** (top of rail): switches to a 72px icon-only rail. Collapsed links get a `title` attr (native tooltip on hover) and the toggle's `aria-label` flips between `Collapse navigation`/`Expand navigation`. State persists via `localStorage` (`rtfct-nav-collapsed`).
+- Note: nav labels are the source of truth (`Platform` maps to `/product`, renamed from Product per RFT-140). Verify hrefs from the DOM rather than assuming label==path.
 
 ## Mobile Verification (<1024px viewport)
 
@@ -92,8 +102,8 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 
 ### Hamburger (left icon in control bar)
 - Click opens full-screen nav overlay (z-index 44)
-- Overlay contains: PRODUCT, ARCHITECTURE, DEPLOY, VERTICALS, ROADMAP, COMPLIANCE, WHY RTFCT, CONTACT, VANGUARD
-- TERMS and PRIVACY links at bottom of overlay
+- Since RFT-144 the overlay mirrors the desktop **four grouped blocks** (Core Infrastructure / Vertical Enforcement / Ecosystem & Intel / Governance & Access), NOT a flat link list.
+- **Mobile Verticals is a single hub link → `/verticals`** (the 5 sector sub-links are NOT expanded inline on mobile). Clicking it navigates to the Verticals hub and closes the overlay.
 - Clicking any nav link closes the overlay (and navigates)
 - Clicking the overlay **backdrop** (empty space outside the centered `<nav>` column) closes it; clicks inside `<nav>` do NOT close it (stopPropagation)
 - Hamburger icon changes to X when overlay is open
