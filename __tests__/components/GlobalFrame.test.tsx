@@ -172,9 +172,7 @@ describe('GlobalFrame', () => {
         <div>content</div>
       </GlobalFrame>
     );
-    expect(screen.getByText('LLC')).toBeInTheDocument();
-    expect(screen.getByText('CIVITAS')).toBeInTheDocument();
-    expect(screen.getByText('© 2026')).toBeInTheDocument();
+    expect(screen.getByText('LLC CIVITAS © 2026')).toBeInTheDocument();
   });
 
   it('highlights the active nav link', () => {

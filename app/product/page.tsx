@@ -364,6 +364,9 @@ export default function ProductPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
+              <caption className="pb-4 text-left text-xs font-light tracking-wider text-white/50">
+                Annual pricing shown. Interceptor includes a $60k annual base plus $9.6k per connected AI system.
+              </caption>
               <thead>
                 <tr className="border-b border-[#e6ce7e]/20">
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]"></th>
@@ -383,7 +386,7 @@ export default function ProductPage() {
                   <td className="p-4 text-white">$48k/yr</td>
                   <td className="p-4 text-white">$72k/yr</td>
                   <td className="p-4 text-white">$120k/yr</td>
-                  <td className="p-4 text-white">$5k/mo + $800/system</td>
+                  <td className="p-4 text-white">$60k/yr + $9.6k/system/yr</td>
                   <td className="p-4 text-white">$180k/yr</td>
                   <td className="p-4 text-white">$250k/yr</td>
                 </tr>

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import SplitSlider from '@/components/SplitSlider';
 
-jest.mock('next/navigation', () => require('@/__mocks__/next/navigation'));
+jest.mock('next/navigation');
 
 describe('SplitSlider', () => {
   beforeEach(() => {
@@ -35,10 +35,11 @@ describe('SplitSlider', () => {
     expect(buttons).toHaveLength(8);
   });
 
-  it('routes BYPASS directly to the product page', () => {
+  it('routes PRODUCT directly to the product page', () => {
     render(<SplitSlider />);
-    const bypass = screen.getByLabelText(/Bypass to product page/i);
-    expect(bypass).toHaveAttribute('href', '/product');
+    const product = screen.getByLabelText(/Go to product page/i);
+    expect(product).toHaveAttribute('href', '/product');
+    expect(product).toHaveTextContent('PRODUCT »');
   });
 
   it('opens the access overlay from the LOGIN button', () => {
@@ -73,11 +74,13 @@ describe('SplitSlider', () => {
 
   it('navigates to next slide via keyboard ArrowDown', () => {
     render(<SplitSlider />);
+    expect(screen.getByLabelText('Slide 1 of 8')).toBeInTheDocument();
     act(() => {
       fireEvent.keyDown(window, { key: 'ArrowDown' });
     });
     act(() => { jest.advanceTimersByTime(1000); });
     expect(screen.getByText('02')).toBeInTheDocument();
+    expect(screen.getByLabelText('Slide 2 of 8')).toBeInTheDocument();
   });
 
   it('navigates to previous slide via keyboard ArrowUp', () => {
