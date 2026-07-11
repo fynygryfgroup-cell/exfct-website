@@ -5,6 +5,9 @@ import WaveTimeline from './WaveTimeline';
 import LatticePanel from './LatticePanel';
 import TerminalPanel from './TerminalPanel';
 import EnforcementTimelinePanel from './EnforcementTimelinePanel';
+import SovereignNav from './SovereignNav';
+import AccessRail from './AccessRail';
+import ProductSections from './ProductSections';
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
@@ -114,6 +117,43 @@ function TextContent({ s }: { s: Slide }) {
           {s.cta.text}
           <span className="opacity-50 text-base leading-none">&rarr;</span>
         </a>
+      </div>
+    </div>
+  )
+}
+
+// The final "bridge" slide's narrative half: the Product page hero content,
+// rendered inside the slider's split aesthetic. "Enter the Platform" triggers
+// the quiet conversion; "Explore the Architecture" is a normal route link.
+function BridgeText({ onEnter }: { onEnter: () => void }) {
+  return (
+    <div className="w-full h-full flex items-center justify-center px-12 lg:px-20 bg-[#0f1f2a]">
+      <div className="w-full max-w-md">
+        <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#c4a35a] uppercase mb-6">
+          THE PLATFORM
+        </p>
+        <h2 className="font-montserrat text-[clamp(1.5rem,2.6vw,2.6rem)] font-light text-white leading-[1.15] mb-6">
+          Sovereign Infrastructure for Regulated AI.
+        </h2>
+        <p className="text-white/55 text-sm leading-relaxed font-light mb-9">
+          Cryptographic evidence, active enforcement, and court-ready artifacts — available now. The narrative ends here. The platform begins.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="/architecture"
+            className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#f5f0e8]/70 border border-[#355663] px-7 py-3.5 transition-colors duration-300 hover:text-[#e6ce7e] hover:border-[#e6ce7e]/40"
+          >
+            Explore the Architecture
+          </a>
+          <button
+            type="button"
+            onClick={onEnter}
+            className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#e6ce7e] border border-[#e6ce7e]/25 px-7 py-3.5 transition-colors duration-300 hover:bg-[#e6ce7e]/5 hover:border-[#e6ce7e]/50"
+          >
+            Enter the Platform
+            <span className="opacity-50 text-base leading-none">&rarr;</span>
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -322,49 +362,111 @@ function RightPanel({ panel }: { panel: PanelType }) {
   }
 }
 
+// Fade timings for the quiet conversion (see RFT-145 technical notes).
+const CHROME_FADE = 400 // slider chrome fade-out
+const NAV_SLIDE = 300 // left nav slide-in
+const CONTENT_RISE = 500 // product content scroll-up
+
 export default function SplitSlider() {
   const N = SLIDES.length
+  const BRIDGE = N // index of the final "bridge" slide
+  const T = N + 1 // total slides including the bridge
   const [cur, setCur] = useState(0)
   const [anim, setAnim] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [exiting, setExiting] = useState(false)
+  // Quiet conversion: `converting` mounts the static product surface; `entered`
+  // drives the phase-in transforms on the next frame.
+  const [converting, setConverting] = useState(false)
+  const [entered, setEntered] = useState(false)
   const lock = useRef(false)
   const router = useRouter()
 
   const goToProduct = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
-    if (exiting) return
+    if (exiting || converting) return
     setExiting(true)
     setTimeout(() => router.push('/product'), 420)
-  }, [exiting, router])
+  }, [exiting, converting, router])
+
+  // Freeze the slider, phase in the product surface, and update the URL to
+  // /product without a reload. The original "/" history entry stays beneath the
+  // pushed one so the back button returns to the slider at the final slide.
+  const startConversion = useCallback(() => {
+    if (converting) return
+    setCur(BRIDGE)
+    setConverting(true)
+    if (typeof window !== 'undefined') {
+      window.history.pushState({ rtfctConverted: true }, '', '/product')
+      window.scrollTo(0, 0)
+    }
+  }, [converting, BRIDGE])
 
   const goTo = useCallback((idx: number) => {
-    if (lock.current || idx === cur || idx < 0 || idx >= N) return
+    if (lock.current || converting || idx === cur || idx < 0 || idx >= T) return
     lock.current = true
     setAnim(true)
     setCur(idx)
     setTimeout(() => { lock.current = false; setAnim(false) }, DURATION + 60)
-  }, [cur, N])
+  }, [cur, T, converting])
+
+  // Forward past the final slide converts; it never loops back to slide 1.
+  const advance = useCallback((dir: number) => {
+    if (converting) return
+    if (dir > 0 && cur === BRIDGE) { startConversion(); return }
+    goTo(cur + dir)
+  }, [converting, cur, BRIDGE, startConversion, goTo])
 
   useEffect(() => {
-    const h = (e: WheelEvent) => { e.preventDefault(); e.deltaY > 0 ? goTo(cur+1) : goTo(cur-1) }
+    if (!converting) return
+    const id = requestAnimationFrame(() => setEntered(true))
+    return () => cancelAnimationFrame(id)
+  }, [converting])
+
+  useEffect(() => {
+    const h = (e: WheelEvent) => {
+      if (converting) return
+      e.preventDefault()
+      advance(e.deltaY > 0 ? 1 : -1)
+    }
     window.addEventListener('wheel', h, { passive: false })
     return () => window.removeEventListener('wheel', h)
-  }, [cur, goTo])
+  }, [converting, advance])
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (['ArrowDown','ArrowRight'].includes(e.key)) goTo(cur+1)
-      if (['ArrowUp','ArrowLeft'].includes(e.key)) goTo(cur-1)
+      if (converting) return
+      if (['ArrowDown','ArrowRight'].includes(e.key)) advance(1)
+      if (['ArrowUp','ArrowLeft'].includes(e.key)) advance(-1)
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [cur, goTo])
+  }, [converting, advance])
+
+  // Back/forward across the pushed /product entry: reverse the conversion when
+  // returning to "/", re-enter it when navigating forward to /product.
+  useEffect(() => {
+    const onPop = () => {
+      if (typeof window === 'undefined') return
+      if (window.location.pathname === '/product') {
+        setCur(BRIDGE)
+        setConverting(true)
+        setEntered(true)
+      } else {
+        setConverting(false)
+        setEntered(false)
+        setCur(BRIDGE)
+        window.scrollTo(0, 0)
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [BRIDGE])
 
   const ty0 = useRef(0)
 
   const leftY = -cur * 100
-  const rightY = -(N - 1 - cur) * 100
+  const rightY = -(T - 1 - cur) * 100
 
   const tx = (y: number) => ({
     transform: 'translateY(' + y + 'vh)',
@@ -372,44 +474,139 @@ export default function SplitSlider() {
     willChange: 'transform' as const,
   })
 
+  // Per-slide halves, including the bridge slide (narrative left, VLT lattice right).
+  const column = [
+    ...SLIDES.map((s) => ({
+      key: String(s.id),
+      left: s.id % 2 === 0 ? <TextContent s={s} /> : <RightPanel panel={s.panel} />,
+      right: s.id % 2 === 0 ? <RightPanel panel={s.panel} /> : <TextContent s={s} />,
+    })),
+    {
+      key: 'bridge',
+      left: <BridgeText onEnter={startConversion} />,
+      right: <LatticePanel />,
+    },
+  ]
+
   return (
     <div
-      className="relative w-full h-screen overflow-hidden bg-[#0f1f2a]"
+      className={`relative w-full bg-[#0f1f2a] ${converting ? 'min-h-screen' : 'h-screen overflow-hidden'}`}
       style={{
         opacity: exiting ? 0 : 1,
         transition: `opacity 380ms ${EASE}`,
       }}
-      onTouchStart={e => { ty0.current = e.touches[0].clientY }}
+      onTouchStart={e => { if (!converting) ty0.current = e.touches[0].clientY }}
       onTouchEnd={e => {
+        if (converting) return
         const d = ty0.current - e.changedTouches[0].clientY
-        if (Math.abs(d) > 50) d > 0 ? goTo(cur+1) : goTo(cur-1)
+        if (Math.abs(d) > 50) advance(d > 0 ? 1 : -1)
       }}
     >
-      <div className="absolute inset-y-0 left-0 w-[50vw] overflow-hidden">
-        <div style={tx(leftY)}>
-          {SLIDES.map((s) => (
-            <div key={s.id} className="w-full h-screen">
-              {s.id % 2 === 0 ? <TextContent s={s} /> : <RightPanel panel={s.panel} />}
-            </div>
-          ))}
+      {/* HERO — the slider itself; freezes as the product hero on conversion */}
+      <div className="relative w-full h-screen overflow-hidden">
+        <div className="absolute inset-y-0 left-0 w-[50vw] overflow-hidden">
+          <div style={tx(leftY)}>
+            {column.map((c) => (
+              <div key={c.key} className="w-full h-screen">
+                {c.left}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute inset-y-0 left-1/2 w-px bg-[#355663]/20 z-10 pointer-events-none" />
+
+        <div className="absolute inset-y-0 right-0 w-[50vw] overflow-hidden">
+          <div style={tx(rightY)}>
+            {[...column].reverse().map((c) => (
+              <div key={c.key} className="w-full h-screen">
+                {c.right}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Navigation cluster — fades out during conversion */}
+        <div
+          className="absolute z-40 flex flex-col items-center gap-4"
+          style={{
+            right: '32px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            opacity: converting ? 0 : 1,
+            pointerEvents: converting ? 'none' : 'auto',
+            transition: `opacity ${CHROME_FADE}ms ${EASE}`,
+          }}
+          aria-hidden={converting}
+        >
+          <div
+            className="flex flex-col items-center gap-3 py-4 px-2.5 rounded-full"
+            style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)' }}
+            aria-label="Slide navigation"
+          >
+            {column.map((c, i) => {
+              const isBridge = i === BRIDGE
+              const isActive = i === cur
+              const label = isBridge ? 'THE PLATFORM' : SLIDES[i].label
+              return (
+                <button
+                  key={c.key}
+                  onClick={() => goTo(i)}
+                  aria-label={(isBridge ? 'Go to final slide ' : 'Go to slide ') + (i + 1) + ': ' + label}
+                  className="group relative flex items-center justify-center"
+                >
+                  <span
+                    className="block transition-all duration-300 group-hover:bg-[#e6ce7e]"
+                    style={{
+                      width: isBridge ? '6px' : (isActive ? '7px' : '5px'),
+                      height: isBridge ? '6px' : (isActive ? '7px' : '5px'),
+                      // Bridge dot is a distinct diamond; narrative dots are circles.
+                      borderRadius: isBridge ? '1px' : '9999px',
+                      transform: isBridge ? 'rotate(45deg)' : 'none',
+                      backgroundColor: isActive ? '#e6ce7e' : 'rgba(245,240,232,0.3)',
+                      border: isBridge ? '1px solid rgba(230,206,126,0.7)' : 'none',
+                      boxShadow: isActive ? '0 0 8px rgba(230,206,126,0.5)' : 'none',
+                    }}
+                  />
+                </button>
+              )
+            })}
+          </div>
+          <a
+            href="/product"
+            onClick={goToProduct}
+            className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
+            style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
+            aria-label="Go to product page"
+          >
+            PRODUCT &raquo;
+          </a>
+          <button
+            onClick={() => setMenuOpen(true)}
+            className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
+            style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
+            aria-label="Open navigation menu"
+          >
+            LOGIN
+          </button>
+        </div>
+
+        {/* Slide counter — fades out during conversion */}
+        <div
+          className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none"
+          style={{ opacity: converting ? 0 : 1, transition: `opacity ${CHROME_FADE}ms ${EASE}` }}
+          aria-label={`Slide ${cur + 1} of ${T}`}
+          aria-live="polite"
+        >
+          <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>
+          <span className="mx-2 opacity-50">/</span>
+          <span>{String(T).padStart(2,'0')}</span>
         </div>
       </div>
 
-      <div className="absolute inset-y-0 left-1/2 w-px bg-[#355663]/20 z-10 pointer-events-none" />
-
-      <div className="absolute inset-y-0 right-0 w-[50vw] overflow-hidden">
-        <div style={tx(rightY)}>
-          {[...SLIDES].reverse().map((s) => (
-            <div key={s.id} className="w-full h-screen">
-              {s.id % 2 === 0 ? <RightPanel panel={s.panel} /> : <TextContent s={s} />}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Universal frame */}
+      {/* Universal frame — pinned, matches the static product page chrome */}
       <div
-        className="absolute top-0 left-0 right-0 h-[96px] z-30 flex items-start pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[96px] z-30 flex items-start pointer-events-none"
         style={{ background: 'rgba(0,0,0,0.4)', borderBottom: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(12px)' }}
       >
         <a href="/" className="pointer-events-auto pl-6" aria-label="RTFCT home">
@@ -422,7 +619,7 @@ export default function SplitSlider() {
         </a>
       </div>
       <div
-        className="absolute bottom-0 left-0 right-0 h-[120px] z-30 flex items-end pointer-events-none"
+        className="fixed bottom-0 left-0 right-0 h-[120px] z-30 flex items-end pointer-events-none"
         style={{ background: 'rgba(0,0,0,0.4)', borderTop: '1px solid rgba(255,255,255,0.2)', backdropFilter: 'blur(12px)' }}
       >
         <img
@@ -433,54 +630,39 @@ export default function SplitSlider() {
         />
       </div>
 
-      {/* Navigation cluster */}
-      <div className="absolute z-40 flex flex-col items-center gap-4" style={{ right: '32px', top: '50%', transform: 'translateY(-50%)' }}>
-        <div
-          className="flex flex-col items-center gap-3 py-4 px-2.5 rounded-full"
-          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)' }}
-          aria-label="Slide navigation"
-        >
-          {SLIDES.map((s, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              aria-label={'Go to slide ' + (i + 1) + ': ' + s.label}
-              className="group relative flex items-center justify-center"
-            >
-              <span
-                className="block rounded-full transition-all duration-300 group-hover:bg-[#e6ce7e]"
-                style={{
-                  width: i === cur ? '7px' : '5px',
-                  height: i === cur ? '7px' : '5px',
-                  backgroundColor: i === cur ? '#e6ce7e' : 'rgba(245,240,232,0.3)',
-                  boxShadow: i === cur ? '0 0 8px rgba(230,206,126,0.5)' : 'none',
-                }}
-              />
-            </button>
-          ))}
-        </div>
-        <a
-          href="/product"
-          onClick={goToProduct}
-          className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
-          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
-          aria-label="Go to product page"
-        >
-          PRODUCT &raquo;
-        </a>
-        <button
-          onClick={() => setMenuOpen(true)}
-          className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
-          style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
-          aria-label="Open navigation menu"
-        >
-          LOGIN
-        </button>
-      </div>
+      {/* QUIET CONVERSION — static page elements phase in over the frozen hero */}
+      {converting && (
+        <>
+          <SovereignNav
+            activePath="/product"
+            style={{
+              transform: entered ? 'translateX(0)' : 'translateX(-100%)',
+              transition: `transform ${NAV_SLIDE}ms ${EASE}`,
+            }}
+          />
+          <AccessRail
+            style={{
+              opacity: entered ? 1 : 0,
+              transform: entered ? 'translateX(0)' : 'translateX(100%)',
+              transition: `opacity ${NAV_SLIDE}ms ${EASE}, transform ${NAV_SLIDE}ms ${EASE}`,
+            }}
+          />
+          <div
+            className="relative z-20 bg-[#0f1f2a] text-white font-['Montserrat',sans-serif] pb-[140px] lg:pl-[240px] lg:pr-[72px]"
+            style={{
+              opacity: entered ? 1 : 0,
+              transform: entered ? 'translateY(0)' : 'translateY(48px)',
+              transition: `opacity ${CONTENT_RISE}ms ${EASE}, transform ${CONTENT_RISE}ms ${EASE}`,
+            }}
+          >
+            <ProductSections />
+          </div>
+        </>
+      )}
 
       {menuOpen && (
         <div
-          className="absolute inset-0 z-50 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center"
           style={{ background: 'rgba(15,31,42,0.94)', backdropFilter: 'blur(6px)' }}
           onClick={() => setMenuOpen(false)}
         >
@@ -511,16 +693,6 @@ export default function SplitSlider() {
           </nav>
         </div>
       )}
-
-      <div
-        className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none"
-        aria-label={`Slide ${cur + 1} of ${N}`}
-        aria-live="polite"
-      >
-        <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>
-        <span className="mx-2 opacity-50">/</span>
-        <span>{String(N).padStart(2,'0')}</span>
-      </div>
     </div>
   )
 }

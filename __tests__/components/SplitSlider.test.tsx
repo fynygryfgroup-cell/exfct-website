@@ -7,11 +7,15 @@ jest.mock('next/navigation');
 describe('SplitSlider', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    window.history.replaceState(null, '', '/');
   });
 
   afterEach(() => {
     jest.useRealTimers();
+    window.history.replaceState(null, '', '/');
   });
+
+  const allDots = () => screen.getAllByRole('button', { name: /Go to (slide|final)/i });
 
   it('renders the slider container', () => {
     const { container } = render(<SplitSlider />);
@@ -23,16 +27,22 @@ describe('SplitSlider', () => {
     expect(screen.getByText('01')).toBeInTheDocument();
   });
 
-  it('renders the total slide count', () => {
+  it('renders the total slide count including the bridge slide', () => {
     render(<SplitSlider />);
-    // 8 slides, displayed as '08'
-    expect(screen.getByText('08')).toBeInTheDocument();
+    // 8 narrative slides + 1 bridge slide, displayed as '09'
+    expect(screen.getByText('09')).toBeInTheDocument();
   });
 
-  it('renders 8 navigation dots', () => {
+  it('renders 9 navigation dots (8 narrative + 1 bridge)', () => {
     render(<SplitSlider />);
-    const buttons = screen.getAllByRole('button', { name: /Go to slide/i });
-    expect(buttons).toHaveLength(8);
+    expect(allDots()).toHaveLength(9);
+  });
+
+  it('renders the bridge slide product hero content in the slider', () => {
+    render(<SplitSlider />);
+    expect(screen.getByText('Sovereign Infrastructure for Regulated AI.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore the Architecture/i })).toHaveAttribute('href', '/architecture');
+    expect(screen.getByRole('button', { name: /Enter the Platform/i })).toBeInTheDocument();
   });
 
   it('routes PRODUCT directly to the product page', () => {
@@ -74,13 +84,13 @@ describe('SplitSlider', () => {
 
   it('navigates to next slide via keyboard ArrowDown', () => {
     render(<SplitSlider />);
-    expect(screen.getByLabelText('Slide 1 of 8')).toBeInTheDocument();
+    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
     act(() => {
       fireEvent.keyDown(window, { key: 'ArrowDown' });
     });
     act(() => { jest.advanceTimersByTime(1000); });
     expect(screen.getByText('02')).toBeInTheDocument();
-    expect(screen.getByLabelText('Slide 2 of 8')).toBeInTheDocument();
+    expect(screen.getByLabelText('Slide 2 of 9')).toBeInTheDocument();
   });
 
   it('navigates to previous slide via keyboard ArrowUp', () => {
@@ -103,7 +113,7 @@ describe('SplitSlider', () => {
 
   it('navigates via dot click', () => {
     render(<SplitSlider />);
-    const dots = screen.getAllByRole('button', { name: /Go to slide/i });
+    const dots = allDots();
     act(() => { fireEvent.click(dots[2]); });
     act(() => { jest.advanceTimersByTime(1000); });
     expect(screen.getByText('03')).toBeInTheDocument();
@@ -142,5 +152,57 @@ describe('SplitSlider', () => {
     });
     act(() => { jest.advanceTimersByTime(1000); });
     expect(screen.getByText('01')).toBeInTheDocument();
+  });
+
+  it('quietly converts to the product surface when advancing past the final slide', () => {
+    render(<SplitSlider />);
+    // Jump to the bridge (final) slide, then advance forward.
+    act(() => { fireEvent.click(allDots()[8]); });
+    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
+    act(() => { jest.advanceTimersByTime(1000); });
+
+    // URL updated to /product without a reload, product content phased in.
+    expect(window.location.pathname).toBe('/product');
+    expect(screen.getByText('Verified Ledger Technology.')).toBeInTheDocument();
+    // Left tiered nav is present (SUB-VAULTS only appears in the nav).
+    expect(screen.getByRole('link', { name: /SUB-VAULTS/i })).toBeInTheDocument();
+  });
+
+  it('does NOT loop back to slide 1 from the final slide', () => {
+    render(<SplitSlider />);
+    act(() => { fireEvent.click(allDots()[8]); });
+    act(() => { jest.advanceTimersByTime(1000); });
+    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
+    act(() => { jest.advanceTimersByTime(1000); });
+    // Converted rather than looped: product content shown, not slide 1's paradigm.
+    expect(window.location.pathname).toBe('/product');
+    expect(screen.getByText('Verified Ledger Technology.')).toBeInTheDocument();
+  });
+
+  it('converts when clicking the Enter the Platform CTA', () => {
+    render(<SplitSlider />);
+    act(() => { fireEvent.click(screen.getByRole('button', { name: /Enter the Platform/i })); });
+    act(() => { jest.advanceTimersByTime(1000); });
+    expect(window.location.pathname).toBe('/product');
+    expect(screen.getByText('Verified Ledger Technology.')).toBeInTheDocument();
+  });
+
+  it('returns to the slider at the final slide on back navigation', () => {
+    render(<SplitSlider />);
+    act(() => { fireEvent.click(screen.getByRole('button', { name: /Enter the Platform/i })); });
+    act(() => { jest.advanceTimersByTime(1000); });
+    expect(window.location.pathname).toBe('/product');
+
+    // Simulate the browser back button returning to '/'.
+    act(() => {
+      window.history.replaceState(null, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    act(() => { jest.advanceTimersByTime(1000); });
+
+    // Product surface removed; slider restored at the final (9th) slide.
+    expect(screen.queryByText('Verified Ledger Technology.')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Slide 9 of 9')).toBeInTheDocument();
   });
 });
