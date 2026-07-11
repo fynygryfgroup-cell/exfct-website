@@ -24,7 +24,7 @@ export default function TerminalPanel() {
     { t:'ok', s:'  \u2713  14,847 interactions logged today' },
   ]
   const cls: Record<LT,string> = {
-    cmt: 'text-[#355663]',
+    cmt: 'text-[#a0906a]',
     cmd: 'text-[#e6ce7e]',
     ok: 'text-[#f5f0e8]',
     warn: 'text-[#e6ce7e]/80',

@@ -86,7 +86,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               <Link
                 href="/login"
                 onClick={() => setIdentityOpen(false)}
-                className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#355663]/60 hover:text-[#e6ce7e]"
+                className="block text-[10px] uppercase text-center transition-colors duration-200 text-[#0f1f2a]/60 hover:text-[#e6ce7e]"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif", letterSpacing: '0.12em' }}
               >
                 LOGIN
@@ -161,7 +161,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
 
           <Link
             href="/vanguard"
-            className="text-[10px] font-light tracking-[0.2em] uppercase text-[#355663] hover:text-[#e6ce7e] transition-colors duration-200"
+            className="text-[10px] font-light tracking-[0.2em] uppercase text-[#c4a35a] hover:text-[#e6ce7e] transition-colors duration-200"
             style={{ letterSpacing: '0.2em', pointerEvents: 'auto' }}
           >
             APPLY FOR VANGUARD

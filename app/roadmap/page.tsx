@@ -40,7 +40,7 @@ export default function RoadmapPage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-6">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-6">
             ROADMAP
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -55,7 +55,7 @@ export default function RoadmapPage() {
       {/* SECTION 2: THREE HORIZONS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
             THREE HORIZONS
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -99,7 +99,7 @@ export default function RoadmapPage() {
       {/* SECTION 3: RTFCT COVERAGE POSTURE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
             RTFCT COVERAGE POSTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -160,7 +160,7 @@ export default function RoadmapPage() {
       {/* SECTION 4: BUILD PRINCIPLES */}
       <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
             BUILD PRINCIPLES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -207,7 +207,7 @@ export default function RoadmapPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#355663] text-sm font-light tracking-widest uppercase mb-4">
+          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
             WAVE 1 APPROACHES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">

@@ -49,7 +49,7 @@ export default function ContactPage() {
       {/* SECTION 1: HERO */}
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-6">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
             CONTACT
           </p>
           <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -66,7 +66,7 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                 SEND A MESSAGE
               </p>
               <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -170,7 +170,7 @@ export default function ContactPage() {
 
               {/* VANGUARD APPLICATION */}
               <div className="border border-prague-slate p-8">
-                <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+                <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                   VANGUARD PROGRAM
                 </p>
                 <h3 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h3>
@@ -209,7 +209,7 @@ export default function ContactPage() {
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-slate font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             READY TO BEGIN
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
