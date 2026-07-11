@@ -2,6 +2,15 @@
 
 import { useState, useRef } from "react"
 
+function ComingSoonBadge() {
+  return (
+    <span className="inline-flex items-center gap-2 border border-prague-slate/60 px-2 py-1 font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/50">
+      <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
+      Coming Soon
+    </span>
+  )
+}
+
 const comparisonRows = [
   {
     capability: "Inference-time enforcement",
@@ -174,40 +183,54 @@ export default function ResourcesPage() {
                 title: "Interceptor technical architecture",
                 desc: "How inference-time enforcement works at the infrastructure level. Gateway topology, signing flow, and vault integration.",
                 type: "WHITEPAPER",
-                href: "#",
+                href: null,
               },
               {
                 category: "INTEGRATION",
                 title: "Deployment and Integration Guide",
                 desc: "Step-by-step technical guide for deploying Interceptor alongside existing AI systems. Zero-downtime integration patterns.",
                 type: "TECHNICAL GUIDE",
-                href: "#",
+                href: null,
               },
               {
                 category: "CRYPTOGRAPHY",
                 title: "Evidentiary chain specification",
                 desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for court-ready artifacts.",
                 type: "SPECIFICATION",
-                href: "#",
+                href: null,
               },
-            ].map((item, i) => (
-              <a
-                key={i}
-                href={item.href}
-                className="border border-prague-slate/40 p-6 flex flex-col hover:border-prague-gold/50 transition-colors duration-200"
-              >
-                <p className="text-prague-slate font-montserrat text-xs tracking-wider uppercase mb-3">
-                  {item.category}
-                </p>
-                <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
-                <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
-                <div className="border-t border-prague-slate/20 pt-4">
-                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
-                    {item.type}
-                  </span>
+            ].map((item, i) => {
+              const cardClass =
+                "border border-prague-slate/40 p-6 flex flex-col"
+              const body = (
+                <>
+                  <p className="text-prague-slate font-montserrat text-xs tracking-wider uppercase mb-3">
+                    {item.category}
+                  </p>
+                  <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
+                  <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
+                  <div className="flex items-center justify-between gap-3 border-t border-prague-slate/20 pt-4">
+                    <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
+                      {item.type}
+                    </span>
+                    {!item.href && <ComingSoonBadge />}
+                  </div>
+                </>
+              )
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className={cardClass} aria-disabled="true">
+                  {body}
                 </div>
-              </a>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -260,41 +283,59 @@ export default function ResourcesPage() {
                 title: "Interceptor API reference",
                 desc: "Complete API documentation for programmatic interaction with the Interceptor enforcement gateway and VLT storage layer.",
                 label: "API DOCS",
-                href: "#",
+                href: null,
               },
               {
                 title: "SDK documentation",
                 desc: "Official SDKs for Python, Node.js, and Go. Type-safe interfaces for Interceptor gateway integration.",
                 label: "SDK",
-                href: "#",
+                href: null,
               },
               {
                 title: "Webhook configuration",
                 desc: "Configure real-time event notifications for policy violations, blocking decisions, and coverage alerts.",
                 label: "WEBHOOKS",
-                href: "#",
+                href: null,
               },
               {
                 title: "Terraform provider",
                 desc: "Infrastructure-as-code provider for declarative Interceptor deployment and policy management.",
                 label: "IAC",
-                href: "#",
+                href: null,
               },
-            ].map((item, i) => (
-              <a
-                key={i}
-                href={item.href}
-                className="border border-prague-slate/40 p-4 flex items-start gap-4 hover:border-prague-gold/50 transition-colors duration-200"
-              >
-                <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
-                  {item.label}
-                </span>
-                <div>
-                  <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
-                  <p className="text-sm text-prague-bone/60">{item.desc}</p>
+            ].map((item, i) => {
+              const cardClass =
+                "border border-prague-slate/40 p-4 flex items-start gap-4"
+              const body = (
+                <>
+                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
+                    {item.label}
+                  </span>
+                  <div className="flex-1">
+                    <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
+                    <p className="text-sm text-prague-bone/60">{item.desc}</p>
+                    {!item.href && (
+                      <div className="mt-3">
+                        <ComingSoonBadge />
+                      </div>
+                    )}
+                  </div>
+                </>
+              )
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className={cardClass} aria-disabled="true">
+                  {body}
                 </div>
-              </a>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -375,7 +416,7 @@ export default function ResourcesPage() {
                 desc: "Complete breakdown of August 2, 2026 enforcement requirements. Article-by-article analysis of technical measures required for high-risk AI systems.",
                 date: "2026-Q2",
                 status: "CURRENT",
-                href: "#",
+                href: null,
               },
               {
                 jurisdiction: "US STATE LAWS",
@@ -383,7 +424,7 @@ export default function ResourcesPage() {
                 desc: "Comprehensive mapping of Colorado SB 26-189, California CCPA ADM, Texas TRAIGA, and emerging state AI laws.",
                 date: "2026-Q2",
                 status: "CURRENT",
-                href: "#",
+                href: null,
               },
               {
                 jurisdiction: "SECTOR-SPECIFIC",
@@ -391,7 +432,7 @@ export default function ResourcesPage() {
                 desc: "How HIPAA Security Rule and Privacy Rule apply to AI systems processing protected health information.",
                 date: "2026-Q1",
                 status: "CURRENT",
-                href: "#",
+                href: null,
               },
               {
                 jurisdiction: "FINANCIAL",
@@ -399,14 +440,12 @@ export default function ResourcesPage() {
                 desc: "Regulatory requirements for AI systems in financial services. Trade surveillance, market abuse detection, and regulatory reporting obligations.",
                 date: "2026-Q1",
                 status: "CURRENT",
-                href: "#",
+                href: null,
               },
-            ].map((item, i) => (
-              <a
-                key={i}
-                href={item.href}
-                className="block border border-prague-slate/40 p-6 hover:border-prague-gold/50 transition-colors duration-200"
-              >
+            ].map((item, i) => {
+              const cardClass =
+                "block border border-prague-slate/40 p-6"
+              const body = (
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
@@ -416,9 +455,13 @@ export default function ResourcesPage() {
                       <span className="font-montserrat text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-slate/30 px-2 py-0.5">
                         {item.status}
                       </span>
-                      <span className="font-montserrat text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-gold/30 px-2 py-0.5">
-                        PDF DOWNLOAD
-                      </span>
+                      {item.href ? (
+                        <span className="font-montserrat text-[9px] text-prague-bone/40 tracking-wider uppercase border border-prague-gold/30 px-2 py-0.5">
+                          PDF DOWNLOAD
+                        </span>
+                      ) : (
+                        <ComingSoonBadge />
+                      )}
                     </div>
                     <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
                     <p className="text-sm text-prague-bone/60">{item.desc}</p>
@@ -429,8 +472,21 @@ export default function ResourcesPage() {
                     </p>
                   </div>
                 </div>
-              </a>
-            ))}
+              )
+              return item.href ? (
+                <a
+                  key={i}
+                  href={item.href}
+                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className={cardClass} aria-disabled="true">
+                  {body}
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
