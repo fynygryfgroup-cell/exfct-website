@@ -8,6 +8,7 @@ import EnforcementTimelinePanel from './EnforcementTimelinePanel';
 import SovereignNav from './SovereignNav';
 import AccessRail from './AccessRail';
 import ProductSections from './ProductSections';
+import { setSliderConverting } from './sliderConversion';
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
 const DURATION = 900
@@ -403,6 +404,10 @@ export default function SplitSlider() {
     if (converting) return
     setCur(BRIDGE)
     setConverting(true)
+    // Raise the flag before pushState: Next's patched pushState flips the
+    // pathname to /product, and GlobalFrame reads this during that re-render to
+    // keep bypassing (so SplitSlider stays mounted mid-conversion).
+    setSliderConverting(true)
     if (typeof window !== 'undefined') {
       window.history.pushState({ rtfctConverted: true }, '', '/product')
       window.scrollTo(0, 0)
@@ -430,6 +435,10 @@ export default function SplitSlider() {
     return () => cancelAnimationFrame(id)
   }, [converting])
 
+  // Clear the shared flag if the slider is torn down by a real navigation so a
+  // later /product visit renders the normal framed page rather than bypassing.
+  useEffect(() => () => setSliderConverting(false), [])
+
   useEffect(() => {
     const h = (e: WheelEvent) => {
       if (converting) return
@@ -456,10 +465,12 @@ export default function SplitSlider() {
     const onPop = () => {
       if (typeof window === 'undefined') return
       if (window.location.pathname === '/product') {
+        setSliderConverting(true)
         setCur(BRIDGE)
         setConverting(true)
         setEntered(true)
       } else {
+        setSliderConverting(false)
         setConverting(false)
         setEntered(false)
         setCur(BRIDGE)
