@@ -9,6 +9,11 @@ const nextConfig = {
         destination: '/coverage',
         permanent: true,
       },
+      {
+        source: '/demo',
+        destination: '/contact',
+        permanent: false,
+      },
     ]
   },
   async headers() {
