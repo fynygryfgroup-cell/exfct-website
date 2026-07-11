@@ -94,7 +94,7 @@ export default function ProductSections() {
                 </p>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -119,7 +119,7 @@ export default function ProductSections() {
                 </ul>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -145,7 +145,7 @@ export default function ProductSections() {
                 </ul>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -176,7 +176,7 @@ export default function ProductSections() {
                 </p>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -314,7 +314,7 @@ export default function ProductSections() {
                 </ul>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
@@ -340,7 +340,7 @@ export default function ProductSections() {
                 </p>
               </div>
               <a
-                href="/contact"
+                href="/pricing"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING

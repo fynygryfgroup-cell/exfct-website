@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import GlobalFrame from '@/components/GlobalFrame';
 
 let mockPathname = '/';
@@ -13,207 +13,165 @@ jest.mock('next/link', () => {
       React.createElement('a', { href, ...props }, children),
   };
 });
-jest.mock('lucide-react', () => ({
-  Menu: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
-    React.createElement('svg', { 'data-testid': 'menu-icon', width: size, className, style }),
-  X: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
-    React.createElement('svg', { 'data-testid': 'x-icon', width: size, className, style }),
-  MoreVertical: ({ size, className, style }: { size: number; className?: string; style?: React.CSSProperties }) =>
-    React.createElement('svg', { 'data-testid': 'more-vertical-icon', width: size, className, style }),
-}));
+// Generic lucide-react mock: every icon renders a tagged <svg> regardless of name.
+jest.mock('lucide-react', () => {
+  const React = require('react');
+  return new Proxy(
+    {},
+    {
+      get: (_target, name) => {
+        if (name === '__esModule') return true;
+        const Icon = ({ size, className, style }: { size?: number; className?: string; style?: React.CSSProperties }) =>
+          React.createElement('svg', { 'data-testid': `${String(name)}-icon`, width: size, className, style });
+        Icon.displayName = String(name);
+        return Icon;
+      },
+    }
+  );
+});
+
+const renderAt = (path: string) => {
+  mockPathname = path;
+  return render(
+    <GlobalFrame>
+      <div data-testid="child">content</div>
+    </GlobalFrame>
+  );
+};
 
 describe('GlobalFrame', () => {
   afterEach(() => {
     mockPathname = '/';
+    window.localStorage.clear();
   });
 
   it('renders children directly on homepage (no frame)', () => {
-    mockPathname = '/';
-    render(
-      <GlobalFrame>
-        <div data-testid="child">Home Content</div>
-      </GlobalFrame>
-    );
+    renderAt('/');
     expect(screen.getByTestId('child')).toBeInTheDocument();
     expect(screen.queryByAltText('RTFCT')).not.toBeInTheDocument();
     expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
   });
 
-  it('renders navigation frame on non-homepage routes', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div data-testid="child">Page Content</div>
-      </GlobalFrame>
-    );
-    expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
+  it('renders the four institutional block headers on interior routes', () => {
+    renderAt('/product');
+    ['Core Infrastructure', 'Vertical Enforcement', 'Ecosystem & Intel', 'Governance & Access'].forEach((h) => {
+      expect(screen.getByText(h)).toBeInTheDocument();
+    });
   });
 
-  it('renders GlobalFrame chrome on left-nav marketing routes', () => {
-    mockPathname = '/pricing';
-    render(
-      <GlobalFrame>
-        <div data-testid="child">Pricing Content</div>
-      </GlobalFrame>
-    );
-    expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
-    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
+  it('renders the renamed Platform link (formerly Product) pointing at /product', () => {
+    renderAt('/product');
+    const platform = screen.getByText('Platform').closest('a');
+    expect(platform).toHaveAttribute('href', '/product');
+    expect(screen.queryByText('Product')).not.toBeInTheDocument();
   });
 
-  it('renders the single global frame on all interior routes, including formerly-excluded ones', () => {
-    mockPathname = '/resources';
-    render(
-      <GlobalFrame>
-        <div data-testid="child">Resources Content</div>
-      </GlobalFrame>
-    );
-    expect(screen.getByTestId('child')).toBeInTheDocument();
-    // Consolidation: /resources, /interceptor, /test-page now inherit GlobalFrame.
-    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
-    expect(screen.getByText('PRODUCT')).toBeInTheDocument();
+  it('renders Block 1/3/4 leaf links with correct hrefs', () => {
+    renderAt('/architecture');
+    const expected: Record<string, string> = {
+      Architecture: '/architecture',
+      'Sovereign Vault': '/sub-vault',
+      'Interceptor Core': '/interceptor',
+      Roadmap: '/roadmap',
+      Vanguard: '/vanguard',
+      Resources: '/resources',
+      Providence: '/providence',
+      Pricing: '/pricing',
+      Contact: '/contact',
+      Login: '/login',
+      Demo: '/demo',
+    };
+    Object.entries(expected).forEach(([label, href]) => {
+      expect(screen.getByText(label).closest('a')).toHaveAttribute('href', href);
+    });
+  });
+
+  it('gives Sovereign Vault a LIVE gold dot and Interceptor Core a PRE-ORDER badge', () => {
+    renderAt('/product');
+    // PRE-ORDER badge text
+    expect(screen.getByText('PRE-ORDER')).toBeInTheDocument();
+    // Gold dot: a 6px sibling span rendered next to Sovereign Vault
+    const vaultLink = screen.getByText('Sovereign Vault').closest('a')!;
+    const goldDot = vaultLink.querySelector('span.rounded-full[aria-hidden="true"]');
+    expect(goldDot).not.toBeNull();
+  });
+
+  it('applies Bronze Hierarchy colors: active = premium gold, inactive = bronze gold, no slate', () => {
+    renderAt('/product');
+    const platform = screen.getByText('Platform').closest('a')!;
+    expect(platform.className).toContain('text-[#e6ce7e]');
+    const architecture = screen.getByText('Architecture').closest('a')!;
+    expect(architecture.className).toContain('text-[#c4a35a]');
+    expect(architecture.className).not.toContain('#355663');
+    expect(architecture.className).not.toContain('prague-bone');
+  });
+
+  it('marks the active page with a 1px gold left-border bar and no background fill', () => {
+    renderAt('/product');
+    const platformLi = screen.getByText('Platform').closest('a')!;
+    const bar = platformLi.querySelector('span[aria-hidden="true"].left-0');
+    expect(bar).not.toBeNull();
+    expect((bar as HTMLElement).className).toContain('w-[1px]');
+    expect(platformLi.className).not.toContain('bg-[');
+  });
+
+  it('renders Verticals as a collapsible accordion; children hidden until expanded', () => {
+    renderAt('/product');
+    const toggle = screen.getByRole('button', { name: 'Verticals' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('Healthcare')).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Healthcare').closest('a')).toHaveAttribute('href', '/verticals/healthcare');
+    expect(screen.getByText('EU Standard').closest('a')).toHaveAttribute('href', '/eu-coverage');
+  });
+
+  it('auto-expands the Verticals accordion when a sub-route is active', () => {
+    renderAt('/verticals/finance');
+    expect(screen.getByText('Finance').closest('a')).toHaveAttribute('href', '/verticals/finance');
+    expect(screen.getByRole('button', { name: 'Verticals' })).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('toggles the desktop rail between expanded (280px) and collapsed (72px)', () => {
+    const { container } = renderAt('/product');
+    const collapseBtn = screen.getByRole('button', { name: 'Collapse navigation' });
+    // Expanded: 280px panel width class present somewhere
+    expect(container.querySelector('.w-\\[280px\\]')).not.toBeNull();
+    fireEvent.click(collapseBtn);
+    // Collapsed: 72px rail; block headers hidden, expand affordance shown
+    expect(screen.getByRole('button', { name: 'Expand navigation' })).toBeInTheDocument();
+    expect(screen.queryByText('Core Infrastructure')).not.toBeInTheDocument();
   });
 
   it('wraps the top-bar logo in a link to the homepage', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const logo = screen.getByAltText('RTFCT');
-    const link = logo.closest('a');
-    expect(link).toHaveAttribute('href', '/');
+    renderAt('/product');
+    expect(screen.getByAltText('RTFCT').closest('a')).toHaveAttribute('href', '/');
   });
 
-  it('renders all primary nav links', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const navLinks = ['PRODUCT', 'ARCHITECTURE', 'DEPLOY', 'VERTICALS', 'ROADMAP'];
-    navLinks.forEach((label) => {
-      expect(screen.getByText(label)).toBeInTheDocument();
-    });
-  });
-
-  it('renders all secondary nav links', () => {
-    mockPathname = '/architecture';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const secondaryLinks = ['COVERAGE', 'WHY RTFCT', 'CONTACT'];
-    secondaryLinks.forEach((label) => {
-      const matches = screen.getAllByText(label);
-      expect(matches.length).toBeGreaterThanOrEqual(1);
-    });
-  });
-
-  it('renders the Vanguard link', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    expect(screen.getByText('APPLY FOR VANGUARD')).toBeInTheDocument();
-  });
-
-  it('renders RTFCT wordmark in top bar and CIVITAS wordmark in bottom bar', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const rtfctLogo = screen.getByAltText('RTFCT');
-    expect(rtfctLogo).toBeInTheDocument();
-    const civitasLogo = screen.getByAltText('CIVITAS');
-    expect(civitasLogo).toBeInTheDocument();
-    expect(rtfctLogo.className).toContain('h-[67px]');
-    expect(civitasLogo.className).toContain('h-[86px]');
+  it('renders RTFCT and CIVITAS wordmarks at locked heights', () => {
+    renderAt('/product');
+    expect(screen.getByAltText('RTFCT').className).toContain('h-[67px]');
+    expect(screen.getByAltText('CIVITAS').className).toContain('h-[86px]');
   });
 
   it('renders Sovereign Access Rail links', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
+    renderAt('/product');
     expect(screen.getAllByText('LOGIN').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('DEMO')).toBeInTheDocument();
+    expect(screen.getAllByText('DEMO').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('PRIVACY').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('TERMS').length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders mobile control bar with hamburger and 3-dot icons', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
+    renderAt('/product');
     expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
     expect(screen.getByLabelText('Identity menu')).toBeInTheDocument();
-    expect(screen.getByTestId('menu-icon')).toBeInTheDocument();
-    expect(screen.getByTestId('more-vertical-icon')).toBeInTheDocument();
+    expect(screen.getByTestId('Menu-icon')).toBeInTheDocument();
+    expect(screen.getByTestId('MoreVertical-icon')).toBeInTheDocument();
   });
 
   it('renders Provenance Stack legal info', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
+    renderAt('/product');
     expect(screen.getByText('LLC CIVITAS © 2026')).toBeInTheDocument();
-  });
-
-  it('highlights the active nav link', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const productLink = screen.getByText('PRODUCT');
-    expect(productLink.className).toContain('text-[#e6ce7e]');
-    // 2E: active state must NOT push text (no left border / padding shift).
-    expect(productLink.className).not.toContain('border-l-2');
-    // Active state uses a right-edge 2px gold bar sibling instead.
-    const goldBar = productLink.parentElement?.querySelector('span[aria-hidden="true"]');
-    expect(goldBar).not.toBeNull();
-    expect((goldBar as HTMLElement).className).toContain('bg-[#e6ce7e]');
-  });
-
-  it('does not highlight inactive nav links', () => {
-    mockPathname = '/product';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const architectureLink = screen.getByText('ARCHITECTURE');
-    expect(architectureLink.className).toContain('text-prague-bone/60');
-    expect(architectureLink.className).not.toContain('border-l-2');
-  });
-
-  it('navigates correctly with proper hrefs', () => {
-    mockPathname = '/architecture';
-    render(
-      <GlobalFrame>
-        <div>content</div>
-      </GlobalFrame>
-    );
-    const productLink = screen.getByText('PRODUCT').closest('a');
-    expect(productLink).toHaveAttribute('href', '/product');
-    const coverageLink = screen.getByText('COVERAGE').closest('a');
-    expect(coverageLink).toHaveAttribute('href', '/coverage');
   });
 });

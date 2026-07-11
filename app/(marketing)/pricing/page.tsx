@@ -265,7 +265,7 @@ export default function DeployPage() {
                   {RETENTION_ANCHOR}
                 </p>
                 <a
-                  href="/contact"
+                  href={`/contact?plan=${plan.code}`}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
                 >
                   BEGIN ONBOARDING →

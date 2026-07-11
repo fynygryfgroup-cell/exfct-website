@@ -1,15 +1,15 @@
 "use client"
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
 interface AccessRailProps {
-  style?: React.CSSProperties
   className?: string
+  style?: CSSProperties
 }
 
-// Fixed 72px right rail (desktop only): Access Ladder on top, VLT pulse line,
-// Provenance Stack on the bottom. The `style`/`className` overrides let callers
-// drive the quiet-conversion phase-in transition.
-export default function AccessRail({ style, className = '' }: AccessRailProps) {
+// Sovereign Access Rail (RFT-144) — the fixed 72px right rail. Stateless so it
+// can also be phased in during the homepage quiet conversion (RFT-145).
+export default function AccessRail({ className = '', style }: AccessRailProps) {
   return (
     <div
       className={`fixed top-[96px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center ${className}`}

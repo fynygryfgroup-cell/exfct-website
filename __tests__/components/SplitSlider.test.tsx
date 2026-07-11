@@ -165,8 +165,8 @@ describe('SplitSlider', () => {
     // URL updated to /product without a reload, product content phased in.
     expect(window.location.pathname).toBe('/product');
     expect(screen.getByText('Verified Ledger Technology.')).toBeInTheDocument();
-    // Left tiered nav is present (SUB-VAULTS only appears in the nav).
-    expect(screen.getByRole('link', { name: /SUB-VAULTS/i })).toBeInTheDocument();
+    // Left tiered nav is present (Sovereign Vault only appears in the nav).
+    expect(screen.getByRole('link', { name: /Sovereign Vault/i })).toBeInTheDocument();
   });
 
   it('does NOT loop back to slide 1 from the final slide', () => {

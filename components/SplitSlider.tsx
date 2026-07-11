@@ -379,8 +379,15 @@ export default function SplitSlider() {
   // drives the phase-in transforms on the next frame.
   const [converting, setConverting] = useState(false)
   const [entered, setEntered] = useState(false)
+  // Local nav state for the converted surface's tiered rail (mirrors GlobalFrame).
+  const [navCollapsed, setNavCollapsed] = useState(false)
+  const [navOpenGroups, setNavOpenGroups] = useState<string[]>([])
   const lock = useRef(false)
   const router = useRouter()
+
+  const toggleNavGroup = useCallback((label: string) => {
+    setNavOpenGroups((prev) => (prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label]))
+  }, [])
 
   const goToProduct = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
@@ -635,6 +642,10 @@ export default function SplitSlider() {
         <>
           <SovereignNav
             activePath="/product"
+            collapsed={navCollapsed}
+            openGroups={navOpenGroups}
+            onToggleCollapse={() => setNavCollapsed((c) => !c)}
+            onToggleGroup={toggleNavGroup}
             style={{
               transform: entered ? 'translateX(0)' : 'translateX(-100%)',
               transition: `transform ${NAV_SLIDE}ms ${EASE}`,
@@ -648,7 +659,7 @@ export default function SplitSlider() {
             }}
           />
           <div
-            className="relative z-20 bg-[#0f1f2a] text-white font-['Montserrat',sans-serif] pb-[140px] lg:pl-[240px] lg:pr-[72px]"
+            className={`relative z-20 bg-[#0f1f2a] text-white font-['Montserrat',sans-serif] pb-[140px] lg:pr-[72px] transition-[padding] duration-300 ${navCollapsed ? 'lg:pl-[72px]' : 'lg:pl-[280px]'}`}
             style={{
               opacity: entered ? 1 : 0,
               transform: entered ? 'translateY(0)' : 'translateY(48px)',

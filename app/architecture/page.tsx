@@ -72,7 +72,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* SECTION 3: THE VLT */}
-      <section className="py-20 px-8 lg:px-20">
+      <section id="vlt" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
             THE VERIFIED LEDGER TECHNOLOGY
