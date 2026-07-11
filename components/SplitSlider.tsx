@@ -331,7 +331,7 @@ export default function SplitSlider() {
   const lock = useRef(false)
   const router = useRouter()
 
-  const bypassToProduct = useCallback((e: React.MouseEvent) => {
+  const goToProduct = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
     if (exiting) return
     setExiting(true)
@@ -461,12 +461,12 @@ export default function SplitSlider() {
         </div>
         <a
           href="/product"
-          onClick={bypassToProduct}
+          onClick={goToProduct}
           className="font-montserrat text-[10px] tracking-[0.18em] uppercase px-3 py-2 rounded-full transition-colors duration-200 text-[#f5f0e8]/70 hover:text-[#e6ce7e]"
           style={{ background: 'rgba(15,31,42,0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(230,206,126,0.12)', writingMode: 'vertical-rl' }}
-          aria-label="Bypass to product page"
+          aria-label="Go to product page"
         >
-          BYPASS &raquo;
+          PRODUCT &raquo;
         </a>
         <button
           onClick={() => setMenuOpen(true)}
@@ -512,7 +512,11 @@ export default function SplitSlider() {
         </div>
       )}
 
-      <div className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none">
+      <div
+        className="absolute bottom-[124px] right-6 z-40 font-montserrat text-[10px] tracking-[0.1em] text-[#f5f0e8]/30 select-none"
+        aria-label={`Slide ${cur + 1} of ${N}`}
+        aria-live="polite"
+      >
         <span className="text-[#e6ce7e]">{String(cur+1).padStart(2,'0')}</span>
         <span className="mx-2 opacity-50">/</span>
         <span>{String(N).padStart(2,'0')}</span>

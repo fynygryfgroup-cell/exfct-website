@@ -301,19 +301,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
             className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
             style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
           >
-            LLC
-          </span>
-          <span
-            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
-            style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
-          >
-            CIVITAS
-          </span>
-          <span
-            className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
-            style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
-          >
-            &copy; 2026
+            LLC CIVITAS &copy; 2026
           </span>
         </div>
       </div>
