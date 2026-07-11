@@ -1,6 +1,15 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
+
+const PLAN_LABELS: Record<string, string> = {
+  community_s: "Community S",
+  community_m: "Community M",
+  community_l: "Community L",
+  forensic: "Forensic",
+  fortress: "Fortress",
+  sovereign: "Sovereign",
+}
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -11,6 +20,18 @@ export default function ContactPage() {
   })
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
   const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    const plan = new URLSearchParams(window.location.search).get("plan")
+    if (!plan) return
+    const label = PLAN_LABELS[plan]
+    if (!label) return
+    setFormData((prev) =>
+      prev.message
+        ? prev
+        : { ...prev, message: `I'd like to begin onboarding for the ${label} tier.` }
+    )
+  }, [])
 
   const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
 
