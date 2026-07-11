@@ -204,7 +204,7 @@ export default function ArchitecturePage() {
                 coverage: 'FULL - Automated at infrastructure level'
               },
               {
-                jurisdiction: 'US ADMT',
+                jurisdiction: 'US State AI Laws',
                 articles: ['Colorado SB 24-205', 'California AB 2013', 'Texas TRAIGA'],
                 coverage: 'FULL - Active enforcement at inference time'
               },

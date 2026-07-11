@@ -27,7 +27,7 @@ const WAVES: Wave[] = [
     wave: 2,
     date: 'JAN 1, 2027',
     jurisdiction: 'US',
-    title: 'US ADMT Coverage',
+    title: 'US State AI Laws Coverage',
     subtitle: 'Colorado SB 24-205 + California CCPA Automated Decision-Making',
     product: 'Interceptor Core',
     status: 'upcoming',

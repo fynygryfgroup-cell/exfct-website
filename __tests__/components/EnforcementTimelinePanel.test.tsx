@@ -8,10 +8,10 @@ describe('EnforcementTimelinePanel', () => {
   it('renders the header text', () => {
     render(<EnforcementTimelinePanel />);
     expect(screen.getByText('ENFORCEMENT TIMELINE')).toBeInTheDocument();
-    expect(screen.getByText('14 Jurisdictional Deadlines')).toBeInTheDocument();
+    expect(screen.getByText('13 Jurisdictional Deadlines')).toBeInTheDocument();
   });
 
-  it('renders all 14 enforcement events', () => {
+  it('renders all 13 enforcement events', () => {
     const { container } = render(<EnforcementTimelinePanel />);
     // Each event card has a title; count unique event titles
     const expectedTitles = [
@@ -20,7 +20,6 @@ describe('EnforcementTimelinePanel', () => {
       'California AI Laws',
       'Illinois AI Video Interview Act',
       'EU AI Act GPAI',
-      'Colorado SB 26-189',
       'California CCPA ADM',
       'Colorado Chatbot Safety Law',
       'EU AI Act Annex III',

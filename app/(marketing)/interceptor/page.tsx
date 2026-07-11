@@ -45,7 +45,7 @@ export default function InterceptorPage() {
             </p>
             <p>
               <span className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">January 1, 2027:</span>{" "}
-              US ADMT. The gate is active enforcement.
+              US State AI Laws. The gate is active enforcement.
             </p>
             <p>
               <span className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">December 2, 2027:</span>{" "}
