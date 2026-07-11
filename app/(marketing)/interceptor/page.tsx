@@ -201,7 +201,7 @@ export default function InterceptorPage() {
                 desc: "Our coverage graph is a timeline, not a diagram. Every policy is pinned to a statutory deadline, not a best-practice framework.",
               },
               {
-                label: "THE 14 DEADLINES AS CODE",
+                label: "THE 13 DEADLINES AS CODE",
                 narrative: "Every wave gets a versioned policy package.",
                 desc: "Not a PDF. A versioned rtfct-policy-wave-N package deployed to your enforcement layer. Coverage as infrastructure, not documentation.",
               },
