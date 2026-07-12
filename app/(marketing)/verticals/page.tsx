@@ -75,7 +75,7 @@ export default function VerticalsPage() {
               },
               {
                 label: "ARCHITECTURE DEEP-DIVES",
-                detail: "Gateway, VLT, and sovereign node specifications.",
+                detail: "Gateway, VLT, and deployment specifications.",
                 href: "/resources#architecture-deep-dives",
               },
               {

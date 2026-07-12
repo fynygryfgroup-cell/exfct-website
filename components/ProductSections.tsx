@@ -192,7 +192,7 @@ export default function ProductSections() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
-              AVAILABLE NOW
+              COMING SOON
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
               Active enforcement. Not just evidence.
@@ -210,7 +210,7 @@ export default function ProductSections() {
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
-                  AVAILABLE NOW
+                  COMING SOON
                 </span>
               </div>
               <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
@@ -229,9 +229,9 @@ export default function ProductSections() {
                 </ul>
                 <p className="text-sm text-white/60 mt-6">What it does:</p>
                 <ul className="space-y-2 text-sm text-white/50 mt-2">
-                  <li>Real-time gateway enforcement at the AI system level</li>
-                  <li>Generates a forensic artifact on every enforcement event (block, flag, pass-through)</li>
-                  <li>Policy enforcement at inference - live, not periodic</li>
+                  <li>Real-time gateway evaluation at the AI system level</li>
+                  <li>Logs every evaluation to the VLT — allowed or held — as a forensic artifact</li>
+                  <li>Policy evaluation at inference time</li>
                 </ul>
                 <p className="text-sm text-white/60 mt-6">What it does not include:</p>
                 <p className="text-sm text-white/50 mt-2">
@@ -427,16 +427,6 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
-                </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
-                  <td className="p-4 text-white/60 text-sm">Active blocking</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">Yes</td>
-                  <td className="p-4 text-white">Add-on</td>
-                  <td className="p-4 text-white">Add-on</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/60 text-sm">EU data residency</td>

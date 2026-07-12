@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     id: 2,
     label: 'THE ARCHITECTURE',
     headline: 'Infrastructure-level sovereignty. Not software-level coverage.',
-    body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Active policy enforcement at inference time. This is not a SaaS add-on.',
+    body: 'Cryptographic signing at the edge. Zero-trust evidentiary chain. R2-backed immutable storage with EU data residency options. Policy evaluation and complete VLT logging at inference time. This is not a SaaS add-on.',
     cta: { text: 'READ THE ARCHITECTURE', href: '/architecture' },
     panel: 'terminal',
   },
@@ -84,8 +84,8 @@ const SLIDES: Slide[] = [
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-time enforcement. US and EU. Live now.',
-    body: 'Interceptor Core covers all applicable US state AI laws. Interceptor EU covers the EU AI Act’s high-risk provisions. Active blocking. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
+    headline: 'Real-time enforcement. US and EU. Coming soon.',
+    body: 'Interceptor Core will cover all applicable US state AI laws. Interceptor EU will cover the EU AI Act’s high-risk provisions. Every request is logged to the VLT — allowed or held. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
     cta: { text: 'SUBSCRIBE TO INTERCEPTOR', href: '/interceptor' },
     panel: 'countdown',
   },
@@ -137,7 +137,7 @@ function BridgeText({ onEnter }: { onEnter: () => void }) {
           Sovereign Infrastructure for Regulated AI.
         </h2>
         <p className="text-white/55 text-sm leading-relaxed font-light mb-9">
-          Cryptographic evidence, active enforcement, and court-ready artifacts — available now. The narrative ends here. The platform begins.
+          Cryptographic evidence, immutable ledger, and court-ready artifacts. The narrative ends here. The platform begins.
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <a
@@ -256,10 +256,10 @@ function VerticalsPanel() {
 
 function CountdownPanel() {
   const stats = [
-    { label: 'INTERCEPTOR', val: 'LIVE NOW' },
+    { label: 'INTERCEPTOR', val: 'COMING SOON' },
     { label: 'VANGUARD SEATS', val: '7 MAX' },
     { label: 'FOUNDING PRICE', val: 'LOCKED' },
-    { label: 'STATUS', val: 'OPEN' },
+    { label: 'STATUS', val: 'PRE-ORDER' },
   ]
   return (
     <div className="w-full h-full bg-[#0f1f2a] flex flex-col items-center justify-center px-10">
@@ -269,13 +269,13 @@ function CountdownPanel() {
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            LIVE
+            COMING
           </div>
           <div
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            NOW
+            SOON
           </div>
         </div>
         <div className="grid grid-cols-2 gap-5">

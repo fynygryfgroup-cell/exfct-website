@@ -14,7 +14,7 @@ function ComingSoonBadge() {
 const comparisonRows = [
   {
     capability: "Inference-time enforcement",
-    rtfct: "Native blocking and policy evaluation",
+    rtfct: "Inference-time policy evaluation and logging",
     oneTrust: "Governance workflow",
     normAi: "Regulatory analysis",
     credoAi: "Governance controls",
@@ -38,7 +38,7 @@ const comparisonRows = [
   },
   {
     capability: "Deployment posture",
-    rtfct: "Sovereign nodes available",
+    rtfct: "Single-tenant VLT deployment",
     oneTrust: "Cloud platform",
     normAi: "Cloud platform",
     credoAi: "Cloud platform",
@@ -293,7 +293,7 @@ export default function ResourcesPage() {
               },
               {
                 title: "Webhook configuration",
-                desc: "Configure real-time event notifications for policy violations, blocking decisions, and coverage alerts.",
+                desc: "Configure real-time event notifications for policy violations, evaluation decisions, and coverage alerts.",
                 label: "WEBHOOKS",
                 href: null,
               },
