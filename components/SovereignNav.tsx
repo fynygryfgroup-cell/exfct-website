@@ -4,8 +4,8 @@ import Link from 'next/link'
 import {
   ChevronDown,
   PanelLeftClose, PanelLeftOpen,
-  LayoutGrid, Boxes, Vault, ShieldAlert, Layers, Scale, HeartPulse,
-  Landmark, Building2, Globe, Map, Users, BookOpen, Eye, Tag, Gavel,
+  LayoutGrid, Vault, ShieldAlert, Layers, Scale, HeartPulse,
+  Landmark, Building2, Globe, Map, Tag, Gavel,
   Mail, LogIn, PlayCircle,
   type LucideIcon,
 } from 'lucide-react'
@@ -41,40 +41,33 @@ export const NAV_BLOCKS: NavBlock[] = [
   {
     header: 'Core Infrastructure',
     entries: [
-      { label: 'Platform', href: '/product', Icon: LayoutGrid },
-      { label: 'Architecture', href: '/architecture', Icon: Boxes },
-      { label: 'Sovereign Vault', href: '/sub-vault', Icon: Vault, dot: true },
-      { label: 'Interceptor Core', href: '/interceptor', Icon: ShieldAlert, nonLive: true, badge: { label: 'PRE-ORDER', live: false } },
+      { label: 'RTFCT', href: '/product', Icon: LayoutGrid },
+      { label: 'VLT', href: '/product#vlt', Icon: Vault },
+      { label: 'Interceptor', href: '/interceptor', Icon: ShieldAlert, nonLive: true, badge: { label: 'PRE-ORDER', live: false } },
+      { label: 'Licensing', href: '/licensing', Icon: Gavel },
+      { label: 'Pricing', href: '/pricing', Icon: Tag },
     ],
   },
   {
-    header: 'Vertical Enforcement',
+    header: 'Verticals',
     entries: [
-      {
-        label: 'Verticals', href: '/verticals', Icon: Layers,
-        children: [
-          { label: 'Legal', href: '/verticals/legal', Icon: Scale, nonLive: true },
-          { label: 'Healthcare', href: '/verticals/healthcare', Icon: HeartPulse, nonLive: true },
-          { label: 'Finance', href: '/verticals/finance', Icon: Landmark, nonLive: true },
-          { label: 'Government', href: '/verticals/government', Icon: Building2, nonLive: true },
-          { label: 'EU Standard', href: '/eu-coverage', Icon: Globe },
-        ],
-      },
+      { label: 'Finance', href: '/verticals/finance', Icon: Landmark, nonLive: true },
+      { label: 'Healthcare', href: '/verticals/healthcare', Icon: HeartPulse, nonLive: true },
+      { label: 'Legal', href: '/verticals/legal', Icon: Scale, nonLive: true },
+      { label: 'Federal', href: '/verticals/government', Icon: Building2, nonLive: true },
     ],
   },
   {
     header: 'Ecosystem & Intel',
     entries: [
-      { label: 'Roadmap', href: '/roadmap', Icon: Map },
-      { label: 'Vanguard', href: '/vanguard', Icon: Users },
-      { label: 'Resources', href: '/resources', Icon: BookOpen },
-      { label: 'Providence', href: '/providence', Icon: Eye, nonLive: true },
+      { label: 'Regulatory Roadmap', href: '/roadmap', Icon: Map },
+      { label: 'Wave Framework', href: '/coverage', Icon: Layers },
+      { label: 'Jurisdictional Engine', href: '/eu-coverage', Icon: Globe },
     ],
   },
   {
     header: 'Governance & Access',
     entries: [
-      { label: 'Pricing', href: '/pricing', Icon: Tag },
       {
         label: 'Legal', href: '/privacy', Icon: Gavel,
         children: [

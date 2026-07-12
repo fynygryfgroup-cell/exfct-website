@@ -45,11 +45,38 @@ export default function ProductSections() {
               </p>
             </div>
           </div>
+
+          <div className="max-w-4xl mx-auto mt-20">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-8 text-center">
+              CAPTURE ARCHITECTURE
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  title: 'CRYPTOGRAPHIC SIGNING AT THE EDGE',
+                  desc: 'Every inference request and response is signed with SHA3-256 at the network edge. Not server-side. Not post-hoc. At the moment of transit.',
+                },
+                {
+                  title: 'ZERO-TRUST EVIDENTIARY CHAIN',
+                  desc: 'Each artifact is independently verifiable without trusting the system that generated it. The chain of custody is cryptographic, not organizational.',
+                },
+                {
+                  title: 'LIGHTWEIGHT SIDECAR + SDK',
+                  desc: 'Capture deploys as a lightweight sidecar and SDK injector alongside your stack. No proxies, no added latency in the request path.',
+                },
+              ].map((item, i) => (
+                <div key={i} className="border border-[#355663] p-6">
+                  <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
+                  <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* SECTION 2: THE STORAGE LAYER - VLT */}
-      <section className="py-20 px-8 lg:px-20">
+      <section id="vlt" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
@@ -61,6 +88,21 @@ export default function ProductSections() {
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
               VLT is the storage layer beneath Sidecar Capture. Every captured AI interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
             </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">1,095 DAYS</p>
+              <p className="text-sm text-white/60">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
+            </div>
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
+              <p className="text-sm text-white/60">Cryptographic signing standard per artifact, FIPS 202 compliant</p>
+            </div>
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>
+              <p className="text-sm text-white/60">No batch processing. No latency on the evidentiary chain.</p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">

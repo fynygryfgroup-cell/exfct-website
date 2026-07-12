@@ -23,7 +23,7 @@ export default function InterceptorPage() {
               REVIEW INTERCEPTOR PRICING →
             </a>
             <a
-              href="/architecture"
+              href="#gateway-architecture"
               className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
             >
               SEE THE ARCHITECTURE →
@@ -110,8 +110,8 @@ export default function InterceptorPage() {
         </div>
       </section>
 
-      {/* SECTION 3: ARCHITECTURE DIAGRAM PLACEHOLDER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      {/* SECTION 3: GATEWAY ARCHITECTURE */}
+      <section id="gateway-architecture" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             ARCHITECTURE
@@ -135,7 +135,7 @@ export default function InterceptorPage() {
                   <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">INTERCEPTOR</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">Policy Evaluation</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">SHA3-256 Signing</p>
-                  <p className="font-montserrat text-[9px] text-prague-bone/40">Block / Forward</p>
+                  <p className="font-montserrat text-[9px] text-prague-bone/40">Allow / Hold</p>
                 </div>
                 <div className="flex justify-center">
                   <span className="text-prague-gold font-montserrat text-lg">&rarr;</span>
@@ -161,6 +161,32 @@ export default function InterceptorPage() {
           <p className="text-center font-montserrat text-xs text-prague-bone/40 mt-8">
             Simplified architecture diagram. Full technical specification available in Documentation.
           </p>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-16">
+            {[
+              {
+                num: "01",
+                title: "INTERCEPT",
+                desc: "Every inference request is intercepted in the request path before it reaches the AI system. No request bypasses the gateway.",
+              },
+              {
+                num: "02",
+                title: "EVALUATE",
+                desc: "The request is evaluated against your active coverage policy matrix at inference time. Jurisdiction-specific rules resolve in sub-millisecond latency.",
+              },
+              {
+                num: "03",
+                title: "LOG & FORWARD",
+                desc: "Every request is logged to the VLT with a SHA3-256 signature and forwarded — allowed or held for review. The evidentiary artifact is created regardless of the outcome.",
+              },
+            ].map((item) => (
+              <div key={item.num} className="border border-prague-slate/30 p-6">
+                <p className="text-prague-gold font-montserrat text-3xl font-light mb-3">{item.num}</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">{item.title}</p>
+                <p className="text-sm text-prague-bone/50 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

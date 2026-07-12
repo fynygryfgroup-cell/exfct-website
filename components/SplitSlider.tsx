@@ -141,7 +141,7 @@ function BridgeText({ onEnter }: { onEnter: () => void }) {
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="/architecture"
+            href="/product"
             className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#f5f0e8]/70 border border-[#355663] px-7 py-3.5 transition-colors duration-300 hover:text-[#e6ce7e] hover:border-[#e6ce7e]/40"
           >
             Explore the Architecture
