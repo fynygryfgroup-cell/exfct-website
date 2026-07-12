@@ -153,7 +153,7 @@ export default function ProductSections() {
               Choose your infrastructure commitment.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
-              Every tier produces a fully valid evidentiary record. The difference is your deployment scale, node architecture, and enforcement requirements.
+              Every tier produces a fully valid evidentiary record, with every interaction logged to the VLT. The difference is your deployment scale, deployment architecture, and retention requirements.
             </p>
           </div>
 

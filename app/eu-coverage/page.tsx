@@ -97,7 +97,7 @@ export default function EuCoveragePage() {
                 article: 'ARTICLE 72',
                 title: 'POST-MARKET MONITORING',
                 requirement: 'Operators must continuously monitor AI system performance and coverage after deployment.',
-                rtfctSolution: 'Interceptor EU provides continuous monitoring with real-time alerts. Every interaction is checked for coverage, and violations are blocked automatically.',
+                rtfctSolution: 'Interceptor EU (coming soon) evaluates coverage at inference time with real-time alerts. Every interaction is logged to the VLT with a cryptographic signature, whether it is allowed or held for review.',
                 coverage: 'FULL STRUCTURAL COVERAGE'
               },
               {
