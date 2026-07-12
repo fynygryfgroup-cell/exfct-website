@@ -66,8 +66,8 @@ export default function WhyRtfctPage() {
                 <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your coverage matrix before it reaches the AI system.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">ACTIVE BLOCKING</p>
-                <p className="text-prague-bone/60 text-sm">Non-covered interactions are blocked before the AI system responds. Not detected after the fact. Blocked in real-time.</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">COMPLETE LOGGING</p>
+                <p className="text-prague-bone/60 text-sm">Every interaction is logged to the VLT with a cryptographic signature, whether it is allowed or held for review. The record is created regardless of the outcome.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>

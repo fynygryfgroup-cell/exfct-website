@@ -26,12 +26,12 @@ describe('TerminalPanel', () => {
     expect(screen.getByText(/mistral-large.*ALLOWED/)).toBeInTheDocument();
   });
 
-  it('renders BLOCKED intercept log', () => {
+  it('renders HELD intercept log', () => {
     render(<TerminalPanel />);
-    expect(screen.getByText(/claude-3-opus.*BLOCKED/)).toBeInTheDocument();
+    expect(screen.getByText(/claude-3-opus.*HELD/)).toBeInTheDocument();
   });
 
-  it('renders block rule detail', () => {
+  it('renders held rule detail', () => {
     render(<TerminalPanel />);
     expect(screen.getByText(/TRAIGA.*disclosure required/)).toBeInTheDocument();
   });

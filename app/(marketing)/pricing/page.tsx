@@ -98,7 +98,7 @@ function InterceptorAddOn() {
       }`}
     >
       <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
-        AVAILABLE NOW
+        COMING SOON
       </div>
 
       <label className="flex items-center gap-4 cursor-pointer select-none">

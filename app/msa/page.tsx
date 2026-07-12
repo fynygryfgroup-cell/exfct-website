@@ -11,7 +11,7 @@ export default function MsaPage(): JSX.Element {
   return (
     <LegalArticle>
       <p className="font-montserrat text-[11px] uppercase tracking-[0.12em] text-prague-bone/50">
-        MSA-ID CIV-V2.6-MAY2026 · CIVITAS LLC · Sovereign instrumentation · Canonical excerpt §§1–3.2
+        MSA-ID CIV-V2.6-MAY2026 · CIVITAS LLC · Sovereign instrumentation · Complete agreement §§1–9.18
       </p>
       <MsaDocument />
     </LegalArticle>

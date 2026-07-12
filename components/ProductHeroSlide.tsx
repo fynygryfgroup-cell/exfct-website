@@ -56,7 +56,7 @@ export default function ProductHeroSlide() {
                 The infrastructure that makes AI accountability real.
               </h1>
               <p className="text-white/60 text-base lg:text-lg leading-relaxed font-light mb-9">
-                Cryptographic evidence. Policy enforcement. Court-ready artifacts. Available now.
+                Sidecar Capture. Verified Ledger. Court-ready artifacts.
               </p>
               <button
                 onClick={scrollToPricing}

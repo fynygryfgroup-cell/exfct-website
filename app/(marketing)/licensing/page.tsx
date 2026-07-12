@@ -1,0 +1,268 @@
+const childVaults = [
+  {
+    name: "Alder & Finch",
+    status: "Coverage Active",
+    audit: "2026-07-08 14:32 UTC",
+    retention: "1,042 days remaining",
+  },
+  {
+    name: "Northstar Health",
+    status: "Audit Pending",
+    audit: "2026-06-29 09:14 UTC",
+    retention: "987 days remaining",
+  },
+  {
+    name: "Meridian Capital",
+    status: "Coverage Active",
+    audit: "2026-07-09 18:06 UTC",
+    retention: "1,081 days remaining",
+  },
+  {
+    name: "Civic Transit Authority",
+    status: "Coverage Active",
+    audit: "2026-07-09 16:22 UTC",
+    retention: "1,067 days remaining",
+  },
+]
+
+const masterSettings = [
+  ["LICENSE", "Sovereign"],
+  ["BILLING", "Firm consolidated"],
+  ["GLOBAL POLICIES", "14 enforced"],
+  ["RETENTION FLOOR", "1,095 days"],
+  ["SUB-VAULTS", "4 provisioned"],
+]
+
+function StatusBadge({ status }: { status: string }) {
+  const active = status === "Coverage Active"
+
+  return (
+    <span
+      className={`inline-flex items-center gap-2 border px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] ${
+        active
+          ? "border-prague-gold/50 text-prague-gold"
+          : "border-prague-slate/70 text-prague-bone/70"
+      }`}
+    >
+      <span
+        className={`h-1.5 w-1.5 rounded-full ${
+          active ? "bg-prague-gold" : "bg-prague-slate"
+        }`}
+      />
+      {status}
+    </span>
+  )
+}
+
+export default function LicensingPage() {
+  return (
+    <main className="bg-prague-obsidian text-prague-bone font-montserrat">
+      <section className="flex min-h-[60vh] items-center px-8 py-24 lg:px-20">
+        <div className="mx-auto w-full max-w-6xl">
+          <p className="mb-6 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            SOVEREIGN LICENSEE ARCHITECTURE
+          </p>
+          <h1 className="max-w-5xl font-montserrat text-5xl font-light leading-tight text-white lg:text-7xl">
+            White-Label Licensing
+          </h1>
+          <p className="mt-8 max-w-3xl font-montserrat text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
+            Provision, govern, and audit client vaults under your firm&apos;s
+            sovereign license.
+          </p>
+          <p className="mt-10 max-w-3xl border-l border-prague-gold pl-6 font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
+            A Sovereign Licensee maintains the governing parent vault. Each
+            client receives an isolated Sub-Vault with inherited policy and
+            independent Coverage.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-prague-slate/30 px-8 py-24 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            MASTER GOVERNANCE VIEW
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            One governing vault. Isolated client records.
+          </h2>
+
+          <div className="mt-16">
+            <div className="mx-auto max-w-xl border border-prague-gold/60 bg-prague-obsidian p-8 text-center">
+              <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
+                PARENT VAULT
+              </p>
+              <h3 className="mt-3 font-montserrat text-2xl font-light text-white">
+                Hartwell Legal Group
+              </h3>
+              <p className="mt-2 font-montserrat text-sm font-light text-prague-bone/60">
+                Sovereign Licensee · master policy authority
+              </p>
+            </div>
+
+            <div className="mx-auto h-12 w-px bg-prague-gold/50" />
+            <div className="mx-auto hidden h-px w-3/4 bg-prague-gold/50 md:block" />
+
+            <div className="grid gap-5 md:grid-cols-4">
+              {childVaults.map((vault) => (
+                <article
+                  key={vault.name}
+                  className="relative border border-prague-slate/50 bg-prague-obsidian p-5 md:before:absolute md:before:-top-5 md:before:left-1/2 md:before:h-5 md:before:w-px md:before:bg-prague-gold/50"
+                >
+                  <p className="font-montserrat text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
+                    CHILD SUB-VAULT
+                  </p>
+                  <h3 className="mt-3 min-h-12 font-montserrat text-lg font-light leading-snug text-white">
+                    {vault.name}
+                  </h3>
+                  <div className="mt-5">
+                    <StatusBadge status={vault.status} />
+                  </div>
+                  <dl className="mt-6 space-y-4 border-t border-prague-slate/30 pt-5">
+                    <div>
+                      <dt className="font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
+                        LAST AUDIT
+                      </dt>
+                      <dd className="mt-1 font-montserrat text-xs font-light text-prague-bone/70">
+                        {vault.audit}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
+                        VLT RETENTION
+                      </dt>
+                      <dd className="mt-1 font-montserrat text-xs font-light text-prague-gold">
+                        {vault.retention}
+                      </dd>
+                      <dd className="mt-1 font-montserrat text-[10px] font-light text-prague-bone/40">
+                        1,095-day anchor
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-24 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            LICENSING
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Institutional licensing with resalable client capacity.
+          </h2>
+
+          <div className="mt-14 max-w-2xl border border-prague-gold/60 p-10">
+            <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
+              WHITE-LABEL LICENSE
+            </p>
+            <h3 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
+              $150,000 per year
+            </h3>
+            <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
+              A single flat annual rate for the firm&apos;s Sovereign license and
+              governing parent vault. Provision isolated client Sub-Vaults under
+              one agreement.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-prague-slate/30 px-8 py-24 lg:px-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            CONTROL PLANE
+          </p>
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Firm authority with client-level visibility.
+          </h2>
+
+          <div className="mt-14 grid overflow-hidden border border-prague-slate/50 lg:grid-cols-[320px_1fr]">
+            <aside className="border-b border-prague-slate/50 bg-prague-obsidian p-7 lg:border-b-0 lg:border-r">
+              <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
+                FIRM MASTER SETTINGS
+              </p>
+              <dl className="mt-7 space-y-5">
+                {masterSettings.map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="border-b border-prague-slate/30 pb-4"
+                  >
+                    <dt className="font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
+                      {label}
+                    </dt>
+                    <dd className="mt-1 font-montserrat text-sm font-light text-prague-bone/80">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+
+            <div className="max-h-[520px] overflow-y-auto p-7">
+              <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
+                  CLIENT SUB-VAULTS
+                </p>
+                <span className="font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
+                  4 INSTANCES · LIVE GOVERNANCE
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                {childVaults.map((vault, index) => (
+                  <article
+                    key={vault.name}
+                    className="grid gap-5 border border-prague-slate/40 p-5 xl:grid-cols-[1fr_auto_auto] xl:items-center"
+                  >
+                    <div>
+                      <p className="font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
+                        SV-{String(index + 1).padStart(3, "0")}
+                      </p>
+                      <h3 className="mt-1 font-montserrat text-lg font-light text-white">
+                        {vault.name}
+                      </h3>
+                      <p className="mt-1 font-montserrat text-xs font-light text-prague-bone/50">
+                        Audit {vault.audit}
+                      </p>
+                    </div>
+                    <StatusBadge status={vault.status} />
+                    <button
+                      type="button"
+                      disabled
+                      title="Vault detail view coming soon"
+                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 border border-prague-slate/60 bg-transparent px-5 py-3 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-bone/50"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
+                      VIEW VAULT · COMING SOON
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-24 text-center lg:px-20">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+            Provision client sovereignty under one license.
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
+            White-label licensing is available exclusively to Sovereign
+            Licensees.
+          </p>
+          <a
+            href="/vanguard"
+            className="mt-10 inline-flex items-center justify-center border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors hover:bg-prague-gold/5"
+          >
+            REQUEST ARCHITECTURE REVIEW →
+          </a>
+        </div>
+      </section>
+    </main>
+  )
+}

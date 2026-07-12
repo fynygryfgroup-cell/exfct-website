@@ -4,19 +4,105 @@
 export default function ProductSections() {
   return (
     <>
-      {/* SECTION 2: THE FOUNDATION - VLT */}
+      {/* SECTION 1: THE PRIMARY PRODUCT - SIDECAR CAPTURE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
-              THE EVIDENCE SUBSTRATE
+              THE PRIMARY PRODUCT
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              Sidecar Capture.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              Sidecar Capture is the product. A lightweight sidecar and SDK injector captures every AI interaction at the point of inference - no proxies, no latency. Each interaction is cryptographically signed and written to the VLT, the storage layer beneath it. The Interceptor is the future enforcement gateway that will sit on top. The order is deliberate: capture first, store immutably, enforce later.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+                1 · SIDECAR CAPTURE
+              </p>
+              <p className="text-sm text-white/50">
+                The primary product. Captures every interaction at inference, signs it, and hands it to the ledger.
+              </p>
+            </div>
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+                2 · VLT
+              </p>
+              <p className="text-sm text-white/50">
+                The storage layer. An append-only, 1,095-day immutable ledger of every captured interaction.
+              </p>
+            </div>
+            <div className="border border-[#355663]/40 p-6 text-center">
+              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-3">
+                3 · INTERCEPTOR
+              </p>
+              <p className="text-sm text-white/50">
+                The future gateway. Inference-time enforcement, coming soon, layered on top of capture and storage.
+              </p>
+            </div>
+          </div>
+
+          <div className="max-w-4xl mx-auto mt-20">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-8 text-center">
+              CAPTURE ARCHITECTURE
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  title: 'CRYPTOGRAPHIC SIGNING AT THE EDGE',
+                  desc: 'Every inference request and response is signed with SHA3-256 at the network edge. Not server-side. Not post-hoc. At the moment of transit.',
+                },
+                {
+                  title: 'ZERO-TRUST EVIDENTIARY CHAIN',
+                  desc: 'Each artifact is independently verifiable without trusting the system that generated it. The chain of custody is cryptographic, not organizational.',
+                },
+                {
+                  title: 'LIGHTWEIGHT SIDECAR + SDK',
+                  desc: 'Capture deploys as a lightweight sidecar and SDK injector alongside your stack. No proxies, no added latency in the request path.',
+                },
+              ].map((item, i) => (
+                <div key={i} className="border border-[#355663] p-6">
+                  <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
+                  <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: THE STORAGE LAYER - VLT */}
+      <section id="vlt" className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+              THE STORAGE LAYER
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
               Verified Ledger Technology.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
-              VLT is not a feature. It is what every RTFCT tier stands on. Every AI system interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
+              VLT is the storage layer beneath Sidecar Capture. Every captured AI interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
             </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">1,095 DAYS</p>
+              <p className="text-sm text-white/60">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
+            </div>
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
+              <p className="text-sm text-white/60">Cryptographic signing standard per artifact, FIPS 202 compliant</p>
+            </div>
+            <div className="border-t-2 border-[#e6ce7e] pt-6">
+              <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>
+              <p className="text-sm text-white/60">No batch processing. No latency on the evidentiary chain.</p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -67,7 +153,7 @@ export default function ProductSections() {
               Choose your infrastructure commitment.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
-              Every tier produces a fully valid evidentiary record. The difference is your deployment scale, node architecture, and enforcement requirements.
+              Every tier produces a fully valid evidentiary record, with every interaction logged to the VLT. The difference is your deployment scale, deployment architecture, and retention requirements.
             </p>
           </div>
 
@@ -192,7 +278,7 @@ export default function ProductSections() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
-              AVAILABLE NOW
+              COMING SOON
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
               Active enforcement. Not just evidence.
@@ -210,7 +296,7 @@ export default function ProductSections() {
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
-                  AVAILABLE NOW
+                  COMING SOON
                 </span>
               </div>
               <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
@@ -229,9 +315,9 @@ export default function ProductSections() {
                 </ul>
                 <p className="text-sm text-white/60 mt-6">What it does:</p>
                 <ul className="space-y-2 text-sm text-white/50 mt-2">
-                  <li>Real-time gateway enforcement at the AI system level</li>
-                  <li>Generates a forensic artifact on every enforcement event (block, flag, pass-through)</li>
-                  <li>Policy enforcement at inference - live, not periodic</li>
+                  <li>Real-time gateway evaluation at the AI system level</li>
+                  <li>Logs every evaluation to the VLT — allowed or held — as a forensic artifact</li>
+                  <li>Policy evaluation at inference time</li>
                 </ul>
                 <p className="text-sm text-white/60 mt-6">What it does not include:</p>
                 <p className="text-sm text-white/50 mt-2">
@@ -427,16 +513,6 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
-                </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
-                  <td className="p-4 text-white/60 text-sm">Active blocking</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">Yes</td>
-                  <td className="p-4 text-white">Add-on</td>
-                  <td className="p-4 text-white">Add-on</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/60 text-sm">EU data residency</td>

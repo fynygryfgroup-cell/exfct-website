@@ -23,7 +23,7 @@ export default function InterceptorPage() {
               REVIEW INTERCEPTOR PRICING →
             </a>
             <a
-              href="/architecture"
+              href="#gateway-architecture"
               className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
             >
               SEE THE ARCHITECTURE →
@@ -75,7 +75,7 @@ export default function InterceptorPage() {
                 Interceptor sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Interceptor, where it is evaluated against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Requests that violate policy are blocked before the AI system responds. Requests that pass policy evaluation are logged with cryptographic signatures and forwarded. Every interaction generates a court-ready evidentiary artifact.
+                Every inference request is logged to the VLT with a cryptographic signature and forwarded, whether it is allowed or held for review. Every interaction generates a court-ready evidentiary artifact, regardless of the enforcement outcome.
               </p>
               <div className="border-l-2 border-prague-gold pl-6">
                 <p className="text-prague-bone/80 italic">
@@ -88,10 +88,6 @@ export default function InterceptorPage() {
                 {
                   label: "REAL-TIME EVALUATION",
                   desc: "Every inference request evaluated against your policy matrix before reaching the AI system. Sub-millisecond latency overhead.",
-                },
-                {
-                  label: "ACTIVE BLOCKING",
-                  desc: "Policy-violating interactions are blocked in real-time. Not detected after the fact. Not flagged for review. Blocked.",
                 },
                 {
                   label: "CRYPTOGRAPHIC SIGNING",
@@ -114,8 +110,8 @@ export default function InterceptorPage() {
         </div>
       </section>
 
-      {/* SECTION 3: ARCHITECTURE DIAGRAM PLACEHOLDER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      {/* SECTION 3: GATEWAY ARCHITECTURE */}
+      <section id="gateway-architecture" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             ARCHITECTURE
@@ -139,7 +135,7 @@ export default function InterceptorPage() {
                   <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">INTERCEPTOR</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">Policy Evaluation</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">SHA3-256 Signing</p>
-                  <p className="font-montserrat text-[9px] text-prague-bone/40">Block / Forward</p>
+                  <p className="font-montserrat text-[9px] text-prague-bone/40">Allow / Hold</p>
                 </div>
                 <div className="flex justify-center">
                   <span className="text-prague-gold font-montserrat text-lg">&rarr;</span>
@@ -165,6 +161,32 @@ export default function InterceptorPage() {
           <p className="text-center font-montserrat text-xs text-prague-bone/40 mt-8">
             Simplified architecture diagram. Full technical specification available in Documentation.
           </p>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-16">
+            {[
+              {
+                num: "01",
+                title: "INTERCEPT",
+                desc: "Every inference request is intercepted in the request path before it reaches the AI system. No request bypasses the gateway.",
+              },
+              {
+                num: "02",
+                title: "EVALUATE",
+                desc: "The request is evaluated against your active coverage policy matrix at inference time. Jurisdiction-specific rules resolve in sub-millisecond latency.",
+              },
+              {
+                num: "03",
+                title: "LOG & FORWARD",
+                desc: "Every request is logged to the VLT with a SHA3-256 signature and forwarded — allowed or held for review. The evidentiary artifact is created regardless of the outcome.",
+              },
+            ].map((item) => (
+              <div key={item.num} className="border border-prague-slate/30 p-6">
+                <p className="text-prague-gold font-montserrat text-3xl font-light mb-3">{item.num}</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">{item.title}</p>
+                <p className="text-sm text-prague-bone/50 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -184,16 +206,6 @@ export default function InterceptorPage() {
                 label: "TOXIC ASSET DETECTION",
                 narrative: "If it is not in the VLT, it is a Toxic Asset.",
                 desc: "Unlogged inference is not just an inventory gap. It is liability. Every shadow AI call is an evidentiary hole a regulator will find.",
-              },
-              {
-                label: "FROM STOP TO STEER",
-                narrative: "Interceptor Rewrite Engine",
-                desc: "When a policy triggers, the system does not just block. It rewrites the prompt to comply and resubmits. Self-correction, not rejection.",
-              },
-              {
-                label: "SOVEREIGN NODES",
-                narrative: "Your data never leaves your perimeter.",
-                desc: "SaaS-level coverage is a liability. Data egress to a third-party vendor is itself a privacy risk. Interceptor deploys inside your infrastructure.",
               },
               {
                 label: "THE JURISDICTIONAL ENGINE",
@@ -239,7 +251,7 @@ export default function InterceptorPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            AVAILABLE NOW
+            COMING SOON
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
             Interceptor pricing
@@ -262,8 +274,8 @@ export default function InterceptorPage() {
                 + $800/mo per AI system
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
-                <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
+                <p className="text-sm text-prague-bone/60">Inference-time policy evaluation gateway</p>
+                <p className="text-sm text-prague-bone/60">Every request logged to the VLT, allowed or held</p>
                 <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
                 <p className="text-sm text-prague-bone/60">Billed monthly. No long-term commitment.</p>
               </div>
@@ -285,8 +297,8 @@ export default function InterceptorPage() {
                 + $9,600/yr per AI system
               </p>
               <div className="border-t border-prague-slate/20 pt-6 space-y-3">
-                <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
+                <p className="text-sm text-prague-bone/60">Inference-time policy evaluation gateway</p>
+                <p className="text-sm text-prague-bone/60">Every request logged to the VLT, allowed or held</p>
                 <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
                 <p className="text-sm text-prague-bone/60">36-month commitment. Priority support SLA.</p>
               </div>
@@ -340,7 +352,7 @@ export default function InterceptorPage() {
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Interceptor is available now as an add-on to any passive tier. Deploy enforcement before Wave 1 arrives.
+            Interceptor is available for pre-order as a future add-on to any passive tier. Reserve enforcement before Wave 1 arrives.
           </p>
           <a
             href="/pricing#interceptor"
