@@ -4,18 +4,62 @@
 export default function ProductSections() {
   return (
     <>
-      {/* SECTION 2: THE FOUNDATION - VLT */}
+      {/* SECTION 1: THE PRIMARY PRODUCT - SIDECAR CAPTURE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
-              THE EVIDENCE SUBSTRATE
+              THE PRIMARY PRODUCT
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              Sidecar Capture.
+            </h2>
+            <p className="text-lg text-white/60 max-w-3xl mx-auto">
+              Sidecar Capture is the product. A lightweight sidecar and SDK injector captures every AI interaction at the point of inference - no proxies, no latency. Each interaction is cryptographically signed and written to the VLT, the storage layer beneath it. The Interceptor is the future enforcement gateway that will sit on top. The order is deliberate: capture first, store immutably, enforce later.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+                1 · SIDECAR CAPTURE
+              </p>
+              <p className="text-sm text-white/50">
+                The primary product. Captures every interaction at inference, signs it, and hands it to the ledger.
+              </p>
+            </div>
+            <div className="border border-[#e6ce7e]/30 p-6 text-center">
+              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+                2 · VLT
+              </p>
+              <p className="text-sm text-white/50">
+                The storage layer. An append-only, 1,095-day immutable ledger of every captured interaction.
+              </p>
+            </div>
+            <div className="border border-[#355663]/40 p-6 text-center">
+              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-3">
+                3 · INTERCEPTOR
+              </p>
+              <p className="text-sm text-white/50">
+                The future gateway. Inference-time enforcement, coming soon, layered on top of capture and storage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: THE STORAGE LAYER - VLT */}
+      <section className="py-20 px-8 lg:px-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+              THE STORAGE LAYER
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
               Verified Ledger Technology.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto">
-              VLT is not a feature. It is what every RTFCT tier stands on. Every AI system interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
+              VLT is the storage layer beneath Sidecar Capture. Every captured AI interaction is cryptographically signed at the moment of capture - at the point of inference, not after the fact. The record is append-only. There are no gaps, no deletion events, no administrative overrides. The 1,095-day retention floor is not a storage plan. It is a constitutional minimum that exceeds EU AI Act Article 12 logging requirements by design.
             </p>
           </div>
 
