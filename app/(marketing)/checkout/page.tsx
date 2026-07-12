@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { Suspense, useState, useRef } from "react"
 import { useSearchParams } from "next/navigation"
 
 const PLAN_DETAILS: Record<string, { tier: string; yearlyPrice: string; monthlyPrice: string; description: string }> = {
@@ -80,7 +80,7 @@ function TreasuryStage({ planCode, billingPeriod, organization, email }: { planC
   )
 }
 
-export default function CheckoutPage() {
+function CheckoutFlow() {
   const searchParams = useSearchParams()
   const preselectedPlan = searchParams.get("plan") ?? ""
   const [stage, setStage] = useState(preselectedPlan ? 1 : 0)
@@ -313,5 +313,13 @@ export default function CheckoutPage() {
         </section>
       )}
     </main>
+  )
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={null}>
+      <CheckoutFlow />
+    </Suspense>
   )
 }
