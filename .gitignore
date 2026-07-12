@@ -11,6 +11,9 @@
 /.next/
 /out/
 
+# Cloudflare / next-on-pages build output
+/.vercel/
+
 # Production
 /build
 dist
