@@ -6,7 +6,7 @@ import {
   PanelLeftClose, PanelLeftOpen,
   LayoutGrid, Vault, ShieldAlert, Layers, Scale, HeartPulse,
   Landmark, Building2, Globe, Map, Tag, Gavel,
-  Mail, LogIn, PlayCircle, Users, Route,
+  Mail,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -46,17 +46,15 @@ export const NAV_BLOCKS: NavBlock[] = [
       { label: 'Interceptor', href: '/interceptor', Icon: ShieldAlert, nonLive: true, badge: { label: 'PRE-ORDER', live: false } },
       { label: 'Licensing', href: '/licensing', Icon: Gavel },
       { label: 'Pricing', href: '/pricing', Icon: Tag },
-      { label: 'Engagement Models', href: '/engagement', Icon: Route },
     ],
   },
   {
     header: 'Verticals',
     entries: [
-      { label: 'Finance', href: '/verticals/finance', Icon: Landmark },
-      { label: 'Healthcare', href: '/verticals/healthcare', Icon: HeartPulse },
-      { label: 'Legal', href: '/verticals/legal', Icon: Scale },
-      { label: 'Government', href: '/verticals/government', Icon: Building2 },
-      { label: 'HR', href: '/verticals/hr', Icon: Users },
+      { label: 'Finance', href: '/verticals/finance', Icon: Landmark, nonLive: true },
+      { label: 'Healthcare', href: '/verticals/healthcare', Icon: HeartPulse, nonLive: true },
+      { label: 'Legal', href: '/verticals/legal', Icon: Scale, nonLive: true },
+      { label: 'Federal', href: '/verticals/government', Icon: Building2, nonLive: true },
     ],
   },
   {
@@ -77,12 +75,10 @@ export const NAV_BLOCKS: NavBlock[] = [
           { label: 'Terms', href: '/terms', Icon: Gavel },
           { label: 'MSA', href: '/msa', Icon: Gavel },
           { label: 'Cancellation', href: '/cancellation', Icon: Gavel },
-          { label: 'Safe Harbor', href: '/safe-harbor', Icon: Gavel },
         ],
       },
       { label: 'Contact', href: '/contact', Icon: Mail },
-      { label: 'Login', href: '/login', Icon: LogIn },
-      { label: 'Demo', href: '/demo', Icon: PlayCircle },
+      { label: 'Apply', href: '/vanguard', Icon: ShieldAlert },
     ],
   },
 ]
