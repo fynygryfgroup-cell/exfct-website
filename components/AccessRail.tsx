@@ -29,8 +29,6 @@ export default function AccessRail({ className = '', style }: AccessRailProps) {
         {[
           { label: 'LOGIN', href: '/login' },
           { label: 'DEMO', href: '/demo' },
-          { label: 'APPLY', href: '/vanguard' },
-          { label: 'CONTACT', href: '/contact' },
         ].map((item) => (
           <Link
             key={item.label}
@@ -56,20 +54,6 @@ export default function AccessRail({ className = '', style }: AccessRailProps) {
 
       {/* Provenance Stack - Bottom */}
       <div className="mb-[16px] flex flex-col items-center gap-[3px]">
-        <Link
-          href="/privacy"
-          className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-          style={{ letterSpacing: '0.12em' }}
-        >
-          PRIVACY
-        </Link>
-        <Link
-          href="/terms"
-          className="font-montserrat text-[10px] leading-[1.25] uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-          style={{ letterSpacing: '0.12em' }}
-        >
-          TERMS
-        </Link>
         {/* Provenance Rule */}
         <div style={{ width: '32px', height: '1px', background: 'rgba(245, 240, 232, 0.35)', margin: '6px 0' }} />
         <span

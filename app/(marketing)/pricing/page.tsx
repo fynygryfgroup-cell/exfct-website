@@ -74,7 +74,7 @@ const INTERCEPTOR_BASE_MONTHLY = 5000
 const INTERCEPTOR_PER_AI_SYSTEM_MONTHLY = 800
 
 function formatUSD(value: number) {
-  return `$${value.toLocaleString("en-US")}`
+  return `\$${value.toLocaleString("en-US")}`
 }
 
 function InterceptorAddOn() {
@@ -265,7 +265,7 @@ export default function DeployPage() {
                   {RETENTION_ANCHOR}
                 </p>
                 <a
-                  href={`/contact?plan=${plan.code}`}
+                  href={`/checkout?plan=${plan.code}`}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
                 >
                   BEGIN ONBOARDING →
