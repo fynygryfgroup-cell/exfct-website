@@ -306,11 +306,26 @@ export default function VanguardPage() {
           {status === "success" ? (
             <div className="border border-prague-gold p-10 text-center">
               <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">
-                APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.
+                APPLICATION RECEIVED.
               </p>
-              <p className="text-prague-bone/60">
-                Your application enters the Portal Development / Beta Testing cohort. We review applications within five business days.
+              <p className="text-prague-bone/60 mb-8">
+                Your application is in review. The RTFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
               </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="/contact"
+                  className="inline-block border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
+                >
+                  CONTACT THE TEAM →
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="inline-block border border-prague-slate/40 bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:border-prague-gold hover:text-prague-gold"
+                >
+                  SUBMIT ANOTHER APPLICATION
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -512,13 +527,13 @@ export default function VanguardPage() {
             Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
           </p>
           <a
-            href="/pricing"
+            href="/contact"
             className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
           >
-            VIEW PRICING →
+            SPEAK WITH THE TEAM →
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
-            Access is negotiated during Sovereign onboarding. Five seats remaining.
+            Vanguard seats are confirmed directly with the RTFCT team. Five seats remaining.
           </p>
         </div>
       </section>
