@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import GlobalFrame from '@/components/GlobalFrame';
 import { setSliderConverting } from '@/components/sliderConversion';
 
@@ -61,105 +61,39 @@ describe('GlobalFrame', () => {
     setSliderConverting(true);
     renderAt('/product');
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Collapse navigation')).not.toBeInTheDocument();
     expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument();
   });
 
   it('renders the full frame on a direct /product visit (no conversion)', () => {
     renderAt('/product');
     expect(screen.getByTestId('child')).toBeInTheDocument();
-    expect(screen.getByLabelText('Collapse navigation')).toBeInTheDocument();
+    expect(screen.getByAltText('RTFCT')).toBeInTheDocument();
   });
 
-  it('renders the four institutional block headers on interior routes', () => {
+  it('renders only the six informational left-nav items (no icons, no legal, no accordions)', () => {
     renderAt('/product');
-    ['Core Infrastructure', 'Vertical Enforcement', 'Ecosystem & Intel', 'Governance & Access'].forEach((h) => {
-      expect(screen.getByText(h)).toBeInTheDocument();
-    });
-  });
-
-  it('renders the renamed Platform link (formerly Product) pointing at /product', () => {
-    renderAt('/product');
-    const platform = screen.getByText('Platform').closest('a');
-    expect(platform).toHaveAttribute('href', '/product');
-    expect(screen.queryByText('Product')).not.toBeInTheDocument();
-  });
-
-  it('renders Block 1/3/4 leaf links with correct hrefs', () => {
-    renderAt('/architecture');
     const expected: Record<string, string> = {
-      Architecture: '/architecture',
-      'Sovereign Vault': '/sub-vault',
-      'Interceptor Core': '/interceptor',
-      Roadmap: '/roadmap',
-      Vanguard: '/vanguard',
-      Resources: '/resources',
-      Providence: '/providence',
+      Products: '/product',
       Pricing: '/pricing',
+      Interceptor: '/interceptor',
+      Vanguard: '/vanguard',
+      About: '/why-rtfct',
       Contact: '/contact',
-      Login: '/login',
-      Demo: '/demo',
     };
     Object.entries(expected).forEach(([label, href]) => {
       expect(screen.getByText(label).closest('a')).toHaveAttribute('href', href);
     });
+    // No legacy accordion / collapse controls in the left rail.
+    expect(screen.queryByRole('button', { name: 'Collapse navigation' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Verticals' })).not.toBeInTheDocument();
   });
 
-  it('gives Sovereign Vault a LIVE gold dot and Interceptor Core a PRE-ORDER badge', () => {
+  it('marks the active informational item in premium gold, others in bronze gold', () => {
     renderAt('/product');
-    // PRE-ORDER badge text
-    expect(screen.getByText('PRE-ORDER')).toBeInTheDocument();
-    // Gold dot: a 6px sibling span rendered next to Sovereign Vault
-    const vaultLink = screen.getByText('Sovereign Vault').closest('a')!;
-    const goldDot = vaultLink.querySelector('span.rounded-full[aria-hidden="true"]');
-    expect(goldDot).not.toBeNull();
-  });
-
-  it('applies Bronze Hierarchy colors: active = premium gold, inactive = bronze gold, no slate', () => {
-    renderAt('/product');
-    const platform = screen.getByText('Platform').closest('a')!;
-    expect(platform.className).toContain('text-[#e6ce7e]');
-    const architecture = screen.getByText('Architecture').closest('a')!;
-    expect(architecture.className).toContain('text-[#c4a35a]');
-    expect(architecture.className).not.toContain('#355663');
-    expect(architecture.className).not.toContain('prague-bone');
-  });
-
-  it('marks the active page with a 1px gold left-border bar and no background fill', () => {
-    renderAt('/product');
-    const platformLi = screen.getByText('Platform').closest('a')!;
-    const bar = platformLi.querySelector('span[aria-hidden="true"].left-0');
-    expect(bar).not.toBeNull();
-    expect((bar as HTMLElement).className).toContain('w-[1px]');
-    expect(platformLi.className).not.toContain('bg-[');
-  });
-
-  it('renders Verticals as a collapsible accordion; children hidden until expanded', () => {
-    renderAt('/product');
-    const toggle = screen.getByRole('button', { name: 'Verticals' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('Healthcare')).not.toBeInTheDocument();
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('Healthcare').closest('a')).toHaveAttribute('href', '/verticals/healthcare');
-    expect(screen.getByText('EU Standard').closest('a')).toHaveAttribute('href', '/eu-coverage');
-  });
-
-  it('auto-expands the Verticals accordion when a sub-route is active', () => {
-    renderAt('/verticals/finance');
-    expect(screen.getByText('Finance').closest('a')).toHaveAttribute('href', '/verticals/finance');
-    expect(screen.getByRole('button', { name: 'Verticals' })).toHaveAttribute('aria-expanded', 'true');
-  });
-
-  it('toggles the desktop rail between expanded (280px) and collapsed (72px)', () => {
-    const { container } = renderAt('/product');
-    const collapseBtn = screen.getByRole('button', { name: 'Collapse navigation' });
-    // Expanded: 280px panel width class present somewhere
-    expect(container.querySelector('.w-\\[280px\\]')).not.toBeNull();
-    fireEvent.click(collapseBtn);
-    // Collapsed: 72px rail; block headers hidden, expand affordance shown
-    expect(screen.getByRole('button', { name: 'Expand navigation' })).toBeInTheDocument();
-    expect(screen.queryByText('Core Infrastructure')).not.toBeInTheDocument();
+    const products = screen.getByText('Products').closest('a')!;
+    expect(products.className).toContain('text-[#e6ce7e]');
+    const pricing = screen.getByText('Pricing').closest('a')!;
+    expect(pricing.className).toContain('text-[#c4a35a]');
   });
 
   it('wraps the top-bar logo in a link to the homepage', () => {
@@ -173,12 +107,15 @@ describe('GlobalFrame', () => {
     expect(screen.getByAltText('CIVITAS').className).toContain('h-[86px]');
   });
 
-  it('renders Sovereign Access Rail links', () => {
+  it('renders the Access Rail with LOGIN and legal links, and no DEMO', () => {
     renderAt('/product');
-    expect(screen.getAllByText('LOGIN').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('DEMO').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('PRIVACY').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('TERMS').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('LOGIN').closest('a')).toHaveAttribute('href', '/login');
+    expect(screen.getByText('TERMS').closest('a')).toHaveAttribute('href', '/terms');
+    expect(screen.getByText('PRIVACY').closest('a')).toHaveAttribute('href', '/privacy');
+    expect(screen.getByText('MSA').closest('a')).toHaveAttribute('href', '/msa');
+    expect(screen.getByText('SLA').closest('a')).toHaveAttribute('href', '/sla');
+    expect(screen.getByText('CANCELLATION').closest('a')).toHaveAttribute('href', '/cancellation');
+    expect(screen.queryByText('DEMO')).not.toBeInTheDocument();
   });
 
   it('renders mobile control bar with hamburger and 3-dot icons', () => {
@@ -189,8 +126,9 @@ describe('GlobalFrame', () => {
     expect(screen.getByTestId('MoreVertical-icon')).toBeInTheDocument();
   });
 
-  it('renders Provenance Stack legal info', () => {
+  it('renders Provenance Stack with corrected CIVITAS LLC entity name', () => {
     renderAt('/product');
-    expect(screen.getByText('LLC CIVITAS © 2026')).toBeInTheDocument();
+    expect(screen.getByText('CIVITAS LLC © 2026')).toBeInTheDocument();
+    expect(screen.queryByText('LLC CIVITAS © 2026')).not.toBeInTheDocument();
   });
 });

@@ -19,6 +19,11 @@ const nextConfig = {
         destination: '/licensing',
         permanent: false,
       },
+      {
+        source: '/legal',
+        destination: '/terms',
+        permanent: false,
+      },
     ]
   },
   async headers() {

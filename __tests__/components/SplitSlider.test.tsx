@@ -55,9 +55,10 @@ describe('SplitSlider', () => {
   it('opens the access overlay from the LOGIN button', () => {
     render(<SplitSlider />);
     act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
-    ['LOGIN', 'DEMO', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
+    ['LOGIN', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     });
+    expect(screen.queryByRole('link', { name: 'DEMO' })).not.toBeInTheDocument();
   });
 
   it('renders the first slide text content', () => {
