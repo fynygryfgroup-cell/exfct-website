@@ -177,12 +177,12 @@ export default function ContactPage() {
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
-                <h3 className="font-montserrat text-2xl font-light mb-4">Sovereign onboarding</h3>
+                <h3 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h3>
                 <p className="text-prague-bone/60 mb-6">
-                  This is the only way to begin using RTFCT Interceptor. It includes technical review, architecture assessment, and mutual fit evaluation.
+                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. Interceptor is available as a pre-order for existing customers.
                 </p>
                 <a
-                  href="/vanguard"
+                  href="/pricing"
                   className="inline-block border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
                 >
                   BEGIN ONBOARDING →

@@ -70,9 +70,10 @@ export default function LicensingPage() {
             sovereign license.
           </p>
           <p className="mt-10 max-w-3xl border-l border-prague-gold pl-6 font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
-            A Sovereign Licensee maintains the governing parent vault. Each
-            client receives an isolated Sub-Vault with inherited policy and
-            independent Coverage.
+            White-label licensing requires an active Sovereign Vault as the
+            governing parent. Each client is provisioned as an isolated
+            Sub-Vault at $200,000 per sub-client per year, with inherited policy
+            and independent Coverage.
           </p>
         </div>
       </section>
@@ -159,12 +160,12 @@ export default function LicensingPage() {
               WHITE-LABEL LICENSE
             </p>
             <h3 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
-              $150,000 per year
+              $200,000 per sub-client / year
             </h3>
             <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-              A single flat annual rate for the firm&apos;s Sovereign license and
-              governing parent vault. Provision isolated client Sub-Vaults under
-              one agreement.
+              A Sovereign Vault is the prerequisite governing parent. Each
+              white-labeled client is provisioned as an isolated Sub-Vault billed
+              at $200,000 per sub-client per year under one master agreement.
             </p>
           </div>
         </div>

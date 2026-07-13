@@ -31,6 +31,7 @@ const ROUTES = [
   "/cancellation",
   "/safe-harbor",
   "/msa",
+  "/sla",
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

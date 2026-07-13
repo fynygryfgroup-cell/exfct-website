@@ -7,6 +7,16 @@ interface AccessRailProps {
   style?: CSSProperties
 }
 
+// Contractual / legal navigation lives here per RFT-147 / RFT-152 — vertical
+// text buttons, never in the left rail or the footer.
+const LEGAL_LINKS: { label: string; href: string }[] = [
+  { label: 'TERMS', href: '/terms' },
+  { label: 'PRIVACY', href: '/privacy' },
+  { label: 'MSA', href: '/msa' },
+  { label: 'SLA', href: '/sla' },
+  { label: 'CANCELLATION', href: '/cancellation' },
+]
+
 // Sovereign Access Rail (RFT-144) — the fixed 72px right rail. Stateless so it
 // can also be phased in during the homepage quiet conversion (RFT-145).
 export default function AccessRail({ className = '', style }: AccessRailProps) {
@@ -26,31 +36,28 @@ export default function AccessRail({ className = '', style }: AccessRailProps) {
     >
       {/* Access Ladder - Top */}
       <div className="mt-[16px] flex flex-col items-center gap-[12px]">
-        {[
-          { label: 'LOGIN', href: '/login' },
-          { label: 'DEMO', href: '/demo' },
-        ].map((item) => (
+        <Link
+          href="/login"
+          className="font-montserrat text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
+          style={{ letterSpacing: '0.12em' }}
+        >
+          LOGIN
+        </Link>
+      </div>
+
+      {/* Legal Ladder - contractual navigation (vertical text buttons) */}
+      <div className="flex flex-col items-center gap-[10px]">
+        {LEGAL_LINKS.map((item) => (
           <Link
             key={item.label}
             href={item.href}
-            className="font-montserrat text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-            style={{ letterSpacing: '0.12em' }}
+            className="font-montserrat text-[9px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/45 hover:text-[#e6ce7e]"
+            style={{ letterSpacing: '0.1em', writingMode: 'vertical-rl' }}
           >
             {item.label}
           </Link>
         ))}
       </div>
-
-      {/* VLT Pulse - Static Line */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2"
-        style={{
-          top: '160px',
-          bottom: '160px',
-          width: '1px',
-          background: 'rgba(230, 206, 126, 0.15)',
-        }}
-      />
 
       {/* Provenance Stack - Bottom */}
       <div className="mb-[16px] flex flex-col items-center gap-[3px]">
@@ -60,7 +67,7 @@ export default function AccessRail({ className = '', style }: AccessRailProps) {
           className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
           style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
         >
-          LLC CIVITAS &copy; 2026
+          CIVITAS LLC &copy; 2026
         </span>
       </div>
     </div>

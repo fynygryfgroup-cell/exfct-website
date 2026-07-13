@@ -3,15 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, MoreVertical } from 'lucide-react'
-import SovereignNav, {
-  NAV_BLOCKS,
-  isChildActive,
-  initialOpenGroups,
-  linkColorClass,
-  StatusBadge,
-  DEEP_BRONZE,
-  PREMIUM_GOLD,
-} from './SovereignNav'
+import SovereignNav, { NAV_ITEMS, isNavActive } from './SovereignNav'
 import AccessRail from './AccessRail'
 import { isSliderConverting } from './sliderConversion'
 
@@ -19,30 +11,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [identityOpen, setIdentityOpen] = useState(false)
-  const [collapsed, setCollapsed] = useState(false)
-  const [openGroups, setOpenGroups] = useState<string[]>(() => initialOpenGroups(pathname))
   const identityRef = useRef<HTMLDivElement>(null)
   const isHome = pathname === '/'
-
-  // Restore collapsed preference after mount (avoids SSR hydration mismatch).
-  useEffect(() => {
-    const stored = window.localStorage.getItem('rtfct-nav-collapsed')
-    if (stored === '1') setCollapsed(true)
-  }, [])
-
-  // Persist only on an explicit user toggle so the mount-time default never
-  // clobbers the stored preference before the restore effect applies it.
-  const toggleCollapsed = () => {
-    const next = !collapsed
-    setCollapsed(next)
-    window.localStorage.setItem('rtfct-nav-collapsed', next ? '1' : '0')
-  }
-
-  // Keep the group containing the active route expanded on navigation.
-  useEffect(() => {
-    const active = initialOpenGroups(pathname)
-    if (active.length) setOpenGroups((prev) => Array.from(new Set([...prev, ...active])))
-  }, [pathname])
 
   useEffect(() => {
     if (!identityOpen) return
@@ -63,9 +33,6 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   if (isHome || sliderConverting) {
     return <>{children}</>
   }
-
-  const toggleGroup = (label: string) =>
-    setOpenGroups((prev) => (prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label]))
 
   return (
     <div className="relative min-h-screen bg-[#0f1f2a]">
@@ -124,7 +91,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
               className="absolute bottom-[48px] right-0 w-[120px] py-2 px-3 rounded shadow-lg flex flex-col gap-2"
               style={{ background: '#f5f0e8', border: '1px solid rgba(53, 86, 99, 0.3)' }}
             >
-              {[{ label: 'LOGIN', href: '/login' }, { label: 'DEMO', href: '/demo' }].map((item) => (
+              {[{ label: 'LOGIN', href: '/login' }].map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -140,51 +107,30 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
       </div>
 
-      {/* Left Bar - institutional tiered nav (hidden on mobile) */}
-      <SovereignNav
-        activePath={pathname}
-        collapsed={collapsed}
-        openGroups={openGroups}
-        onToggleCollapse={toggleCollapsed}
-        onToggleGroup={toggleGroup}
-      />
+      {/* Left Bar - institutional nav (hidden on mobile) */}
+      <SovereignNav activePath={pathname} />
 
       {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
           <nav className="w-full max-w-[320px] px-8 py-10" onClick={(e) => e.stopPropagation()}>
-            {NAV_BLOCKS.map((block) => (
-              <div key={block.header} className="mb-8">
-                <p
-                  className="mb-4 text-[10px] uppercase"
-                  style={{ color: DEEP_BRONZE, fontWeight: 300, letterSpacing: '0.12em' }}
-                >
-                  {block.header}
-                </p>
-                <ul className="flex flex-col gap-4">
-                  {block.entries.map((entry) => {
-                    // On mobile, accordion groups collapse to a single hub link.
-                    const active = pathname === entry.href || isChildActive(entry, pathname)
-                    return (
-                      <li key={entry.label} className="flex items-center">
-                        <Link
-                          href={entry.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`text-[14px] uppercase tracking-[0.12em] transition-colors duration-200 ${linkColorClass(active, entry.nonLive)}`}
-                          style={{ fontWeight: 400 }}
-                        >
-                          {entry.label}
-                        </Link>
-                        {entry.dot && (
-                          <span className="ml-2 inline-block rounded-full" style={{ width: 6, height: 6, background: PREMIUM_GOLD }} aria-hidden="true" />
-                        )}
-                        {entry.badge && <StatusBadge label={entry.badge.label} live={entry.badge.live} />}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
+            <ul className="flex flex-col gap-4">
+              {NAV_ITEMS.map((item) => {
+                const active = isNavActive(item.href, pathname)
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-[14px] uppercase tracking-[0.12em] transition-colors duration-200 ${active ? 'text-[#e6ce7e]' : 'text-[#c4a35a] hover:text-[#e6ce7e]'}`}
+                      style={{ fontWeight: 400 }}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </nav>
         </div>
       )}
@@ -213,8 +159,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       {/* Right Bar - Sovereign Access Rail - 72px (hidden on mobile) */}
       <AccessRail />
 
-      {/* Content Area - left padding tracks the collapsible nav width on desktop */}
-      <div className={`pt-[96px] pb-[168px] lg:pb-[120px] min-h-screen lg:pr-[72px] transition-[padding] duration-300 ${collapsed ? 'lg:pl-[72px]' : 'lg:pl-[280px]'}`}>
+      {/* Content Area - left padding tracks the fixed nav width on desktop */}
+      <div className="pt-[96px] pb-[168px] lg:pb-[120px] min-h-screen lg:pr-[72px] lg:pl-[280px]">
         {children}
       </div>
     </div>
