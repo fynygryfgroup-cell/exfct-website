@@ -67,6 +67,7 @@ function TreasuryStage({ planCode, billingPeriod, organization, email }: { planC
         </div>
         <p className="text-sm text-prague-bone/50">Billing period: {billingPeriod}</p>
         <p className="text-sm text-prague-bone/50 mt-2">Organization: {organization}</p>
+        <p className="text-xs text-prague-gold mt-4">36-month minimum commitment. Monthly billing is a payment convenience, not a cancellation option.</p>
       </div>
 
       <div className="border border-prague-gold/20 p-8">
@@ -191,6 +192,9 @@ function CheckoutFlow() {
                 <button onClick={() => setBillingPeriod("monthly")} className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${billingPeriod === "monthly" ? "text-prague-gold border-b-2 border-prague-gold" : "text-prague-bone/50 hover:text-prague-bone/70"}`}>Monthly</button>
                 <button onClick={() => setBillingPeriod("yearly")} className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${billingPeriod === "yearly" ? "text-prague-gold border-b-2 border-prague-gold" : "text-prague-bone/50 hover:text-prague-bone/70"}`}>Yearly</button>
               </div>
+              <p className="mt-6 font-montserrat text-xs font-light text-prague-gold text-center max-w-2xl">
+                36-month minimum commitment. Monthly billing is a payment convenience, not a cancellation option.
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {Object.entries(PLAN_DETAILS).map(([code, p]) => (

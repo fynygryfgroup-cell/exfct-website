@@ -68,8 +68,6 @@ const recordPlans = [
   },
 ]
 
-const RETENTION_ANCHOR = "1,095-Day Retention Anchor"
-
 const INTERCEPTOR_BASE_MONTHLY = 5000
 const INTERCEPTOR_PER_AI_SYSTEM_MONTHLY = 800
 
@@ -78,40 +76,18 @@ function formatUSD(value: number) {
 }
 
 function InterceptorAddOn() {
-  const [enabled, setEnabled] = useState(false)
-  const [aiSystems, setAiSystems] = useState(1)
-
-  const monthlyTotal =
-    INTERCEPTOR_BASE_MONTHLY +
-    aiSystems * INTERCEPTOR_PER_AI_SYSTEM_MONTHLY
-
-  const clamp = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0)
-
   return (
     <div
       data-plan-code="interceptor_monthly"
-      data-interceptor-enabled={enabled}
-      data-ai-systems={aiSystems}
-      data-monthly-total={monthlyTotal}
-      className={`border p-8 transition-colors duration-300 ${
-        enabled ? "border-prague-gold" : "border-prague-gold/20"
-      }`}
+      className="border border-prague-gold/20 p-8"
     >
       <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
         COMING SOON
       </div>
 
-      <label className="flex items-center gap-4 cursor-pointer select-none">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(e) => setEnabled(e.target.checked)}
-          className="h-4 w-4 accent-prague-gold"
-        />
-        <span className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
-          Add Interceptor Enforcement Overlay
-        </span>
-      </label>
+      <h3 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
+        Interceptor Enforcement Overlay
+      </h3>
 
       <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
         Usage-based enforcement overlay. Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
@@ -119,42 +95,18 @@ function InterceptorAddOn() {
         {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system.
       </p>
 
-      {enabled && (
-        <div className="mt-8 max-w-md">
-          <div>
-            <label className="block font-montserrat text-[11px] tracking-[0.15em] uppercase text-prague-gold mb-2">
-              Connected AI Systems
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={aiSystems}
-              onChange={(e) => setAiSystems(clamp(Number(e.target.value)))}
-              className="w-full bg-transparent border border-prague-gold/30 focus:border-prague-gold outline-none text-prague-bone font-montserrat px-3 py-2"
-            />
-            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-2">
-              {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo each
-            </p>
-          </div>
-        </div>
-      )}
-
-      {enabled && (
-        <div className="mt-8 border-t border-prague-gold/20 pt-6 flex items-baseline justify-between">
-          <span className="font-montserrat text-sm tracking-[0.1em] uppercase text-prague-bone/60">
-            Interceptor Total
-          </span>
-          <span data-testid="interceptor-total" className="font-montserrat text-3xl font-light text-prague-gold">
-            {formatUSD(monthlyTotal)}
-            <span className="text-base text-prague-bone/50 ml-1">/ mo</span>
-          </span>
-        </div>
-      )}
-
-      <p className="font-montserrat text-[10px] text-prague-gold tracking-[0.15em] uppercase border border-prague-gold/30 px-3 py-2 mt-8 inline-block">
-        {RETENTION_ANCHOR}
+      <p className="mt-6 font-montserrat text-sm font-light text-prague-bone/60 max-w-2xl">
+        Available for pre-order as a future add-on to any passive tier. Reserve enforcement before Wave 1 arrives.
       </p>
-      <p className="mt-4 font-montserrat text-xs font-light text-prague-bone/50">
+
+      <a
+        href="/interceptor"
+        className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
+      >
+        JOIN THE WAITLIST →
+      </a>
+
+      <p className="mt-6 font-montserrat text-xs font-light text-prague-bone/50">
         Sector modules: RTFCT HIPAA · RTFCT FINANCE · RTFCT LEGAL
       </p>
     </div>
@@ -233,7 +185,16 @@ export default function DeployPage() {
               </button>
             </div>
           </div>
-          
+
+          <div className="max-w-3xl mx-auto text-center mb-12 space-y-2">
+            <p className="font-montserrat text-sm font-light text-prague-bone/60">
+              All tiers include 1,095-day immutable retention as the constitutional floor.
+            </p>
+            <p className="font-montserrat text-sm font-light text-prague-gold">
+              36-month minimum commitment. Billed monthly or annually.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {recordPlans.map((plan) => (
               <div
@@ -261,8 +222,8 @@ export default function DeployPage() {
                 <p className="text-sm text-prague-bone/50 mb-6 flex-grow">
                   {plan.description}
                 </p>
-                <p className="font-montserrat text-[10px] text-prague-gold tracking-[0.15em] uppercase border border-prague-gold/30 px-3 py-2 mb-8">
-                  {RETENTION_ANCHOR}
+                <p className="font-montserrat text-[11px] font-light text-prague-bone/50 mb-8">
+                  36-month minimum commitment. Billed monthly or annually.
                 </p>
                 <a
                   href={`/checkout?plan=${plan.code}`}
@@ -275,7 +236,7 @@ export default function DeployPage() {
           </div>
           
           <p className="text-center font-montserrat text-[10px] text-prague-bone/40 mt-12">
-            All tiers include VLT with 1,095-day anchor. Minimum 36-month commitment.
+            Every tier is provisioned on Verified Ledger Technology. Commitment terms confirmed during your Architecture Review.
           </p>
         </div>
       </section>
@@ -291,7 +252,7 @@ export default function DeployPage() {
               Interceptor - inference-time enforcement
             </h2>
             <p className="mt-4 font-montserrat text-sm text-prague-bone/50 text-center max-w-2xl">
-              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Add it to any passive tier during onboarding.
+              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Available for pre-order as a future add-on to any passive tier.
             </p>
           </div>
 
@@ -311,8 +272,11 @@ export default function DeployPage() {
             <h2 className="font-montserrat text-3xl lg:text-4xl font-light mb-6">
               Vanguard Cohort - 5 seats remaining
             </h2>
-            <p className="text-lg text-prague-bone/60 mb-8 leading-relaxed">
+            <p className="text-lg text-prague-bone/60 mb-4 leading-relaxed">
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.
+            </p>
+            <p className="font-montserrat text-sm font-light text-prague-gold mb-8">
+              Vanguard membership is included with Sovereign Vault ($250,000/year). No additional cost.
             </p>
             <a
               href="/vanguard"
