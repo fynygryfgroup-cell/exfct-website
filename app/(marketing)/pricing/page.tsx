@@ -82,7 +82,7 @@ function InterceptorAddOn() {
       className="border border-prague-gold/20 p-8"
     >
       <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
-        COMING SOON
+        PRE-ORDER · DEPLOYS Q4 2026
       </div>
 
       <h3 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
@@ -90,7 +90,7 @@ function InterceptorAddOn() {
       </h3>
 
       <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
-        Usage-based enforcement overlay. Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
+        Usage-based enforcement overlay, available for pre-order (deploys Q4 2026). Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
         {" + "}
         {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system.
       </p>
@@ -252,7 +252,7 @@ export default function DeployPage() {
               Interceptor - inference-time enforcement
             </h2>
             <p className="mt-4 font-montserrat text-sm text-prague-bone/50 text-center max-w-2xl">
-              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Available for pre-order as a future add-on to any passive tier.
+              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Available for pre-order now and deploys Q4 2026 — reserve it against any passive tier during onboarding.
             </p>
           </div>
 

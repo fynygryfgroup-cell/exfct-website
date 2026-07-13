@@ -251,7 +251,7 @@ export default function InterceptorPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            COMING SOON
+            PRE-ORDER · DEPLOYS Q4 2026
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
             Interceptor pricing
@@ -358,7 +358,7 @@ export default function InterceptorPage() {
             href="/pricing#interceptor"
             className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
           >
-            SUBSCRIBE TO INTERCEPTOR →
+            PRE-ORDER INTERCEPTOR →
           </a>
         </div>
       </section>

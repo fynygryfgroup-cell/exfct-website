@@ -273,12 +273,12 @@ export default function ProductSections() {
         </div>
       </section>
 
-      {/* SECTION 4: ENFORCEMENT ADD-ON - COMING JULY 2026 */}
+      {/* SECTION 4: ENFORCEMENT ADD-ON - PRE-ORDER, DEPLOYS Q4 2026 */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
-              COMING SOON
+              PRE-ORDER · DEPLOYS Q4 2026
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
               Active enforcement. Not just evidence.
@@ -296,7 +296,7 @@ export default function ProductSections() {
                   ENFORCEMENT
                 </p>
                 <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
-                  COMING SOON
+                  PRE-ORDER
                 </span>
               </div>
               <h3 className="text-2xl font-light mb-4">INTERCEPTOR CORE</h3>
@@ -328,7 +328,7 @@ export default function ProductSections() {
                 href="/interceptor"
                 className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
-                SUBSCRIBE TO INTERCEPTOR
+                PRE-ORDER INTERCEPTOR
                 <span className="opacity-50">&rarr;</span>
               </a>
             </div>
@@ -449,7 +449,7 @@ export default function ProductSections() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <caption className="pb-4 text-left text-xs font-light tracking-wider text-white/50">
-                Annual pricing shown. Interceptor includes a $60k annual base plus $9.6k per connected AI system.
+                Annual pricing shown for passive tiers. Interceptor Core is a pre-order enforcement add-on (deploys Q4 2026), priced separately — see the Interceptor page.
               </caption>
               <thead>
                 <tr className="border-b border-[#e6ce7e]/20">
@@ -458,7 +458,6 @@ export default function ProductSections() {
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY M</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">INTERCEPTOR CORE</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORTRESS</th>
                   <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN</th>
                 </tr>
@@ -470,13 +469,11 @@ export default function ProductSections() {
                   <td className="p-4 text-white">$48k/yr</td>
                   <td className="p-4 text-white">$72k/yr</td>
                   <td className="p-4 text-white">$120k/yr</td>
-                  <td className="p-4 text-white">$60k/yr + $9.6k/system/yr</td>
                   <td className="p-4 text-white">$180k/yr</td>
                   <td className="p-4 text-white">$250k/yr</td>
                 </tr>
                 <tr className="border-b border-white/5 bg-[#355663]/5">
                   <td className="p-4 text-white/60 text-sm">Availability</td>
-                  <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
@@ -500,7 +497,6 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Up to 5</td>
                   <td className="p-4 text-white">Up to 15</td>
                   <td className="p-4 text-white">Unlimited</td>
-                  <td className="p-4 text-white">Per system</td>
                   <td className="p-4 text-white">Custom</td>
                   <td className="p-4 text-white">Custom</td>
                 </tr>
@@ -512,7 +508,6 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
-                  <td className="p-4 text-white">Yes</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/60 text-sm">EU data residency</td>
@@ -520,13 +515,11 @@ export default function ProductSections() {
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">Interceptor EU only</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                 </tr>
                 <tr className="border-b border-white/5 bg-[#355663]/5">
                   <td className="p-4 text-white/60 text-sm">Dedicated nodes</td>
-                  <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
@@ -541,12 +534,10 @@ export default function ProductSections() {
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
-                  <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">Yes</td>
                 </tr>
                 <tr className="border-b border-white/5 bg-[#355663]/5">
                   <td className="p-4 text-white/60 text-sm">Court-ready export</td>
-                  <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
