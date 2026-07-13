@@ -4,7 +4,6 @@ const horizons = [
     period: "Q3 2026",
     items: [
       "VLT Foundation",
-      "Interceptor Core - US State AI laws",
       "Evidentiary Export",
       "Community Substrate",
       "Vanguard Cohort",
@@ -14,6 +13,7 @@ const horizons = [
     name: "NEAR",
     period: "Q4 2026-Q1 2027",
     items: [
+      "Interceptor Core - US State AI laws (pre-order)",
       "Interceptor EU",
       "Interceptor HIPAA",
       "Interceptor Legal",
@@ -119,12 +119,12 @@ export default function RoadmapPage() {
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">COMING SOON</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">COMING SOON</td>
+                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>

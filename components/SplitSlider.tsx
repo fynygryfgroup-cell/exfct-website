@@ -84,9 +84,9 @@ const SLIDES: Slide[] = [
   {
     id: 7,
     label: 'THE INTERCEPTOR',
-    headline: 'Real-time enforcement. US and EU. Coming soon.',
-    body: 'Interceptor Core will cover all applicable US state AI laws. Interceptor EU will cover the EU AI Act’s high-risk provisions. Every request is logged to the VLT — allowed or held. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact.',
-    cta: { text: 'SUBSCRIBE TO INTERCEPTOR', href: '/interceptor' },
+    headline: 'Real-time enforcement. US and EU. Now in pre-order.',
+    body: 'Interceptor Core will cover all applicable US state AI laws. Interceptor EU will cover the EU AI Act’s high-risk provisions. Every request is logged to the VLT — allowed or held. Policy coverage checked at inference time. Cryptographic artifacts generated automatically. Not after the fact. Deploys Q4 2026.',
+    cta: { text: 'PRE-ORDER INTERCEPTOR', href: '/interceptor' },
     panel: 'countdown',
   },
 ]
@@ -179,7 +179,6 @@ function RoadmapPanel() {
       label: 'NOW', sub: 'Q3 2026', accent: '#e6ce7e', text: '#e6ce7e',
       items: [
         'VLT Foundation (1,095-day anchor)',
-        'Interceptor Core - US State AI laws',
         'Evidentiary Export (court-ready)',
         'Community Substrate (multi-tenant)',
         'Vanguard Cohort (7 founding seats)',
@@ -188,6 +187,7 @@ function RoadmapPanel() {
     {
       label: 'NEAR', sub: 'Q4 2026-Q1 2027', accent: '#f5f0e8', text: '#f5f0e8',
       items: [
+        'Interceptor Core - US State AI laws (pre-order)',
         'Interceptor HIPAA (healthcare)',
         'Interceptor Legal (law firm sub-vaults)',
         'Interceptor Finance (SEC / FINRA)',
@@ -256,10 +256,10 @@ function VerticalsPanel() {
 
 function CountdownPanel() {
   const stats = [
-    { label: 'INTERCEPTOR', val: 'COMING SOON' },
+    { label: 'INTERCEPTOR', val: 'PRE-ORDER' },
     { label: 'VANGUARD SEATS', val: '7 MAX' },
     { label: 'FOUNDING PRICE', val: 'LOCKED' },
-    { label: 'STATUS', val: 'PRE-ORDER' },
+    { label: 'DEPLOYS', val: 'Q4 2026' },
   ]
   return (
     <div className="w-full h-full bg-[#0f1f2a] flex flex-col items-center justify-center px-10">
@@ -269,13 +269,13 @@ function CountdownPanel() {
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-white/[0.06] select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            COMING
+            PRE
           </div>
           <div
             className="font-montserrat font-thin leading-none tracking-[-0.04em] text-[#e6ce7e] -mt-2 select-none"
             style={{ fontSize: 'clamp(3.5rem,9vw,8rem)' }}
           >
-            SOON
+            ORDER
           </div>
         </div>
         <div className="grid grid-cols-2 gap-5">
