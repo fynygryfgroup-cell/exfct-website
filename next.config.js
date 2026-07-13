@@ -14,6 +14,11 @@ const nextConfig = {
         destination: '/contact',
         permanent: false,
       },
+      {
+        source: '/white-label',
+        destination: '/licensing',
+        permanent: false,
+      },
     ]
   },
   async headers() {

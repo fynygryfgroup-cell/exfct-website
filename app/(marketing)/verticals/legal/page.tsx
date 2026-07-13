@@ -142,7 +142,7 @@ const dossier: EnforcementDossier = {
       heading: "WHITE LABEL FOR LAW FIRMS",
       body: [
         "Law firms are not just clients. They are channel partners.",
-        "The Sovereign Vault tier ($150,000 / year) includes comprehensive white-labeling rights. Resell RTFCT compliance as a managed evidentiary service under your firm's brand. Your clients see your logo. They see your domain. They see your legal disclaimers. The infrastructure is invisible. Your authority is absolute.",
+        "White-labeling is available to Sovereign Vault licensees ($250,000 / year) as an add-on priced at $200,000 / year per sub-client instance. Resell RTFCT compliance as a managed evidentiary service under your firm's brand. Your clients see your logo. They see your domain. They see your legal disclaimers. The infrastructure is invisible. Your authority is absolute.",
       ],
       cta: {
         label: "EXPLORE SOVEREIGN VAULT",
