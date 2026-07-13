@@ -417,7 +417,7 @@ export default function ProductSections() {
                 <ul className="space-y-2 text-sm text-white/50">
                   <li>Everything in Fortress</li>
                   <li>Custom jurisdiction configuration</li>
-                  <li>White-label option</li>
+                  <li>White-label program eligibility (add-on: $200,000 / year per sub-client instance)</li>
                   <li>Direct architecture team access</li>
                   <li>Vanguard Cohort eligibility</li>
                 </ul>
