@@ -179,7 +179,7 @@ export default function ContactPage() {
                 </p>
                 <h3 className="font-montserrat text-2xl font-light mb-4">Sovereign onboarding</h3>
                 <p className="text-prague-bone/60 mb-6">
-                  This is the only way to begin using RTFCT Interceptor. It includes technical review, architecture assessment, and mutual fit evaluation.
+                  This is where every RTFCT engagement begins — passive tiers today and the Interceptor pre-order (deploys Q4 2026). It includes technical review, architecture assessment, and mutual fit evaluation.
                 </p>
                 <a
                   href="/vanguard"
