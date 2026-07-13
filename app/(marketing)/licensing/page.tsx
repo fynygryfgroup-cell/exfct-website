@@ -70,10 +70,10 @@ export default function LicensingPage() {
             sovereign license.
           </p>
           <p className="mt-10 max-w-3xl border-l border-prague-gold pl-6 font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
-            White-label licensing requires an active Sovereign Vault as the
-            governing parent. Each client is provisioned as an isolated
-            Sub-Vault at $200,000 per sub-client per year, with inherited policy
-            and independent Coverage.
+            The white-label program is an add-on to an active Sovereign Vault
+            license ($250,000 / year). A Sovereign Licensee maintains the
+            governing parent vault. Each client receives an isolated Sub-Vault
+            with inherited policy and independent Coverage.
           </p>
         </div>
       </section>
@@ -86,6 +86,9 @@ export default function LicensingPage() {
           <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
             One governing vault. Isolated client records.
           </h2>
+          <p className="mt-4 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-bone/40">
+            Illustrative mockup — sample data, not live client vaults.
+          </p>
 
           <div className="mt-16">
             <div className="mx-auto max-w-xl border border-prague-gold/60 bg-prague-obsidian p-8 text-center">
@@ -157,15 +160,20 @@ export default function LicensingPage() {
 
           <div className="mt-14 max-w-2xl border border-prague-gold/60 p-10">
             <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
-              WHITE-LABEL LICENSE
+              WHITE-LABEL ADD-ON
             </p>
             <h3 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
-              $200,000 per sub-client / year
+              $200,000 per year
+              <span className="block text-xl text-prague-bone/60 lg:text-2xl">
+                per sub-client instance
+              </span>
             </h3>
             <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-              A Sovereign Vault is the prerequisite governing parent. Each
-              white-labeled client is provisioned as an isolated Sub-Vault billed
-              at $200,000 per sub-client per year under one master agreement.
+              Requires an active Sovereign Vault license ($250,000 / year), which
+              gates the white-label program. Each provisioned client Sub-Vault is
+              billed at $200,000 / year. You set your own resale price; RTFCT
+              provisions and supports each instance while you own the client
+              relationship.
             </p>
           </div>
         </div>
@@ -208,7 +216,7 @@ export default function LicensingPage() {
                   CLIENT SUB-VAULTS
                 </p>
                 <span className="font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
-                  4 INSTANCES · LIVE GOVERNANCE
+                  ILLUSTRATIVE MOCKUP · SAMPLE DATA
                 </span>
               </div>
 
@@ -233,11 +241,11 @@ export default function LicensingPage() {
                     <button
                       type="button"
                       disabled
-                      title="Vault detail view coming soon"
+                      title="Illustrative mockup — not a live vault"
                       className="inline-flex cursor-not-allowed items-center justify-center gap-2 border border-prague-slate/60 bg-transparent px-5 py-3 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-bone/50"
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
-                      VIEW VAULT · COMING SOON
+                      MOCKUP · ILLUSTRATIVE
                     </button>
                   </article>
                 ))}

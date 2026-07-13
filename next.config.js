@@ -17,7 +17,7 @@ const nextConfig = {
       {
         source: '/white-label',
         destination: '/licensing',
-        permanent: true,
+        permanent: false,
       },
       {
         source: '/legal',
