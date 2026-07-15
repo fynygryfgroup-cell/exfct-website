@@ -32,6 +32,13 @@ const ALLOWED_HEX = new Set([
   '#000000',
 ])
 
+// Hero (RFT-156): the 9-Sovereign homepage slider runs its own locked palette,
+// deliberately distinct from the site-wide Prague palette above.
+//   Gold #D4AF37, Neon Green #39FF14 (Black/White already globally allowed).
+// These are permitted ONLY within the hero component + its visuals.
+const HERO_ALLOWED_HEX = new Set(['#d4af37', '#39ff14'])
+const HERO_PATHS = ['components/SplitSlider', 'components/hero/']
+
 // Files/dirs that are off-limits (portal, composer tooling, generated, tests).
 const SKIP_DIRS = new Set([
   'node_modules', '.next', '.git', 'workers', 'migrations', 'schema',
@@ -73,6 +80,7 @@ for (const file of files) {
     for (const m of matches) {
       const hex = m.toLowerCase()
       if (ALLOWED_HEX.has(hex)) continue
+      if (HERO_ALLOWED_HEX.has(hex) && HERO_PATHS.some((p) => rel.includes(p))) continue
       violations.push({ file: rel, line: i + 1, hex: m, text: line.trim() })
     }
   })
