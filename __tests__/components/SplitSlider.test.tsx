@@ -1,38 +1,43 @@
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import SplitSlider from '@/components/SplitSlider';
 
-const mockPush = jest.fn();
-jest.mock('next/navigation', () => ({
-  useRouter: () => ({ push: mockPush }),
-}));
+// RFT-156 / RFT-157 hero fix — the slider is now pure CSS: nine radio inputs
+// drive single-slide containment via the :checked sibling selector, with no
+// wheel/keyboard/touch hijacking and no router-driven transitions. These tests
+// assert the server-rendered structure that makes containment work without JS.
 
-describe('SplitSlider (RFT-156 9-Sovereign hero)', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-    mockPush.mockClear();
-    window.history.replaceState(null, '', '/');
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  const allDots = () => screen.getAllByRole('button', { name: /Go to slide/i });
+describe('SplitSlider (9-Sovereign hero — pure-CSS containment)', () => {
+  const radios = () => screen.getAllByRole('radio');
 
   it('renders the slider container', () => {
     const { container } = render(<SplitSlider />);
-    expect(container.firstChild).toBeInTheDocument();
+    expect(container.querySelector('.rfth')).toBeInTheDocument();
   });
 
-  it('renders the initial slide counter showing 01 of 09', () => {
+  it('renders 9 radio inputs in one radiogroup with slide 1 checked by default', () => {
     render(<SplitSlider />);
-    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
+    const inputs = radios() as HTMLInputElement[];
+    expect(inputs).toHaveLength(9);
+    inputs.forEach((r) => expect(r.getAttribute('name')).toBe('rfth-slide'));
+    expect(inputs[0].checked).toBe(true);
+    expect(inputs.slice(1).every((r) => !r.checked)).toBe(true);
   });
 
-  it('renders 9 navigation dots', () => {
-    render(<SplitSlider />);
-    expect(allDots()).toHaveLength(9);
+  it('renders 9 navigation dots labelled for each slide', () => {
+    const { container } = render(<SplitSlider />);
+    const labels = Array.from(container.querySelectorAll('label.rfth-dot'));
+    expect(labels).toHaveLength(9);
+    labels.forEach((l, i) =>
+      expect(l.getAttribute('for')).toBe(`rfth-r-${i + 1}`)
+    );
+  });
+
+  it('renders exactly one counter with the correct total', () => {
+    const { container } = render(<SplitSlider />);
+    expect(container.querySelectorAll('.rfth-counter')).toHaveLength(1);
+    expect(container.querySelectorAll('.rfth-count')).toHaveLength(9);
+    expect(container.querySelector('.rfth-count-total')?.textContent).toBe('09');
   });
 
   it('renders all 9 spec headlines', () => {
@@ -50,99 +55,29 @@ describe('SplitSlider (RFT-156 9-Sovereign hero)', () => {
     ].forEach((h) => expect(screen.getByText(h)).toBeInTheDocument());
   });
 
-  it('renders the slide 1 subhead', () => {
+  it('leads with Sidecar (not Interceptor) on the final slide', () => {
     render(<SplitSlider />);
-    expect(
-      screen.getByText('Ambiguity is not a bug. It is a feature of the political process.')
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Sidecar Capture is the lead/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Interceptor is the lead/i)).not.toBeInTheDocument();
   });
 
-  it('drops all legacy narrative slides', () => {
+  it('exposes persistent PRODUCT and BYPASS links to /product', () => {
     render(<SplitSlider />);
-    expect(screen.queryByText('THE PARADIGM')).not.toBeInTheDocument();
-    expect(screen.queryByText('SIDECAR CAPTURE')).not.toBeInTheDocument();
-    expect(screen.queryByText('THE COVERAGE STORM')).not.toBeInTheDocument();
+    const product = screen.getByRole('link', { name: 'PRODUCT' });
+    const bypass = screen.getByRole('link', { name: 'BYPASS' });
+    expect(product).toHaveAttribute('href', '/product');
+    expect(bypass).toHaveAttribute('href', '/product');
   });
 
-  it('navigates forward via keyboard ArrowDown', () => {
-    render(<SplitSlider />);
-    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
-    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 2 of 9')).toBeInTheDocument();
-  });
-
-  it('navigates backward via keyboard ArrowUp', () => {
-    render(<SplitSlider />);
-    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    act(() => { fireEvent.keyDown(window, { key: 'ArrowUp' }); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
-  });
-
-  it('does not go below slide 1', () => {
-    render(<SplitSlider />);
-    act(() => { fireEvent.keyDown(window, { key: 'ArrowUp' }); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
-  });
-
-  it('does not advance past the final slide (no loop)', () => {
-    render(<SplitSlider />);
-    act(() => { fireEvent.click(allDots()[8]); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 9 of 9')).toBeInTheDocument();
-    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 9 of 9')).toBeInTheDocument();
-    expect(mockPush).not.toHaveBeenCalled();
-  });
-
-  it('navigates via dot click', () => {
-    render(<SplitSlider />);
-    act(() => { fireEvent.click(allDots()[2]); });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 3 of 9')).toBeInTheDocument();
-  });
-
-  it('handles touch navigation', () => {
+  it('keeps the CIVITAS wordmark in the footer chrome, not inside the slide stack', () => {
     const { container } = render(<SplitSlider />);
-    const slider = container.firstChild as HTMLElement;
-    act(() => {
-      fireEvent.touchStart(slider, { touches: [{ clientY: 300 }] });
-      fireEvent.touchEnd(slider, { changedTouches: [{ clientY: 200 }] });
-    });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 2 of 9')).toBeInTheDocument();
+    const civ = screen.getByAltText('CIVITAS');
+    expect(civ.closest('.rfth-slides')).toBeNull();
+    expect(civ.closest('.rfth-chrome-bottom')).not.toBeNull();
   });
 
-  it('ignores small touch movements', () => {
-    const { container } = render(<SplitSlider />);
-    const slider = container.firstChild as HTMLElement;
-    act(() => {
-      fireEvent.touchStart(slider, { touches: [{ clientY: 300 }] });
-      fireEvent.touchEnd(slider, { changedTouches: [{ clientY: 280 }] });
-    });
-    act(() => { jest.advanceTimersByTime(1200); });
-    expect(screen.getByLabelText('Slide 1 of 9')).toBeInTheDocument();
-  });
-
-  it('slide 9 CTA hard-cuts to /product (no history.pushState)', () => {
+  it('renders no MENU affordance inline in the hero', () => {
     render(<SplitSlider />);
-    const cta = screen.getByRole('button', { name: /ENTER THE ARCHITECTURE/i });
-    act(() => { fireEvent.click(cta); });
-    act(() => { jest.advanceTimersByTime(500); });
-    expect(mockPush).toHaveBeenCalledWith('/product');
-    // Hard cut: the URL is not mutated via pushState by the slider itself.
-    expect(window.location.pathname).toBe('/');
-  });
-
-  it('opens the navigation menu', () => {
-    render(<SplitSlider />);
-    act(() => { fireEvent.click(screen.getByLabelText(/Open navigation menu/i)); });
-    ['PRODUCT', 'LOGIN', 'APPLY', 'CONTACT', 'VERTICALS'].forEach((label) => {
-      expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
-    });
+    expect(screen.queryByText('MENU')).not.toBeInTheDocument();
   });
 });
