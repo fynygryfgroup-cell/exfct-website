@@ -103,8 +103,8 @@ const SLIDER_CSS = `
 .rfth-count{display:none;color:#39FF14;}
 .rfth-count-total{margin-left:6px;color:rgba(255,255,255,0.35);}
 .rfth-count-sep{margin:0 4px;opacity:0.5;}
-.rfth-dots{display:flex;flex-direction:column;align-items:center;gap:14px;}
-.rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.rfth-dots{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px;margin:-2px 0;}
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 500ms;}
 .rfth-dot:hover .rfth-dot-mark{background-color:#D4AF37;}
 .rfth-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:6px;}
