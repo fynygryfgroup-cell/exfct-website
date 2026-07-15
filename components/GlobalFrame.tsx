@@ -3,12 +3,12 @@ import { useState, useRef, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, MoreVertical } from 'lucide-react'
-import SovereignNav, { NAV_ITEMS, isNavActive } from './SovereignNav'
+import SovereignNav from './SovereignNav'
 import AccessRail from './AccessRail'
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [navOpen, setNavOpen] = useState(false)
   const [identityOpen, setIdentityOpen] = useState(false)
   const identityRef = useRef<HTMLDivElement>(null)
   const isHome = pathname === '/'
@@ -24,6 +24,13 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [identityOpen])
 
+  // Close the drawer whenever the route changes so it never lingers open across
+  // a static-page transition.
+  useEffect(() => {
+    setNavOpen(false)
+    setIdentityOpen(false)
+  }, [pathname])
+
   if (isHome) {
     return <>{children}</>
   }
@@ -32,57 +39,51 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
     <div className="relative min-h-screen bg-[#0f1f2a]">
       {/* Top Bar */}
       <div
-        className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100]"
+        className="fixed top-0 left-0 right-0 h-[96px] max-h-[96px] overflow-hidden z-[100] flex items-center justify-between"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
-          pointerEvents: 'none'
+          pointerEvents: 'none',
         }}
       >
-        <div className="absolute top-0 left-0 h-full flex items-start pl-6 pointer-events-auto z-[101]">
+        <div className="flex items-center gap-4 pl-6 pointer-events-auto">
+          {/* Hamburger — toggles the left nav drawer at every breakpoint. */}
+          <button
+            onClick={() => { setNavOpen((v) => !v); setIdentityOpen(false) }}
+            aria-label={navOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={navOpen}
+            className="flex items-center justify-center p-2 -ml-2"
+          >
+            {navOpen
+              ? <X size={26} style={{ color: 'rgba(255,255,255,0.85)' }} />
+              : <Menu size={26} style={{ color: 'rgba(255,255,255,0.85)' }} />}
+          </button>
+
           <Link href="/" aria-label="RTFCT home">
             <img
               src="/assets/slides/RFT-wordmark-white.svg"
               alt="RTFCT"
-              className="h-[67px] max-h-[67px] w-auto"
+              className="h-[clamp(38px,5.5vw,60px)] max-h-full w-auto max-w-[45vw] object-contain"
               style={{ filter: 'drop-shadow(0 0 12px rgba(255, 255, 255, 0.14))' }}
             />
           </Link>
         </div>
-      </div>
 
-      {/* Mobile Control Bar - positioned above bottom frame, below 1024px only */}
-      <div
-        className="fixed left-0 right-0 h-[48px] z-[45] flex items-center justify-between px-4 lg:hidden"
-        style={{
-          bottom: '120px',
-          background: '#f5f0e8',
-          borderTop: '1px solid rgba(53, 86, 99, 1.0)',
-        }}
-      >
-        {/* Hamburger - Left */}
-        <button
-          onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setIdentityOpen(false) }}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {mobileMenuOpen ? <X size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} /> : <Menu size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} />}
-        </button>
-
-        {/* 3-Dot - Right */}
-        <div className="relative" ref={identityRef}>
+        {/* Identity (LOGIN) — mobile only; desktop uses the right Access Rail. */}
+        <div className="relative pr-4 pointer-events-auto lg:hidden" ref={identityRef}>
           <button
-            onClick={() => { setIdentityOpen(!identityOpen); setMobileMenuOpen(false) }}
+            onClick={() => { setIdentityOpen((v) => !v); setNavOpen(false) }}
             aria-label="Identity menu"
+            className="flex items-center justify-center p-2"
           >
-            <MoreVertical size={24} style={{ color: 'rgba(53, 86, 99, 0.6)' }} />
+            <MoreVertical size={24} style={{ color: 'rgba(255,255,255,0.7)' }} />
           </button>
 
-          {/* Identity Dropdown */}
           {identityOpen && (
             <div
-              className="absolute bottom-[48px] right-0 w-[120px] py-2 px-3 rounded shadow-lg flex flex-col gap-2"
+              className="absolute top-full right-0 mt-2 w-[120px] py-2 px-3 rounded shadow-lg flex flex-col gap-2"
               style={{ background: '#f5f0e8', border: '1px solid rgba(53, 86, 99, 0.3)' }}
             >
               {[{ label: 'LOGIN', href: '/login' }].map((item) => (
@@ -101,50 +102,34 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         </div>
       </div>
 
-      {/* Left Bar - institutional nav (hidden on mobile) */}
-      <SovereignNav activePath={pathname} />
+      {/* Backdrop — dims content while the nav drawer is open. */}
+      <div
+        onClick={() => setNavOpen(false)}
+        aria-hidden="true"
+        className={`fixed inset-0 z-[98] bg-black/50 transition-opacity duration-300 ${
+          navOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      />
 
-      {/* Mobile Overlay Nav - Full screen, triggered from Control Bar hamburger */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[44] bg-[#0f1f2a]/95 flex flex-col items-center lg:hidden overflow-y-auto" style={{ top: '96px', bottom: '120px' }} onClick={() => setMobileMenuOpen(false)}>
-          <nav className="w-full max-w-[320px] px-8 py-10" onClick={(e) => e.stopPropagation()}>
-            <ul className="flex flex-col gap-4">
-              {NAV_ITEMS.map((item) => {
-                const active = isNavActive(item.href, pathname)
-                return (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-[14px] uppercase tracking-[0.12em] transition-colors duration-200 ${active ? 'text-[#e6ce7e]' : 'text-[#c4a35a] hover:text-[#e6ce7e]'}`}
-                      style={{ fontWeight: 400 }}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        </div>
-      )}
+      {/* Left nav — hamburger-triggered drawer (no permanent 280px column). */}
+      <SovereignNav activePath={pathname} open={navOpen} onNavigate={() => setNavOpen(false)} />
 
       {/* Bottom Bar */}
       <div
-        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100]"
+        className="fixed bottom-0 left-0 right-0 h-[120px] max-h-[120px] overflow-hidden z-[100] flex items-end"
         style={{
           background: 'rgba(0, 0, 0, 0.4)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           borderTop: '1px solid rgba(255, 255, 255, 0.2)',
-          pointerEvents: 'none'
+          pointerEvents: 'none',
         }}
       >
-        <div className="absolute bottom-0 left-[24px] h-full flex items-end pointer-events-auto">
+        <div className="pl-6 pointer-events-auto">
           <img
             src="/assets/slides/CIV-wordmark-white.svg"
             alt="CIVITAS"
-            className="h-[86px] max-h-[86px] w-auto"
+            className="h-[clamp(48px,7vw,80px)] max-h-full w-auto max-w-[70vw] object-contain"
             style={{ filter: 'drop-shadow(0 0 14px rgba(53, 86, 99, 0.35))' }}
           />
         </div>
@@ -153,8 +138,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       {/* Right Bar - Sovereign Access Rail - 72px (hidden on mobile) */}
       <AccessRail />
 
-      {/* Content Area - left padding tracks the fixed nav width on desktop */}
-      <div className="pt-[96px] pb-[168px] lg:pb-[120px] min-h-screen lg:pr-[72px] lg:pl-[280px]">
+      {/* Content Area - full width; the left nav is a drawer, not a column. */}
+      <div className="pt-[96px] pb-[168px] lg:pb-[120px] min-h-screen lg:pr-[72px]">
         {children}
       </div>
     </div>

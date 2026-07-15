@@ -27,16 +27,24 @@ export const isNavActive = (href: string, pathname: string) =>
 
 interface SovereignNavProps {
   activePath: string
+  open: boolean
+  onNavigate: () => void
   className?: string
   style?: CSSProperties
 }
 
-// Institutional left rail (RFT-144, RFT-152). Horizontal text buttons only —
-// no icons, no accordions — balancing the vertical buttons on the right rail.
-export default function SovereignNav({ activePath, className = '', style }: SovereignNavProps) {
+// Institutional left rail (RFT-144, RFT-152), now a hamburger-triggered drawer
+// at every breakpoint (RFT-157 follow-up): it slides in from the left instead of
+// occupying a permanent 280px column, so there is no jarring layout shift when
+// arriving on a static page from the hero. The panel stays mounted (translated
+// off-canvas when closed) so it animates smoothly and renders without JS.
+export default function SovereignNav({ activePath, open, onNavigate, className = '', style }: SovereignNavProps) {
   return (
     <div
-      className={`fixed top-[96px] left-0 bottom-[120px] z-[99] hidden lg:block w-[280px] ${className}`}
+      className={`fixed top-[96px] left-0 bottom-[120px] z-[99] w-[280px] max-w-[80vw] transform transition-transform duration-300 ease-out ${
+        open ? 'translate-x-0' : '-translate-x-full'
+      } ${className}`}
+      aria-hidden={!open}
       style={{
         background: 'rgba(0, 0, 0, 0.4)',
         backdropFilter: 'blur(12px)',
@@ -52,6 +60,8 @@ export default function SovereignNav({ activePath, className = '', style }: Sove
             <Link
               key={item.label}
               href={item.href}
+              onClick={onNavigate}
+              tabIndex={open ? 0 : -1}
               aria-current={active ? 'page' : undefined}
               className={`block w-full border px-[18px] py-[11px] text-left font-montserrat text-[13px] uppercase tracking-[0.12em] transition-colors duration-200 ${
                 active

@@ -1,14 +1,17 @@
 "use client"
+import { useEffect, useRef } from 'react'
 import { HeroKeyframes, HeroVisual, type HeroVisualKey } from './hero/HeroVisuals'
 
 // RFT-156 / RFT-157 hero fix — The 9-Sovereign narrative prologue.
 //
-// Rebuilt as a PURE-CSS single-slide slider. Slide containment does NOT depend
-// on JavaScript: nine hidden radio inputs drive which slide is opacity:1 via the
-// CSS :checked sibling selector, so exactly one slide is ever visible — even
-// before hydration or with JS disabled. There is no wheel/keyboard/touch
-// hijacking; the hero is a normal 100vh section. Slide 9 hard-cuts to the static
-// /product sub-homepage via the persistent PRODUCT / BYPASS links.
+// Single-slide containment is PURE CSS and does NOT depend on JavaScript: nine
+// hidden radio inputs drive which slide is opacity:1 via the CSS :checked sibling
+// selector, so exactly one slide is ever visible — even before hydration or with
+// JS disabled. Progressive enhancement then layers navigation on top: the mouse
+// wheel, Up/Down (and PageUp/PageDown) keys, and a trackpad/touch swipe all
+// advance the slider by flipping the checked radio. The right-rail dots and
+// PRODUCT / BYPASS links keep working with no JS. Advancing past the final slide
+// hard-cuts to the static /product sub-homepage.
 //
 // Locked palette (this hero owns its own system, distinct from the site-wide
 // Prague tokens — see scripts/style-audit.mjs hero allowlist):
@@ -114,7 +117,7 @@ const SLIDER_CSS = `
 .rfth-action-bypass:hover{color:#D4AF37;border-color:#D4AF37;background-color:rgba(212,175,55,0.06);}
 .rfth-divider{position:absolute;inset-block:0;left:50%;width:1px;background:rgba(212,175,55,0.15);z-index:10;pointer-events:none;}
 .rfth-chrome{position:absolute;left:0;right:0;z-index:30;display:flex;pointer-events:none;}
-.rfth-chrome-top{top:0;height:96px;align-items:flex-start;background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+.rfth-chrome-top{top:0;height:96px;align-items:center;background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 .rfth-chrome-bottom{bottom:0;height:120px;align-items:flex-end;background:rgba(0,0,0,0.4);border-top:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 ${buildSliderCss(SLIDES.length)}
 @media (max-width:1023px){
@@ -140,9 +143,81 @@ function Copy({ s }: { s: Slide }) {
 
 export default function SplitSlider() {
   const N = SLIDES.length
+  const rootRef = useRef<HTMLElement>(null)
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    // ~matches the 700ms slide transition so one gesture = one slide.
+    const COOLDOWN = 720
+    let locked = false
+
+    const currentIndex = () => {
+      const i = inputRefs.current.findIndex((r) => r?.checked)
+      return i < 0 ? 0 : i
+    }
+
+    const advance = (dir: 1 | -1) => {
+      if (locked) return
+      const next = currentIndex() + dir
+      if (next < 0) return
+      if (next >= N) {
+        // Come off the slider onto the static product sub-homepage.
+        window.location.assign('/product')
+        return
+      }
+      const target = inputRefs.current[next]
+      if (!target) return
+      locked = true
+      target.checked = true
+      window.setTimeout(() => {
+        locked = false
+      }, COOLDOWN)
+    }
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 2) return
+      e.preventDefault()
+      advance(e.deltaY > 0 ? 1 : -1)
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault()
+        advance(1)
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault()
+        advance(-1)
+      }
+    }
+
+    let touchStartY = 0
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? 0
+    }
+    const onTouchEnd = (e: TouchEvent) => {
+      const endY = e.changedTouches[0]?.clientY ?? touchStartY
+      const dy = touchStartY - endY
+      if (Math.abs(dy) > 40) advance(dy > 0 ? 1 : -1)
+    }
+
+    root.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('keydown', onKey)
+    root.addEventListener('touchstart', onTouchStart, { passive: true })
+    root.addEventListener('touchend', onTouchEnd, { passive: true })
+
+    return () => {
+      root.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKey)
+      root.removeEventListener('touchstart', onTouchStart)
+      root.removeEventListener('touchend', onTouchEnd)
+    }
+  }, [N])
 
   return (
-    <section className="rfth" aria-label="RTFCT narrative prologue" aria-roledescription="carousel">
+    <section ref={rootRef} className="rfth" aria-label="RTFCT narrative prologue" aria-roledescription="carousel">
       <HeroKeyframes />
       <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />
 
@@ -150,6 +225,9 @@ export default function SplitSlider() {
       {SLIDES.map((s, i) => (
         <input
           key={s.id}
+          ref={(el) => {
+            inputRefs.current[i] = el
+          }}
           type="radio"
           name="rfth-slide"
           id={`rfth-r-${s.id}`}
@@ -220,7 +298,7 @@ export default function SplitSlider() {
           <img
             src="/assets/slides/RFT-wordmark-white.svg"
             alt="RTFCT"
-            className="h-[67px] max-h-[67px] w-auto"
+            className="h-[clamp(38px,5.5vw,60px)] max-h-full w-auto max-w-[55vw] object-contain"
             style={{ filter: 'drop-shadow(0 0 12px rgba(255,255,255,0.14))' }}
           />
         </a>
@@ -229,7 +307,7 @@ export default function SplitSlider() {
         <img
           src="/assets/slides/CIV-wordmark-white.svg"
           alt="CIVITAS"
-          className="ml-6 h-[86px] max-h-[86px] w-auto"
+          className="ml-6 h-[clamp(48px,7vw,80px)] max-h-full w-auto max-w-[70vw] object-contain"
           style={{ filter: 'drop-shadow(0 0 14px rgba(255,255,255,0.1))' }}
         />
       </div>
