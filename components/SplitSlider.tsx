@@ -1,142 +1,206 @@
 "use client"
-import { useEffect, useRef } from 'react'
-import { HeroKeyframes, HeroVisual, type HeroVisualKey } from './hero/HeroVisuals'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-// RFT-156 / RFT-157 hero fix — The 9-Sovereign narrative prologue.
+// RFT — Global Patchwork split-slider.
 //
-// Single-slide containment is PURE CSS and does NOT depend on JavaScript: nine
-// hidden radio inputs drive which slide is opacity:1 via the CSS :checked sibling
-// selector, so exactly one slide is ever visible — even before hydration or with
-// JS disabled. Progressive enhancement then layers navigation on top: the mouse
-// wheel, Up/Down (and PageUp/PageDown) keys, and a trackpad/touch swipe all
-// advance the slider by flipping the checked radio. The right-rail dots and
-// PRODUCT / BYPASS links keep working with no JS. Advancing past the final slide
-// hard-cuts to the static /product sub-homepage.
+// A full-width 50/50 split hero. Ten narrative slides plus a final transition
+// slide that hands off to the Jurisdictions section. Each transition flips the
+// sides: the copy alternates left <-> right and the imagery alternates the
+// opposite way. On every activation the physically-left half slides UP into
+// place and the physically-right half slides DOWN, both cross-fading over
+// 0.5s ease-in-out.
 //
-// Locked palette (this hero owns its own system, distinct from the site-wide
-// Prague tokens — see scripts/style-audit.mjs hero allowlist):
-//   Black #000000 · Gold #D4AF37 · Neon Green #39FF14 · White #FFFFFF
+// Locked palette for this hero (Visual Physics Canon + burnt-orange accent):
+//   Void   #090909  · field / background
+//   Blue   #355663  · Institutional Blue (primary structure)
+//   Gold   #e6ce7e  · Premium Gold (wordmarks, arrows, CTAs, active state)
+//   Orange #cc5500  · Burnt Orange (sparingly — 10-15% accent)
+//   White  #FFFFFF  · text / readability
+//
+// Imagery is AI-generated raster served from /assets/slides/slide-NN.webp. Each
+// slot has a palette-only gradient fallback so the hero renders on-brand even
+// before an image is dropped in (or if one fails to load).
 
 interface Slide {
   id: number
   headline: string
   subhead: string
-  visual: HeroVisualKey
+  image: string
+  imageAlt: string
+  cta: { label: string; href: string }
 }
 
 const SLIDES: Slide[] = [
   {
     id: 1,
-    headline: 'THE REGULATORY THEATRE',
-    subhead: 'Ambiguity is not a bug. It is a feature of the political process.',
-    visual: 'hollow-stage',
+    headline: 'THE FALSE SUMMER',
+    subhead: 'Organizations think they have time. Regulators are not waiting.',
+    image: '/assets/slides/slide-01.webp',
+    imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
+    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
   },
   {
     id: 2,
-    headline: 'EU VOTE: JUNE 16, 2026',
-    subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
-    visual: 'temporal-fold',
+    headline: 'THE COMPLIANCE STORM',
+    subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
+    image: '/assets/slides/slide-02.webp',
+    imageAlt: 'A storm breaking over a city skyline lit by lightning.',
+    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
   },
   {
     id: 3,
-    headline: 'TRUMP EO 14409: JUNE 2, 2026',
-    subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
-    visual: 'indelible-ripple',
+    headline: '1,095 DAYS',
+    subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
+    image: '/assets/slides/slide-03.webp',
+    imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
+    cta: { label: 'REVIEW THE INTERCEPTOR ARCHITECTURE', href: '/interceptor' },
   },
   {
     id: 4,
-    headline: 'THE STATE PATCHWORK',
-    subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
-    visual: 'moire-field',
+    headline: '$20,000 PER VIOLATION',
+    subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
+    image: '/assets/slides/slide-04.webp',
+    imageAlt: 'A bar chart contrasting the annual RTFCT cost against uncapped violation fines.',
+    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
   },
   {
     id: 5,
-    headline: '€35 MILLION OR 7%',
-    subhead: 'EU AI Act Tier 1. Revenue-based penalties are not theoretical.',
-    visual: 'event-horizon',
+    headline: 'A POLICY IS NOT A CONTROL',
+    subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
+    image: '/assets/slides/slide-05.webp',
+    imageAlt: 'A gavel coming down on a stack of papers labelled Policy.',
+    cta: { label: 'ACCESS THE REGULATORY FEED', href: '/coverage' },
   },
   {
     id: 6,
-    headline: '$20,000 PER VIOLATION',
-    subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
-    visual: 'quantum-cascade',
+    headline: 'THE STATE PATCHWORK',
+    subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
+    image: '/assets/slides/slide-06.webp',
+    imageAlt: 'A fractured map of the United States, each state a different shade, cracks running between them.',
+    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
   },
   {
     id: 7,
-    headline: '1,095 DAYS',
-    subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
-    visual: 'phosphorescent-trail',
+    headline: 'THE GLOBAL PATCHWORK',
+    subhead: 'EU AI Act. US Federal Rules. 50 State Laws. No two are the same.',
+    image: '/assets/slides/slide-07.webp',
+    imageAlt: 'A world map overlaid with intersecting jurisdiction circles.',
+    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
   },
   {
     id: 8,
-    headline: 'A POLICY IS NOT A CONTROL',
-    subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
-    visual: 'mirage-monolith',
+    headline: 'TRUMP EO 14409: JUNE 2, 2026',
+    subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
+    image: '/assets/slides/slide-08.webp',
+    imageAlt: 'The US Capitol building with a clock overlay marking a countdown.',
+    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
   },
   {
     id: 9,
-    headline: 'RTFCT',
-    subhead: 'Sidecar Capture is the lead. VLT is the protection layer. Structural compliance as infrastructure.',
-    visual: 'convergence-singularity',
+    headline: 'EU VOTE: JUNE 16, 2026',
+    subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
+    image: '/assets/slides/slide-09.webp',
+    imageAlt: 'The EU flag with a countdown timer over its ring of stars.',
+    cta: { label: 'DOWNLOAD THE EVIDENCE DOCKET', href: '/resources' },
+  },
+  {
+    id: 10,
+    headline: 'THE RTFCT DIFFERENCE',
+    subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
+    image: '/assets/slides/slide-10.webp',
+    imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Interceptor, Forge, Gateway.',
+    cta: { label: 'REVIEW THE INTERCEPTOR ARCHITECTURE', href: '/interceptor' },
+  },
+  {
+    id: 11,
+    headline: 'EXPLORE THE JURISDICTIONS',
+    subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
+    image: '/assets/slides/slide-11.webp',
+    imageAlt: 'A globe with glowing latitude and longitude lines and hotspots over key jurisdictions.',
+    cta: { label: 'EXPLORE JURISDICTIONS', href: '/jurisdictions' },
   },
 ]
 
-// CSS-only slide switching. For each slide k, when its radio is :checked, that
-// slide becomes visible, its counter shows, and its dot marks active. Built as a
-// plain string injected once, so containment is fully server-rendered.
-function buildSliderCss(n: number): string {
-  const rules: string[] = []
-  for (let k = 1; k <= n; k++) {
-    const checked = `.rfth-input:nth-of-type(${k}):checked`
-    rules.push(`${checked} ~ .rfth-slides .rfth-slide:nth-child(${k}){opacity:1;visibility:visible;z-index:1;}`)
-    rules.push(`${checked} ~ .rfth-controls .rfth-count:nth-child(${k}){display:inline;}`)
-    rules.push(`${checked} ~ .rfth-controls .rfth-dot:nth-child(${k}) .rfth-dot-mark{width:8px;height:8px;background-color:#39FF14;box-shadow:0 0 10px rgba(57,255,20,0.6);}`)
-    rules.push(`.rfth-input:nth-of-type(${k}):focus-visible ~ .rfth-controls .rfth-dot:nth-child(${k}) .rfth-dot-mark{outline:2px solid #D4AF37;outline-offset:3px;}`)
-  }
-  return rules.join('\n')
-}
-
 const SLIDER_CSS = `
-.rfth{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#000000;}
-.rfth-input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.rfth{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#090909;}
 .rfth-slides{position:absolute;inset:0;}
-.rfth-slide{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:0;transition:opacity 700ms cubic-bezier(0.65,0,0.35,1),visibility 700ms;}
-.rfth-controls{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:18px;}
-.rfth-counter{font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.35);user-select:none;}
-.rfth-count{display:none;color:#39FF14;}
-.rfth-count-total{margin-left:6px;color:rgba(255,255,255,0.35);}
-.rfth-count-sep{margin:0 4px;opacity:0.5;}
+.rfth-slide{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:0;transition:opacity 500ms ease-in-out,visibility 500ms ease-in-out;}
+.rfth-slide.is-active{opacity:1;visibility:visible;z-index:1;}
+.rfth-grid{display:flex;flex-direction:column;width:100%;height:100%;}
+.rfth-half{position:relative;height:50%;overflow:hidden;}
+.rfth-slide.is-active .rfth-half-left{animation:rfthEnterUp 500ms ease-in-out both;}
+.rfth-slide.is-active .rfth-half-right{animation:rfthEnterDown 500ms ease-in-out both;}
+@media (min-width:768px){
+  .rfth-grid{flex-direction:row;}
+  .rfth-half{height:100%;width:50%;}
+}
+@keyframes rfthEnterUp{from{opacity:0;transform:translateY(44px);}to{opacity:1;transform:translateY(0);}}
+@keyframes rfthEnterDown{from{opacity:0;transform:translateY(-44px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:reduce){
+  .rfth-slide.is-active .rfth-half-left,.rfth-slide.is-active .rfth-half-right{animation:none;}
+}
+.rfth-copy{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:96px 32px 120px;}
+.rfth-copy-inner{width:100%;max-width:34rem;}
+.rfth-headline{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.08;letter-spacing:0.01em;font-size:clamp(2rem,4.6vw,4rem);margin-bottom:1.5rem;}
+.rfth-subhead{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.72;line-height:1.6;font-size:clamp(1rem,1.35vw,1.125rem);margin-bottom:2rem;}
+.rfth-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:#e6ce7e;border:1px solid #e6ce7e;padding:14px 22px;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rfth-cta:hover,.rfth-cta:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-visual{position:relative;width:100%;height:100%;}
+.rfth-visual-fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(53,86,99,0.85) 0%,rgba(9,9,9,1) 62%),radial-gradient(80% 70% at 82% 88%,rgba(204,85,0,0.35) 0%,rgba(9,9,9,0) 55%);}
+.rfth-visual-fallback::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 68% 30%,rgba(230,206,126,0.28) 0%,rgba(9,9,9,0) 70%);}
+.rfth-visual-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.rfth-divider{position:absolute;inset-block:0;left:50%;width:1px;background:rgba(230,206,126,0.18);z-index:10;pointer-events:none;}
+.rfth-rail{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.rfth-arrow{display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:transparent;border:1px solid rgba(230,206,126,0.4);color:#e6ce7e;cursor:pointer;transition:background-color 300ms ease-in-out,border-color 300ms ease-in-out,color 300ms ease-in-out;padding:0;}
+.rfth-arrow:hover:not(:disabled),.rfth-arrow:focus-visible:not(:disabled){background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-arrow:disabled{opacity:0.3;cursor:default;}
+.rfth-arrow svg{width:22px;height:22px;}
+.rfth-counter{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);user-select:none;}
+.rfth-counter b{font-weight:400;color:#e6ce7e;}
 .rfth-dots{display:flex;flex-direction:column;align-items:center;gap:2px;}
-.rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px;margin:-2px 0;}
-.rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 500ms;}
-.rfth-dot:hover .rfth-dot-mark{background-color:#D4AF37;}
-.rfth-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:6px;}
-.rfth-action{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;text-align:center;color:#D4AF37;border:1px solid rgba(212,175,55,0.4);padding:10px 16px;transition:background-color 400ms,border-color 400ms,color 400ms;text-decoration:none;}
-.rfth-action:hover{background-color:rgba(212,175,55,0.1);border-color:#D4AF37;}
-.rfth-action-bypass{color:rgba(255,255,255,0.65);border-color:rgba(255,255,255,0.25);}
-.rfth-action-bypass:hover{color:#D4AF37;border-color:#D4AF37;background-color:rgba(212,175,55,0.06);}
-.rfth-divider{position:absolute;inset-block:0;left:50%;width:1px;background:rgba(212,175,55,0.15);z-index:10;pointer-events:none;}
+.rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:7px;margin:-2px 0;background:transparent;border:0;}
+.rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
+.rfth-dot:hover .rfth-dot-mark{background-color:#e6ce7e;}
+.rfth-dot[aria-current="true"] .rfth-dot-mark{width:8px;height:8px;background-color:#e6ce7e;box-shadow:0 0 10px rgba(230,206,126,0.6);}
 .rfth-chrome{position:absolute;left:0;right:0;z-index:30;display:flex;pointer-events:none;}
-.rfth-chrome-top{top:0;height:96px;align-items:center;background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
-.rfth-chrome-bottom{bottom:0;height:120px;align-items:flex-end;background:rgba(0,0,0,0.4);border-top:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
-${buildSliderCss(SLIDES.length)}
-@media (max-width:1023px){
+.rfth-chrome-top{top:0;height:96px;align-items:center;background:rgba(9,9,9,0.42);border-bottom:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+.rfth-chrome-bottom{bottom:0;height:120px;align-items:flex-end;background:rgba(9,9,9,0.42);border-top:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+@media (max-width:767px){
   .rfth-divider{display:none;}
-  .rfth-controls{right:14px;gap:14px;}
+  .rfth-rail{right:14px;gap:12px;}
 }
 `
 
 function Copy({ s }: { s: Slide }) {
   return (
-    <div className="w-full h-full flex items-center justify-center px-8 lg:px-16 pt-24 pb-28">
-      <div className="w-full max-w-md">
-        <h2 className="font-montserrat uppercase text-[clamp(1.8rem,3.2vw,3rem)] font-light text-[#FFFFFF] leading-[1.1] mb-6">
-          {s.headline}
-        </h2>
-        <p className="font-montserrat text-[clamp(1rem,1.6vw,1.3rem)] font-light text-[#FFFFFF]/70 leading-relaxed">
-          {s.subhead}
-        </p>
+    <div className="rfth-copy">
+      <div className="rfth-copy-inner">
+        <h2 className="rfth-headline">{s.headline}</h2>
+        <p className="rfth-subhead">{s.subhead}</p>
+        <a className="rfth-cta" href={s.cta.href}>
+          {s.cta.label} &rarr;
+        </a>
       </div>
+    </div>
+  )
+}
+
+function Visual({ s }: { s: Slide }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div className="rfth-visual" role="img" aria-label={s.imageAlt}>
+      <div className="rfth-visual-fallback" aria-hidden="true" />
+      {!failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="rfth-visual-img"
+          src={s.image}
+          alt=""
+          aria-hidden="true"
+          loading={s.id === 1 ? 'eager' : 'lazy'}
+          onError={() => setFailed(true)}
+        />
+      )}
     </div>
   )
 }
@@ -144,36 +208,33 @@ function Copy({ s }: { s: Slide }) {
 export default function SplitSlider() {
   const N = SLIDES.length
   const rootRef = useRef<HTMLElement>(null)
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+  const [active, setActive] = useState(0)
+  const activeRef = useRef(0)
+  const lockedRef = useRef(false)
+
+  const goTo = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(N - 1, index))
+      activeRef.current = clamped
+      setActive(clamped)
+    },
+    [N]
+  )
 
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
 
-    // ~matches the 700ms slide transition so one gesture = one slide.
-    const COOLDOWN = 720
-    let locked = false
-
-    const currentIndex = () => {
-      const i = inputRefs.current.findIndex((r) => r?.checked)
-      return i < 0 ? 0 : i
-    }
-
+    const COOLDOWN = 520
     const advance = (dir: 1 | -1) => {
-      if (locked) return
-      const next = currentIndex() + dir
-      if (next < 0) return
-      if (next >= N) {
-        // Come off the slider onto the static product sub-homepage.
-        window.location.assign('/product')
-        return
-      }
-      const target = inputRefs.current[next]
-      if (!target) return
-      locked = true
-      target.checked = true
+      if (lockedRef.current) return
+      const next = activeRef.current + dir
+      if (next < 0 || next >= N) return
+      lockedRef.current = true
+      activeRef.current = next
+      setActive(next)
       window.setTimeout(() => {
-        locked = false
+        lockedRef.current = false
       }, COOLDOWN)
     }
 
@@ -182,17 +243,15 @@ export default function SplitSlider() {
       e.preventDefault()
       advance(e.deltaY > 0 ? 1 : -1)
     }
-
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
         e.preventDefault()
         advance(1)
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
         e.preventDefault()
         advance(-1)
       }
     }
-
     let touchStartY = 0
     const onTouchStart = (e: TouchEvent) => {
       touchStartY = e.touches[0]?.clientY ?? 0
@@ -207,7 +266,6 @@ export default function SplitSlider() {
     window.addEventListener('keydown', onKey)
     root.addEventListener('touchstart', onTouchStart, { passive: true })
     root.addEventListener('touchend', onTouchEnd, { passive: true })
-
     return () => {
       root.removeEventListener('wheel', onWheel)
       window.removeEventListener('keydown', onKey)
@@ -217,41 +275,32 @@ export default function SplitSlider() {
   }, [N])
 
   return (
-    <section ref={rootRef} className="rfth" aria-label="RTFCT narrative prologue" aria-roledescription="carousel">
-      <HeroKeyframes />
+    <section
+      ref={rootRef}
+      className="rfth"
+      aria-label="RTFCT global patchwork prologue"
+      aria-roledescription="carousel"
+    >
       <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />
 
-      {/* Slide selectors — pure-CSS containment. Slide 1 is checked by default. */}
-      {SLIDES.map((s, i) => (
-        <input
-          key={s.id}
-          ref={(el) => {
-            inputRefs.current[i] = el
-          }}
-          type="radio"
-          name="rfth-slide"
-          id={`rfth-r-${s.id}`}
-          className="rfth-input"
-          defaultChecked={i === 0}
-          aria-label={`Slide ${s.id} of ${N}: ${s.headline}`}
-        />
-      ))}
-
-      {/* Slides — exactly one is visible at a time via CSS :checked. */}
+      {/* Slides — exactly one is active at a time. Copy and imagery alternate
+          sides each transition; the physical left half slides up, the right
+          half slides down. */}
       <div className="rfth-slides">
-        {SLIDES.map((s) => {
-          const copyLeft = s.id % 2 === 1
+        {SLIDES.map((s, i) => {
+          const copyLeft = i % 2 === 0
+          const left = copyLeft ? <Copy s={s} /> : <Visual s={s} />
+          const right = copyLeft ? <Visual s={s} /> : <Copy s={s} />
           return (
-            <article key={s.id} className="rfth-slide" aria-label={`${s.id} of ${N}: ${s.headline}`}>
-              <div className="flex flex-col lg:grid lg:grid-cols-2 w-full h-full">
-                <div className={`h-1/2 lg:h-full ${copyLeft ? 'lg:order-1' : 'lg:order-2'}`}>
-                  <Copy s={s} />
-                </div>
-                <div className={`h-1/2 lg:h-full ${copyLeft ? 'lg:order-2' : 'lg:order-1'}`}>
-                  <div className="w-full h-full flex items-center justify-center px-6 py-10">
-                    <HeroVisual visual={s.visual} />
-                  </div>
-                </div>
+            <article
+              key={s.id}
+              className={`rfth-slide${i === active ? ' is-active' : ''}`}
+              aria-hidden={i === active ? undefined : true}
+              aria-label={`${s.id} of ${N}: ${s.headline}`}
+            >
+              <div className="rfth-grid">
+                <div className="rfth-half rfth-half-left">{left}</div>
+                <div className="rfth-half rfth-half-right">{right}</div>
               </div>
             </article>
           )
@@ -261,54 +310,70 @@ export default function SplitSlider() {
       {/* Center divider (desktop) */}
       <div className="rfth-divider" />
 
-      {/* Right rail: ONE counter, then 9 dots, then PRODUCT / BYPASS. */}
-      <div className="rfth-controls">
-        <div className="rfth-counter font-montserrat" aria-hidden="true">
-          {SLIDES.map((s) => (
-            <span key={s.id} className="rfth-count">
-              {String(s.id).padStart(2, '0')}
-            </span>
-          ))}
-          <span className="rfth-count-sep">/</span>
-          <span className="rfth-count-total">{String(N).padStart(2, '0')}</span>
+      {/* Right rail: prev arrow, counter, dots, next arrow — vertically centered. */}
+      <div className="rfth-rail">
+        <button
+          type="button"
+          className="rfth-arrow"
+          aria-label="Previous slide"
+          onClick={() => goTo(active - 1)}
+          disabled={active === 0}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        <div className="rfth-counter" aria-hidden="true">
+          <b>{String(active + 1).padStart(2, '0')}</b> / {String(N).padStart(2, '0')}
         </div>
 
-        <div className="rfth-dots" aria-label="Slide navigation">
-          {SLIDES.map((s) => (
-            <label
+        <div className="rfth-dots" role="tablist" aria-label="Slide navigation">
+          {SLIDES.map((s, i) => (
+            <button
+              type="button"
               key={s.id}
               className="rfth-dot"
-              htmlFor={`rfth-r-${s.id}`}
-              aria-label={`Go to slide ${s.id}`}
+              role="tab"
+              aria-current={i === active ? 'true' : undefined}
+              aria-label={`Go to slide ${s.id}: ${s.headline}`}
+              onClick={() => goTo(i)}
             >
               <span className="rfth-dot-mark" aria-hidden="true" />
-            </label>
+            </button>
           ))}
         </div>
 
-        <div className="rfth-actions font-montserrat">
-          <a className="rfth-action" href="/product">PRODUCT</a>
-          <a className="rfth-action rfth-action-bypass" href="/product">BYPASS</a>
-        </div>
+        <button
+          type="button"
+          className="rfth-arrow"
+          aria-label="Next slide"
+          onClick={() => goTo(active + 1)}
+          disabled={active === N - 1}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
 
-      {/* Chrome — wordmarks live in the fixed header / footer, never inline. */}
+      {/* Chrome — RTFCT wordmark top, CIVITAS wordmark bottom, both Premium Gold. */}
       <div className="rfth-chrome rfth-chrome-top">
         <a href="/" className="pl-6" style={{ pointerEvents: 'auto' }} aria-label="RTFCT home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/assets/slides/RFT-wordmark-white.svg"
+            src="/assets/slides/RFT-wordmark-gold.svg"
             alt="RTFCT"
-            className="h-[clamp(38px,5.5vw,60px)] max-h-full w-auto max-w-[55vw] object-contain"
-            style={{ filter: 'drop-shadow(0 0 12px rgba(255,255,255,0.14))' }}
+            className="h-[clamp(34px,5vw,54px)] max-h-full w-auto max-w-[55vw] object-contain"
           />
         </a>
       </div>
       <div className="rfth-chrome rfth-chrome-bottom">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/slides/CIV-wordmark-white.svg"
+          src="/assets/slides/CIV-wordmark-gold.svg"
           alt="CIVITAS"
-          className="ml-6 h-[clamp(48px,7vw,80px)] max-h-full w-auto max-w-[70vw] object-contain"
-          style={{ filter: 'drop-shadow(0 0 14px rgba(255,255,255,0.1))' }}
+          className="ml-6 h-[clamp(44px,6.5vw,72px)] max-h-full w-auto max-w-[70vw] object-contain"
         />
       </div>
     </section>
