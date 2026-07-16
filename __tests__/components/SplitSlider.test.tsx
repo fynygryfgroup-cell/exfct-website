@@ -1,83 +1,102 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import SplitSlider from '@/components/SplitSlider';
+import React from 'react'
+import { render, screen, fireEvent } from '@testing-library/react'
+import SplitSlider from '@/components/SplitSlider'
 
-// RFT-156 / RFT-157 hero fix — the slider is now pure CSS: nine radio inputs
-// drive single-slide containment via the :checked sibling selector, with no
-// wheel/keyboard/touch hijacking and no router-driven transitions. These tests
-// assert the server-rendered structure that makes containment work without JS.
+// Global Patchwork hero — 11 slides (10 narrative + 1 Jurisdictions transition).
+// The slider is JS state-driven: one slide is active at a time, copy and imagery
+// alternate sides each transition, and the rail exposes prev/next arrows + dots.
 
-describe('SplitSlider (9-Sovereign hero — pure-CSS containment)', () => {
-  const radios = () => screen.getAllByRole('radio');
+const HEADLINES = [
+  'THE FALSE SUMMER',
+  'THE COMPLIANCE STORM',
+  '1,095 DAYS',
+  '$20,000 PER VIOLATION',
+  'A POLICY IS NOT A CONTROL',
+  'THE STATE PATCHWORK',
+  'THE GLOBAL PATCHWORK',
+  'TRUMP EO 14409: JUNE 2, 2026',
+  'EU VOTE: JUNE 16, 2026',
+  'THE RTFCT DIFFERENCE',
+  'EXPLORE THE JURISDICTIONS',
+]
 
+describe('SplitSlider (Global Patchwork hero)', () => {
   it('renders the slider container', () => {
-    const { container } = render(<SplitSlider />);
-    expect(container.querySelector('.rfth')).toBeInTheDocument();
-  });
+    const { container } = render(<SplitSlider />)
+    expect(container.querySelector('.rfth')).toBeInTheDocument()
+  })
 
-  it('renders 9 radio inputs in one radiogroup with slide 1 checked by default', () => {
-    render(<SplitSlider />);
-    const inputs = radios() as HTMLInputElement[];
-    expect(inputs).toHaveLength(9);
-    inputs.forEach((r) => expect(r.getAttribute('name')).toBe('rfth-slide'));
-    expect(inputs[0].checked).toBe(true);
-    expect(inputs.slice(1).every((r) => !r.checked)).toBe(true);
-  });
+  it('renders 11 slides with the first active by default', () => {
+    const { container } = render(<SplitSlider />)
+    const slides = container.querySelectorAll('.rfth-slide')
+    expect(slides).toHaveLength(11)
+    const active = container.querySelectorAll('.rfth-slide.is-active')
+    expect(active).toHaveLength(1)
+    expect(slides[0].classList.contains('is-active')).toBe(true)
+  })
 
-  it('renders 9 navigation dots labelled for each slide', () => {
-    const { container } = render(<SplitSlider />);
-    const labels = Array.from(container.querySelectorAll('label.rfth-dot'));
-    expect(labels).toHaveLength(9);
-    labels.forEach((l, i) =>
-      expect(l.getAttribute('for')).toBe(`rfth-r-${i + 1}`)
-    );
-  });
+  it('renders all 11 spec headlines', () => {
+    render(<SplitSlider />)
+    HEADLINES.forEach((h) => expect(screen.getByText(h)).toBeInTheDocument())
+  })
 
-  it('renders exactly one counter with the correct total', () => {
-    const { container } = render(<SplitSlider />);
-    expect(container.querySelectorAll('.rfth-counter')).toHaveLength(1);
-    expect(container.querySelectorAll('.rfth-count')).toHaveLength(9);
-    expect(container.querySelector('.rfth-count-total')?.textContent).toBe('09');
-  });
+  it('renders 11 navigation dots labelled per slide', () => {
+    const { container } = render(<SplitSlider />)
+    const dots = container.querySelectorAll('.rfth-dot')
+    expect(dots).toHaveLength(11)
+    expect(dots[0].getAttribute('aria-current')).toBe('true')
+  })
 
-  it('renders all 9 spec headlines', () => {
-    render(<SplitSlider />);
-    [
-      'THE REGULATORY THEATRE',
-      'EU VOTE: JUNE 16, 2026',
-      'TRUMP EO 14409: JUNE 2, 2026',
-      'THE STATE PATCHWORK',
-      '€35 MILLION OR 7%',
-      '$20,000 PER VIOLATION',
-      '1,095 DAYS',
-      'A POLICY IS NOT A CONTROL',
-      'RTFCT',
-    ].forEach((h) => expect(screen.getByText(h)).toBeInTheDocument());
-  });
+  it('shows a counter starting at 01 / 11', () => {
+    const { container } = render(<SplitSlider />)
+    const counter = container.querySelector('.rfth-counter')
+    expect(counter?.textContent?.replace(/\s+/g, ' ').trim()).toBe('01 / 11')
+  })
 
-  it('leads with Sidecar (not Interceptor) on the final slide', () => {
-    render(<SplitSlider />);
-    expect(screen.getByText(/Sidecar Capture is the lead/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Interceptor is the lead/i)).not.toBeInTheDocument();
-  });
+  it('alternates copy sides: slide 1 copy left, slide 2 copy right', () => {
+    const { container } = render(<SplitSlider />)
+    const slides = container.querySelectorAll('.rfth-slide')
+    const s1Left = slides[0].querySelector('.rfth-half-left')
+    const s2Right = slides[1].querySelector('.rfth-half-right')
+    expect(s1Left?.textContent).toContain('THE FALSE SUMMER')
+    expect(s2Right?.textContent).toContain('THE COMPLIANCE STORM')
+  })
 
-  it('exposes persistent PRODUCT and BYPASS links to /product', () => {
-    render(<SplitSlider />);
-    const product = screen.getByRole('link', { name: 'PRODUCT' });
-    const bypass = screen.getByRole('link', { name: 'BYPASS' });
-    expect(product).toHaveAttribute('href', '/product');
-    expect(bypass).toHaveAttribute('href', '/product');
-  });
+  it('disables the prev arrow on the first slide and advances with next', () => {
+    const { container } = render(<SplitSlider />)
+    const prev = screen.getByLabelText('Previous slide') as HTMLButtonElement
+    const next = screen.getByLabelText('Next slide') as HTMLButtonElement
+    expect(prev.disabled).toBe(true)
+    expect(next.disabled).toBe(false)
+    fireEvent.click(next)
+    const slides = container.querySelectorAll('.rfth-slide')
+    expect(slides[1].classList.contains('is-active')).toBe(true)
+    expect((screen.getByLabelText('Previous slide') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('jumps directly to a slide via its dot', () => {
+    const { container } = render(<SplitSlider />)
+    const dots = container.querySelectorAll('.rfth-dot')
+    fireEvent.click(dots[6])
+    const slides = container.querySelectorAll('.rfth-slide')
+    expect(slides[6].classList.contains('is-active')).toBe(true)
+  })
+
+  it('points the final transition slide CTA at the Jurisdictions section', () => {
+    const { container } = render(<SplitSlider />)
+    // Inactive slides are aria-hidden, so query the CTA anchor directly.
+    const ctas = Array.from(container.querySelectorAll('a.rfth-cta'))
+    const jurisdictionsCta = ctas.find((a) =>
+      /EXPLORE JURISDICTIONS/i.test(a.textContent ?? '')
+    )
+    expect(jurisdictionsCta).toBeDefined()
+    expect(jurisdictionsCta).toHaveAttribute('href', '/jurisdictions')
+  })
 
   it('keeps the CIVITAS wordmark in the footer chrome, not inside the slide stack', () => {
-    const { container } = render(<SplitSlider />);
-    const civ = screen.getByAltText('CIVITAS');
-    expect(civ.closest('.rfth-slides')).toBeNull();
-    expect(civ.closest('.rfth-chrome-bottom')).not.toBeNull();
-  });
-
-  it('renders no MENU affordance inline in the hero', () => {
-    render(<SplitSlider />);
-    expect(screen.queryByText('MENU')).not.toBeInTheDocument();
-  });
-});
+    const { container } = render(<SplitSlider />)
+    const civ = screen.getByAltText('CIVITAS')
+    expect(civ.closest('.rfth-slides')).toBeNull()
+    expect(civ.closest('.rfth-chrome-bottom')).not.toBeNull()
+  })
+})

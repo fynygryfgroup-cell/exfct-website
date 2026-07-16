@@ -20,8 +20,10 @@ const ROOT = process.cwd()
 // The locked palette. Lowercased, both #rgb and #rrggbb forms.
 const ALLOWED_HEX = new Set([
   '#0f1f2a', // Obsidian (background)
-  '#355663', // Slate
+  '#090909', // Void — deep-black background (Global Patchwork hero + Jurisdictions)
+  '#355663', // Slate / Institutional Blue
   '#e6ce7e', // Gold (Premium / Sovereign Gold — hover, active, LIVE)
+  '#cc5500', // Burnt Orange — sparing accent (Global Patchwork hero + Jurisdictions)
   '#f5f0e8', // Bone
   '#c4a35a', // Bronze Gold — default nav/link color + secondary body text (RFT-143/RFT-144)
   '#a0906a', // Deep Bronze — block headers, non-live/coming-soon links, tertiary metadata (RFT-143/RFT-144)
@@ -32,12 +34,11 @@ const ALLOWED_HEX = new Set([
   '#000000',
 ])
 
-// Hero (RFT-156): the 9-Sovereign homepage slider runs its own locked palette,
-// deliberately distinct from the site-wide Prague palette above.
-//   Gold #D4AF37, Neon Green #39FF14 (Black/White already globally allowed).
-// These are permitted ONLY within the hero component + its visuals.
-const HERO_ALLOWED_HEX = new Set(['#d4af37', '#39ff14'])
-const HERO_PATHS = ['components/SplitSlider', 'components/hero/']
+// The Global Patchwork homepage hero + Jurisdictions section use only the
+// globally-allowed palette above (Void, Institutional Blue, Premium Gold,
+// Burnt Orange, White), so no hero-specific allowlist is required.
+const HERO_ALLOWED_HEX = new Set()
+const HERO_PATHS = ['components/SplitSlider']
 
 // Files/dirs that are off-limits (portal, composer tooling, generated, tests).
 const SKIP_DIRS = new Set([
