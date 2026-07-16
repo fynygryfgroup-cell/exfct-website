@@ -89,10 +89,16 @@ describe('GlobalFrame', () => {
     expect(screen.getByAltText('RTFCT').closest('a')).toHaveAttribute('href', '/');
   });
 
-  it('renders RTFCT and CIVITAS wordmarks at locked heights', () => {
+  it('sizes the RTFCT and CIVITAS wordmarks responsively so they fit within the screen', () => {
     renderAt('/product');
-    expect(screen.getByAltText('RTFCT').className).toContain('h-[67px]');
-    expect(screen.getByAltText('CIVITAS').className).toContain('h-[86px]');
+    const rtfct = screen.getByAltText('RTFCT');
+    expect(rtfct.className).toContain('object-contain');
+    expect(rtfct.className).toContain('h-[clamp(');
+    expect(rtfct.className).toContain('max-w-[');
+    const civitas = screen.getByAltText('CIVITAS');
+    expect(civitas.className).toContain('object-contain');
+    expect(civitas.className).toContain('h-[clamp(');
+    expect(civitas.className).toContain('max-w-[');
   });
 
   it('renders the Access Rail with LOGIN and legal links, and no DEMO', () => {
@@ -106,7 +112,7 @@ describe('GlobalFrame', () => {
     expect(screen.queryByText('DEMO')).not.toBeInTheDocument();
   });
 
-  it('renders mobile control bar with hamburger and 3-dot icons', () => {
+  it('renders a hamburger menu toggle and a mobile identity control', () => {
     renderAt('/product');
     expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
     expect(screen.getByLabelText('Identity menu')).toBeInTheDocument();
