@@ -237,32 +237,49 @@ export default function SplitSlider() {
     const root = rootRef.current
     if (!root) return
 
-    const COOLDOWN = 520
+    // Discrete cooldown for keyboard/touch (each gesture is one event).
+    const COOLDOWN = 500
+    // Trackpad/mouse momentum fires a stream of wheel events for one flick;
+    // keep the slider locked until the stream goes idle for this long, so a
+    // single gesture only advances one slide.
+    const WHEEL_IDLE = 260
+
+    let unlockTimer: number | undefined
+    const scheduleUnlock = (ms: number) => {
+      if (unlockTimer) window.clearTimeout(unlockTimer)
+      unlockTimer = window.setTimeout(() => {
+        lockedRef.current = false
+      }, ms)
+    }
+
     const advance = (dir: 1 | -1) => {
-      if (lockedRef.current) return
       const next = activeRef.current + dir
       if (next < 0 || next >= N) return
-      lockedRef.current = true
       activeRef.current = next
       setActive(next)
-      window.setTimeout(() => {
-        lockedRef.current = false
-      }, COOLDOWN)
     }
 
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 2) return
+      if (Math.abs(e.deltaY) < 4) return
       e.preventDefault()
+      if (lockedRef.current) {
+        // Still coasting on inertia — extend the lock so momentum can't advance again.
+        scheduleUnlock(WHEEL_IDLE)
+        return
+      }
+      lockedRef.current = true
       advance(e.deltaY > 0 ? 1 : -1)
+      scheduleUnlock(WHEEL_IDLE)
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
-        e.preventDefault()
-        advance(1)
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
-        e.preventDefault()
-        advance(-1)
-      }
+      const forward = e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight'
+      const back = e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft'
+      if (!forward && !back) return
+      e.preventDefault()
+      if (lockedRef.current) return
+      lockedRef.current = true
+      advance(forward ? 1 : -1)
+      scheduleUnlock(COOLDOWN)
     }
     let touchStartY = 0
     const onTouchStart = (e: TouchEvent) => {
@@ -271,7 +288,10 @@ export default function SplitSlider() {
     const onTouchEnd = (e: TouchEvent) => {
       const endY = e.changedTouches[0]?.clientY ?? touchStartY
       const dy = touchStartY - endY
-      if (Math.abs(dy) > 40) advance(dy > 0 ? 1 : -1)
+      if (Math.abs(dy) <= 40 || lockedRef.current) return
+      lockedRef.current = true
+      advance(dy > 0 ? 1 : -1)
+      scheduleUnlock(COOLDOWN)
     }
 
     root.addEventListener('wheel', onWheel, { passive: false })
@@ -279,6 +299,7 @@ export default function SplitSlider() {
     root.addEventListener('touchstart', onTouchStart, { passive: true })
     root.addEventListener('touchend', onTouchEnd, { passive: true })
     return () => {
+      if (unlockTimer) window.clearTimeout(unlockTimer)
       root.removeEventListener('wheel', onWheel)
       window.removeEventListener('keydown', onKey)
       root.removeEventListener('touchstart', onTouchStart)
