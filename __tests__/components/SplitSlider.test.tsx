@@ -22,7 +22,8 @@ const HEADLINES = [
   'TRUMP EO 14409: JUNE 2, 2026',
   'EU VOTE: JUNE 16, 2026',
   'THE RTFCT DIFFERENCE',
-  'EXPLORE THE JURISDICTIONS',
+  // Final slide is now the jurisdictions hero itself (sentence-case headline).
+  'Explore the Jurisdictions',
 ]
 
 describe('SplitSlider (Global Patchwork hero)', () => {
@@ -87,15 +88,14 @@ describe('SplitSlider (Global Patchwork hero)', () => {
     expect(slides[6].classList.contains('is-active')).toBe(true)
   })
 
-  it('points the final transition slide CTA at the Jurisdictions section', () => {
+  it('plays the jurisdictions torn-photo hand-off when the final slide is reached', () => {
     const { container } = render(<SplitSlider />)
-    // Inactive slides are aria-hidden, so query the CTA anchor directly.
-    const ctas = Array.from(container.querySelectorAll('a.rfth-cta'))
-    const jurisdictionsCta = ctas.find((a) =>
-      /EXPLORE JURISDICTIONS/i.test(a.textContent ?? '')
-    )
-    expect(jurisdictionsCta).toBeDefined()
-    expect(jurisdictionsCta).toHaveAttribute('href', '/jurisdictions')
+    // No hand-off overlay until the final slide is active.
+    expect(container.querySelector('.rft-ho')).toBeNull()
+    const dots = container.querySelectorAll('.rfth-dot')
+    fireEvent.click(dots[dots.length - 1])
+    // Reaching the last slide auto-starts the split hand-off to /jurisdictions.
+    expect(container.querySelector('.rft-ho')).toBeInTheDocument()
   })
 
   it('no longer renders its own chrome bars — the universal GlobalFrame bars are used instead', () => {
