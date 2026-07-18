@@ -361,7 +361,7 @@ export default function SplitSlider() {
       {/* Chrome — RTFCT wordmark top, CIVITAS wordmark bottom, both White. */}
       <div className="rfth-chrome rfth-chrome-top">
         <a href="/" className="pl-6" style={{ pointerEvents: 'auto' }} aria-label="RTFCT home">
-          <Wordmark color="#FFFFFF" uniformWeight={400} style={{ fontSize: '1.5rem' }} />
+          <Wordmark color="#FFFFFF" style={{ fontSize: '1.5rem' }} />
         </a>
       </div>
       <div className="rfth-chrome rfth-chrome-bottom">

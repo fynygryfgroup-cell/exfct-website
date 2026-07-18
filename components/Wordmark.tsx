@@ -1,15 +1,18 @@
 import type { CSSProperties } from 'react'
 
 // RTFCT text wordmark, rendered as live Montserrat text (variable font) so the
-// letterforms are consistent everywhere the mark appears — left-frame chrome,
-// slider chrome, etc. Default weights per the Visual Physics Canon: R/F/C = 400,
-// both T = 460. Pass `uniformWeight` to render every letter at one weight (used
-// by the slider chrome, which is a flat 400).
+// letterforms are consistent everywhere the mark appears — chrome, slider, etc.
+//
+// The wordmark uses a canonical set of graduated per-letter weights that is
+// deliberately OUTSIDE the site-wide 100–400 typography rule (these values are
+// specific to the wordmark and print activities): R 140, first T 220, F 300,
+// C 380, second T 460. Rendering these arbitrary axis values requires the
+// Montserrat variable font (loaded in app/layout.tsx without a fixed weight set).
 const LETTERS: { char: string; weight: number }[] = [
-  { char: 'R', weight: 400 },
-  { char: 'T', weight: 460 },
-  { char: 'F', weight: 400 },
-  { char: 'C', weight: 400 },
+  { char: 'R', weight: 140 },
+  { char: 'T', weight: 220 },
+  { char: 'F', weight: 300 },
+  { char: 'C', weight: 380 },
   { char: 'T', weight: 460 },
 ]
 
@@ -18,11 +21,9 @@ interface WordmarkProps {
   style?: CSSProperties
   /** Glyph color. Defaults to white per the Visual Physics Canon. */
   color?: string
-  /** When set, every letter renders at this weight instead of the graduated set. */
-  uniformWeight?: number
 }
 
-export default function Wordmark({ className = '', style, color = '#FFFFFF', uniformWeight }: WordmarkProps) {
+export default function Wordmark({ className = '', style, color = '#FFFFFF' }: WordmarkProps) {
   return (
     <span
       role="img"
@@ -40,7 +41,7 @@ export default function Wordmark({ className = '', style, color = '#FFFFFF', uni
       }}
     >
       {LETTERS.map((l, i) => (
-        <span key={i} aria-hidden="true" style={{ fontWeight: uniformWeight ?? l.weight }}>
+        <span key={i} aria-hidden="true" style={{ fontWeight: l.weight }}>
           {l.char}
         </span>
       ))}
