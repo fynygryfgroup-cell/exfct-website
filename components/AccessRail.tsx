@@ -148,6 +148,7 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
       {/* DESKTOP: 400px slide-out drawer (©2026 uses a 100px mini-panel). */}
       <div
         className="rft-rightdrawer rft-desktop-frame"
+        data-open={active ? true : undefined}
         style={{
           width: isCopyright ? '260px' : '400px',
           transform: active ? 'translateX(0)' : 'translateX(100%)',
@@ -221,7 +222,8 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
 }
 
 const RAIL_CSS = `
-.rft-rightstrip{position:fixed;top:96px;bottom:120px;right:0;width:50px;z-index:110;display:flex;flex-direction:column;border-left:1px solid rgba(230,206,126,0.2);animation:rftFrameRight 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
+.rft-rightstrip{position:fixed;top:96px;bottom:120px;right:0;width:50px;z-index:110;flex-direction:column;border-left:1px solid rgba(230,206,126,0.2);animation:rftFrameRight 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
+@media (min-width:1024px){.rft-rightstrip.rft-desktop-frame{display:flex;}}
 @keyframes rftFrameRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
 @media (prefers-reduced-motion:reduce){.rft-rightstrip{animation:none;}}
 .rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(230,206,126,0.12);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#e6ce7e;writing-mode:vertical-rl;line-height:1;transition:color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
@@ -229,7 +231,8 @@ const RAIL_CSS = `
 .rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;outline:none;}
 .rft-dim{position:fixed;inset:0;z-index:112;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:opacity 300ms ease-out,visibility 300ms ease-out;}
 .rft-dim[data-open]{opacity:1;visibility:visible;}
-.rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;border-left:1px solid rgba(230,206,126,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;}
+.rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;border-left:1px solid rgba(230,206,126,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;pointer-events:none;}
+.rft-rightdrawer[data-open]{pointer-events:auto;}
 .rft-panel-body{padding-top:8px;}
 .rft-legal-scope :is(h1,h2,h3,h4,p,li,td,th,a,span,strong,em){color:#FFFFFF;}
 .rft-legal-scope a{color:#e6ce7e;}
