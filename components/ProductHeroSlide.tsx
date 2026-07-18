@@ -28,10 +28,6 @@ export default function ProductHeroSlide() {
     }
   }
 
-  const scrollToPricing = () => {
-    document.getElementById('pricing-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   const half = (y: string) => ({
     transform: reduced ? 'none' : (entered ? 'translateY(0)' : `translateY(${y})`),
     transition: reduced ? 'none' : `transform ${DURATION}ms ${EASE}`,
@@ -59,7 +55,7 @@ export default function ProductHeroSlide() {
                 Sidecar Capture. Verified Ledger. Court-ready artifacts.
               </p>
               <button
-                onClick={scrollToPricing}
+                onClick={scrollToNext}
                 className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#C9A227] border border-[#C9A227]/25 px-7 py-3.5 transition-colors duration-300 hover:bg-[#C9A227]/5 hover:border-[#C9A227]/50"
               >
                 REVIEW THE FULL SUITE

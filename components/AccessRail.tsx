@@ -37,15 +37,14 @@ function LoginPanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="rft-panel-body">
       <p className="font-montserrat text-[13px] uppercase tracking-[0.2em] text-[#C9A227] mb-6">
-        Sovereign Access
+        Sign In
       </p>
       <h2 className="font-montserrat text-[22px] font-normal uppercase tracking-[0.06em] text-[#FFFFFF] mb-6 leading-tight">
         Sign in
       </h2>
       <p className="font-montserrat text-[14px] font-light leading-relaxed text-[#FFFFFF]/75 mb-8">
-        Single sign-on to the RTFCT control plane is provisioned for licensed operators and
-        members of the Vanguard Cohort. Enter your sovereign portal credentials to manage vaults,
-        policy waves, and evidentiary exports.
+        Single sign-on to the RTFCT control plane is provisioned for licensed operators. Enter
+        your credentials to manage vaults, policy waves, and evidentiary exports.
       </p>
       <Link
         href="/login"
@@ -56,12 +55,12 @@ function LoginPanel({ onClose }: { onClose: () => void }) {
         Continue to sign in &rarr;
       </Link>
       <Link
-        href="/vanguard"
+        href="/founder-pass"
         onClick={onClose}
         className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#C9A227] py-4 border"
         style={{ borderColor: 'rgba(201,162,39,0.5)' }}
       >
-        Apply for Vanguard
+        Apply for Founder Pass
       </Link>
     </div>
   )
