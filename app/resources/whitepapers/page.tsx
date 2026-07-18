@@ -12,7 +12,7 @@ export default function ResourcesWhitepapersPage() {
       kicker="Resources"
       title="Whitepapers"
       intro="Long-form technical and regulatory analysis on structural compliance, the evidence substrate, and jurisdiction-aware enforcement."
-      sections={[{"heading":"The Structural Layer","body":"Why policy documents are not controls, and how inference-time enforcement changes the compliance posture of AI systems."},{"heading":"The 1,095-Day Anchor","body":"The evidentiary case for a fixed retention floor and what it means in EU, federal, and state discovery."},{"heading":"Jurisdiction-Aware Policy","body":"A model for mapping overlapping regimes onto a single set of versioned enforcement rules."},{"heading":"Request Access","body":"Whitepaper access is provisioned to the Vanguard Cohort. Apply for access to receive the full library."}]}
+      sections={[{"heading":"The Structural Layer","body":"Why policy documents are not controls, and how inference-time enforcement changes the compliance posture of AI systems."},{"heading":"The 1,095-Day Anchor","body":"The evidentiary case for a fixed retention floor and what it means in EU, federal, and state discovery."},{"heading":"Jurisdiction-Aware Policy","body":"A model for mapping overlapping regimes onto a single set of versioned enforcement rules."},{"heading":"Get the Library","body":"Enter your work email to receive the full whitepaper library as PDF downloads."}]}
     />
   )
 }

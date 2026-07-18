@@ -19,7 +19,7 @@ export async function GET() {
       {
         heading: 'Evidence & Retention',
         paragraphs: [
-          'RTFCT records court-ready, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer\u2019s sovereign vault.',
+          'RTFCT records court-ready, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer\u2019s dedicated single-tenant vault.',
         ],
       },
       {

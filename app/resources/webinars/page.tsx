@@ -12,7 +12,7 @@ export default function ResourcesWebinarsPage() {
       kicker="Resources"
       title="Webinars"
       intro="Live and on-demand sessions on AI governance, enforcement readiness, and the practice of structural compliance."
-      sections={[{"heading":"Enforcement Readiness","body":"Preparing for the EU December 2027 anchor and the US state patchwork — what to have in place, and when."},{"heading":"Architecture Deep-Dives","body":"Walkthroughs of the interceptor path, the VLT ledger, and jurisdiction-aware policy waves."},{"heading":"Q&A with the Team","body":"Direct sessions for GCs, CISOs, and engineering leaders evaluating structural compliance."},{"heading":"Register","body":"Webinar registration is provisioned to the Vanguard Cohort. Apply for access or reach us via contact."}]}
+      sections={[{"heading":"Enforcement Readiness","body":"Preparing for the EU December 2027 anchor and the US state patchwork — what to have in place, and when."},{"heading":"Architecture Deep-Dives","body":"Walkthroughs of the interceptor path, the VLT ledger, and jurisdiction-aware policy waves."},{"heading":"Q&A with the Team","body":"Direct sessions for GCs, CISOs, and engineering leaders evaluating structural compliance."},{"heading":"Register","body":"Live sessions are open to register with your work email; archived sessions stream on demand."}]}
     />
   )
 }

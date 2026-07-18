@@ -6,7 +6,7 @@ const horizons = [
       "VLT Foundation",
       "Evidentiary Export",
       "Community Substrate",
-      "Vanguard Cohort",
+      "Founder Pass",
     ],
   },
   {
@@ -63,7 +63,7 @@ export default function RoadmapPage() {
           </h2>
           <p className="text-[#FFFFFF]/60 mb-8 max-w-3xl mx-auto text-center">
             Delivery is organized against statutory pressure: foundation now,
-            sector expansion near, and sovereign jurisdictional coverage on the
+            sector expansion near, and cross-jurisdictional coverage on the
             horizon.
           </p>
 
@@ -211,13 +211,13 @@ export default function RoadmapPage() {
             WAVE 1 APPROACHES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Wave 1 enforcement begins August 2, 2026. Book now.
+            Wave 1 enforcement begins August 2, 2026.
           </h2>
           <a 
-            href="/pricing"
+            href="/plans"
             className="inline-block border border-[#C9A227] bg-transparent px-10 py-4 text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
           >
-            BEGIN ONBOARDING
+            SEE PLANS
             <span className="ml-2">&rarr;</span>
           </a>
         </div>
