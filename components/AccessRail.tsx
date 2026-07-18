@@ -225,9 +225,8 @@ const RAIL_CSS = `
 @media (min-width:1024px){.rft-rightstrip.rft-desktop-frame{display:flex;}}
 @keyframes rftFrameRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
 @media (prefers-reduced-motion:reduce){.rft-rightstrip{animation:none;}}
-.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(201,162,39,0.12);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#C9A227;writing-mode:vertical-rl;line-height:1;transition:color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
-.rft-util-button:last-child{border-bottom:0;}
-.rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;outline:none;}
+.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:1px solid rgba(201,162,39,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;color:#C9A227;writing-mode:vertical-rl;white-space:nowrap;line-height:1;transition:color 200ms ease-in-out,border-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
+.rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;border-color:rgba(204,85,0,0.6);outline:none;}
 .rft-dim{position:fixed;inset:0;z-index:112;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:opacity 300ms ease-out,visibility 300ms ease-out;}
 .rft-dim[data-open]{opacity:1;visibility:visible;}
 .rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;transition:transform 300ms ease-out;pointer-events:none;}
