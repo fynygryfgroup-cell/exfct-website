@@ -36,11 +36,11 @@ const horizons = [
 
 export default function RoadmapPage() {
   return (
-    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-6">
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-6">
             ROADMAP
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
@@ -55,13 +55,13 @@ export default function RoadmapPage() {
       {/* SECTION 2: THREE HORIZONS */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
             THREE HORIZONS
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Build what enforcement requires, when it requires it.
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-8 max-w-3xl mx-auto text-center">
+          <p className="text-[#FFFFFF]/60 mb-8 max-w-3xl mx-auto text-center">
             Delivery is organized against statutory pressure: foundation now,
             sector expansion near, and sovereign jurisdictional coverage on the
             horizon.
@@ -71,21 +71,21 @@ export default function RoadmapPage() {
             {horizons.map((horizon) => (
               <article
                 key={horizon.name}
-                className="border border-[#355663] bg-[#0f1f2a] p-8"
+                className="border border-[#1A1A1A] bg-[#050505] p-8"
               >
-                <p className="text-[#e6ce7e] text-xs font-light tracking-[0.18em] uppercase">
+                <p className="text-[#C9A227] text-xs font-light tracking-[0.18em] uppercase">
                   {horizon.name}
                 </p>
                 <h3 className="mt-3 text-2xl font-light text-white">
                   {horizon.period}
                 </h3>
-                <ul className="mt-8 space-y-4 border-t border-[#355663]/50 pt-6">
+                <ul className="mt-8 space-y-4 border-t border-[#1A1A1A]/50 pt-6">
                   {horizon.items.map((item) => (
                     <li
                       key={item}
-                      className="flex gap-3 text-sm font-light leading-relaxed text-[#f5f0e8]/70"
+                      className="flex gap-3 text-sm font-light leading-relaxed text-[#FFFFFF]/70"
                     >
-                      <span className="text-[#e6ce7e]">—</span>
+                      <span className="text-[#C9A227]">—</span>
                       {item}
                     </li>
                   ))}
@@ -99,7 +99,7 @@ export default function RoadmapPage() {
       {/* SECTION 3: RTFCT COVERAGE POSTURE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
             RTFCT COVERAGE POSTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
@@ -110,26 +110,26 @@ export default function RoadmapPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">REGULATORY WAVE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">RTFCT COVERAGE</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">STATUS</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">REGULATORY WAVE</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">RTFCT COVERAGE</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">STATUS</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · Q4 2026</td>
+                  <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Interceptor Core</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">PRE-ORDER · Q4 2026</td>
+                  <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
                   <td className="p-4 text-white">Interceptor EU</td>
-                  <td className="p-4 text-[#e6ce7e] font-light">Early Access Q4 2026</td>
+                  <td className="p-4 text-[#C9A227] font-light">Early Access Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Safety Critical (Aug 2028)</td>
@@ -158,15 +158,15 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 4: BUILD PRINCIPLES */}
-      <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
+      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
             BUILD PRINCIPLES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             How we build.
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             These principles guide every decision about what we build and when we ship it.
           </p>
           
@@ -193,10 +193,10 @@ export default function RoadmapPage() {
                 desc: 'Existing customers automatically inherit new coverage. No migration required. No disruption to your evidentiary chain.'
               }
             ].map((item, i) => (
-              <div key={i} className="border border-[#355663] p-6 text-center">
-                <p className="text-[#e6ce7e] text-2xl font-light mb-4">{item.num}</p>
-                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
-                <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
+              <div key={i} className="border border-[#1A1A1A] p-6 text-center">
+                <p className="text-[#C9A227] text-2xl font-light mb-4">{item.num}</p>
+                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
+                <p className="text-sm text-[#FFFFFF]/60">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -206,8 +206,8 @@ export default function RoadmapPage() {
       {/* SECTION 5: CLOSING CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
             WAVE 1 APPROACHES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -215,7 +215,7 @@ export default function RoadmapPage() {
           </h2>
           <a 
             href="/pricing"
-            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
+            className="inline-block border border-[#C9A227] bg-transparent px-10 py-4 text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
           >
             BEGIN ONBOARDING
             <span className="ml-2">&rarr;</span>

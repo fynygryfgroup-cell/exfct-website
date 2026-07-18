@@ -20,7 +20,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
   const [railOpen, setRailOpen] = useState<string | null>(null)
 
   return (
-    <div className="relative min-h-screen" style={{ background: '#090909' }}>
+    <div className="relative min-h-screen" style={{ background: '#050505' }}>
       {/* Universal bars — fixed, never animate, present on every surface. */}
       <ChromeBars
         onWordmarkTap={() => setLeftMobileOpen(true)}

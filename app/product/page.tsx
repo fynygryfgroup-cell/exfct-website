@@ -3,7 +3,7 @@ import ProductSections from '@/components/ProductSections'
 
 export default function ProductPage() {
   return (
-    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO — final split-screen slide, continues from the homepage slider */}
       <ProductHeroSlide />
 

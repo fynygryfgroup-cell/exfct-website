@@ -42,6 +42,10 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/slides/RFT-wordmark-white.svg" alt="RTFCT" className="rft-rtfct-svg" />
         </button>
+        {/* Desktop: COMMIT commercial throttle → /plans. */}
+        <Link href="/plans" className="rft-commit-button rft-desktop-only">
+          Commit
+        </Link>
         {/* Mobile: MENU opens the right overlay. */}
         <button type="button" onClick={onMenuTap} className="rft-menu-button rft-mobile-only">
           Menu
@@ -66,8 +70,12 @@ const BARS_CSS = `
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:72px;width:auto;display:block;}
 .rft-civitas-svg{height:96px;max-height:100%;width:auto;max-width:70vw;object-fit:contain;display:block;align-self:flex-end;}
-.rft-menu-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#e6ce7e;padding:8px 4px;}
-.rft-menu-button:hover,.rft-menu-button:focus-visible{color:#cc5500;outline:none;}
+.rft-menu-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.05em;color:#C9A227;padding:8px 16px;}
+.rft-menu-button:hover,.rft-menu-button:focus-visible{color:#CC5500;outline:none;}
+/* COMMIT button: gold fill, sharp corners, 16px from right edge, centered. */
+.rft-commit-button{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:#C9A227;color:#050505;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:0.05em;border-radius:0;padding:12px 24px;text-decoration:none;transition:background-color 200ms ease,color 200ms ease;}
+.rft-commit-button:hover,.rft-commit-button:focus-visible{background:#CC5500;color:#FFFFFF;outline:none;}
+@media (max-width:1023px){.rft-commit-button{font-size:12px;padding:8px 16px;}}
 .rft-desktop-only{display:none;}
 .rft-mobile-only{display:inline-flex;}
 @media (min-width:1024px){

@@ -49,7 +49,7 @@ describe('TerminalPanel', () => {
 
   it('renders the cursor prompt', () => {
     const { container } = render(<TerminalPanel />);
-    const promptSpan = container.querySelector('.text-\\[\\#e6ce7e\\]');
+    const promptSpan = container.querySelector('.text-\\[\\#C9A227\\]');
     expect(promptSpan).toBeInTheDocument();
     // There should be a blinking cursor element
     const cursor = container.querySelector('.animate-pulse');

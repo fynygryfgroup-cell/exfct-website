@@ -34,7 +34,7 @@ export default function Preloader({ onComplete }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-[#0f1f2a] flex items-center justify-center"
+      className="fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center"
       style={{
         transform: out ? 'translateY(-100%)' : 'translateY(0)',
         transition: out ? `transform ${EXIT_MS}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
@@ -47,7 +47,7 @@ export default function Preloader({ onComplete }: Props) {
             className="font-['Montserrat',sans-serif] text-7xl md:text-9xl select-none tracking-[0.15em]"
             style={{
               fontWeight: l.weight,
-              color: i <= lit ? '#FFFFFF' : '#0f1f2a',
+              color: i <= lit ? '#FFFFFF' : '#050505',
               textShadow: i <= lit ? '0 0 60px rgba(255,255,255,0.18)' : 'none',
               transition: 'color 60ms ease, text-shadow 60ms ease',
             }}

@@ -29,15 +29,15 @@ const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
 type StatusType = 'active' | 'imminent' | 'upcoming';
 
 const STATUS_STYLES: Record<StatusType, { borderColor: string; bg: string; accent: string; text: string; label: string }> = {
-  active: { borderColor: '#355663', bg: 'rgba(53, 86, 99, 0.1)', accent: '#355663', text: '#c4a35a', label: 'ACTIVE' },
-  imminent: { borderColor: '#e6ce7e', bg: 'rgba(230, 206, 126, 0.08)', accent: '#e6ce7e', text: '#e6ce7e', label: 'IMMINENT' },
-  upcoming: { borderColor: '#355663', bg: 'rgba(107, 114, 128, 0.06)', accent: '#355663', text: '#c4a35a', label: 'UPCOMING' },
+  active: { borderColor: '#1A1A1A', bg: 'rgba(26, 26, 26, 0.1)', accent: '#1A1A1A', text: '#C9A227', label: 'ACTIVE' },
+  imminent: { borderColor: '#C9A227', bg: 'rgba(201, 162, 39, 0.08)', accent: '#C9A227', text: '#C9A227', label: 'IMMINENT' },
+  upcoming: { borderColor: '#1A1A1A', bg: 'rgba(107, 114, 128, 0.06)', accent: '#1A1A1A', text: '#C9A227', label: 'UPCOMING' },
 };
 
-const containerStyle: React.CSSProperties = { height: '100%', display: 'flex', flexDirection: 'column', background: '#0f1f2a', padding: '2rem', gap: '1.5rem' };
+const containerStyle: React.CSSProperties = { height: '100%', display: 'flex', flexDirection: 'column', background: '#050505', padding: '2rem', gap: '1.5rem' };
 const headerStyle: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' };
-const headerTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 400, letterSpacing: '0.15em', color: '#c4a35a', textTransform: 'uppercase' };
-const headerSubtitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', color: '#f5f0e8' };
+const headerTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 400, letterSpacing: '0.15em', color: '#C9A227', textTransform: 'uppercase' };
+const headerSubtitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', color: '#FFFFFF' };
 const scrollContainerStyle: React.CSSProperties = { flex: 1, overflowX: 'auto', overflowY: 'hidden', display: 'flex', gap: '1rem', alignItems: 'center', paddingBottom: '1rem', scrollbarWidth: 'none' };
 
 const getCardStyle = (status: StatusType): React.CSSProperties => {
@@ -52,21 +52,21 @@ const getDateStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 300, color: style.text, letterSpacing: '0.05em' };
 };
-const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 300, color: '#f5f0e8', letterSpacing: '0.02em' };
+const titleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '1rem', fontWeight: 300, color: '#FFFFFF', letterSpacing: '0.02em' };
 const getJurisdictionStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
-  return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.1em', color: '#0f1f2a', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
+  return { display: 'inline-block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.1em', color: '#050505', background: style.accent, padding: '2px 6px', borderRadius: '3px', alignSelf: 'flex-start' };
 };
-const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#f5f0e8', lineHeight: 1.7, flexGrow: 1 };
+const descriptionStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', fontWeight: 300, color: '#FFFFFF', lineHeight: 1.7, flexGrow: 1 };
 const getStatusLabelStyle = (status: StatusType): React.CSSProperties => {
   const style = STATUS_STYLES[status];
   return { fontFamily: "'Montserrat', sans-serif", fontSize: '0.6rem', fontWeight: 300, letterSpacing: '0.12em', color: style.text, textTransform: 'uppercase', borderTop: '1px solid ' + style.borderColor, paddingTop: '0.5rem', marginTop: '0.5rem' };
 };
 const coverageContainerStyle: React.CSSProperties = { padding: '1rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '6px' };
-const coverageTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 300, letterSpacing: '0.14em', color: '#f5f0e8', marginBottom: '0.75rem', textTransform: 'uppercase' };
+const coverageTitleStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', fontWeight: 300, letterSpacing: '0.14em', color: '#FFFFFF', marginBottom: '0.75rem', textTransform: 'uppercase' };
 const coverageBarContainerStyle: React.CSSProperties = { height: '3px', background: 'rgba(255, 255, 255, 0.06)', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.5rem' };
-const coverageBarStyle: React.CSSProperties = { height: '100%', width: '100%', background: 'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 30%, #355663 30%, #355663 100%)', borderRadius: '2px' };
-const coverageLabelStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.55rem', color: '#a0906a', letterSpacing: '0.06em' };
+const coverageBarStyle: React.CSSProperties = { height: '100%', width: '100%', background: 'linear-gradient(to right, #C9A227 0%, #C9A227 30%, #1A1A1A 30%, #1A1A1A 100%)', borderRadius: '2px' };
+const coverageLabelStyle: React.CSSProperties = { fontFamily: "'Montserrat', sans-serif", fontSize: '0.55rem', color: '#C9A227', letterSpacing: '0.06em' };
 
 export default function EnforcementTimelinePanel() {
   const containerRef = useRef<HTMLDivElement>(null);
