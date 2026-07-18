@@ -49,8 +49,10 @@ describe('GlobalFrame', () => {
 
   it('renders the five left-frame word-buttons incl. HOW TO (no CONTACT, no icons/hamburger)', () => {
     renderAt('/product');
+    // jsdom can't evaluate the desktop `@media` query that reveals the 50px
+    // strip, so query with hidden:true (the strip is display:none until >=1024px).
     ['Jurisdictions', 'Product', 'Roadmap', 'Resources', 'How To'].forEach((label) => {
-      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: label, hidden: true })).toBeInTheDocument();
     });
     // Contact is removed from the strip; no hamburger, no menu icon.
     expect(screen.queryByRole('button', { name: 'Contact' })).not.toBeInTheDocument();
@@ -62,11 +64,11 @@ describe('GlobalFrame', () => {
     renderAt('/product');
     // Drawers are closed by default — no sub-page links visible yet.
     expect(screen.queryByText('Interceptor')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Product' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Product', hidden: true }));
     expect(screen.getByText('Interceptor').closest('a')).toHaveAttribute('href', '/product/interceptor');
     expect(screen.getByText('White Label').closest('a')).toHaveAttribute('href', '/product/white-label');
     // Sample MSA/SLA are PDF downloads under HOW TO, not in the right frame.
-    fireEvent.click(screen.getByRole('button', { name: 'How To' }));
+    fireEvent.click(screen.getByRole('button', { name: 'How To', hidden: true }));
     const msa = screen.getByText('Sample MSA (PDF)').closest('a');
     expect(msa).toHaveAttribute('href', '/how-to/sample-msa');
     expect(msa).toHaveAttribute('download');
@@ -75,13 +77,13 @@ describe('GlobalFrame', () => {
   it('renders exactly five right-frame utilities and opens a 400px drawer with the page still visible', () => {
     renderAt('/product');
     ['LOGIN', 'TERMS', 'PRIVACY', 'CANCELLATION', '©2026 CIVITAS LLC'].forEach((label) => {
-      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: label, hidden: true })).toBeInTheDocument();
     });
     // MSA/SLA are not in the right frame.
     expect(screen.queryByRole('button', { name: 'MSA' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'SLA' })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'TERMS' }));
+    fireEvent.click(screen.getByRole('button', { name: 'TERMS', hidden: true }));
     // Drawer opens (Close control appears) and the page content stays mounted.
     expect(screen.getByLabelText('Close drawer')).toBeInTheDocument();
     expect(screen.getByTestId('child')).toBeInTheDocument();

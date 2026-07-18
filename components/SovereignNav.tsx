@@ -147,6 +147,7 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
       {/* DESKTOP: section drawer, slides out to the right of the strip. */}
       <div
         className="rft-leftdrawer rft-desktop-frame"
+        data-open={active ? true : undefined}
         style={{ transform: active ? 'translateX(0)' : 'translateX(-100%)', background: '#050505' }}
         aria-hidden={!active}
       >
@@ -225,14 +226,15 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
 // drawer text. Montserrat, ALL CAPS, weight 400. Words only — no icons.
 const NAV_CSS = `
 .rft-desktop-frame{display:none;}
-@media (min-width:1024px){.rft-desktop-frame{display:block;}}
-.rft-leftstrip{position:fixed;top:96px;bottom:120px;left:0;width:50px;z-index:110;display:flex;flex-direction:column;border-right:1px solid rgba(230,206,126,0.2);animation:rftFrameLeft 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
+@media (min-width:1024px){.rft-desktop-frame{display:block;}.rft-leftstrip.rft-desktop-frame{display:flex;}}
+.rft-leftstrip{position:fixed;top:96px;bottom:120px;left:0;width:50px;z-index:110;flex-direction:column;border-right:1px solid rgba(230,206,126,0.2);animation:rftFrameLeft 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
 @keyframes rftFrameLeft{from{opacity:0;transform:translateX(-50px);}to{opacity:1;transform:translateX(0);}}
 @media (prefers-reduced-motion:reduce){.rft-leftstrip{animation:none;}}
 .rft-strip-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(230,206,126,0.12);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#e6ce7e;writing-mode:vertical-rl;line-height:1;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;}
 .rft-strip-button:last-child{border-bottom:0;}
 .rft-strip-button:hover,.rft-strip-button:focus-visible,.rft-strip-button[data-active]{color:#cc5500;outline:none;}
-.rft-leftdrawer{position:fixed;top:96px;bottom:120px;left:50px;width:320px;z-index:109;border-right:1px solid rgba(230,206,126,0.25);box-shadow:16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;overflow-y:auto;}
+.rft-leftdrawer{position:fixed;top:96px;bottom:120px;left:50px;width:320px;z-index:109;border-right:1px solid rgba(230,206,126,0.25);box-shadow:16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;overflow-y:auto;pointer-events:none;}
+.rft-leftdrawer[data-open]{pointer-events:auto;}
 .rft-leftdrawer-inner{padding:32px 28px;}
 .rft-drawer-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;}
 .rft-drawer-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:#e6ce7e;transition:color 200ms ease-in-out;}
