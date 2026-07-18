@@ -1,5 +1,6 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Wordmark from './Wordmark'
 
 // RFT — Global Patchwork split-slider.
 //
@@ -357,21 +358,16 @@ export default function SplitSlider() {
         </button>
       </div>
 
-      {/* Chrome — RTFCT wordmark top, CIVITAS wordmark bottom, both Premium Gold. */}
+      {/* Chrome — RTFCT wordmark top, CIVITAS wordmark bottom, both White. */}
       <div className="rfth-chrome rfth-chrome-top">
         <a href="/" className="pl-6" style={{ pointerEvents: 'auto' }} aria-label="RTFCT home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/slides/RFT-wordmark-gold.svg"
-            alt="RTFCT"
-            className="h-[clamp(34px,5vw,54px)] max-h-full w-auto max-w-[55vw] object-contain"
-          />
+          <Wordmark color="#FFFFFF" uniformWeight={400} style={{ fontSize: '1.5rem' }} />
         </a>
       </div>
       <div className="rfth-chrome rfth-chrome-bottom">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/slides/CIV-wordmark-gold.svg"
+          src="/assets/slides/CIV-wordmark-white.svg"
           alt="CIVITAS"
           className="ml-6 h-[clamp(44px,6.5vw,72px)] max-h-full w-auto max-w-[70vw] object-contain"
         />

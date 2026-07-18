@@ -3,9 +3,10 @@ import { Montserrat } from 'next/font/google'
 import GlobalFrame from '@/components/GlobalFrame'
 import './globals.css'
 
+// Variable font (no fixed `weight` array) so arbitrary axis values such as the
+// graduated wordmark weights (140/220/300/380/460) render precisely.
 const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400'],
   variable: '--font-montserrat',
 })
 
