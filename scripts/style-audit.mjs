@@ -21,6 +21,7 @@ const ROOT = process.cwd()
 const ALLOWED_HEX = new Set([
   '#0f1f2a', // Obsidian (background)
   '#090909', // Void — deep-black background (Global Patchwork hero + Jurisdictions)
+  '#050505', // Bar Black — universal top/bottom chrome bars
   '#355663', // Slate / Institutional Blue
   '#e6ce7e', // Gold (Premium / Sovereign Gold — hover, active, LIVE)
   '#cc5500', // Burnt Orange — sparing accent (Global Patchwork hero + Jurisdictions)
