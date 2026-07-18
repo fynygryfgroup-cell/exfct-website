@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import JurisdictionsHero from '@/components/JurisdictionsHero'
 
 export const metadata: Metadata = {
   title: 'Jurisdictions — RTFCT',
@@ -86,19 +87,8 @@ const UNIFIERS = [
 export default function JurisdictionsPage() {
   return (
     <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
-      {/* HERO */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-24 text-center">
-        <p className="text-[#e6ce7e] text-sm font-light tracking-[0.2em] uppercase mb-6">
-          The Global Patchwork
-        </p>
-        <h1 className="uppercase font-light leading-[1.08] mb-6 text-[clamp(2.5rem,5vw,4rem)] max-w-5xl">
-          Explore the Jurisdictions
-        </h1>
-        <p className="text-lg lg:text-xl font-normal text-white/70 max-w-3xl leading-relaxed">
-          EU AI Act. US federal rules. Fifty state laws. No two are the same — and none of
-          them wait. This is the regulatory landscape, and how RTFCT unifies compliance across it.
-        </p>
-      </section>
+      {/* HERO — split composition (seamless hand-off from the opening slider). */}
+      <JurisdictionsHero />
 
       {/* JURISDICTION GRID */}
       <section className="px-8 lg:px-20 pb-24">

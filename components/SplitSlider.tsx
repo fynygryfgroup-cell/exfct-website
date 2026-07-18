@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Wordmark from './Wordmark'
+import { useRouter } from 'next/navigation'
+import JurisdictionsHandoff from './JurisdictionsHandoff'
 
 // RFT — Global Patchwork split-slider.
 //
@@ -163,22 +164,19 @@ const SLIDER_CSS = `
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
 .rfth-dot:hover .rfth-dot-mark{background-color:#e6ce7e;}
 .rfth-dot[aria-current="true"] .rfth-dot-mark{width:8px;height:8px;background-color:#e6ce7e;box-shadow:0 0 10px rgba(230,206,126,0.6);}
-.rfth-chrome{position:absolute;left:0;right:0;z-index:30;display:flex;pointer-events:none;}
-.rfth-chrome-top{top:0;height:96px;align-items:center;background:rgba(9,9,9,0.42);border-bottom:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
-.rfth-chrome-bottom{bottom:0;height:120px;align-items:flex-end;background:rgba(9,9,9,0.42);border-top:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 @media (max-width:767px){
   .rfth-divider{display:none;}
   .rfth-rail{right:14px;gap:12px;}
 }
 `
 
-function Copy({ s }: { s: Slide }) {
+function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
   return (
     <div className="rfth-copy">
       <div className="rfth-copy-inner">
         <h2 className="rfth-headline">{s.headline}</h2>
         <p className="rfth-subhead">{s.subhead}</p>
-        <a className="rfth-cta" href={s.cta.href}>
+        <a className="rfth-cta" href={s.cta.href} onClick={onCtaClick}>
           {s.cta.label} &rarr;
         </a>
       </div>
@@ -208,10 +206,23 @@ function Visual({ s }: { s: Slide }) {
 
 export default function SplitSlider() {
   const N = SLIDES.length
+  const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
+  const [transitioning, setTransitioning] = useState(false)
   const activeRef = useRef(0)
   const lockedRef = useRef(false)
+
+  // §3 — the final slide hands off to /jurisdictions via the torn-photograph
+  // transition. The CTA remains a real link (progressive enhancement); when JS
+  // is available we intercept it to play the transition, then navigate.
+  const beginHandoff = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault()
+      setTransitioning(true)
+    },
+    []
+  )
 
   const goTo = useCallback(
     (index: number) => {
@@ -290,8 +301,10 @@ export default function SplitSlider() {
       <div className="rfth-slides">
         {SLIDES.map((s, i) => {
           const copyLeft = i % 2 === 0
-          const left = copyLeft ? <Copy s={s} /> : <Visual s={s} />
-          const right = copyLeft ? <Visual s={s} /> : <Copy s={s} />
+          const isFinal = i === N - 1
+          const copy = <Copy s={s} onCtaClick={isFinal ? beginHandoff : undefined} />
+          const left = copyLeft ? copy : <Visual s={s} />
+          const right = copyLeft ? <Visual s={s} /> : copy
           return (
             <article
               key={s.id}
@@ -358,20 +371,11 @@ export default function SplitSlider() {
         </button>
       </div>
 
-      {/* Chrome — RTFCT wordmark top, CIVITAS wordmark bottom, both White. */}
-      <div className="rfth-chrome rfth-chrome-top">
-        <a href="/" className="pl-6" style={{ pointerEvents: 'auto' }} aria-label="RTFCT home">
-          <Wordmark color="#FFFFFF" style={{ fontSize: '1.5rem' }} />
-        </a>
-      </div>
-      <div className="rfth-chrome rfth-chrome-bottom">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/slides/CIV-wordmark-white.svg"
-          alt="CIVITAS"
-          className="ml-6 h-[clamp(44px,6.5vw,72px)] max-h-full w-auto max-w-[70vw] object-contain"
-        />
-      </div>
+      {/* §3 — torn-photograph hand-off to /jurisdictions. The universal top/
+          bottom bars (GlobalFrame) stay fixed above this overlay throughout. */}
+      {transitioning && (
+        <JurisdictionsHandoff onComplete={() => router.push('/jurisdictions')} />
+      )}
     </section>
   )
 }

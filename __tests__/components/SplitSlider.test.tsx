@@ -2,6 +2,11 @@ import React from 'react'
 import { render, screen, fireEvent } from '@testing-library/react'
 import SplitSlider from '@/components/SplitSlider'
 
+// The slider uses the App Router for the §3 hand-off navigation.
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn() }),
+}))
+
 // Global Patchwork hero — 11 slides (10 narrative + 1 Jurisdictions transition).
 // The slider is JS state-driven: one slide is active at a time, copy and imagery
 // alternate sides each transition, and the rail exposes prev/next arrows + dots.
@@ -93,10 +98,10 @@ describe('SplitSlider (Global Patchwork hero)', () => {
     expect(jurisdictionsCta).toHaveAttribute('href', '/jurisdictions')
   })
 
-  it('keeps the CIVITAS wordmark in the footer chrome, not inside the slide stack', () => {
+  it('no longer renders its own chrome bars — the universal GlobalFrame bars are used instead', () => {
     const { container } = render(<SplitSlider />)
-    const civ = screen.getByAltText('CIVITAS')
-    expect(civ.closest('.rfth-slides')).toBeNull()
-    expect(civ.closest('.rfth-chrome-bottom')).not.toBeNull()
+    expect(container.querySelector('.rfth-chrome-top')).toBeNull()
+    expect(container.querySelector('.rfth-chrome-bottom')).toBeNull()
+    expect(screen.queryByAltText('CIVITAS')).not.toBeInTheDocument()
   })
 })
