@@ -1,5 +1,9 @@
 import { buildSamplePdf } from '@/lib/samplePdf'
 
+// Cloudflare Pages (next-on-pages) requires non-static routes to run on the Edge
+// runtime. pdf-lib is pure JS and edge-compatible.
+export const runtime = 'edge'
+
 // HOW TO → Sample MSA: a generated PDF download (pdf-lib, not Playwright).
 export async function GET() {
   const bytes = await buildSamplePdf({
