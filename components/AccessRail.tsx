@@ -36,7 +36,7 @@ const COPYRIGHT_LINE =
 function LoginPanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="rft-panel-body">
-      <p className="font-montserrat text-[13px] uppercase tracking-[0.2em] text-[#e6ce7e] mb-6">
+      <p className="font-montserrat text-[13px] uppercase tracking-[0.2em] text-[#C9A227] mb-6">
         Sovereign Access
       </p>
       <h2 className="font-montserrat text-[22px] font-normal uppercase tracking-[0.06em] text-[#FFFFFF] mb-6 leading-tight">
@@ -51,15 +51,15 @@ function LoginPanel({ onClose }: { onClose: () => void }) {
         href="/login"
         onClick={onClose}
         className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#050505] mb-4 py-4"
-        style={{ background: '#e6ce7e' }}
+        style={{ background: '#C9A227' }}
       >
         Continue to sign in &rarr;
       </Link>
       <Link
         href="/vanguard"
         onClick={onClose}
-        className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#e6ce7e] py-4 border"
-        style={{ borderColor: 'rgba(230,206,126,0.5)' }}
+        className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#C9A227] py-4 border"
+        style={{ borderColor: 'rgba(201,162,39,0.5)' }}
       >
         Apply for Vanguard
       </Link>
@@ -189,7 +189,7 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
         </div>
         <div className="rft-legal-scope">
           <LoginPanel onClose={onMobileClose ?? (() => {})} />
-          <hr className="my-8" style={{ borderColor: 'rgba(230,206,126,0.15)' }} />
+          <hr className="my-8" style={{ borderColor: 'rgba(201,162,39,0.15)' }} />
           <section className="mb-10">
             <h3 className="rft-drawer-title mb-4">Terms of Service</h3>
             <LegalArticle>
@@ -222,20 +222,20 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
 }
 
 const RAIL_CSS = `
-.rft-rightstrip{position:fixed;top:96px;bottom:120px;right:0;width:50px;z-index:110;flex-direction:column;border-left:1px solid rgba(230,206,126,0.2);animation:rftFrameRight 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
+.rft-rightstrip{position:fixed;top:96px;bottom:120px;right:0;width:50px;z-index:110;flex-direction:column;border-left:1px solid rgba(201,162,39,0.2);animation:rftFrameRight 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
 @media (min-width:1024px){.rft-rightstrip.rft-desktop-frame{display:flex;}}
 @keyframes rftFrameRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
 @media (prefers-reduced-motion:reduce){.rft-rightstrip{animation:none;}}
-.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(230,206,126,0.12);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#e6ce7e;writing-mode:vertical-rl;line-height:1;transition:color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
+.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(201,162,39,0.12);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#C9A227;writing-mode:vertical-rl;line-height:1;transition:color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
 .rft-util-button:last-child{border-bottom:0;}
 .rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;outline:none;}
 .rft-dim{position:fixed;inset:0;z-index:112;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:opacity 300ms ease-out,visibility 300ms ease-out;}
 .rft-dim[data-open]{opacity:1;visibility:visible;}
 .rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;transition:transform 300ms ease-out;pointer-events:none;}
-.rft-rightdrawer[data-open]{pointer-events:auto;border-left:1px solid rgba(230,206,126,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);}
+.rft-rightdrawer[data-open]{pointer-events:auto;border-left:1px solid rgba(201,162,39,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);}
 .rft-panel-body{padding-top:8px;}
 .rft-legal-scope :is(h1,h2,h3,h4,p,li,td,th,a,span,strong,em){color:#FFFFFF;}
-.rft-legal-scope a{color:#e6ce7e;}
+.rft-legal-scope a{color:#C9A227;}
 .rft-right-mobile-overlay{position:fixed;inset:96px 0 64px 0;z-index:130;overflow-y:auto;padding:24px 24px 48px;transform:translateX(100%);transition:transform 300ms ease-out;visibility:hidden;}
 .rft-right-mobile-overlay[data-open]{transform:translateX(0);visibility:visible;}
 @media (min-width:1024px){.rft-right-mobile-overlay{display:none;}}

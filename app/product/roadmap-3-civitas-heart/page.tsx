@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
-import SubPage from '@/components/SubPage'
+import ProductPage from '@/components/ProductPage'
 
 export const metadata: Metadata = {
-  title: "Roadmap 3 — Civitas Heart — Product — RTFCT",
-  description: "Civitas Heart: the third product horizon — the sovereign governance core coordinating enforcement across the ecosystem.",
+  title: "Civitas Heart — The Ethical Kernel — RTFCT",
+  description: "Civitas Heart evaluates AI decisions against ethical frameworks - the moral attestation layer above legal compliance.",
 }
 
-export default function ProductRoadmap3CivitasHeartPage() {
+export default function ProductCivitasHeartPage() {
   return (
-    <SubPage
-      kicker="Product"
-      title="Roadmap 3 — Civitas Heart"
-      intro="Civitas Heart is the sovereign governance core — coordinating policy, evidence, and identity across the entire ecosystem."
-      sections={[{"heading":"Governance Core","body":"A central, sovereign coordination layer for policy distribution and evidentiary reconciliation across every deployment."},{"heading":"Cross-Entity Trust","body":"Capability-based authorization and trust tiers let entities share evidence without surrendering data ownership."},{"heading":"Ecosystem Coordination","body":"Heart ties RTFCT, VLT, Interceptor, and Boundary into one governed whole under sovereign control."},{"heading":"Status","body":"Roadmap horizon 3. Long-range architecture; specifics evolve with regulatory and ecosystem signals."}]}
+    <ProductPage
+      subtitle="The Ethical Kernel"
+      statusLabel="Roadmap"
+      body="Compliance is the floor. Ethics is the ceiling. Civitas Heart evaluates AI decisions against ethical frameworks - deontological, consequentialist, and virtue-based modules - not just regulatory checklists. It generates the moral attestation layer that sits above legal compliance. For boards, for ethics committees, for institutions that need to prove they did the right thing, not just the legal thing."
+      ctas={[
+        { kind: "notify", label: "Notify Me", product: "civitas-heart", thanks: "Thank you. We will notify you when Civitas Heart enters general availability." },
+      ]}
     />
   )
 }

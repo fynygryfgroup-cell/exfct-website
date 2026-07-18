@@ -53,14 +53,14 @@ const WAVES: Wave[] = [
 ];
 
 const STATUS_CONFIG: Record<WaveStatus, { color: string; text: string; bg: string; label: string }> = {
-  imminent: { color: '#e6ce7e', text: '#e6ce7e', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
-  upcoming: { color: '#e6ce7e', text: '#e6ce7e', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
-  future:   { color: '#355663', text: '#c4a35a', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
+  imminent: { color: '#C9A227', text: '#C9A227', bg: 'rgba(232,93,4,0.12)', label: 'IMMINENT' },
+  upcoming: { color: '#C9A227', text: '#C9A227', bg: 'rgba(201,168,76,0.10)', label: 'UPCOMING' },
+  future:   { color: '#1A1A1A', text: '#C9A227', bg: 'rgba(107,114,128,0.10)', label: 'HORIZON' },
 };
 
 const JX_BADGE: Record<string, { label: string; color: string }> = {
-  EU: { label: 'EU', color: '#355663' },
-  US: { label: 'US', color: '#355663' },
+  EU: { label: 'EU', color: '#1A1A1A' },
+  US: { label: 'US', color: '#1A1A1A' },
 };
 
 export default function WaveTimeline() {
@@ -154,7 +154,7 @@ export default function WaveTimeline() {
                 style={{
                   fontSize: '0.85rem',
                   fontWeight: 300,
-                  color: '#f5f0e8',
+                  color: '#FFFFFF',
                   letterSpacing: '0.02em',
                 }}
               >
@@ -164,7 +164,7 @@ export default function WaveTimeline() {
                 style={{
                   fontSize: '0.8rem',
                   fontWeight: 300,
-                  color: '#f5f0e8',
+                  color: '#FFFFFF',
                 }}
               >
                 {w.title}
@@ -172,7 +172,7 @@ export default function WaveTimeline() {
               <div
                 style={{
                   fontSize: '0.65rem',
-                  color: '#f5f0e8',
+                  color: '#FFFFFF',
                   lineHeight: 1.7,
                   flexGrow: 1,
                 }}
@@ -211,7 +211,7 @@ export default function WaveTimeline() {
             fontSize: '0.6rem',
             fontWeight: 300,
             letterSpacing: '0.14em',
-            color: '#f5f0e8',
+            color: '#FFFFFF',
             marginBottom: '0.5rem',
           }}
         >
@@ -230,7 +230,7 @@ export default function WaveTimeline() {
               height: '100%',
               width: '100%',
               background:
-                'linear-gradient(to right, #e6ce7e 0%, #e6ce7e 33%, #e6ce7e 66%, #355663 100%)',
+                'linear-gradient(to right, #C9A227 0%, #C9A227 33%, #C9A227 66%, #1A1A1A 100%)',
               borderRadius: '2px',
             }}
           />
@@ -247,7 +247,7 @@ export default function WaveTimeline() {
               key={w.wave}
               style={{
                 fontSize: '0.55rem',
-                color: '#a0906a',
+                color: '#C9A227',
                 letterSpacing: '0.06em',
               }}
             >

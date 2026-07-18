@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
-import SubPage from '@/components/SubPage'
+import ProductPage from '@/components/ProductPage'
 
 export const metadata: Metadata = {
-  title: "White Label — Product — RTFCT",
-  description: "Deliver RTFCT structural compliance under your own brand — white-label evidence substrate for platforms and integrators.",
+  title: "White-Label — Partner Distribution — RTFCT",
+  description: "Cooperative distribution. You sell RTFCT to your clients under your brand. We manage the backend process.",
 }
 
 export default function ProductWhiteLabelPage() {
   return (
-    <SubPage
-      kicker="Product"
-      title="White Label"
-      intro="Offer structural AI compliance under your own brand. The RTFCT substrate, delivered white-label to platforms, MSPs, and integrators."
-      sections={[{"heading":"Your Brand, Our Substrate","body":"The full enforcement and evidence stack, presented as your product, with sovereign isolation per end-customer."},{"heading":"Multi-Tenant Vaults","body":"Provision sub-vaults per client under a parent vault, preserving data ownership boundaries."},{"heading":"Partner Economics","body":"Licensing and treasury relay built for resale, with automated onboarding for institutional billing."},{"heading":"Get Started","body":"White-label engagements begin with the Vanguard Cohort. Speak to us about partner provisioning and scope."}]}
+    <ProductPage
+      subtitle="Partner Distribution"
+      body='White-Label is not infrastructure outsourcing. It is cooperative distribution. You sell RTFCT to your clients under your brand. Every interface - Portal, reports, client dashboards - carries your logo, your color palette, your domain. We manage the backend process: the interception, the rtfct generation, the vault filing, the attestation export. The Machine-Readable Artifact never leaves our cryptographic perimeter. Your clients see your brand. We see the process. "Powered by RTFCT" appears in the footer as the co-brand lock. You invoice your clients. We invoice you. Everybody wins.'
+      ctas={[
+        { kind: "link", label: "Become a Partner", href: "/white-label", primary: true },
+        { kind: "link", label: "View Partner Terms", href: "/legal/partner-agreement" },
+      ]}
     />
   )
 }

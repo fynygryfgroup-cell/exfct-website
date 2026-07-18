@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
-import SubPage from '@/components/SubPage'
+import ProductPage from '@/components/ProductPage'
 
 export const metadata: Metadata = {
-  title: "Roadmap 2 — Boundary — Product — RTFCT",
-  description: "Boundary: the second product horizon extending RTFCT enforcement to the edges of the enterprise AI perimeter.",
+  title: "Boundary — The Edge Protocol — RTFCT",
+  description: "Boundary extends the rtfct standard to every edge node. Mobile, IoT, and autonomous systems.",
 }
 
-export default function ProductRoadmap2BoundaryPage() {
+export default function ProductBoundaryPage() {
   return (
-    <SubPage
-      kicker="Product"
-      title="Roadmap 2 — Boundary"
-      intro="Boundary extends structural enforcement to the perimeter — every ingress and egress point where AI touches the enterprise."
-      sections={[{"heading":"Perimeter Enforcement","body":"Policy applied at the boundary of the enterprise AI estate, unifying gateways, agents, and third-party model calls."},{"heading":"Egress Controls","body":"Structural controls on what leaves the perimeter — data classification, redaction, and jurisdiction-aware routing."},{"heading":"Unified Evidence","body":"Boundary events flow into the same VLT ledger, giving one evidentiary spine across the whole estate."},{"heading":"Status","body":"Roadmap horizon 2. Design partners in the Vanguard Cohort shape scope ahead of general availability."}]}
+    <ProductPage
+      subtitle="The Edge Protocol"
+      statusLabel="Roadmap"
+      body="AI is not just in the cloud. It is in your phone, your car, your medical device, your factory floor. Boundary extends the rtfct standard to every edge node. Mobile apps, IoT sensors, autonomous systems - all generate rtfcts and file to VLT. Offline-first. Queue and sync. No degradation of the cryptographic standard."
+      ctas={[
+        { kind: "notify", label: "Notify Me", product: "boundary", thanks: "Thank you. We will notify you when Boundary enters general availability." },
+      ]}
     />
   )
 }

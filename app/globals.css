@@ -3,35 +3,42 @@
 @tailwind utilities;
 
 :root {
-  /* Prague Architecture Design System - CSS Variables for shadcn compatibility */
-  --prague-obsidian: 15 31 42;
-  --prague-slate: 53 86 99;
-  --prague-gold: 230 206 126;
-  --prague-bone: 245 240 232;
-  --prague-bronze: 196 163 90;
-  --prague-bronze-deep: 160 144 106;
+  /* RTFCT.NET definitive palette (July 2026). Prague tokens remapped onto it. */
+  --prague-obsidian: 5 5 5;
+  --prague-slate: 26 26 26;
+  --prague-gold: 201 162 39;
+  --prague-bone: 255 255 255;
+  --prague-bronze: 201 162 39;
+  --prague-bronze-deep: 201 162 39;
+
+  /* Spec palette. */
+  --rtfct-void: 5 5 5;
+  --rtfct-gold: 201 162 39;
+  --rtfct-orange: 204 85 0;
+  --rtfct-lime: 138 255 0;
+  --rtfct-warm-white: 240 240 240;
 
   /* shadcn-compatible mappings */
-  --background: 15 31 42;
-  --foreground: 245 240 232;
-  --card: 15 31 42;
-  --card-foreground: 245 240 232;
-  --popover: 15 31 42;
-  --popover-foreground: 245 240 232;
-  --primary: 230 206 126;
-  --primary-foreground: 15 31 42;
-  --secondary: 53 86 99;
-  --secondary-foreground: 245 240 232;
-  --muted: 53 86 99;
-  --muted-foreground: 245 240 232;
-  --accent: 230 206 126;
-  --accent-foreground: 15 31 42;
-  --destructive: 220 38 38;
-  --destructive-foreground: 245 240 232;
-  --border: 53 86 99;
-  --input: 53 86 99;
-  --ring: 230 206 126;
-  --radius: 0.25rem;
+  --background: 5 5 5;
+  --foreground: 255 255 255;
+  --card: 10 10 26;
+  --card-foreground: 255 255 255;
+  --popover: 10 10 26;
+  --popover-foreground: 255 255 255;
+  --primary: 201 162 39;
+  --primary-foreground: 5 5 5;
+  --secondary: 26 26 26;
+  --secondary-foreground: 255 255 255;
+  --muted: 26 26 26;
+  --muted-foreground: 240 240 240;
+  --accent: 201 162 39;
+  --accent-foreground: 5 5 5;
+  --destructive: 204 85 0;
+  --destructive-foreground: 255 255 255;
+  --border: 26 26 26;
+  --input: 26 26 26;
+  --ring: 201 162 39;
+  --radius: 0px;
 }
 
 *, *::before, *::after {
@@ -39,13 +46,20 @@
 }
 
 html, body {
-  background: #0f1f2a;
-  color: #f5f0e8;
+  background: #050505;
+  color: #FFFFFF;
   font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-weight: 300;
-  line-height: 1.7;
+  font-weight: 400;
+  line-height: 1.6;
   margin: 0;
   padding: 0;
+}
+
+/* Weight enforcement (spec XIII.8): no font-weight above 400 anywhere.
+   Clamp every banned Tailwind weight utility (500-900) back to 400. */
+.font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black,
+b, strong {
+  font-weight: 400 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -53,16 +67,21 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 300;
 }
 
+/* Display / hero headlines: weight 300. */
+.rtfct-display {
+  font-weight: 300 !important;
+}
+
 button, input, textarea, select {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
 }
 
 p, li {
-  line-height: 1.7 !important;
+  line-height: 1.6 !important;
 }
 
 nav a, nav button {
-  font-weight: 300;
-  letter-spacing: 0.12em !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase;
 }

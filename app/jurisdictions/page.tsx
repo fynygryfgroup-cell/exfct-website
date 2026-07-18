@@ -86,7 +86,7 @@ const UNIFIERS = [
 
 export default function JurisdictionsPage() {
   return (
-    <main className="bg-[#090909] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* HERO — split composition (seamless hand-off from the opening slider). */}
       <JurisdictionsHero />
 
@@ -98,13 +98,13 @@ export default function JurisdictionsPage() {
               key={j.region}
               className="border p-8 flex flex-col h-full"
               style={{
-                borderColor: j.accent ? '#cc5500' : 'rgba(53,86,99,0.55)',
-                backgroundColor: 'rgba(53,86,99,0.12)',
+                borderColor: j.accent ? '#cc5500' : 'rgba(26,26,26,0.55)',
+                backgroundColor: 'rgba(26,26,26,0.12)',
               }}
             >
               <p
                 className="text-xs font-light tracking-[0.18em] uppercase mb-4"
-                style={{ color: j.accent ? '#cc5500' : '#e6ce7e' }}
+                style={{ color: j.accent ? '#cc5500' : '#C9A227' }}
               >
                 {j.region}
               </p>
@@ -112,7 +112,7 @@ export default function JurisdictionsPage() {
               <div className="text-[11px] tracking-[0.14em] uppercase text-white/50 mb-1">
                 {j.status}
               </div>
-              <div className="text-sm tracking-[0.06em] uppercase text-[#e6ce7e] mb-5">
+              <div className="text-sm tracking-[0.06em] uppercase text-[#C9A227] mb-5">
                 {j.penalty}
               </div>
               <p className="text-sm font-normal text-white/70 leading-relaxed mt-auto">
@@ -126,7 +126,7 @@ export default function JurisdictionsPage() {
       {/* HOW RTFCT UNIFIES */}
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#e6ce7e] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
             One Structural Layer
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-center mb-16 max-w-4xl mx-auto">
@@ -134,8 +134,8 @@ export default function JurisdictionsPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {UNIFIERS.map((u) => (
-              <div key={u.title} className="border-t pt-6" style={{ borderColor: 'rgba(230,206,126,0.35)' }}>
-                <h3 className="text-lg font-light uppercase mb-4 text-[#e6ce7e] leading-snug">
+              <div key={u.title} className="border-t pt-6" style={{ borderColor: 'rgba(201,162,39,0.35)' }}>
+                <h3 className="text-lg font-light uppercase mb-4 text-[#C9A227] leading-snug">
                   {u.title}
                 </h3>
                 <p className="text-sm font-normal text-white/70 leading-relaxed">{u.body}</p>
@@ -155,7 +155,7 @@ export default function JurisdictionsPage() {
             <a
               href="/exposure"
               className="inline-block text-xs tracking-[0.18em] uppercase px-7 py-4 border transition-colors duration-300"
-              style={{ color: '#e6ce7e', borderColor: '#e6ce7e' }}
+              style={{ color: '#C9A227', borderColor: '#C9A227' }}
             >
               Calculate Your Risk &rarr;
             </a>

@@ -8,7 +8,7 @@ export default function ProductSections() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
               THE PRIMARY PRODUCT
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -20,24 +20,24 @@ export default function ProductSections() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 1 · SIDECAR CAPTURE
               </p>
               <p className="text-sm text-white/50">
                 The primary product. Captures every interaction at inference, signs it, and hands it to the ledger.
               </p>
             </div>
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 2 · VLT
               </p>
               <p className="text-sm text-white/50">
                 The storage layer. An append-only, 1,095-day immutable ledger of every captured interaction.
               </p>
             </div>
-            <div className="border border-[#355663]/40 p-6 text-center">
-              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#1A1A1A]/40 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 3 · INTERCEPTOR
               </p>
               <p className="text-sm text-white/50">
@@ -47,7 +47,7 @@ export default function ProductSections() {
           </div>
 
           <div className="max-w-4xl mx-auto mt-20">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-8 text-center">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-8 text-center">
               CAPTURE ARCHITECTURE
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -65,8 +65,8 @@ export default function ProductSections() {
                   desc: 'Capture deploys as a lightweight sidecar and SDK injector alongside your stack. No proxies, no added latency in the request path.',
                 },
               ].map((item, i) => (
-                <div key={i} className="border border-[#355663] p-6">
-                  <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
+                <div key={i} className="border border-[#1A1A1A] p-6">
+                  <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
                   <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -79,7 +79,7 @@ export default function ProductSections() {
       <section id="vlt" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
               THE STORAGE LAYER
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -91,47 +91,47 @@ export default function ProductSections() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
-            <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-light mb-2">1,095 DAYS</p>
+            <div className="border-t-2 border-[#C9A227] pt-6">
+              <p className="text-[#C9A227] text-4xl font-light mb-2">1,095 DAYS</p>
               <p className="text-sm text-white/60">Retention anchor matching EU AI Act Annex I maximum, exceeding Annex III floor by 12 months</p>
             </div>
-            <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-light mb-2">SHA3-256</p>
+            <div className="border-t-2 border-[#C9A227] pt-6">
+              <p className="text-[#C9A227] text-4xl font-light mb-2">SHA3-256</p>
               <p className="text-sm text-white/60">Cryptographic signing standard per artifact, FIPS 202 compliant</p>
             </div>
-            <div className="border-t-2 border-[#e6ce7e] pt-6">
-              <p className="text-[#e6ce7e] text-4xl font-light mb-2">REAL-TIME</p>
+            <div className="border-t-2 border-[#C9A227] pt-6">
+              <p className="text-[#C9A227] text-4xl font-light mb-2">REAL-TIME</p>
               <p className="text-sm text-white/60">No batch processing. No latency on the evidentiary chain.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 1,095-DAY IMMUTABLE RETENTION
               </p>
               <p className="text-sm text-white/50">
                 The minimum floor across all tiers. No exceptions. Three years of court-ready evidentiary chain.
               </p>
             </div>
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 CRYPTOGRAPHIC PROOF AT INFERENCE
               </p>
               <p className="text-sm text-white/50">
                 Every interaction signed at the moment of capture. The artifact cannot be altered retroactively. This is the architectural basis for the court-ready claim.
               </p>
             </div>
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 FORENSIC ARTIFACT EXPORT
               </p>
               <p className="text-sm text-white/50">
                 Structured documentation packages on demand. Designed for DPA audits, litigation holds, and regulatory investigations.
               </p>
             </div>
-            <div className="border border-[#e6ce7e]/30 p-6 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-3">
+            <div className="border border-[#C9A227]/30 p-6 text-center">
+              <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">
                 AUDIT TRAIL CONTINUITY
               </p>
               <p className="text-sm text-white/50">
@@ -146,7 +146,7 @@ export default function ProductSections() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
               AVAILABLE NOW
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -160,7 +160,7 @@ export default function ProductSections() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* CARD 1: COMMUNITY S */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
+              <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY S</h3>
@@ -181,7 +181,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -190,7 +190,7 @@ export default function ProductSections() {
 
             {/* CARD 2: COMMUNITY M */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
+              <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY M</h3>
@@ -206,7 +206,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -215,7 +215,7 @@ export default function ProductSections() {
 
             {/* CARD 3: COMMUNITY L */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
+              <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD
               </p>
               <h3 className="text-2xl font-light mb-4">COMMUNITY L</h3>
@@ -232,7 +232,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -241,7 +241,7 @@ export default function ProductSections() {
 
             {/* CARD 4: FORENSIC */}
             <div className="border border-white/10 p-8 flex flex-col">
-              <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase mb-4">
+              <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase mb-4">
                 PASSIVE RECORD+
               </p>
               <h3 className="text-2xl font-light mb-4">FORENSIC</h3>
@@ -263,7 +263,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -277,7 +277,7 @@ export default function ProductSections() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
               PRE-ORDER · DEPLOYS Q4 2026
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -290,12 +290,12 @@ export default function ProductSections() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* INTERCEPTOR CORE CARD */}
-            <div className="border border-[#e6ce7e]/50 p-8 flex flex-col">
+            <div className="border border-[#C9A227]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#e6ce7e] text-xs font-light tracking-wider uppercase">
+                <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase">
                   ENFORCEMENT
                 </p>
-                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#e6ce7e]/30 text-[#e6ce7e]">
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#C9A227]/30 text-[#C9A227]">
                   PRE-ORDER
                 </span>
               </div>
@@ -326,7 +326,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/interceptor"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 PRE-ORDER INTERCEPTOR
                 <span className="opacity-50">&rarr;</span>
@@ -334,12 +334,12 @@ export default function ProductSections() {
             </div>
 
             {/* INTERCEPTOR EU CARD */}
-            <div className="border border-[#355663]/50 p-8 flex flex-col">
+            <div className="border border-[#1A1A1A]/50 p-8 flex flex-col">
               <div className="flex items-center gap-4 mb-4">
-                <p className="text-[#c4a35a] text-xs font-light tracking-wider uppercase">
+                <p className="text-[#C9A227] text-xs font-light tracking-wider uppercase">
                   ENFORCEMENT - EU
                 </p>
-                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#355663]/30 text-[#c4a35a]">
+                <span className="px-2 py-1 text-[10px] tracking-wider uppercase border border-[#1A1A1A]/30 text-[#C9A227]">
                   ENFORCEMENT-READY MAY 2027
                 </span>
               </div>
@@ -359,7 +359,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/vanguard"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#355663] text-[#c4a35a] hover:bg-[#355663]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#1A1A1A] text-[#C9A227] hover:bg-[#1A1A1A]/10 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 JOIN THE EU EARLY ACCESS LIST
                 <span className="opacity-50">&rarr;</span>
@@ -373,7 +373,7 @@ export default function ProductSections() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
               DEDICATED INFRASTRUCTURE
             </p>
             <h2 className="text-4xl lg:text-5xl font-light mb-6 leading-tight">
@@ -401,7 +401,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -427,7 +427,7 @@ export default function ProductSections() {
               </div>
               <a
                 href="/pricing"
-                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
+                className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-xs tracking-wider uppercase"
               >
                 START ONBOARDING
                 <span className="opacity-50">&rarr;</span>
@@ -452,14 +452,14 @@ export default function ProductSections() {
                 Annual pricing shown for passive tiers. Interceptor Core is a pre-order enforcement add-on (deploys Q4 2026), priced separately — see the Interceptor page.
               </caption>
               <thead>
-                <tr className="border-b border-[#e6ce7e]/20">
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]"></th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY S</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY M</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">COMMUNITY L</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORENSIC</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">FORTRESS</th>
-                  <th className="p-4 text-[#e6ce7e] text-xs font-light tracking-wider uppercase bg-[#0f1f2a]">SOVEREIGN</th>
+                <tr className="border-b border-[#C9A227]/20">
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]"></th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">COMMUNITY S</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">COMMUNITY M</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">COMMUNITY L</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">FORENSIC</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">FORTRESS</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">SOVEREIGN</th>
                 </tr>
               </thead>
               <tbody>
@@ -472,7 +472,7 @@ export default function ProductSections() {
                   <td className="p-4 text-white">$180k/yr</td>
                   <td className="p-4 text-white">$250k/yr</td>
                 </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
+                <tr className="border-b border-white/5 bg-[#1A1A1A]/5">
                   <td className="p-4 text-white/60 text-sm">Availability</td>
                   <td className="p-4 text-white">Now</td>
                   <td className="p-4 text-white">Now</td>
@@ -491,7 +491,7 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                 </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
+                <tr className="border-b border-white/5 bg-[#1A1A1A]/5">
                   <td className="p-4 text-white/60 text-sm">AI systems covered</td>
                   <td className="p-4 text-white">1</td>
                   <td className="p-4 text-white">Up to 5</td>
@@ -518,7 +518,7 @@ export default function ProductSections() {
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
                 </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
+                <tr className="border-b border-white/5 bg-[#1A1A1A]/5">
                   <td className="p-4 text-white/60 text-sm">Dedicated nodes</td>
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">No</td>
@@ -536,7 +536,7 @@ export default function ProductSections() {
                   <td className="p-4 text-white">No</td>
                   <td className="p-4 text-white">Yes</td>
                 </tr>
-                <tr className="border-b border-white/5 bg-[#355663]/5">
+                <tr className="border-b border-white/5 bg-[#1A1A1A]/5">
                   <td className="p-4 text-white/60 text-sm">Court-ready export</td>
                   <td className="p-4 text-white">Yes</td>
                   <td className="p-4 text-white">Yes</td>
@@ -558,7 +558,7 @@ export default function ProductSections() {
       {/* SECTION 7: VANGUARD */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#c4a35a] text-sm font-light tracking-widest uppercase mb-4">
+          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
             THE VANGUARD COHORT
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
@@ -568,13 +568,13 @@ export default function ProductSections() {
             The Vanguard Cohort is a closed, seven-seat consortium of General Counsels and CISOs who actively shape the Interceptor roadmap. Five seats remain. Vanguard members receive founding pricing locked permanently, direct access to the build team during development, named founding status in the substrate, and Sovereign infrastructure as part of their membership. This is not an early adopter program. It is a seat at the table during the construction of the enforcement layer.
           </p>
 
-          <p className="text-[#e6ce7e] text-5xl font-light tracking-widest mb-12">
+          <p className="text-[#C9A227] text-5xl font-light tracking-widest mb-12">
             5 OF 7 SEATS REMAINING
           </p>
 
           <a
             href="/vanguard"
-            className="inline-block px-8 py-3 border border-[#e6ce7e] text-[#e6ce7e] hover:bg-[#e6ce7e]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
+            className="inline-block px-8 py-3 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-sm tracking-wider uppercase"
           >
             APPLY FOR VANGUARD
             <span className="ml-2 opacity-50">&rarr;</span>

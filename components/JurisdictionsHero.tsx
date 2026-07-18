@@ -27,13 +27,13 @@ export default function JurisdictionsHero() {
 }
 
 const HERO_CSS = `
-.rft-jx-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;min-height:calc(100vh - 216px);background:#090909;padding:96px 32px;}
+.rft-jx-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;min-height:calc(100vh - 216px);background:#050505;padding:96px 32px;}
 .rft-jx-copy-inner{width:100%;max-width:64rem;}
-.rft-jx-eyebrow{font-family:var(--font-montserrat),Montserrat,sans-serif;color:#e6ce7e;font-size:0.875rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;}
+.rft-jx-eyebrow{font-family:var(--font-montserrat),Montserrat,sans-serif;color:#C9A227;font-size:0.875rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;}
 .rft-jx-headline{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.08;font-size:clamp(2.5rem,5vw,4rem);margin-bottom:1.5rem;}
 .rft-jx-subhead{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:rgba(255,255,255,0.7);line-height:1.6;font-size:clamp(1rem,1.35vw,1.25rem);max-width:48rem;margin:0 auto 2rem;}
 .rft-jx-cta-row{display:flex;flex-direction:column;gap:1rem;justify-content:center;}
-.rft-jx-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:#e6ce7e;border:1px solid #e6ce7e;padding:16px 28px;text-align:center;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rft-jx-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:#C9A227;border:1px solid #C9A227;padding:16px 28px;text-align:center;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
 .rft-jx-cta:hover,.rft-jx-cta:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
 .rft-jx-cta-muted{color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.25);}
 @media (min-width:640px){
