@@ -63,9 +63,9 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:96px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 12px;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:120px;z-index:120;display:flex;align-items:center;padding:0 12px;}
-.rft-topbar-mark{display:inline-flex;align-items:center;background:transparent;border:0;padding:0;cursor:pointer;}
+.rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:72px;width:auto;display:block;}
-.rft-civitas-svg{height:96px;max-height:100%;width:auto;max-width:70vw;object-fit:contain;display:block;}
+.rft-civitas-svg{height:96px;max-height:100%;width:auto;max-width:70vw;object-fit:contain;display:block;align-self:flex-end;}
 .rft-menu-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#e6ce7e;padding:8px 4px;}
 .rft-menu-button:hover,.rft-menu-button:focus-visible{color:#cc5500;outline:none;}
 .rft-desktop-only{display:none;}

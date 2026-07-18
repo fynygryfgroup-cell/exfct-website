@@ -151,8 +151,8 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
         data-open={active ? true : undefined}
         style={{
           width: isCopyright ? '260px' : '400px',
-          transform: active ? 'translateX(0)' : 'translateX(100%)',
-          background: '#050505',
+          transform: active ? 'translateX(0)' : 'translateX(calc(100% + 50px))',
+          background: active ? '#050505' : 'transparent',
         }}
         aria-hidden={!active}
       >
@@ -231,8 +231,8 @@ const RAIL_CSS = `
 .rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;outline:none;}
 .rft-dim{position:fixed;inset:0;z-index:112;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:opacity 300ms ease-out,visibility 300ms ease-out;}
 .rft-dim[data-open]{opacity:1;visibility:visible;}
-.rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;border-left:1px solid rgba(230,206,126,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;pointer-events:none;}
-.rft-rightdrawer[data-open]{pointer-events:auto;}
+.rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;transition:transform 300ms ease-out;pointer-events:none;}
+.rft-rightdrawer[data-open]{pointer-events:auto;border-left:1px solid rgba(230,206,126,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);}
 .rft-panel-body{padding-top:8px;}
 .rft-legal-scope :is(h1,h2,h3,h4,p,li,td,th,a,span,strong,em){color:#FFFFFF;}
 .rft-legal-scope a{color:#e6ce7e;}
