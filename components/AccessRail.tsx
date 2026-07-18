@@ -1,4 +1,5 @@
 "use client"
+import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
@@ -7,69 +8,139 @@ interface AccessRailProps {
   style?: CSSProperties
 }
 
-// Contractual / legal navigation lives here per RFT-147 / RFT-152 — vertical
-// text buttons, never in the left rail or the footer.
-const LEGAL_LINKS: { label: string; href: string }[] = [
-  { label: 'TERMS', href: '/terms' },
-  { label: 'PRIVACY', href: '/privacy' },
-  { label: 'MSA', href: '/msa' },
-  { label: 'SLA', href: '/sla' },
-  { label: 'CANCELLATION', href: '/cancellation' },
+interface Utility {
+  label: string
+  /** Drawer content: a heading, a short blurb, and a link to the full page. */
+  title: string
+  body: string
+  href?: string
+  linkLabel?: string
+}
+
+// Right-frame utility buttons (RTFCT audit). Each opens a 300px drawer that
+// slides in from the right without covering the page; the drawer carries a
+// concise summary plus a link to the full surface where one exists.
+const UTILITIES: Utility[] = [
+  {
+    label: 'LOGIN',
+    title: 'Sovereign Access',
+    body: 'Licensed operators sign in to the RTFCT control plane to manage vaults, policy waves, and evidentiary exports.',
+    href: '/login',
+    linkLabel: 'Go to login',
+  },
+  {
+    label: 'TERMS',
+    title: 'Terms of Service',
+    body: 'The master terms governing use of the RTFCT platform, licensing tiers, and evidentiary guarantees.',
+    href: '/terms',
+    linkLabel: 'Read full Terms',
+  },
+  {
+    label: 'PRIVACY',
+    title: 'Privacy Policy',
+    body: 'How RTFCT collects, processes, and retains data — and the constitutional minimums that bind that handling.',
+    href: '/privacy',
+    linkLabel: 'Read full Privacy Policy',
+  },
+  {
+    label: 'CANCELLATION',
+    title: 'Cancellation Policy',
+    body: 'Terms for winding down coverage, evidentiary continuity, and the 1,095-day retention floor after cancellation.',
+    href: '/cancellation',
+    linkLabel: 'Read full Cancellation Policy',
+  },
+  {
+    label: '©2026 CIVITAS LLC',
+    title: 'CIVITAS LLC',
+    body: 'RTFCT is operated by CIVITAS LLC. All evidentiary infrastructure and court-ready artifacts are produced under CIVITAS sovereign governance. © 2026 CIVITAS LLC.',
+  },
 ]
 
-// Sovereign Access Rail (RFT-144) — the fixed 72px right rail. Stateless so it
-// can also be phased in during the homepage quiet conversion (RFT-145).
+// Sovereign Access Rail — the fixed right frame. Text-only utility buttons on a
+// #090909 field; clicking one opens the drawer.
 export default function AccessRail({ className = '', style }: AccessRailProps) {
-  return (
-    <div
-      className={`fixed top-[96px] right-0 bottom-[120px] w-[72px] z-[100] hidden lg:flex flex-col justify-between items-center ${className}`}
-      style={{
-        background: 'rgba(0, 0, 0, 0.4)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderLeft: '1px solid rgba(255, 255, 255, 0.2)',
-        padding: '0 12px',
-        overflow: 'hidden',
-        pointerEvents: 'auto',
-        ...style,
-      }}
-    >
-      {/* Access Ladder - Top */}
-      <div className="mt-[16px] flex flex-col items-center gap-[12px]">
-        <Link
-          href="/login"
-          className="font-montserrat text-[10px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/60 hover:text-[#e6ce7e]"
-          style={{ letterSpacing: '0.12em' }}
-        >
-          LOGIN
-        </Link>
-      </div>
+  const [open, setOpen] = useState<string | null>(null)
+  const active = UTILITIES.find((u) => u.label === open) ?? null
 
-      {/* Legal Ladder - contractual navigation (vertical text buttons) */}
-      <div className="flex flex-col items-center gap-[10px]">
-        {LEGAL_LINKS.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className="font-montserrat text-[9px] leading-none uppercase text-center transition-colors duration-200 text-[#f5f0e8]/45 hover:text-[#e6ce7e]"
-            style={{ letterSpacing: '0.1em', writingMode: 'vertical-rl' }}
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <>
+      <div
+        className={`fixed top-0 right-0 bottom-0 w-[72px] z-[100] hidden lg:flex flex-col items-center justify-center gap-[18px] ${className}`}
+        style={{ background: '#090909', borderLeft: '1px solid rgba(230,206,126,0.2)', ...style }}
+      >
+        {UTILITIES.map((u) => (
+          <button
+            key={u.label}
+            type="button"
+            onClick={() => setOpen((cur) => (cur === u.label ? null : u.label))}
+            aria-expanded={open === u.label}
+            aria-label={u.label}
+            className="rft-util-button"
+            data-active={open === u.label || undefined}
           >
-            {item.label}
-          </Link>
+            {u.label}
+          </button>
         ))}
       </div>
 
-      {/* Provenance Stack - Bottom */}
-      <div className="mb-[16px] flex flex-col items-center gap-[3px]">
-        {/* Provenance Rule */}
-        <div style={{ width: '32px', height: '1px', background: 'rgba(245, 240, 232, 0.35)', margin: '6px 0' }} />
-        <span
-          className="font-montserrat text-[10px] leading-[1.25] uppercase text-center"
-          style={{ letterSpacing: '0.04em', color: 'rgba(245, 240, 232, 0.6)' }}
-        >
-          CIVITAS LLC &copy; 2026
-        </span>
+      {/* Drawer — 300px, slides from the right, page stays visible behind it. */}
+      <div
+        className="fixed top-0 right-0 bottom-0 z-[101] hidden lg:block transition-transform duration-300 ease-out"
+        style={{
+          width: '300px',
+          transform: active ? 'translateX(0)' : 'translateX(100%)',
+          background: '#090909',
+          borderLeft: '1px solid rgba(230,206,126,0.35)',
+          boxShadow: active ? '-16px 0 40px rgba(0,0,0,0.5)' : 'none',
+        }}
+        aria-hidden={!active}
+      >
+        {active && (
+          <div className="flex h-full flex-col px-[28px] pt-[36px] pb-[28px]">
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              aria-label="Close drawer"
+              className="self-end mb-6 font-montserrat text-[12px] uppercase tracking-[0.12em] text-[#e6ce7e] hover:text-[#cc5500] transition-colors"
+            >
+              Close ✕
+            </button>
+            <h2 className="font-montserrat text-[20px] font-normal uppercase tracking-[0.08em] text-[#FFFFFF] mb-4">
+              {active.title}
+            </h2>
+            <p className="font-montserrat text-[14px] font-light leading-relaxed text-[#FFFFFF]/80 mb-8">
+              {active.body}
+            </p>
+            {active.href && (
+              <Link
+                href={active.href}
+                onClick={() => setOpen(null)}
+                className="font-montserrat text-[13px] uppercase tracking-[0.12em] text-[#e6ce7e] hover:text-[#cc5500] transition-colors"
+              >
+                {active.linkLabel ?? 'Open'} &rarr;
+              </Link>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+
+      <style dangerouslySetInnerHTML={{ __html: RAIL_CSS }} />
+    </>
   )
 }
+
+// Vertical text buttons: Premium Gold on #090909, Burnt Orange on hover/active.
+// Montserrat, ALL CAPS, 14px, weight 400.
+const RAIL_CSS = `
+.rft-util-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#e6ce7e;writing-mode:vertical-rl;line-height:1;padding:4px 0;transition:color 200ms ease-in-out;text-align:center;}
+.rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;outline:none;}
+`
