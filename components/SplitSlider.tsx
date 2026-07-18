@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import JurisdictionsHandoff from './JurisdictionsHandoff'
+import JurisdictionsHero from './JurisdictionsHero'
 
 // RFT — Global Patchwork split-slider.
 //
@@ -213,16 +214,13 @@ export default function SplitSlider() {
   const activeRef = useRef(0)
   const lockedRef = useRef(false)
 
-  // §3 — the final slide hands off to /jurisdictions via the torn-photograph
-  // transition. The CTA remains a real link (progressive enhancement); when JS
-  // is available we intercept it to play the transition, then navigate.
-  const beginHandoff = useCallback(
-    (e: React.MouseEvent) => {
-      e.preventDefault()
-      setTransitioning(true)
-    },
-    []
-  )
+  // §3 — the jurisdictions torn-photograph split IS the final slide. Reaching
+  // it (by scroll, arrow, or dot) plays the split entrance and then silently
+  // navigates to the full static /jurisdictions page — where the same hero sits
+  // above the jurisdiction grid, so the handoff is seamless.
+  useEffect(() => {
+    if (active === N - 1) setTransitioning(true)
+  }, [active, N])
 
   const goTo = useCallback(
     (index: number) => {
@@ -323,7 +321,7 @@ export default function SplitSlider() {
         {SLIDES.map((s, i) => {
           const copyLeft = i % 2 === 0
           const isFinal = i === N - 1
-          const copy = <Copy s={s} onCtaClick={isFinal ? beginHandoff : undefined} />
+          const copy = <Copy s={s} />
           const left = copyLeft ? copy : <Visual s={s} />
           const right = copyLeft ? <Visual s={s} /> : copy
           return (
@@ -333,10 +331,16 @@ export default function SplitSlider() {
               aria-hidden={i === active ? undefined : true}
               aria-label={`${s.id} of ${N}: ${s.headline}`}
             >
-              <div className="rfth-grid">
-                <div className="rfth-half rfth-half-left">{left}</div>
-                <div className="rfth-half rfth-half-right">{right}</div>
-              </div>
+              {isFinal ? (
+                // The jurisdictions hero, full-bleed — the base the torn-photo
+                // overlay forms into before the silent handoff.
+                <JurisdictionsHero />
+              ) : (
+                <div className="rfth-grid">
+                  <div className="rfth-half rfth-half-left">{left}</div>
+                  <div className="rfth-half rfth-half-right">{right}</div>
+                </div>
+              )}
             </article>
           )
         })}

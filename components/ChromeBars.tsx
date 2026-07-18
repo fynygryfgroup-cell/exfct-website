@@ -6,6 +6,8 @@ interface ChromeBarsProps {
   onWordmarkTap?: () => void
   /** Mobile only: the MENU button opens the right-frame overlay. */
   onMenuTap?: () => void
+  /** COMMIT throttle appears only on static pages, not the opening slider. */
+  showCommit?: boolean
 }
 
 // Universal top/bottom chrome bars.
@@ -22,7 +24,7 @@ interface ChromeBarsProps {
 // Mobile: top bar stays 96px (RTFCT 48px) with a MENU text button; bottom bar
 // collapses to 64px (CIVITAS 48px). Tapping the RTFCT wordmark opens the left
 // overlay; MENU opens the right overlay.
-export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps) {
+export default function ChromeBars({ onWordmarkTap, onMenuTap, showCommit = true }: ChromeBarsProps) {
   return (
     <>
       {/* TOP BAR */}
@@ -42,10 +44,12 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/slides/RFT-wordmark-white.svg" alt="RTFCT" className="rft-rtfct-svg" />
         </button>
-        {/* Desktop: COMMIT commercial throttle → /plans. */}
-        <Link href="/plans" className="rft-commit-button rft-desktop-only">
-          Commit
-        </Link>
+        {/* Desktop: COMMIT commercial throttle → /plans. Static pages only. */}
+        {showCommit && (
+          <Link href="/plans" className="rft-commit-button rft-desktop-only">
+            Commit
+          </Link>
+        )}
         {/* Mobile: MENU opens the right overlay. */}
         <button type="button" onClick={onMenuTap} className="rft-menu-button rft-mobile-only">
           Menu

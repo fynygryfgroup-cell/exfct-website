@@ -25,6 +25,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <ChromeBars
         onWordmarkTap={() => setLeftMobileOpen(true)}
         onMenuTap={() => setRightMobileOpen(true)}
+        showCommit={!isHome}
       />
 
       {/* Left/right frames — hidden on the slider, present on static pages. */}
