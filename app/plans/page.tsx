@@ -9,6 +9,7 @@ import {
   BOUNDARY_TIERS,
   planCode,
   formatUSD,
+  yearlyDiscount,
   LS_SELECTED_PLAN,
   LS_BILLING_INTERVAL,
   LS_BILLING_PREFERENCE,
@@ -95,7 +96,7 @@ export default function PlansPage() {
           {RECORD_TIERS.map((tier) => {
             const code = planCode(tier.base, interval)
             const isStored = storedCode === code
-            const price = interval === "yearly" ? tier.yearly : tier.monthly
+            const disc = yearlyDiscount(tier)
             return (
               <div
                 key={tier.base}
@@ -114,10 +115,28 @@ export default function PlansPage() {
                     </span>
                   )}
                 </div>
-                <p className="text-3xl mb-1">
-                  {formatUSD(price)}
-                  <span className="text-sm text-[#F0F0F0]/60 ml-1">/{interval === "yearly" ? "yr" : "mo"}</span>
-                </p>
+                {interval === "yearly" ? (
+                  <>
+                    <p className="text-3xl mb-1">
+                      {formatUSD(disc.monthlyEquivalent)}
+                      <span className="text-sm text-[#F0F0F0]/60 ml-1">/mo</span>
+                    </p>
+                    <p className="text-sm text-[#F0F0F0]/60">{formatUSD(disc.yearlyTotal)} billed yearly</p>
+                    {disc.savings > 0 && (
+                      <span
+                        className="inline-block mt-2 text-[11px] uppercase tracking-[0.15em] px-2 py-1"
+                        style={{ background: ORANGE, color: "#FFFFFF" }}
+                      >
+                        Save {formatUSD(disc.savings)} · {disc.savingsPct}%
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-3xl mb-1">
+                    {formatUSD(tier.monthly)}
+                    <span className="text-sm text-[#F0F0F0]/60 ml-1">/mo</span>
+                  </p>
+                )}
                 <ul className="text-sm text-[#F0F0F0]/70 my-6 space-y-1 flex-grow">
                   <li>{tier.records} records</li>
                   <li>{tier.systems} {tier.systems === "1" ? "system" : "systems"}</li>

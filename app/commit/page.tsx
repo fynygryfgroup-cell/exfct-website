@@ -100,7 +100,7 @@ function CommitFlow() {
     router.push("/commit/processing")
   }
 
-  if (!ready || !plan) return null
+  if (!ready || !plan) return <CommitSkeleton />
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
@@ -189,9 +189,47 @@ function CommitFlow() {
   )
 }
 
+function CommitSkeleton() {
+  return (
+    <main className="min-h-full bg-[#050505] text-white font-montserrat" aria-busy="true">
+      <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
+        <div className="flex items-center gap-4 mb-10">
+          <span
+            className="inline-block w-6 h-6 rounded-full animate-spin"
+            style={{ border: "2px solid #1A1A1A", borderTopColor: GOLD }}
+          />
+          <span className="rtfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
+            RTFCT
+          </span>
+        </div>
+
+        {/* Plan summary placeholder */}
+        <div className="p-6 mb-12 animate-pulse" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="h-5 w-40 inline-block" style={{ background: "#1A1A1A" }} />
+            <span className="h-6 w-28 inline-block" style={{ background: "#1A1A1A" }} />
+          </div>
+          <span className="h-3 w-52 inline-block mt-2" style={{ background: "#1A1A1A" }} />
+        </div>
+
+        {/* Form field placeholders */}
+        <div className="grid md:grid-cols-2 gap-6 animate-pulse">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i}>
+              <span className="h-3 w-24 inline-block mb-2" style={{ background: "#1A1A1A" }} />
+              <div className="h-11 w-full" style={{ border: "1px solid #1A1A1A" }} />
+            </div>
+          ))}
+        </div>
+        <div className="h-11 w-full md:max-w-[320px] mt-6 animate-pulse" style={{ background: "#1A1A1A" }} />
+      </section>
+    </main>
+  )
+}
+
 export default function CommitPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<CommitSkeleton />}>
       <CommitFlow />
     </Suspense>
   )

@@ -130,3 +130,31 @@ export function resolvePlan(code: string | null | undefined): ResolvedPlan | nul
 }
 
 export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`
+
+// Yearly-vs-monthly discount math (spec §III pricing). The `yearly` figure is the
+// discounted annual commitment; monthly billed 12× is the un-discounted baseline.
+export interface YearlyDiscount {
+  /** Effective per-month cost when billed yearly (yearly / 12). */
+  monthlyEquivalent: number
+  /** Total charged once per year. */
+  yearlyTotal: number
+  /** What 12 months at the monthly rate would cost (the baseline). */
+  monthlyAnnualized: number
+  /** Absolute dollars saved by choosing yearly over monthly. */
+  savings: number
+  /** Savings as a whole-number percentage of the monthly baseline. */
+  savingsPct: number
+}
+
+export function yearlyDiscount(tier: { monthly: number; yearly: number }): YearlyDiscount {
+  const monthlyAnnualized = tier.monthly * 12
+  const savings = Math.max(0, monthlyAnnualized - tier.yearly)
+  const savingsPct = monthlyAnnualized > 0 ? Math.round((savings / monthlyAnnualized) * 100) : 0
+  return {
+    monthlyEquivalent: Math.round(tier.yearly / 12),
+    yearlyTotal: tier.yearly,
+    monthlyAnnualized,
+    savings,
+    savingsPct,
+  }
+}
