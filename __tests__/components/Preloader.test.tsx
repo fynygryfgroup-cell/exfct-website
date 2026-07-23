@@ -81,6 +81,22 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(2000); });
   });
 
+  it('hides the Prague frame bars during the intro, then releases them on exit', () => {
+    render(<Preloader />);
+    // Intro holds the screen: bars are hidden via the body class.
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
+    // After letters + hold, the intro lifts and the frame is released.
+    act(() => { jest.advanceTimersByTime(1200); });
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
+  });
+
+  it('removes the intro body class on unmount', () => {
+    const { unmount } = render(<Preloader />);
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
+    unmount();
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
+  });
+
   it('cleans up timers on unmount', () => {
     const onComplete = jest.fn();
     const { unmount } = render(<Preloader onComplete={onComplete} />);

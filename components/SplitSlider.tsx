@@ -213,20 +213,13 @@ export default function SplitSlider() {
   const [dissolving, setDissolving] = useState(false)
   const dissolvedRef = useRef(false)
 
-  // Remove the universal top/bottom frame bars while the intro slider is on
-  // screen (RFT-158 §4). The bars re-appear — and stay fixed and stable — the
-  // moment the slide-9 dissolve begins, so the hand-off to /product never jumps
-  // (RFT-158 §5).
-  useEffect(() => {
-    document.body.classList.add('rft-hero-intro')
-    return () => document.body.classList.remove('rft-hero-intro')
-  }, [])
-
+  // The universal Prague chrome (96px top / 120px bottom bars) is present on the
+  // slider — only the RTFCT intro animation (Preloader) is frameless. Once the
+  // slider mounts, the frame is locked in and stays fixed through the slide-9
+  // dissolve to /product, so the hand-off never jumps.
   const dissolveToProduct = useCallback(() => {
     if (dissolvedRef.current) return
     dissolvedRef.current = true
-    // Bring the frame bars back before the fade so they anchor the transition.
-    document.body.classList.remove('rft-hero-intro')
     setDissolving(true)
     const reduce =
       typeof window !== 'undefined' &&
