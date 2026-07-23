@@ -81,11 +81,11 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(2000); });
   });
 
-  it('hides the frame bars during the intro then restores them (NVC-001)', () => {
+  it('hides the Prague frame bars during the intro, then releases them on exit', () => {
     render(<Preloader />);
-    // Frameless while the letters play.
+    // Intro holds the screen: bars are hidden via the body class.
     expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
-    // Rails return once the intro begins its exit (after letters + hold).
+    // After letters + hold, the intro lifts and the frame is released.
     act(() => { jest.advanceTimersByTime(1200); });
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
   });

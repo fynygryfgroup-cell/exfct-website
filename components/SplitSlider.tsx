@@ -213,11 +213,10 @@ export default function SplitSlider() {
   const [dissolving, setDissolving] = useState(false)
   const dissolvedRef = useRef(false)
 
-  // NVC-001: the slider is NOT frameless. The universal Prague top/bottom rails
-  // stay fixed above it (GlobalFrame reserves their clearance so the slider
-  // renders WITHIN the rails). Only the intro animation (Preloader) is
-  // frameless; the bars are already visible by the time the slider is reached.
-
+  // The universal Prague chrome (96px top / 120px bottom bars) is present on the
+  // slider — only the RTFCT intro animation (Preloader) is frameless. Once the
+  // slider mounts, the frame is locked in and stays fixed through the slide-9
+  // dissolve to /product, so the hand-off never jumps.
   const dissolveToProduct = useCallback(() => {
     if (dissolvedRef.current) return
     dissolvedRef.current = true

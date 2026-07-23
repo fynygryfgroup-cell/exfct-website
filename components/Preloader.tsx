@@ -20,10 +20,9 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
-  // The intro animation is the ONLY frameless surface: hide the universal
-  // Prague top/bottom rails while the letters play, then let them fade back in
-  // (they transition on opacity) as the preloader slides away — so the slider
-  // and every subsequent page render locked within the rails.
+  // The RTFCT intro animation is the ONLY frameless surface. Hide the universal
+  // Prague top/bottom bars while it holds the screen, then release them as the
+  // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {
     document.body.classList.add('rft-hero-intro')
     const ids: ReturnType<typeof setTimeout>[] = []
@@ -32,6 +31,7 @@ export default function Preloader({ onComplete }: Props) {
     })
     ids.push(setTimeout(() => {
       setOut(true)
+      // Reveal the frame as the intro slides up, so the bars fade in beneath it.
       document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
