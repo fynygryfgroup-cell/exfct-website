@@ -1,0 +1,41 @@
+name = "rtfct-connect"
+main = "src/index.ts"
+compatibility_date = "2026-07-02"
+compatibility_flags = ["nodejs_compat"]
+
+# Civitas / FynyGryf sovereign account (RFT-98). Deployment requires the Civitas
+# Cloudflare API token — the current MCP token cannot reach this account.
+account_id = "a68c761a76c1510d93e855b68a989f9f"
+
+# Custom domain — Phase C. Cloudflare provisions the cert + DNS route.
+routes = [
+  { pattern = "connect.rtfct.net", custom_domain = true }
+]
+
+[vars]
+# Emitted on every response as X-RTFCT-Sovereign-Node (design constraint).
+SOVEREIGN_NODE = "civitas-primary"
+
+# Shared D1 core — bound read/write to the unified Connect Worker.
+[[d1_databases]]
+binding = "DB"
+database_name = "rtfct-core"
+database_id = "503cab42-40f2-4bdd-b170-663742c5f62e"
+
+# Tenant vault buckets (Phase B).
+[[r2_buckets]]
+binding = "VAULT_COMMUNITY"
+bucket_name = "rtfct-vault-community"
+
+[[r2_buckets]]
+binding = "VAULT_FORENSIC"
+bucket_name = "rtfct-vault-forensic"
+
+[[r2_buckets]]
+binding = "VAULT_INTERCEPTOR"
+bucket_name = "rtfct-vault-interceptor"
+
+# Source archive vault holding the 11 audited module zips (Phase A → Phase B).
+[[r2_buckets]]
+binding = "CORE_ARCHIVE"
+bucket_name = "rtfct-core-archive"
