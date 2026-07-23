@@ -37,8 +37,8 @@ console.log('CONTROL BAR DISPLAY:', controlBar ? getComputedStyle(controlBar).di
 ```
 
 Expected desktop values:
-- Top frame: **108px** (static), RTFCT wordmark <=72px
-- Bottom frame: **120px** (static), CIVITAS wordmark <=96px
+- Top frame: **96px** (static), RTFCT wordmark <=72px (note: dimensions have varied over time — 96px as of RFT-155/NVC-001; assert against `ChromeBars.tsx` `.rft-topbar`/`.rft-bottombar` rather than a hard-coded number)
+- Bottom frame: **120px** (static), CIVITAS wordmark <=96px (mobile bottom collapses to 64px)
 - Left nav: **280px expanded / 72px collapsed** (see Tiered Nav below), visible
 - Right rail: 72px, visible (Sovereign Access Rail)
 - Control bar: hidden (display: none)
@@ -63,8 +63,8 @@ wmctrl -r :ACTIVE: -e 0,50,30,560,1100   # ~560px wide window → <1024px viewpo
 Then hard-reload. Restore with `wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz`.
 
 Expected mobile values:
-- Top frame: **108px** (static, same as desktop)
-- Bottom frame: **120px** (static, same as desktop), CIVITAS wordmark **48px**
+- Top frame: **96px** (static, same as desktop)
+- Bottom frame: **64px** (mobile collapses from the 120px desktop bar), CIVITAS wordmark **48px**
 - Control bar: **48px**, positioned at `bottom: 120px` (floats above the 120px footer). Content area uses `pb-[168px]` on mobile (120 footer + 48 control bar) so nothing is clipped; `lg:pb-[120px]` on desktop where the control bar is hidden.
   - Background: `#f5f0e8` (Bone White) = `rgb(245, 240, 232)`
   - Border-top: 1px solid Sovereign Slate
@@ -116,9 +116,13 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 - **Click-outside closes it**: a `mousedown` listener + `identityRef` closes the dropdown when clicking anywhere outside. Verify by opening ⋮ then clicking the page body — the LOGIN link should disappear from the DOM.
 
 ## Route reconciliation (single global template)
-SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` is the sole chrome for every route EXCEPT the homepage `/`. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome) and `GlobalFrame.tsx` only bypasses `isHome`. There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` now render inside GlobalFrame like every other interior page.
-- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right 72px Access Rail) must persist.
-- ONLY `/` (homepage, immersive slider) renders WITHOUT GlobalFrame chrome.
+SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` wraps every route. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome). There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` render inside GlobalFrame like every other interior page.
+- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right Access Rail) must persist.
+
+### Homepage `/` frame + frameless intro (RFT-155 / NVC-001)
+The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it renders the universal top/bottom rails (RTFCT + CIVITAS wordmark bars) but NOT the left/right word-strips, and reserves the rail clearance (`pt-[96px] pb-[64px] lg:pb-[120px]`, `height:100svh`) so the slider renders WITHIN the rails.
+- The ONLY frameless surface is the **intro animation** (`Preloader.tsx`), which toggles the `rft-hero-intro` body class (hides both bars via opacity in `ChromeBars.tsx`) while the letters play, then removes it on exit so the rails fade in for the slider and all subsequent pages. `SplitSlider` must NOT set `rft-hero-intro` (that was the RFT-158 bug that left the whole slider frameless).
+- **Capturing the frameless intro reliably:** a hard browser reload of `/` holds the previous page's paint until first paint, so it's hard to land on the Preloader letters. Instead, from an interior page (e.g. `/product`) click the top-bar RTFCT wordmark — this client-side nav remounts `Home` → `Preloader` and the letters appear instantly; screenshot ~0.3s after the click. Then wait ~2s and the rails fade back in with the slider visible.
 
 ### Top-bar logo
 Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.
