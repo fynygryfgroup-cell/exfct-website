@@ -79,17 +79,17 @@ function CommitFlow() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!plan) return
-    const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-    if (webhook) {
-      try {
-        await fetch(`${webhook}/rtfct-commit`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ plan_code: plan.code, ...form, timestamp: new Date().toISOString() }),
-        })
-      } catch {
-        /* provisioning signal is best-effort; processing page also polls */
-      }
+    // Same-origin checkout API (CSP `connect-src 'self'`). Forwards to the n8n
+    // provisioning workflow server-side and, when Lago is configured, registers
+    // the subscription. Best-effort: the processing page shows progress either way.
+    try {
+      await fetch("/api/commit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan_code: plan.code, ...form }),
+      })
+    } catch {
+      /* provisioning signal is best-effort; processing page also polls */
     }
     try {
       localStorage.removeItem(LS_SELECTED_PLAN)

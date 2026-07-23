@@ -57,23 +57,16 @@ function FounderPassForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-    if (webhook) {
-      try {
-        await fetch(`${webhook}/founder-pass`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            plan_code: "founder_pass_monthly",
-            deferred_plan_code: "interceptor_founder",
-            ref,
-            ...form,
-            timestamp: new Date().toISOString(),
-          }),
-        })
-      } catch {
-        /* optimistic */
-      }
+    // Same-origin capture (server-side forward to n8n). This is the site's only
+    // lead-capture path, so it must not depend on a build-time public webhook.
+    try {
+      await fetch("/api/founder-pass", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref, ...form }),
+      })
+    } catch {
+      /* optimistic */
     }
     setDone(true)
   }

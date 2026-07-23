@@ -27,9 +27,29 @@ export const RECORD_TIERS: RecordTier[] = [
   { base: 'community_m', name: 'Community M', monthly: 4800, yearly: 48000, records: '50k', systems: '1', seats: '10' },
   { base: 'community_l', name: 'Community L', monthly: 7200, yearly: 72000, records: '150k', systems: '1', seats: '20' },
   { base: 'forensic', name: 'Forensic', monthly: 9600, yearly: 96000, records: '300k', systems: '3', seats: '50' },
+  { base: 'fortress', name: 'Fortress', monthly: 15000, yearly: 150000, records: '500k', systems: '5', seats: '75' },
   { base: 'dedicated', name: 'Dedicated', monthly: 18000, yearly: 180000, records: 'Unlimited', systems: '10', seats: '100' },
   { base: 'sovereign_vault', name: 'Sovereign Vault', monthly: 25000, yearly: 250000, records: 'Unlimited', systems: 'Unlimited', seats: 'Unlimited', highlighted: true },
 ]
+
+// ZONE A+ — WHITE LABEL (partner firm-as-client). Minimum yearly commitment.
+// Partners resell with their own markup; downstream economics are not RTFCT's concern.
+export interface WhiteLabelTier {
+  base: string
+  name: string
+  yearly: number
+  records: string
+  systems: string
+  seats: string
+}
+export const WHITE_LABEL_TIER: WhiteLabelTier = {
+  base: 'sovereign_white_label',
+  name: 'Sovereign White Label',
+  yearly: 200000,
+  records: 'Unlimited',
+  systems: 'Unlimited',
+  seats: 'Unlimited',
+}
 
 // ZONE B — INTERCEPTOR (pre-order reservations). $0 commitment until go-live.
 export interface InterceptorTier {
@@ -43,6 +63,7 @@ export const INTERCEPTOR_TIERS: InterceptorTier[] = [
   { code: 'interceptor_preorder_community_m', name: 'Community M', base: '$2,400/mo', perSystem: '$600/mo' },
   { code: 'interceptor_preorder_community_l', name: 'Community L', base: '$3,600/mo', perSystem: '$800/mo' },
   { code: 'interceptor_preorder_forensic', name: 'Forensic', base: '$5,000/mo', perSystem: '$1,000/mo' },
+  { code: 'interceptor_preorder_fortress', name: 'Fortress', base: '$6,500/mo', perSystem: '$1,100/mo' },
   { code: 'interceptor_preorder_dedicated', name: 'Dedicated', base: '$7,500/mo', perSystem: '$1,200/mo' },
   { code: 'interceptor_preorder_sovereign_vault', name: 'Sovereign Vault', base: '$10,000/mo', perSystem: '$1,600/mo' },
 ]
@@ -58,6 +79,7 @@ export const BOUNDARY_TIERS: BoundaryTier[] = [
   { name: 'Community M', base: '$1,600/mo', perDevice: '$300/mo' },
   { name: 'Community L', base: '$2,400/mo', perDevice: '$400/mo' },
   { name: 'Forensic', base: '$3,500/mo', perDevice: '$600/mo' },
+  { name: 'Fortress', base: '$4,200/mo', perDevice: '$700/mo' },
   { name: 'Dedicated', base: '$5,000/mo', perDevice: '$800/mo' },
   { name: 'Sovereign Vault', base: '$7,500/mo', perDevice: '$1,200/mo' },
 ]
@@ -67,6 +89,7 @@ export const planCode = (base: string, interval: BillingInterval) => `${base}_${
 // Valid /commit plan codes (spec §II State Rules / §XIII.6).
 export const VALID_COMMIT_CODES = new Set<string>(
   RECORD_TIERS.flatMap((t) => [planCode(t.base, 'monthly'), planCode(t.base, 'yearly')])
+    .concat([planCode(WHITE_LABEL_TIER.base, 'yearly')])
 )
 
 export interface ResolvedPlan {
@@ -83,15 +106,27 @@ export function resolvePlan(code: string | null | undefined): ResolvedPlan | nul
   const interval: BillingInterval = code.endsWith('_yearly') ? 'yearly' : 'monthly'
   const base = code.replace(/_(monthly|yearly)$/, '')
   const tier = RECORD_TIERS.find((t) => t.base === base)
-  if (!tier) return null
-  return {
-    code,
-    base,
-    name: tier.name,
-    interval,
-    amount: interval === 'yearly' ? tier.yearly : tier.monthly,
-    records: tier.records,
+  if (tier) {
+    return {
+      code,
+      base,
+      name: tier.name,
+      interval,
+      amount: interval === 'yearly' ? tier.yearly : tier.monthly,
+      records: tier.records,
+    }
   }
+  if (base === WHITE_LABEL_TIER.base && interval === 'yearly') {
+    return {
+      code,
+      base,
+      name: WHITE_LABEL_TIER.name,
+      interval,
+      amount: WHITE_LABEL_TIER.yearly,
+      records: WHITE_LABEL_TIER.records,
+    }
+  }
+  return null
 }
 
 export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`

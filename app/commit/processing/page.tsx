@@ -4,7 +4,10 @@ import { useEffect, useState } from "react"
 
 const ORANGE = "#CC5500"
 const INACTIVE = "#1A1A1A"
-const CONNECT_URL = "https://connect.rtfct.net/start"
+// Destination after provisioning. The Connect backend (connect.rtfct.net/start,
+// RFT-98) is not yet live, so default to the in-site success page and let a
+// deployment point at Connect via env once it is deployed (RFT-159 AC #3).
+const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "/commit/success"
 
 const STEPS = [
   "Invoice Generated",
@@ -52,7 +55,7 @@ export default function ProcessingPage() {
             </h1>
             <p className="text-sm text-[#F0F0F0]/70 mb-12">
               {phase === "ready"
-                ? "Redirecting you to RTFCT-connect."
+                ? "Finalizing your commitment."
                 : "This typically takes less than 10 seconds."}
             </p>
 
@@ -86,7 +89,7 @@ export default function ProcessingPage() {
               Your credentials will arrive by email. You may close this window.
             </p>
             <a href={CONNECT_URL} className="text-sm underline" style={{ color: "#C9A227" }}>
-              Go to RTFCT-connect
+              Continue
             </a>
           </>
         )}

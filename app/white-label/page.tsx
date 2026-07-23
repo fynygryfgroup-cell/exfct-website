@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { WHITE_LABEL_TIER, planCode } from "@/lib/plans"
 
 const GOLD = "#C9A227"
 
@@ -30,17 +31,18 @@ export default function WhiteLabelPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-    if (webhook) {
-      try {
-        await fetch(`${webhook}/white-label`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...form, timestamp: new Date().toISOString() }),
-        })
-      } catch {
-        /* optimistic */
-      }
+    try {
+      await fetch("/api/commit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plan_code: planCode(WHITE_LABEL_TIER.base, 'yearly'),
+          ...form,
+          timestamp: new Date().toISOString(),
+        }),
+      })
+    } catch {
+      /* provisioning signal is best-effort */
     }
     setDone(true)
   }
@@ -49,13 +51,25 @@ export default function WhiteLabelPage() {
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
         <h1 className="rtfct-display uppercase text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] mb-3">
-          Become a Partner
+          Sovereign White Label
         </h1>
-        <p className="text-[#F0F0F0] mb-10">Cooperative distribution. Your brand. Our process.</p>
+        <p className="text-[#F0F0F0] mb-6">
+          Firm-as-client cooperative distribution. Your brand. Our infrastructure. Your markup.
+        </p>
+
+        <div className="p-6 mb-10" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+          <p className="text-[12px] uppercase tracking-[0.1em] mb-2" style={{ color: GOLD }}>
+            Minimum Commitment
+          </p>
+          <p className="text-2xl font-semibold mb-1">$200,000 / year</p>
+          <p className="text-sm text-[#F0F0F0]/70">
+            Anchored to the Sovereign Vault tier. Partners resell with their own pricing. Downstream economics are your business.
+          </p>
+        </div>
 
         {done ? (
           <div className="p-8" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
-            <p className="text-sm text-[#F0F0F0]/90">Our partner team will contact you within 48 hours.</p>
+            <p className="text-sm text-[#F0F0F0]/90">Commitment received. Our partner team will contact you within 48 hours.</p>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="space-y-6">
@@ -93,7 +107,7 @@ export default function WhiteLabelPage() {
               <textarea name="useCase" rows={4} value={form.useCase} onChange={onChange} className={`${inputClass} resize-none`} style={inputStyle} />
             </div>
             <button type="submit" className="w-full md:max-w-[320px] py-3 text-[13px] uppercase tracking-[0.05em]" style={{ background: GOLD, color: "#050505" }}>
-              Become a Partner
+              Commit $200,000
             </button>
           </form>
         )}
