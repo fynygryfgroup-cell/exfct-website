@@ -71,9 +71,9 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap, showCommit = true
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:96px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 12px;transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:120px;z-index:120;display:flex;align-items:center;padding:0 12px;transition:opacity 500ms ease-in-out;}
-/* RFT-158 §4: the bars are removed on the intro slider only. They fade back in
-   (and stay fixed and stable) the moment the slide-9 dissolve begins, so the
-   hand-off to /product never jumps. */
+/* NVC-001: the bars are removed for the intro animation (Preloader) only.
+   They fade back in (opacity transition) as the intro slides away, then stay
+   fixed and stable on the slider and every subsequent page. */
 body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar{opacity:0;pointer-events:none;}
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:72px;width:auto;display:block;}

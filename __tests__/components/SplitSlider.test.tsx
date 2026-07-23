@@ -92,16 +92,18 @@ describe('SplitSlider (Sovereign hero)', () => {
     expect(slides[5].classList.contains('is-active')).toBe(true)
   })
 
-  it('removes the frame bars on the intro slider via a body class', () => {
+  it('does NOT hide the universal frame bars — the slider renders within the rails (NVC-001)', () => {
     render(<SplitSlider />)
-    expect(document.body.classList.contains('rft-hero-intro')).toBe(true)
+    // Only the intro animation (Preloader) is frameless; the slider keeps the
+    // Prague top/bottom rails, so it must never set the intro body class.
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(false)
   })
 
-  it('dissolves to /product when the final slide is reached, restoring the bars', () => {
+  it('dissolves to /product when the final slide is reached', () => {
     const { container } = render(<SplitSlider />)
     const dots = container.querySelectorAll('.rfth-dot')
     fireEvent.click(dots[dots.length - 1])
-    // Dissolve overlay engages and the intro bar-removal is lifted immediately.
+    // Dissolve overlay engages; the bars stay put throughout the hand-off.
     expect(container.querySelector('.rfth-dissolve')?.classList.contains('is-on')).toBe(true)
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false)
     // After the dissolve completes it navigates to /product.

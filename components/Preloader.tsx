@@ -20,16 +20,25 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
+  // The intro animation is the ONLY frameless surface: hide the universal
+  // Prague top/bottom rails while the letters play, then let them fade back in
+  // (they transition on opacity) as the preloader slides away — so the slider
+  // and every subsequent page render locked within the rails.
   useEffect(() => {
+    document.body.classList.add('rft-hero-intro')
     const ids: ReturnType<typeof setTimeout>[] = []
     LETTERS.forEach((_, i) => {
       ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
     })
     ids.push(setTimeout(() => {
       setOut(true)
+      document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
-    return () => ids.forEach(clearTimeout)
+    return () => {
+      ids.forEach(clearTimeout)
+      document.body.classList.remove('rft-hero-intro')
+    }
   }, [])
 
   return (

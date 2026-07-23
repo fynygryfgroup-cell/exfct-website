@@ -81,6 +81,22 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(2000); });
   });
 
+  it('hides the frame bars during the intro then restores them (NVC-001)', () => {
+    render(<Preloader />);
+    // Frameless while the letters play.
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
+    // Rails return once the intro begins its exit (after letters + hold).
+    act(() => { jest.advanceTimersByTime(1200); });
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
+  });
+
+  it('removes the intro body class on unmount', () => {
+    const { unmount } = render(<Preloader />);
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
+    unmount();
+    expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
+  });
+
   it('cleans up timers on unmount', () => {
     const onComplete = jest.fn();
     const { unmount } = render(<Preloader onComplete={onComplete} />);

@@ -126,7 +126,7 @@ const PRODUCT_HREF = '/product'
 const DISSOLVE_MS = 700
 
 const SLIDER_CSS = `
-.rfth{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#050505;}
+.rfth{position:relative;width:100%;height:100%;overflow:hidden;background:#050505;}
 .rfth-slides{position:absolute;inset:0;}
 .rfth-slide{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:0;transition:opacity 600ms ease-in-out,visibility 600ms ease-in-out;}
 .rfth-slide.is-active{opacity:1;visibility:visible;z-index:1;}
@@ -136,7 +136,7 @@ const SLIDER_CSS = `
   .rfth-grid{flex-direction:row;}
   .rfth-half{height:100%;width:50%;}
 }
-.rfth-copy{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:96px 32px 120px;}
+.rfth-copy{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:48px 32px;}
 .rfth-copy-inner{width:100%;max-width:36rem;}
 .rfth-eyebrow{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#C9A227;letter-spacing:0.22em;font-size:12px;margin-bottom:1.25rem;}
 .rfth-headline{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.1;letter-spacing:0.01em;font-size:clamp(1.75rem,3.6vw,3rem);margin-bottom:1.25rem;}
@@ -213,20 +213,14 @@ export default function SplitSlider() {
   const [dissolving, setDissolving] = useState(false)
   const dissolvedRef = useRef(false)
 
-  // Remove the universal top/bottom frame bars while the intro slider is on
-  // screen (RFT-158 §4). The bars re-appear — and stay fixed and stable — the
-  // moment the slide-9 dissolve begins, so the hand-off to /product never jumps
-  // (RFT-158 §5).
-  useEffect(() => {
-    document.body.classList.add('rft-hero-intro')
-    return () => document.body.classList.remove('rft-hero-intro')
-  }, [])
+  // NVC-001: the slider is NOT frameless. The universal Prague top/bottom rails
+  // stay fixed above it (GlobalFrame reserves their clearance so the slider
+  // renders WITHIN the rails). Only the intro animation (Preloader) is
+  // frameless; the bars are already visible by the time the slider is reached.
 
   const dissolveToProduct = useCallback(() => {
     if (dissolvedRef.current) return
     dissolvedRef.current = true
-    // Bring the frame bars back before the fade so they anchor the transition.
-    document.body.classList.remove('rft-hero-intro')
     setDissolving(true)
     const reduce =
       typeof window !== 'undefined' &&
