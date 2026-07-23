@@ -5,9 +5,16 @@ import { useRef, useState } from "react"
 const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
-const WEBHOOK_URL = `${
-  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "https://helix.fynygryfgroup.com/webhook"
-}/vanguard-lead`
+// Same-origin proxy — forwards server-side to the n8n Factory Relay
+// (rtfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
+const PROXY_URL = "/api/webhook-proxy"
+
+// Tertiary fallback inbox when both the proxy and the secure form are
+// unreachable. Configurable — see PR notes.
+const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_MAILTO = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
+  "RTFCT Vanguard Application",
+)}`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
 const BUDGETS = ["<$50k", "$50k-$250k", "$250k-$1M", "$1M+"]
@@ -103,15 +110,12 @@ export default function VanguardPage() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 15000)
     try {
-      const res = await fetch(WEBHOOK_URL, {
+      const res = await fetch(PROXY_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-RTFCT-Source": "rtfct-website-vanguard",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: "rtfct-website-vanguard",
-          timestamp: new Date().toISOString(),
+          path: "rtfct-vanguard",
+          source: "/vanguard",
           form_data: form,
         }),
         signal: abortRef.current.signal,
@@ -491,9 +495,18 @@ export default function VanguardPage() {
                 </button>
 
                 {status === "error" && errorMsg && (
-                  <p className="mt-4 border-l border-prague-gold pl-3 text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
-                    ERROR · {errorMsg}
-                  </p>
+                  <div className="mt-4 border-l border-prague-gold pl-3 space-y-2">
+                    <p className="text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
+                      ERROR · {errorMsg}
+                    </p>
+                    <p className="text-center font-montserrat text-sm text-prague-bone/60">
+                      Still stuck? Email your application to{" "}
+                      <a href={FALLBACK_MAILTO} className="text-prague-gold underline underline-offset-4 hover:brightness-110">
+                        {FALLBACK_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
               </div>
             </form>

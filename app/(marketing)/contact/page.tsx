@@ -2,6 +2,10 @@
 
 import { useState, useRef, useEffect } from "react"
 
+// Tertiary fallback when the same-origin webhook proxy (and thus the n8n
+// Factory Relay) is unreachable. Configurable inbox — see PR notes.
+const FALLBACK_EMAIL = "info@rtfct.io"
+
 const PLAN_LABELS: Record<string, string> = {
   community_s: "Community S",
   community_m: "Community M",
@@ -18,7 +22,7 @@ export default function ContactPage() {
     org: "",
     message: "",
   })
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
@@ -33,26 +37,20 @@ export default function ContactPage() {
     )
   }, [])
 
-  const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!webhookUrl) {
-      setStatus("disabled")
-      return
-    }
     setStatus("submitting")
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
     try {
-      const res = await fetch(`${webhookUrl}/rtfct-contact`, {
+      const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ path: "rtfct-vanguard", source: "/contact", ...formData }),
         signal: abortRef.current.signal,
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -64,6 +62,12 @@ export default function ContactPage() {
       setStatus("error")
     }
   }
+
+  const fallbackMailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
+    "RTFCT — Contact",
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
+  )}`
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
@@ -152,8 +156,7 @@ export default function ContactPage() {
                 </div>
                 <button
                   type="submit"
-                  disabled={status === "submitting" || !webhookUrl}
-                  title={!webhookUrl ? "Factory relay not configured" : undefined}
+                  disabled={status === "submitting"}
                   className="border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {status === "submitting" ? "TRANSMITTING..." : "SEND MESSAGE →"}
@@ -163,10 +166,18 @@ export default function ContactPage() {
                   <p className="font-montserrat text-sm text-prague-gold">Message transmitted.</p>
                 )}
                 {status === "error" && (
-                  <p className="border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
-                )}
-                {status === "disabled" && (
-                  <p className="font-montserrat text-sm text-prague-bone/40">Factory relay not configured.</p>
+                  <div className="border-l border-prague-gold pl-3 space-y-1">
+                    <p className="font-montserrat text-sm text-prague-bone">
+                      Relay unreachable — your message was not sent automatically.
+                    </p>
+                    <p className="font-montserrat text-sm text-prague-bone/60">
+                      Please try again, or email us directly at{" "}
+                      <a href={fallbackMailto} className="text-prague-gold underline underline-offset-4 hover:brightness-110">
+                        {FALLBACK_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
               </form>
             </div>
