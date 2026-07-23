@@ -20,6 +20,14 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
+  // The RTFCT intro animation is the ONLY frameless surface. Hide the universal
+  // Prague top/bottom bars while it holds the screen, then release them as the
+  // intro lifts away so the frame locks in behind the SplitSlider.
+  useEffect(() => {
+    document.body.classList.add('rft-hero-intro')
+    return () => document.body.classList.remove('rft-hero-intro')
+  }, [])
+
   useEffect(() => {
     const ids: ReturnType<typeof setTimeout>[] = []
     LETTERS.forEach((_, i) => {
@@ -27,6 +35,8 @@ export default function Preloader({ onComplete }: Props) {
     })
     ids.push(setTimeout(() => {
       setOut(true)
+      // Reveal the frame as the intro slides up, so the bars fade in beneath it.
+      document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
     return () => ids.forEach(clearTimeout)
