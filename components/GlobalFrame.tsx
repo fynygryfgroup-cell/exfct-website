@@ -7,10 +7,12 @@ import AccessRail from './AccessRail'
 
 // Universal institutional chrome.
 //
-// The top/bottom bars are present on EVERY surface — the opening slider AND
-// every static page — so the chrome reads identically everywhere. The 50px
-// left/right word-strips are hidden on the slider (homepage) and emerge only on
-// static pages.
+// The top/bottom bars (Prague 96px top rail, 120px bottom rail) are present on
+// EVERY surface — the opening slider AND every static page — so the chrome
+// reads identically everywhere. The only frameless surface is the intro
+// animation (Preloader), which hides the bars for its short duration via the
+// `rft-hero-intro` body class. The 50px left/right word-strips are hidden on
+// the slider (homepage) and emerge only on static pages.
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
@@ -46,8 +48,17 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       )}
 
       {isHome ? (
-        // Slider owns its full-bleed content; the fixed bars overlay it.
-        children
+        // Homepage slider is locked WITHIN the universal rails: the top-bar
+        // (96px) and bottom-bar (64px mobile / 120px desktop) clearance is
+        // reserved so the slider viewport sits between the bars, not behind
+        // them. No left/right word-strips on the slider. The intro animation
+        // (Preloader) hides the bars for its duration via `rft-hero-intro`.
+        <div
+          className="pt-[96px] pb-[64px] lg:pb-[120px]"
+          style={{ height: '100svh' }}
+        >
+          {children}
+        </div>
       ) : (
         <div className="min-h-screen pt-[96px] pb-[64px] lg:pb-[120px] lg:pl-[50px] lg:pr-[50px]">
           {children}

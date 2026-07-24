@@ -25,10 +25,6 @@ export default function Preloader({ onComplete }: Props) {
   // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {
     document.body.classList.add('rft-hero-intro')
-    return () => document.body.classList.remove('rft-hero-intro')
-  }, [])
-
-  useEffect(() => {
     const ids: ReturnType<typeof setTimeout>[] = []
     LETTERS.forEach((_, i) => {
       ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
@@ -39,7 +35,10 @@ export default function Preloader({ onComplete }: Props) {
       document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
-    return () => ids.forEach(clearTimeout)
+    return () => {
+      ids.forEach(clearTimeout)
+      document.body.classList.remove('rft-hero-intro')
+    }
   }, [])
 
   return (
