@@ -12,8 +12,11 @@ import JurisdictionsHero from './JurisdictionsHero'
 //      above, both fading in; they meet at center.
 //   2. Clip release / merge (0.5s, 0.2s delay) — the center divider fades out.
 // On completion the parent navigates to the real /jurisdictions page (where the
-// left/right frames then emerge). Bars stay fixed throughout (owned by
-// GlobalFrame). Mobile stacks the panels vertically instead.
+// left/right frames then emerge). The overlay is inset to the reserved Prague
+// rails (96px top, 64/120px bottom) and sits below the bars' z-index, so the
+// universal chrome stays visible and unmoved throughout the hand-off — the
+// panels animate within the same viewport the slider occupied, with no jump.
+// Mobile stacks the panels vertically instead.
 export default function JurisdictionsHandoff({ onComplete }: { onComplete: () => void }) {
   const [phase, setPhase] = useState<'enter' | 'merge'>('enter')
 
@@ -53,7 +56,8 @@ export default function JurisdictionsHandoff({ onComplete }: { onComplete: () =>
 }
 
 const HANDOFF_CSS = `
-.rft-ho{position:fixed;inset:0;z-index:200;background:#050505;overflow:hidden;}
+.rft-ho{position:fixed;top:96px;bottom:64px;left:0;right:0;z-index:110;background:#050505;overflow:hidden;}
+@media (min-width:1024px){.rft-ho{bottom:120px;}}
 .rft-ho-panel{position:absolute;top:0;bottom:0;overflow:hidden;opacity:1;}
 .rft-ho-left{left:0;width:50vw;}
 .rft-ho-right{right:0;width:50vw;}
@@ -62,16 +66,16 @@ const HANDOFF_CSS = `
 .rft-ho-right .rft-ho-clone{left:-50vw;}
 .rft-ho[data-phase="enter"] .rft-ho-left{animation:hoLeftIn 800ms cubic-bezier(0.25,0.1,0.25,1) both;}
 .rft-ho[data-phase="enter"] .rft-ho-right{animation:hoRightIn 800ms cubic-bezier(0.25,0.1,0.25,1) both;}
-@keyframes hoLeftIn{from{opacity:0;transform:translateY(100vh);}to{opacity:1;transform:translateY(0);}}
-@keyframes hoRightIn{from{opacity:0;transform:translateY(-100vh);}to{opacity:1;transform:translateY(0);}}
+@keyframes hoLeftIn{from{opacity:0;transform:translateY(100%);}to{opacity:1;transform:translateY(0);}}
+@keyframes hoRightIn{from{opacity:0;transform:translateY(-100%);}to{opacity:1;transform:translateY(0);}}
 .rft-ho-divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(201,162,39,0.4);z-index:10;opacity:1;transition:opacity 500ms ease 200ms;}
 .rft-ho[data-phase="merge"] .rft-ho-divider{opacity:0;}
 @media (max-width:767px){
-  .rft-ho-panel{width:100vw;height:50vh;bottom:auto;}
+  .rft-ho-panel{width:100vw;height:50%;bottom:auto;}
   .rft-ho-left{top:0;}
   .rft-ho-right{top:auto;bottom:0;}
   .rft-ho-left .rft-ho-clone,.rft-ho-right .rft-ho-clone{left:0;width:100vw;}
-  .rft-ho-right .rft-ho-clone{top:-50vh;}
+  .rft-ho-right .rft-ho-clone{top:-100%;}
   .rft-ho-divider{display:none;}
 }
 @media (prefers-reduced-motion:reduce){

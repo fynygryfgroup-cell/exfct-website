@@ -49,8 +49,8 @@ describe('Preloader', () => {
     const onComplete = jest.fn();
     render(<Preloader onComplete={onComplete} />);
 
-    // Total time: 5 letters * 130ms + 500ms hold + 700ms exit = 1850ms
-    act(() => { jest.advanceTimersByTime(2000); });
+    // 3 sweeps (830ms each, last without gap) + 500ms hold + 700ms exit = 3510ms
+    act(() => { jest.advanceTimersByTime(3600); });
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -58,8 +58,8 @@ describe('Preloader', () => {
     const onComplete = jest.fn();
     render(<Preloader onComplete={onComplete} />);
 
-    // Only advance through the letter animation (650ms), not the hold+exit
-    act(() => { jest.advanceTimersByTime(650); });
+    // Only advance through the three letter sweeps, not the hold+exit
+    act(() => { jest.advanceTimersByTime(2310); });
     expect(onComplete).not.toHaveBeenCalled();
   });
 
@@ -70,23 +70,39 @@ describe('Preloader', () => {
     // Initially no exit transform
     expect(wrapper.style.transform).toBe('translateY(0)');
 
-    // After letters + hold = 5*130 + 500 = 1150ms
-    act(() => { jest.advanceTimersByTime(1200); });
+    // After three sweeps + hold = 2*830 + 650 + 500 = 2810ms
+    act(() => { jest.advanceTimersByTime(2900); });
     expect(wrapper.style.transform).toBe('translateY(-100%)');
   });
 
   it('works without onComplete callback', () => {
     render(<Preloader />);
     // Should not throw
-    act(() => { jest.advanceTimersByTime(2000); });
+    act(() => { jest.advanceTimersByTime(3600); });
+  });
+
+  it('writes RTFCT across the screen three times before lifting', () => {
+    render(<Preloader />);
+    const r = screen.getByText('R');
+    // Sweep 1 completes with every letter lit.
+    act(() => { jest.advanceTimersByTime(650); });
+    expect(screen.getAllByText('T')[1].style.color).toBe('rgb(255, 255, 255)');
+    // Sweep 2 resets to void and writes again.
+    act(() => { jest.advanceTimersByTime(90); });
+    expect(r.style.color).toBe('rgb(5, 5, 5)');
+    act(() => { jest.advanceTimersByTime(620); });
+    expect(screen.getAllByText('T')[1].style.color).toBe('rgb(255, 255, 255)');
+    // Sweep 3 resets once more.
+    act(() => { jest.advanceTimersByTime(220); });
+    expect(r.style.color).toBe('rgb(5, 5, 5)');
   });
 
   it('hides the Prague frame bars during the intro, then releases them on exit', () => {
     render(<Preloader />);
     // Intro holds the screen: bars are hidden via the body class.
     expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
-    // After letters + hold, the intro lifts and the frame is released.
-    act(() => { jest.advanceTimersByTime(1200); });
+    // After three sweeps + hold, the intro lifts and the frame is released.
+    act(() => { jest.advanceTimersByTime(2900); });
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
   });
 

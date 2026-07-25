@@ -9,8 +9,11 @@ const LETTERS = [
   { char: 'T', weight: 400 },
 ]
 const LETTER_MS = 130
+const SWEEPS = 3
+const SWEEP_GAP_MS = 180
 const HOLD_MS = 500
 const EXIT_MS = 700
+const SWEEP_MS = LETTERS.length * LETTER_MS + SWEEP_GAP_MS
 
 interface Props { onComplete?: () => void }
 
@@ -26,15 +29,20 @@ export default function Preloader({ onComplete }: Props) {
   useEffect(() => {
     document.body.classList.add('rft-hero-intro')
     const ids: ReturnType<typeof setTimeout>[] = []
-    LETTERS.forEach((_, i) => {
-      ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
-    })
+    // RTFCT writes itself across the screen three times before the intro lifts.
+    for (let sweep = 0; sweep < SWEEPS; sweep++) {
+      const base = sweep * SWEEP_MS
+      if (sweep > 0) ids.push(setTimeout(() => setLit(-1), base - SWEEP_GAP_MS / 2))
+      LETTERS.forEach((_, i) => {
+        ids.push(setTimeout(() => setLit(i), base + i * LETTER_MS))
+      })
+    }
     ids.push(setTimeout(() => {
       setOut(true)
       // Reveal the frame as the intro slides up, so the bars fade in beneath it.
       document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
-    }, LETTERS.length * LETTER_MS + HOLD_MS))
+    }, (SWEEPS - 1) * SWEEP_MS + LETTERS.length * LETTER_MS + HOLD_MS))
     return () => {
       ids.forEach(clearTimeout)
       document.body.classList.remove('rft-hero-intro')
