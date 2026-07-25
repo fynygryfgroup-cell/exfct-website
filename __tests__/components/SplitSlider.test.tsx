@@ -2,30 +2,32 @@ import React from 'react'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import SplitSlider from '@/components/SplitSlider'
 
-// The slider uses the App Router to navigate to /product on the final slide.
+// The slider uses the App Router for the silent /jurisdictions hand-off.
 const push = jest.fn()
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push }),
 }))
 
-// Sovereign split-slider hero (RFT-158) — nine JS state-driven slides. One slide
-// is active at a time via absolute containment + opacity crossfade (no scroll
-// hijack). The rail exposes one 01/09 counter, nine dots, and PRODUCT/BYPASS
-// buttons. Slide 9 (INTERCEPTOR) dissolves to /product.
+// Global Patchwork split-slider hero — ten narrative slides plus a final
+// jurisdictions slide. One slide is active at a time via absolute containment
+// + crossfade; the rail exposes prev/next arrows, one 01/11 counter and eleven
+// dots. Reaching the final slide plays the torn-photograph hand-off and then
+// navigates to /jurisdictions.
 
 const HEADLINES = [
-  'STRUCTURAL COMPLIANCE INFRASTRUCTURE',
-  'FINANCIAL VERTICAL LAYER',
-  'HEALTHCARE VERTICAL LAYER',
-  'LEGAL VERTICAL LAYER',
-  'GOVERNMENT VERTICAL LAYER',
-  'THE PROBLEM',
-  'REGULATORY THEATRE',
-  'COST OF INACTION',
-  'INTERCEPTOR',
+  'THE FALSE SUMMER',
+  'THE COMPLIANCE STORM',
+  '1,095 DAYS',
+  '$20,000 PER VIOLATION',
+  'A POLICY IS NOT A CONTROL',
+  'THE STATE PATCHWORK',
+  'THE GLOBAL PATCHWORK',
+  'TRUMP EO 14409: JUNE 2, 2026',
+  'EU VOTE: JUNE 16, 2026',
+  'THE RTFCT DIFFERENCE',
 ]
 
-describe('SplitSlider (Sovereign hero)', () => {
+describe('SplitSlider (Global Patchwork hero)', () => {
   beforeEach(() => {
     push.mockClear()
     document.body.className = ''
@@ -41,55 +43,50 @@ describe('SplitSlider (Sovereign hero)', () => {
     expect(container.querySelector('.rfth')).toBeInTheDocument()
   })
 
-  it('renders 9 slides with the first active by default', () => {
+  it('renders 11 slides with the first active by default', () => {
     const { container } = render(<SplitSlider />)
     const slides = container.querySelectorAll('.rfth-slide')
-    expect(slides).toHaveLength(9)
-    const activeSlides = container.querySelectorAll('.rfth-slide.is-active')
-    expect(activeSlides).toHaveLength(1)
+    expect(slides).toHaveLength(11)
+    expect(container.querySelectorAll('.rfth-slide.is-active')).toHaveLength(1)
     expect(slides[0].classList.contains('is-active')).toBe(true)
   })
 
-  it('renders all 9 spec headlines verbatim', () => {
+  it('renders the ten narrative headlines verbatim', () => {
     render(<SplitSlider />)
     HEADLINES.forEach((h) => expect(screen.getByText(h)).toBeInTheDocument())
   })
 
-  it('renders 9 navigation dots with the first current', () => {
+  it('renders 11 navigation dots with the first current', () => {
     const { container } = render(<SplitSlider />)
     const dots = container.querySelectorAll('.rfth-dot')
-    expect(dots).toHaveLength(9)
+    expect(dots).toHaveLength(11)
     expect(dots[0].getAttribute('aria-current')).toBe('true')
   })
 
-  it('shows a single fixed counter starting at 01 / 09', () => {
+  it('shows a single fixed counter starting at 01 / 11', () => {
     const { container } = render(<SplitSlider />)
     const counters = container.querySelectorAll('.rfth-counter')
     expect(counters).toHaveLength(1)
-    expect(counters[0].textContent?.replace(/\s+/g, ' ').trim()).toBe('01 / 09')
+    expect(counters[0].textContent?.replace(/\s+/g, ' ').trim()).toBe('01 / 11')
   })
 
-  it('exposes PRODUCT and BYPASS buttons', () => {
+  it('exposes previous and next arrows, with previous disabled on slide 1', () => {
     render(<SplitSlider />)
-    expect(screen.getByRole('button', { name: 'Product' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Bypass' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous slide' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Next slide' })).toBeEnabled()
   })
 
   it('alternates copy sides: slide 1 copy left, slide 2 copy right', () => {
     const { container } = render(<SplitSlider />)
     const slides = container.querySelectorAll('.rfth-slide')
-    const s1Left = slides[0].querySelector('.rfth-half-left')
-    const s2Right = slides[1].querySelector('.rfth-half-right')
-    expect(s1Left?.textContent).toContain('STRUCTURAL COMPLIANCE INFRASTRUCTURE')
-    expect(s2Right?.textContent).toContain('FINANCIAL VERTICAL LAYER')
+    expect(slides[0].querySelector('.rfth-half-left')?.textContent).toContain('THE FALSE SUMMER')
+    expect(slides[1].querySelector('.rfth-half-right')?.textContent).toContain('THE COMPLIANCE STORM')
   })
 
-  it('jumps directly to a slide via its dot (no scroll hijack)', () => {
+  it('jumps directly to a slide via its dot', () => {
     const { container } = render(<SplitSlider />)
-    const dots = container.querySelectorAll('.rfth-dot')
-    fireEvent.click(dots[5])
-    const slides = container.querySelectorAll('.rfth-slide')
-    expect(slides[5].classList.contains('is-active')).toBe(true)
+    fireEvent.click(container.querySelectorAll('.rfth-dot')[5])
+    expect(container.querySelectorAll('.rfth-slide')[5].classList.contains('is-active')).toBe(true)
   })
 
   it('keeps the Prague frame bars present on the slider (no intro body class)', () => {
@@ -98,27 +95,15 @@ describe('SplitSlider (Sovereign hero)', () => {
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false)
   })
 
-  it('dissolves to /product when the final slide is reached, with bars present', () => {
+  it('hands off to /jurisdictions when the final slide is reached', () => {
     const { container } = render(<SplitSlider />)
     const dots = container.querySelectorAll('.rfth-dot')
     fireEvent.click(dots[dots.length - 1])
-    // Dissolve overlay engages; the frame bars stay present throughout.
-    expect(container.querySelector('.rfth-dissolve')?.classList.contains('is-on')).toBe(true)
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false)
-    // After the dissolve completes it navigates to /product.
     act(() => {
       jest.runOnlyPendingTimers()
     })
-    expect(push).toHaveBeenCalledWith('/product')
-  })
-
-  it('navigates to /product from the PRODUCT button', () => {
-    render(<SplitSlider />)
-    fireEvent.click(screen.getByRole('button', { name: 'Product' }))
-    act(() => {
-      jest.runOnlyPendingTimers()
-    })
-    expect(push).toHaveBeenCalledWith('/product')
+    expect(push).toHaveBeenCalledWith('/jurisdictions')
   })
 
   it('no longer renders its own chrome bars — the universal GlobalFrame bars are used instead', () => {
