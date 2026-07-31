@@ -27,6 +27,8 @@ export interface ProductDossierProps {
   useCases: DossierUseCases
   /** Demand-capture actions. Navigation links are deliberately absent. */
   actions?: ReactNode
+  /** Optional trailing content rendered after actions inside the same <main>. */
+  children?: ReactNode
 }
 
 // Enterprise dossier layout for the six product pages: gold subtitle, uppercase
@@ -41,6 +43,7 @@ export default function ProductDossier({
   callout,
   useCases,
   actions,
+  children,
 }: ProductDossierProps) {
   return (
     <main className="bg-[#050505] text-white font-montserrat min-h-full">
@@ -117,6 +120,8 @@ export default function ProductDossier({
           <div className="flex flex-wrap gap-4">{actions}</div>
         </section>
       )}
+
+      {children}
     </main>
   )
 }
