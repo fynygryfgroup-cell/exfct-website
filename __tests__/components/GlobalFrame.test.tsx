@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import GlobalFrame from '@/components/GlobalFrame';
 
 let mockPathname = '/';
@@ -48,32 +48,38 @@ describe('GlobalFrame', () => {
     expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
   });
 
-  it('renders the left system index (Home, Product, Resources, How To, SuperMenu) as real routes', () => {
+  it('renders the left system index (Home, Product, Resources, How To, SuperMenu)', () => {
     renderAt('/product');
-    const hrefs: Record<string, string> = {
-      Home: '/',
-      Product: '/product',
-      Resources: '/resources',
-      'How To': '/how-to/onboarding',
-      SuperMenu: '/supermenu',
-    };
     // jsdom can't evaluate the desktop `@media` query that reveals the rail,
     // so query with hidden:true (the rail is display:none until >=1024px).
-    Object.entries(hrefs).forEach(([label, href]) => {
-      expect(screen.getByRole('link', { name: label, hidden: true })).toHaveAttribute('href', href);
+    // Sections without sub-pages are links; the rest open a flyout.
+    expect(screen.getByRole('link', { name: 'Home', hidden: true })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'SuperMenu', hidden: true })).toHaveAttribute('href', '/supermenu');
+    ['Product', 'Resources', 'How To'].forEach((label) => {
+      expect(screen.getByRole('button', { name: label, hidden: true })).toBeInTheDocument();
     });
     // The old category strip (Jurisdictions/Roadmap) and its drawer are gone.
     expect(screen.queryByRole('button', { name: 'Jurisdictions' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Open menu')).not.toBeInTheDocument();
   });
 
-  it('highlights the active section in the vertical left rail', () => {
+  it('highlights the active section and opens its flyout on click', () => {
     renderAt('/product/interceptor');
-    const product = screen.getByRole('link', { name: 'Product', hidden: true });
+    const product = screen.getByRole('button', { name: 'Product', hidden: true });
     expect(product).toHaveAttribute('data-active', 'true');
-    expect(screen.getByRole('link', { name: 'Resources', hidden: true })).not.toHaveAttribute('data-active');
-    // The rail is word-buttons only — sub-pages live on the section pages.
+    // Sub-pages are hidden until the flyout is opened.
     expect(screen.queryByText('White Label')).not.toBeInTheDocument();
+
+    fireEvent.click(product);
+    // The button dulls while its flyout is open, and the flyout is headed by
+    // a gold link to the section itself.
+    expect(product).toHaveAttribute('data-dulled', 'true');
+    const flyout = screen.getByRole('menu', { name: 'Product', hidden: true });
+    expect(within(flyout).getByRole('link', { name: 'Product', hidden: true })).toHaveAttribute('href', '/product');
+    expect(within(flyout).getByText('White Label').closest('a')).toHaveAttribute('href', '/product/white-label');
+
+    fireEvent.click(product);
+    expect(screen.queryByRole('menu', { name: 'Product', hidden: true })).not.toBeInTheDocument();
   });
 
   it('exposes the HOW TO PDF downloads in the mobile index', () => {
@@ -118,7 +124,7 @@ describe('GlobalFrame', () => {
     expect(screen.getByRole('link', { name: 'ACCOUNT', hidden: true })).toHaveTextContent('TNT-0042');
   });
 
-  it('renders the 48px sub-bar and toggles the EXPRESS reveal panel', () => {
+  it('renders the 36px sub-bar and toggles the EXPRESS dropdown', () => {
     renderAt('/product');
     const subbar = screen.getByLabelText('Express navigation');
     expect(subbar).toBeInTheDocument();
@@ -131,7 +137,7 @@ describe('GlobalFrame', () => {
     expect(screen.queryByLabelText('Express actions')).not.toBeInTheDocument();
     fireEvent.click(express);
     const panel = screen.getByLabelText('Express actions');
-    expect(panel).toBeInTheDocument();
+    expect(express).toHaveAttribute('data-dulled', 'true');
     expect(screen.getByText(/Download Proof Pack/).closest('a')).toHaveAttribute('href', '/evidence-docket');
     expect(screen.getByText(/Pre-order Interceptor/).closest('a')).toHaveAttribute('href', '/plans');
     expect(screen.getByText(/Verify Cryptographic Vault Specs/).closest('a')).toHaveAttribute('href', '/product/vlt');

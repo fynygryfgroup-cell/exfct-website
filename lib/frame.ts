@@ -5,9 +5,12 @@ export const FRAME = {
   bottom: 120,
   /** Bottom bar collapses below the desktop breakpoint. */
   bottomMobile: 64,
-  left: 240,
-  right: 72,
-  subBar: 48,
+  /** Rails and sub-bar are the spec dimensions reduced by 25%. */
+  left: 54,
+  right: 54,
+  subBar: 36,
+  /** Rail buttons are identical on both sides: six slots of equal height. */
+  railSlots: 6,
   /** Desktop breakpoint at which the left/right rails appear. */
   desktopMin: 1024,
 } as const
