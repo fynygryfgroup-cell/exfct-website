@@ -155,12 +155,12 @@ export default function AccessRail({ mobileOpen = false, onMobileClose }: Access
 const RAIL_CSS = `
 .rft-rightrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;right:0;width:${FRAME.right}px;z-index:110;border-left:1px solid ${HAIRLINE};}
 @media (min-width:${FRAME.desktopMin}px){.rft-rightrail.rft-desktop-frame{display:flex;flex-direction:column;}}
-.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;white-space:nowrap;line-height:1;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
+.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;white-space:nowrap;line-height:1;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
 .rft-util-button:last-child{border-bottom:0;}
 .rft-util-button:hover,.rft-util-button:focus-visible{color:#CC5500;outline:none;}
 .rft-support-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:24px;}
 .rft-support-popup{width:100%;max-width:420px;background:#0A0A1A;border:1px solid ${HAIRLINE};padding:28px;}
-.rft-support-mail{display:block;text-align:center;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#050505;background:#C9A227;padding:14px;text-decoration:none;}
+.rft-support-mail{display:block;text-align:center;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#050505;background:#C9A227;padding:14px;text-decoration:none;}
 .rft-support-mail:hover,.rft-support-mail:focus-visible{background:#CC5500;color:#FFFFFF;outline:none;}
 .rft-right-mobile-overlay{position:fixed;inset:${FRAME.top}px 0 ${FRAME.bottomMobile}px 0;z-index:130;overflow-y:auto;padding:24px 0 48px;transform:translateX(100%);transition:transform 300ms ease-out;visibility:hidden;}
 .rft-right-mobile-overlay[data-open]{transform:translateX(0);visibility:visible;}

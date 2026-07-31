@@ -67,18 +67,18 @@ describe('GlobalFrame', () => {
     expect(screen.queryByLabelText('Open menu')).not.toBeInTheDocument();
   });
 
-  it('highlights the active section and expands its sub-pages inline', () => {
+  it('highlights the active section in the vertical left rail', () => {
     renderAt('/product/interceptor');
     const product = screen.getByRole('link', { name: 'Product', hidden: true });
     expect(product).toHaveAttribute('data-active', 'true');
-    // Sub-pages are listed without opening a drawer.
-    expect(screen.getByText('White Label').closest('a')).toHaveAttribute('href', '/product/white-label');
-    // Non-active sections stay collapsed.
-    expect(screen.queryByText('Whitepapers')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Resources', hidden: true })).not.toHaveAttribute('data-active');
+    // The rail is word-buttons only — sub-pages live on the section pages.
+    expect(screen.queryByText('White Label')).not.toBeInTheDocument();
   });
 
-  it('exposes the HOW TO PDF downloads when that section is active', () => {
+  it('exposes the HOW TO PDF downloads in the mobile index', () => {
     renderAt('/how-to/portal');
+    fireEvent.click(screen.getByLabelText('Open navigation'));
     const msa = screen.getByText('Sample MSA (PDF)').closest('a');
     expect(msa).toHaveAttribute('href', '/how-to/sample-msa');
     expect(msa).toHaveAttribute('download');
@@ -124,6 +124,8 @@ describe('GlobalFrame', () => {
     expect(subbar).toBeInTheDocument();
     expect(screen.getByText('Jurisdictions').closest('a')).toHaveAttribute('href', '/jurisdictions');
     expect(screen.getByText('Evidence Docket').closest('a')).toHaveAttribute('href', '/evidence-docket');
+    // The 01–05 ordinals are gone.
+    expect(subbar.textContent).not.toMatch(/0[1-5]/);
 
     const express = screen.getByRole('button', { name: /Express/ });
     expect(screen.queryByLabelText('Express actions')).not.toBeInTheDocument();
@@ -133,7 +135,7 @@ describe('GlobalFrame', () => {
     expect(screen.getByText(/Download Proof Pack/).closest('a')).toHaveAttribute('href', '/evidence-docket');
     expect(screen.getByText(/Pre-order Interceptor/).closest('a')).toHaveAttribute('href', '/plans');
     expect(screen.getByText(/Verify Cryptographic Vault Specs/).closest('a')).toHaveAttribute('href', '/product/vlt');
-    // Clicking 05 EXPRESS again collapses it.
+    // Clicking EXPRESS again collapses it.
     fireEvent.click(express);
     expect(screen.queryByLabelText('Express actions')).not.toBeInTheDocument();
   });

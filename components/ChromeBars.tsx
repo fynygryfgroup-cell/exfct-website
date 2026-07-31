@@ -76,7 +76,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar{opacity:0;poi
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:0.65in;width:auto;display:block;}
 .rft-civitas-svg{height:0.85in;max-height:100%;width:auto;max-width:70vw;object-fit:contain;display:block;align-self:flex-end;}
-.rft-menu-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;padding:8px 16px;}
+.rft-menu-button{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;padding:8px 16px;}
 .rft-menu-button:hover,.rft-menu-button:focus-visible{color:#C9A227;outline:none;}
 .rft-desktop-only{display:none;}
 .rft-mobile-only{display:inline-flex;}
