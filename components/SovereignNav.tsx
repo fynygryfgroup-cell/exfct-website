@@ -1,4 +1,5 @@
 "use client"
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { FRAME, HAIRLINE } from '@/lib/frame'
 
@@ -15,10 +16,9 @@ export interface NavItem {
   children: NavChild[]
 }
 
-// Left-frame system index (240px rail). Five entries, each a real route:
-// HOME, PRODUCT, RESOURCES, HOW TO, SUPERMENU. The active entry is
-// highlighted and expands its sub-pages inline — no slide-out drawer.
-// Words only, never icons.
+// Left-frame system index. Five entries, each a real route: HOME, PRODUCT,
+// RESOURCES, HOW TO, SUPERMENU. Entries with sub-pages open a flyout to the
+// right of the rail. Words only, never icons.
 export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Home',
@@ -100,11 +100,36 @@ interface SovereignNavProps {
   onMobileClose?: () => void
 }
 
-// Fixed left frame — a 240px system index between the top/bottom bars,
-// treated vertically like the right utility rail: each entry is a rotated
-// word-button of equal height. On mobile it becomes a full-screen overlay
-// where the index reads horizontally and the active section expands inline.
+// Fixed left frame — a vertical system index between the top/bottom bars,
+// dimensioned identically to the right utility rail. Entries with sub-pages
+// open a flyout to the right of the button; the button itself dulls to 15%
+// white while its flyout is open. On mobile the rail becomes a full-screen
+// overlay where the index reads horizontally and expands inline.
 export default function SovereignNav({ activePath, mobileOpen = false, onMobileClose }: SovereignNavProps) {
+  const [openLabel, setOpenLabel] = useState<string | null>(null)
+  const railRef = useRef<HTMLElement>(null)
+
+  // The flyout collapses on an outside click, on Escape, or on navigation.
+  useEffect(() => {
+    if (!openLabel) return
+    const onDown = (e: MouseEvent) => {
+      if (!railRef.current?.contains(e.target as Node)) setOpenLabel(null)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenLabel(null)
+    }
+    document.addEventListener('mousedown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [openLabel])
+
+  useEffect(() => {
+    setOpenLabel(null)
+  }, [activePath])
+
   const index = (onNavigate?: () => void) => (
     <ul className="rft-index">
       {NAV_ITEMS.map((item) => {
@@ -137,19 +162,47 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
 
   return (
     <>
-      {/* DESKTOP: 240px system index rail, vertical word-buttons. */}
-      <nav className="rft-leftrail rft-desktop-frame" aria-label="Primary" style={{ background: '#050505' }}>
-        {NAV_ITEMS.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className="rft-rail-button"
-            data-active={isSectionActive(item, activePath) || undefined}
-            aria-current={activePath === item.href ? 'page' : undefined}
-          >
-            {item.label}
-          </Link>
-        ))}
+      {/* DESKTOP: vertical word-buttons, sub-pages in a flyout. */}
+      <nav className="rft-leftrail rft-desktop-frame" aria-label="Primary" ref={railRef} style={{ background: '#050505' }}>
+        {NAV_ITEMS.map((item) => {
+          const open = openLabel === item.label
+          return (
+            <div key={item.label} className="rft-rail-slot">
+              {item.children.length === 0 ? (
+                <Link
+                  href={item.href}
+                  className="rft-rail-button"
+                  data-active={isSectionActive(item, activePath) || undefined}
+                  aria-current={activePath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="rft-rail-button"
+                  data-active={isSectionActive(item, activePath) || undefined}
+                  data-dulled={open || undefined}
+                  aria-expanded={open}
+                  onClick={() => setOpenLabel(open ? null : item.label)}
+                >
+                  {item.label}
+                </button>
+              )}
+
+              {open && (
+                <div className="rft-flyout" role="menu" aria-label={item.label} style={{ background: '#050505' }}>
+                  <Link href={item.href} className="rft-flyout-head">
+                    {item.label}
+                  </Link>
+                  {item.children.map((child) => (
+                    <SubLink key={child.label} child={child} activePath={activePath} onNavigate={() => setOpenLabel(null)} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })}
       </nav>
 
       {/* MOBILE: full-screen overlay with the same index. */}
@@ -184,12 +237,19 @@ const NAV_CSS = `
 .rft-desktop-frame{display:none;}
 @media (min-width:${FRAME.desktopMin}px){.rft-desktop-frame{display:block;}.rft-leftrail.rft-desktop-frame{display:flex;flex-direction:column;}}
 .rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};}
-.rft-rail-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;display:flex;align-items:center;justify-content:center;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
-.rft-rail-button:first-child{border-top:0;}
-.rft-rail-button:last-child{border-bottom:0;}
+/* Both rails carve their height into the same number of slots, so a left
+   button and a right button are exactly the same size. */
+.rft-rail-slot{flex:0 0 calc(100% / ${FRAME.railSlots});position:relative;}
+.rft-rail-button{width:100%;height:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;display:flex;align-items:center;justify-content:center;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
 .rft-rail-button:hover,.rft-rail-button:focus-visible{color:#CC5500;outline:none;}
 /* Rotated 180deg, so border-left renders on the visual right edge of the rail. */
 .rft-rail-button[data-active]{color:#C9A227;background:#0A0A1A;border-left:2px solid #C9A227;}
+.rft-rail-button[data-dulled]{color:rgba(255,255,255,0.15);}
+.rft-flyout{position:absolute;top:0;left:100%;min-width:220px;z-index:120;border:1px solid ${HAIRLINE};display:flex;flex-direction:column;}
+.rft-flyout-head{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;text-decoration:none;padding:12px 18px;border-bottom:1px solid ${HAIRLINE};transition:color 200ms ease-in-out;}
+.rft-flyout-head:hover,.rft-flyout-head:focus-visible{color:#CC5500;outline:none;}
+.rft-flyout .rft-subnav-link{padding:10px 18px;border-bottom:0.5px solid ${HAIRLINE};opacity:1;}
+.rft-flyout .rft-subnav-link:last-child{border-bottom:0;}
 .rft-index{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;}
 .rft-index-item{border-bottom:1px solid ${HAIRLINE};}
 .rft-index-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:18px 20px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
