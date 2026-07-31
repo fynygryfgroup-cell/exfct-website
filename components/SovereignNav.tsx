@@ -26,6 +26,17 @@ export const NAV_ITEMS: NavItem[] = [
     children: [],
   },
   {
+    label: 'Jurisdictions',
+    href: '/jurisdictions',
+    children: [
+      { label: 'All Jurisdictions', href: '/jurisdictions' },
+      { label: 'United States', href: '/jurisdictions/united-states' },
+      { label: 'European Union', href: '/jurisdictions/european-union' },
+      { label: 'United Kingdom', href: '/jurisdictions/united-kingdom' },
+      { label: 'Global Patchwork', href: '/jurisdictions/global-patchwork' },
+    ],
+  },
+  {
     label: 'Product',
     href: '/product',
     children: [
