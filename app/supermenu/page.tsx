@@ -55,10 +55,12 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
   {
     heading: 'How To',
     links: [
+      { label: 'Zero-Contact', href: '/zero-contact' },
       { label: 'Onboarding', href: '/how-to/onboarding' },
       { label: 'Portal', href: '/how-to/portal' },
       { label: 'Integration Path', href: '/how-to/integration-path' },
       { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
+      { label: 'Provisioning', href: '/how-to/provisioning' },
     ],
   },
   {

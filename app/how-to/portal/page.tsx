@@ -1,18 +1,46 @@
 import type { Metadata } from 'next'
-import SubPage from '@/components/SubPage'
+import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
   title: "Portal — How To — RTFCT",
-  description: "Using the RTFCT portal to manage vaults, policy waves, and evidentiary exports.",
+  description: "Portal operations and evidence navigation: forensic record search, policy configuration, and attestation exports.",
 }
 
 export default function HowToPortalPage() {
   return (
-    <SubPage
-      kicker="How To"
-      title="Portal"
-      intro="The portal is the control plane for licensed operators — vaults, policy waves, and evidentiary exports in one place."
-      sections={[{"heading":"Vault Management","body":"Provision and administer parent and sub-vaults, with capability-based operator roles and trust tiers."},{"heading":"Policy Waves","body":"Review, version, and deploy enforcement rulesets; see exactly which jurisdictions each wave satisfies."},{"heading":"Evidence & Export","body":"Search the VLT ledger, verify signatures, and produce discovery-ready exports mapped to a jurisdiction."},{"heading":"Access","body":"Portal access is provisioned via onboarding. Sign in from the LOGIN panel once your credentials are issued."}]}
-    />
+    <HowToPage
+      eyebrow="The Management Portal"
+      subtitle="System Telemetry"
+      title="Portal Operations & Evidence Navigation"
+      source="/how-to/portal"
+    >
+      <HowToSection heading="Overview">
+        <p>
+          The RTFCT Portal is not a marketing dashboard or a vanity analytics suite. It is a
+          high-density, forensic management console engineered for General Counsel, CISOs, and
+          system auditors. It provides complete visibility into system telemetry, policy
+          evaluations, and court-ready evidence exports.
+        </p>
+      </HowToSection>
+
+      <HowToSection heading="Core Portal Capabilities">
+        <HowToTerms
+          items={[
+            {
+              term: 'Forensic Record Search & Discovery',
+              body: 'Query millions of logged interactions by timestamp, model version, risk score, jurisdiction tag, or cryptographic hash without exposing underlying payload contents.',
+            },
+            {
+              term: 'Policy Configuration Matrix',
+              body: 'Assign, update, or swap active rule sets across your infrastructure in real time. Deploy pre-configured statutory packages (e.g., EU AI Act, Colorado SB 24-205) or custom corporate guardrails.',
+            },
+            {
+              term: 'Attestation Export Engine',
+              body: 'Single-click generation of The Attestation — a court-ready PDF, JSON, or CSV artifact complete with SHA3-256 verification chains and chain-of-custody seals.',
+            },
+          ]}
+        />
+      </HowToSection>
+    </HowToPage>
   )
 }
