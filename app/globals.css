@@ -62,9 +62,11 @@ b, strong {
   font-weight: 400 !important;
 }
 
+/* Every header on the site is Montserrat, ALL CAPS. No mixed-case titles. */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
   font-weight: 300;
+  text-transform: uppercase;
 }
 
 /* Display / hero headlines: weight 300. */

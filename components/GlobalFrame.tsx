@@ -61,9 +61,11 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           {children}
         </div>
       ) : (
+        // Content starts directly under the top bar; the sub-bar is flushed
+        // right, so its band is empty above the page's opening kicker.
         <div
           className="min-h-screen pb-[64px] lg:pb-[120px]"
-          style={{ paddingTop: FRAME.top + FRAME.subBar }}
+          style={{ paddingTop: FRAME.top }}
         >
           <div className="rft-content">{children}</div>
         </div>

@@ -100,9 +100,10 @@ interface SovereignNavProps {
   onMobileClose?: () => void
 }
 
-// Fixed left frame — a 240px system index between the top/bottom bars. Every
-// entry is a link; the active section expands its sub-pages inline. On mobile
-// it becomes a full-screen overlay with the same index.
+// Fixed left frame — a 240px system index between the top/bottom bars,
+// treated vertically like the right utility rail: each entry is a rotated
+// word-button of equal height. On mobile it becomes a full-screen overlay
+// where the index reads horizontally and the active section expands inline.
 export default function SovereignNav({ activePath, mobileOpen = false, onMobileClose }: SovereignNavProps) {
   const index = (onNavigate?: () => void) => (
     <ul className="rft-index">
@@ -136,9 +137,19 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
 
   return (
     <>
-      {/* DESKTOP: 240px system index rail. */}
+      {/* DESKTOP: 240px system index rail, vertical word-buttons. */}
       <nav className="rft-leftrail rft-desktop-frame" aria-label="Primary" style={{ background: '#050505' }}>
-        {index()}
+        {NAV_ITEMS.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="rft-rail-button"
+            data-active={isSectionActive(item, activePath) || undefined}
+            aria-current={activePath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </Link>
+        ))}
       </nav>
 
       {/* MOBILE: full-screen overlay with the same index. */}
@@ -166,23 +177,29 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
   )
 }
 
-// #050505 rail, white 11px ALL-CAPS labels of uniform size, gold #C9A227
+// #050505 rail, white 10px ALL-CAPS labels of uniform size, gold #C9A227
 // active state, burnt-orange #cc5500 hover. Every edge is a 1px white hairline
 // at 15% opacity. Words only — no icons.
 const NAV_CSS = `
 .rft-desktop-frame{display:none;}
-@media (min-width:${FRAME.desktopMin}px){.rft-desktop-frame{display:block;}}
-.rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};overflow-y:auto;}
+@media (min-width:${FRAME.desktopMin}px){.rft-desktop-frame{display:block;}.rft-leftrail.rft-desktop-frame{display:flex;flex-direction:column;}}
+.rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};}
+.rft-rail-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;display:flex;align-items:center;justify-content:center;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
+.rft-rail-button:first-child{border-top:0;}
+.rft-rail-button:last-child{border-bottom:0;}
+.rft-rail-button:hover,.rft-rail-button:focus-visible{color:#CC5500;outline:none;}
+/* Rotated 180deg, so border-left renders on the visual right edge of the rail. */
+.rft-rail-button[data-active]{color:#C9A227;background:#0A0A1A;border-left:2px solid #C9A227;}
 .rft-index{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;}
 .rft-index-item{border-bottom:1px solid ${HAIRLINE};}
-.rft-index-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:18px 20px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
+.rft-index-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:18px 20px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
 .rft-index-link:hover,.rft-index-link:focus-visible{color:#CC5500;outline:none;}
 .rft-index-link[data-active]{color:#C9A227;background:#0A0A1A;box-shadow:inset 2px 0 0 #C9A227;}
 .rft-index-children{list-style:none;margin:0;padding:0 0 12px 0;border-top:1px solid ${HAIRLINE};}
 .rft-drawer-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;}
-.rft-drawer-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
+.rft-drawer-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
 .rft-drawer-close:hover,.rft-drawer-close:focus-visible{color:#C9A227;outline:none;}
-.rft-subnav-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;padding:12px 20px 12px 32px;transition:color 200ms ease-in-out;text-decoration:none;opacity:0.8;}
+.rft-subnav-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;padding:12px 20px 12px 32px;transition:color 200ms ease-in-out;text-decoration:none;opacity:0.8;}
 .rft-subnav-link:hover,.rft-subnav-link:focus-visible,.rft-subnav-link[aria-current="page"]{color:#CC5500;opacity:1;outline:none;}
 .rft-mobile-overlay{position:fixed;inset:${FRAME.top}px 0 ${FRAME.bottomMobile}px 0;z-index:130;overflow-y:auto;padding:24px 0 48px;transform:translateX(-100%);transition:transform 300ms ease-out;visibility:hidden;}
 .rft-mobile-overlay[data-open]{transform:translateX(0);visibility:visible;}
