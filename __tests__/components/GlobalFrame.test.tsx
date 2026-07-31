@@ -29,15 +29,16 @@ describe('GlobalFrame', () => {
     window.localStorage.clear();
   });
 
-  it('renders the universal top/bottom bars on the homepage (slider), no side strips', () => {
+  it('renders the universal top/bottom bars on the homepage (slider), no side rails or sub-bar', () => {
     renderAt('/');
     expect(screen.getByTestId('child')).toBeInTheDocument();
     // Bars are universal — RTFCT (top) + CIVITAS (bottom) wordmark SVGs.
     expect(screen.getAllByAltText('RTFCT').length).toBeGreaterThan(0);
     expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
-    // No left/right word-strips on the slider.
-    expect(screen.queryByRole('button', { name: 'Jurisdictions' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'LOGIN' })).not.toBeInTheDocument();
+    // No left/right rails and no sub-bar on the slider.
+    expect(screen.queryByRole('link', { name: 'SuperMenu' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'ACCOUNT' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Express navigation')).not.toBeInTheDocument();
   });
 
   it('renders bars AND both frames on a static page', () => {
@@ -47,46 +48,99 @@ describe('GlobalFrame', () => {
     expect(screen.getByAltText('CIVITAS')).toBeInTheDocument();
   });
 
-  it('renders the five left-frame word-buttons incl. HOW TO (no CONTACT, no icons/hamburger)', () => {
+  it('renders the left system index (Home, Product, Resources, How To, SuperMenu) as real routes', () => {
     renderAt('/product');
-    // jsdom can't evaluate the desktop `@media` query that reveals the 50px
-    // strip, so query with hidden:true (the strip is display:none until >=1024px).
-    ['Jurisdictions', 'Product', 'Roadmap', 'Resources', 'How To'].forEach((label) => {
-      expect(screen.getByRole('button', { name: label, hidden: true })).toBeInTheDocument();
+    const hrefs: Record<string, string> = {
+      Home: '/',
+      Product: '/product',
+      Resources: '/resources',
+      'How To': '/how-to/onboarding',
+      SuperMenu: '/supermenu',
+    };
+    // jsdom can't evaluate the desktop `@media` query that reveals the rail,
+    // so query with hidden:true (the rail is display:none until >=1024px).
+    Object.entries(hrefs).forEach(([label, href]) => {
+      expect(screen.getByRole('link', { name: label, hidden: true })).toHaveAttribute('href', href);
     });
-    // Contact is removed from the strip; no hamburger, no menu icon.
-    expect(screen.queryByRole('button', { name: 'Contact' })).not.toBeInTheDocument();
+    // The old category strip (Jurisdictions/Roadmap) and its drawer are gone.
+    expect(screen.queryByRole('button', { name: 'Jurisdictions' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Open menu')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
   });
 
-  it('expands a left-frame section drawer to reveal real sub-page routes', () => {
-    renderAt('/product');
-    // Drawers are closed by default — no sub-page links visible yet.
-    expect(screen.queryByText('Interceptor')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Product', hidden: true }));
-    expect(screen.getByText('Interceptor').closest('a')).toHaveAttribute('href', '/product/interceptor');
+  it('highlights the active section and expands its sub-pages inline', () => {
+    renderAt('/product/interceptor');
+    const product = screen.getByRole('link', { name: 'Product', hidden: true });
+    expect(product).toHaveAttribute('data-active', 'true');
+    // Sub-pages are listed without opening a drawer.
     expect(screen.getByText('White Label').closest('a')).toHaveAttribute('href', '/product/white-label');
-    // Sample MSA/SLA are PDF downloads under HOW TO, not in the right frame.
-    fireEvent.click(screen.getByRole('button', { name: 'How To', hidden: true }));
+    // Non-active sections stay collapsed.
+    expect(screen.queryByText('Whitepapers')).not.toBeInTheDocument();
+  });
+
+  it('exposes the HOW TO PDF downloads when that section is active', () => {
+    renderAt('/how-to/portal');
     const msa = screen.getByText('Sample MSA (PDF)').closest('a');
     expect(msa).toHaveAttribute('href', '/how-to/sample-msa');
     expect(msa).toHaveAttribute('download');
   });
 
-  it('renders exactly five right-frame utilities and opens a 400px drawer with the page still visible', () => {
+  it('renders the right utility rail as pages, with SUPPORT as a popup and no drawers', () => {
     renderAt('/product');
-    ['LOGIN', 'TERMS', 'PRIVACY', 'CANCELLATION', '©2026 CIVITAS LLC'].forEach((label) => {
-      expect(screen.getByRole('button', { name: label, hidden: true })).toBeInTheDocument();
+    const hrefs: Record<string, string> = {
+      ACCOUNT: '/login',
+      "WHAT'S NEW": '/changelog',
+      TERMS: '/terms',
+      PRIVACY: '/privacy',
+      CANCELLATION: '/cancellation',
+    };
+    Object.entries(hrefs).forEach(([label, href]) => {
+      expect(screen.getByRole('link', { name: label, hidden: true })).toHaveAttribute('href', href);
     });
-    // MSA/SLA are not in the right frame.
-    expect(screen.queryByRole('button', { name: 'MSA' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'SLA' })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'TERMS', hidden: true }));
-    // Drawer opens (Close control appears) and the page content stays mounted.
-    expect(screen.getByLabelText('Close drawer')).toBeInTheDocument();
-    expect(screen.getByTestId('child')).toBeInTheDocument();
+    // TERMS navigates instead of opening a drawer.
+    expect(screen.queryByLabelText('Close drawer')).not.toBeInTheDocument();
+
+    // SUPPORT opens a lightweight email popup.
+    fireEvent.click(screen.getByRole('button', { name: 'SUPPORT', hidden: true }));
+    const popup = screen.getByRole('dialog', { name: 'Support' });
+    expect(popup).toBeInTheDocument();
+    expect(screen.getByText('info@rtfct.io').closest('a')).toHaveAttribute(
+      'href',
+      expect.stringContaining('mailto:info@rtfct.io')
+    );
+    fireEvent.click(screen.getByLabelText('Close support'));
+    expect(screen.queryByRole('dialog', { name: 'Support' })).not.toBeInTheDocument();
+  });
+
+  it('shows the tenant ID beside ACCOUNT once the portal has provisioned one', () => {
+    window.localStorage.setItem('rtfct_tenant_id', 'TNT-0042');
+    renderAt('/product');
+    expect(screen.getByRole('link', { name: 'ACCOUNT', hidden: true })).toHaveTextContent('TNT-0042');
+  });
+
+  it('renders the 48px sub-bar and toggles the EXPRESS reveal panel', () => {
+    renderAt('/product');
+    const subbar = screen.getByLabelText('Express navigation');
+    expect(subbar).toBeInTheDocument();
+    expect(screen.getByText('Jurisdictions').closest('a')).toHaveAttribute('href', '/jurisdictions');
+    expect(screen.getByText('Evidence Docket').closest('a')).toHaveAttribute('href', '/evidence-docket');
+
+    const express = screen.getByRole('button', { name: /Express/ });
+    expect(screen.queryByLabelText('Express actions')).not.toBeInTheDocument();
+    fireEvent.click(express);
+    const panel = screen.getByLabelText('Express actions');
+    expect(panel).toBeInTheDocument();
+    expect(screen.getByText(/Download Proof Pack/).closest('a')).toHaveAttribute('href', '/evidence-docket');
+    expect(screen.getByText(/Pre-order Interceptor/).closest('a')).toHaveAttribute('href', '/plans');
+    expect(screen.getByText(/Verify Cryptographic Vault Specs/).closest('a')).toHaveAttribute('href', '/product/vlt');
+    // Clicking 05 EXPRESS again collapses it.
+    fireEvent.click(express);
+    expect(screen.queryByLabelText('Express actions')).not.toBeInTheDocument();
+  });
+
+  it('no longer renders the COMMIT throttle in the top bar', () => {
+    renderAt('/product');
+    expect(screen.queryByText('Commit')).not.toBeInTheDocument();
   });
 
   it('wraps the top-bar wordmark in a link to the homepage', () => {

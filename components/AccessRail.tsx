@@ -1,177 +1,131 @@
 "use client"
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { LegalArticle, createLegalPrimitives } from './legal/LegalDoc'
-import { TermsOfServiceSections } from './legal/documents/terms-of-service-sections'
-import { PrivacyPolicySections } from './legal/documents/privacy-policy-sections'
-import { CancellationPolicySections } from './legal/documents/cancellation-policy-sections'
+import { FRAME, HAIRLINE } from '@/lib/frame'
+import { LS_TENANT_ID } from '@/lib/plans'
 
-// Right-frame utilities (RTFCT audit): exactly five text-only word-buttons,
-// vertical for symmetry with the left strip. Words only, never icons.
-//   LOGIN         — sign-in panel in a 400px slide-out.
-//   TERMS         — full Terms of Service pulled into a 400px slide-out.
-//   PRIVACY       — full Privacy Policy pulled into a 400px slide-out.
-//   CANCELLATION  — full Cancellation Policy pulled into a 400px slide-out.
-//   ©2026 CIVITAS LLC — static text (a mini-panel), never a slide-out.
-// MSA/SLA are intentionally NOT here (they live under HOW TO as PDF downloads).
+// Right-frame utilities (72px rail): six text-only word-buttons, vertical for
+// symmetry with the left index. Every entry navigates to a real page — there
+// are no slide-out drawers. SUPPORT is the single exception: it opens a
+// lightweight email popup.
+//
+//   ACCOUNT      — portal login (shows the tenant ID once provisioned).
+//   WHAT'S NEW   — /changelog
+//   SUPPORT      — email popup
+//   TERMS        — /terms
+//   PRIVACY      — /privacy
+//   CANCELLATION — /cancellation
 
-type PanelKind = 'login' | 'legal' | 'copyright'
+export const SUPPORT_EMAIL = 'info@rtfct.io'
 
 interface Utility {
   label: string
-  kind: PanelKind
+  href?: string
 }
 
 const UTILITIES: Utility[] = [
-  { label: 'LOGIN', kind: 'login' },
-  { label: 'TERMS', kind: 'legal' },
-  { label: 'PRIVACY', kind: 'legal' },
-  { label: 'CANCELLATION', kind: 'legal' },
-  { label: '©2026 CIVITAS LLC', kind: 'copyright' },
+  { label: 'ACCOUNT', href: '/login' },
+  { label: "WHAT'S NEW", href: '/changelog' },
+  { label: 'SUPPORT' },
+  { label: 'TERMS', href: '/terms' },
+  { label: 'PRIVACY', href: '/privacy' },
+  { label: 'CANCELLATION', href: '/cancellation' },
 ]
 
-const COPYRIGHT_LINE =
-  '©2026 CIVITAS LLC. All rights reserved. RTFCT is a trademark of Civitas LLC.'
-
-function LoginPanel({ onClose }: { onClose: () => void }) {
+function SupportPopup({ onClose }: { onClose: () => void }) {
   return (
-    <div className="rft-panel-body">
-      <p className="font-montserrat text-[13px] uppercase tracking-[0.2em] text-[#C9A227] mb-6">
-        Sign In
-      </p>
-      <h2 className="font-montserrat text-[22px] font-normal uppercase tracking-[0.06em] text-[#FFFFFF] mb-6 leading-tight">
-        Sign in
-      </h2>
-      <p className="font-montserrat text-[14px] font-light leading-relaxed text-[#FFFFFF]/75 mb-8">
-        Single sign-on to the RTFCT control plane is provisioned for licensed operators. Enter
-        your credentials to manage vaults, policy waves, and evidentiary exports.
-      </p>
-      <Link
-        href="/login"
-        onClick={onClose}
-        className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#050505] mb-4 py-4"
-        style={{ background: '#C9A227' }}
+    <div className="rft-support-scrim" onClick={onClose}>
+      <div
+        className="rft-support-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Support"
+        onClick={(e) => e.stopPropagation()}
       >
-        Continue to sign in &rarr;
-      </Link>
-      <Link
-        href="/founder-pass"
-        onClick={onClose}
-        className="block w-full text-center font-montserrat text-[13px] uppercase tracking-[0.15em] text-[#C9A227] py-4 border"
-        style={{ borderColor: 'rgba(201,162,39,0.5)' }}
-      >
-        Apply for Founder Pass
-      </Link>
+        <div className="flex items-center justify-between mb-4">
+          <span className="rft-drawer-title">Support</span>
+          <button type="button" onClick={onClose} aria-label="Close support" className="rft-drawer-close">
+            Close ✕
+          </button>
+        </div>
+        <p className="font-montserrat text-[13px] font-light leading-relaxed text-white/75 mb-6">
+          Licensed operators and prospective licensees can reach the RTFCT desk directly. We
+          respond to substantive enquiries within one business day.
+        </p>
+        <a
+          href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('RTFCT — Support')}`}
+          className="rft-support-mail"
+        >
+          {SUPPORT_EMAIL}
+        </a>
+      </div>
     </div>
   )
-}
-
-function LegalPanel({ label }: { label: string }) {
-  const primitives = createLegalPrimitives('May 15, 2026')
-  return (
-    <div className="rft-panel-body rft-legal-scope">
-      <LegalArticle>
-        {label === 'TERMS' && <TermsOfServiceSections primitives={primitives} />}
-        {label === 'PRIVACY' && <PrivacyPolicySections primitives={primitives} />}
-        {label === 'CANCELLATION' && <CancellationPolicySections primitives={primitives} />}
-      </LegalArticle>
-    </div>
-  )
-}
-
-function CopyrightPanel() {
-  return (
-    <div className="rft-panel-body">
-      <p className="font-montserrat text-[13px] font-light leading-relaxed text-[#FFFFFF]/80">
-        {COPYRIGHT_LINE}
-      </p>
-    </div>
-  )
-}
-
-function PanelContent({ util, onClose }: { util: Utility; onClose: () => void }) {
-  if (util.kind === 'login') return <LoginPanel onClose={onClose} />
-  if (util.kind === 'copyright') return <CopyrightPanel />
-  return <LegalPanel label={util.label} />
 }
 
 interface AccessRailProps {
   /** Mobile full-screen overlay controls (desktop ignores these). */
   mobileOpen?: boolean
   onMobileClose?: () => void
-  /** Which utility drawer is open (lifted so the dim overlay can be shared). */
-  open: string | null
-  setOpen: (label: string | null) => void
 }
 
-export default function AccessRail({ mobileOpen = false, onMobileClose, open, setOpen }: AccessRailProps) {
-  const active = UTILITIES.find((u) => u.label === open) ?? null
-  const isCopyright = active?.kind === 'copyright'
+export default function AccessRail({ mobileOpen = false, onMobileClose }: AccessRailProps) {
+  const [supportOpen, setSupportOpen] = useState(false)
+  const [tenantId, setTenantId] = useState<string | null>(null)
+
+  // The portal writes the provisioned tenant ID on sign-in; surface it beside
+  // ACCOUNT so an authenticated operator can see which vault they are in.
+  useEffect(() => {
+    try {
+      setTenantId(window.localStorage.getItem(LS_TENANT_ID))
+    } catch {
+      /* localStorage unavailable */
+    }
+  }, [])
 
   useEffect(() => {
-    if (!open) return
+    if (!supportOpen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null)
+      if (e.key === 'Escape') setSupportOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, setOpen])
+  }, [supportOpen])
+
+  const labelFor = (u: Utility) =>
+    u.label === 'ACCOUNT' && tenantId ? `ACCOUNT · ${tenantId}` : u.label
+
+  const entries = (onNavigate?: () => void) =>
+    UTILITIES.map((u) =>
+      u.href ? (
+        <Link key={u.label} href={u.href} className="rft-util-button" aria-label={u.label} onClick={onNavigate}>
+          {labelFor(u)}
+        </Link>
+      ) : (
+        <button
+          key={u.label}
+          type="button"
+          className="rft-util-button"
+          aria-label={u.label}
+          aria-haspopup="dialog"
+          onClick={() => {
+            onNavigate?.()
+            setSupportOpen(true)
+          }}
+        >
+          {u.label}
+        </button>
+      )
+    )
 
   return (
     <>
-      {/* DESKTOP: 50px vertical strip. */}
-      <div className="rft-rightstrip rft-desktop-frame" style={{ background: '#050505' }}>
-        {UTILITIES.map((u) => (
-          <button
-            key={u.label}
-            type="button"
-            onClick={() => setOpen(open === u.label ? null : u.label)}
-            aria-expanded={open === u.label}
-            aria-label={u.label}
-            className="rft-util-button"
-            data-active={open === u.label || undefined}
-          >
-            {u.label}
-          </button>
-        ))}
+      {/* DESKTOP: 72px vertical rail. */}
+      <div className="rft-rightrail rft-desktop-frame" style={{ background: '#050505' }}>
+        {entries()}
       </div>
 
-      {/* DESKTOP: dim overlay — page stays visible behind it, dimmed. */}
-      <div
-        className="rft-dim rft-desktop-frame"
-        data-open={(active && !isCopyright) || undefined}
-        onClick={() => setOpen(null)}
-        aria-hidden={!active || isCopyright}
-      />
-
-      {/* DESKTOP: 400px slide-out drawer (©2026 uses a 100px mini-panel). */}
-      <div
-        className="rft-rightdrawer rft-desktop-frame"
-        data-open={active ? true : undefined}
-        style={{
-          width: isCopyright ? '260px' : '400px',
-          transform: active ? 'translateX(0)' : 'translateX(calc(100% + 50px))',
-          background: active ? '#050505' : 'transparent',
-        }}
-        aria-hidden={!active}
-      >
-        {active && (
-          <div className="flex h-full flex-col">
-            <div className="flex items-center justify-between px-[28px] pt-[28px] pb-4">
-              <span className="rft-drawer-title">{active.label}</span>
-              <button type="button" onClick={() => setOpen(null)} aria-label="Close drawer" className="rft-drawer-close">
-                Close ✕
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto px-[28px] pb-[28px]">
-              <PanelContent util={active} onClose={() => setOpen(null)} />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* MOBILE: full-screen overlay. Legal panels become scrollable sections
-          in the same overlay — no nested panels. */}
+      {/* MOBILE: full-screen overlay listing the same utilities. */}
       <div
         className="rft-right-mobile-overlay"
         data-open={mobileOpen || undefined}
@@ -179,41 +133,19 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
         aria-hidden={!mobileOpen}
       >
         {mobileOpen && (
-        <>
-        <div className="rft-mobile-overlay-head">
-          <span className="rft-drawer-title">Utilities</span>
-          <button type="button" onClick={onMobileClose} aria-label="Close menu" className="rft-drawer-close">
-            Close ✕
-          </button>
-        </div>
-        <div className="rft-legal-scope">
-          <LoginPanel onClose={onMobileClose ?? (() => {})} />
-          <hr className="my-8" style={{ borderColor: 'rgba(201,162,39,0.15)' }} />
-          <section className="mb-10">
-            <h3 className="rft-drawer-title mb-4">Terms of Service</h3>
-            <LegalArticle>
-              <TermsOfServiceSections primitives={createLegalPrimitives('May 15, 2026')} />
-            </LegalArticle>
-          </section>
-          <section className="mb-10">
-            <h3 className="rft-drawer-title mb-4">Privacy Policy</h3>
-            <LegalArticle>
-              <PrivacyPolicySections primitives={createLegalPrimitives('May 15, 2026')} />
-            </LegalArticle>
-          </section>
-          <section className="mb-10">
-            <h3 className="rft-drawer-title mb-4">Cancellation Policy</h3>
-            <LegalArticle>
-              <CancellationPolicySections primitives={createLegalPrimitives('May 15, 2026')} />
-            </LegalArticle>
-          </section>
-          <p className="font-montserrat text-[13px] font-light leading-relaxed text-[#FFFFFF]/80">
-            {COPYRIGHT_LINE}
-          </p>
-        </div>
-        </>
+          <>
+            <div className="rft-mobile-overlay-head">
+              <span className="rft-drawer-title">Utilities</span>
+              <button type="button" onClick={onMobileClose} aria-label="Close menu" className="rft-drawer-close">
+                Close ✕
+              </button>
+            </div>
+            <div className="rft-util-mobile-list">{entries(onMobileClose)}</div>
+          </>
         )}
       </div>
+
+      {supportOpen && <SupportPopup onClose={() => setSupportOpen(false)} />}
 
       <style dangerouslySetInnerHTML={{ __html: RAIL_CSS }} />
     </>
@@ -221,20 +153,18 @@ export default function AccessRail({ mobileOpen = false, onMobileClose, open, se
 }
 
 const RAIL_CSS = `
-.rft-rightstrip{position:fixed;top:96px;bottom:120px;right:0;width:50px;z-index:110;flex-direction:column;border-left:1px solid rgba(201,162,39,0.2);animation:rftFrameRight 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
-@media (min-width:1024px){.rft-rightstrip.rft-desktop-frame{display:flex;}}
-@keyframes rftFrameRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
-@media (prefers-reduced-motion:reduce){.rft-rightstrip{animation:none;}}
-.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:1px solid rgba(201,162,39,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.06em;color:#C9A227;writing-mode:vertical-rl;white-space:nowrap;line-height:1;transition:color 200ms ease-in-out,border-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
-.rft-util-button:hover,.rft-util-button:focus-visible,.rft-util-button[data-active]{color:#cc5500;border-color:rgba(204,85,0,0.6);outline:none;}
-.rft-dim{position:fixed;inset:0;z-index:112;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:opacity 300ms ease-out,visibility 300ms ease-out;}
-.rft-dim[data-open]{opacity:1;visibility:visible;}
-.rft-rightdrawer{position:fixed;top:96px;bottom:120px;right:50px;z-index:113;transition:transform 300ms ease-out;pointer-events:none;}
-.rft-rightdrawer[data-open]{pointer-events:auto;border-left:1px solid rgba(201,162,39,0.25);box-shadow:-16px 0 40px rgba(0,0,0,0.5);}
-.rft-panel-body{padding-top:8px;}
-.rft-legal-scope :is(h1,h2,h3,h4,p,li,td,th,a,span,strong,em){color:#FFFFFF;}
-.rft-legal-scope a{color:#C9A227;}
-.rft-right-mobile-overlay{position:fixed;inset:96px 0 64px 0;z-index:130;overflow-y:auto;padding:24px 24px 48px;transform:translateX(100%);transition:transform 300ms ease-out;visibility:hidden;}
+.rft-rightrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;right:0;width:${FRAME.right}px;z-index:110;border-left:1px solid ${HAIRLINE};}
+@media (min-width:${FRAME.desktopMin}px){.rft-rightrail.rft-desktop-frame{display:flex;flex-direction:column;}}
+.rft-util-button{flex:1 1 0;width:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;white-space:nowrap;line-height:1;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;text-align:center;}
+.rft-util-button:last-child{border-bottom:0;}
+.rft-util-button:hover,.rft-util-button:focus-visible{color:#CC5500;outline:none;}
+.rft-support-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:24px;}
+.rft-support-popup{width:100%;max-width:420px;background:#0A0A1A;border:1px solid ${HAIRLINE};padding:28px;}
+.rft-support-mail{display:block;text-align:center;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#050505;background:#C9A227;padding:14px;text-decoration:none;}
+.rft-support-mail:hover,.rft-support-mail:focus-visible{background:#CC5500;color:#FFFFFF;outline:none;}
+.rft-right-mobile-overlay{position:fixed;inset:${FRAME.top}px 0 ${FRAME.bottomMobile}px 0;z-index:130;overflow-y:auto;padding:24px 0 48px;transform:translateX(100%);transition:transform 300ms ease-out;visibility:hidden;}
 .rft-right-mobile-overlay[data-open]{transform:translateX(0);visibility:visible;}
-@media (min-width:1024px){.rft-right-mobile-overlay{display:none;}}
+.rft-util-mobile-list{display:flex;flex-direction:column;}
+.rft-util-mobile-list .rft-util-button{writing-mode:horizontal-tb;justify-content:flex-start;padding:18px 20px;}
+@media (min-width:${FRAME.desktopMin}px){.rft-right-mobile-overlay{display:none;}}
 `
