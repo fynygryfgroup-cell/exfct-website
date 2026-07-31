@@ -1,20 +1,88 @@
 import type { Metadata } from 'next'
-import ProductPage from '@/components/ProductPage'
+import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
   title: "White-Label — Partner Distribution — RTFCT",
-  description: "Cooperative distribution. You sell RTFCT to your clients under your brand. We manage the backend process.",
+  description: "Cooperative distribution. Resell RTFCT under your brand; the Machine-Readable Artifact never leaves our cryptographic perimeter.",
 }
 
 export default function ProductWhiteLabelPage() {
   return (
-    <ProductPage
+    <ProductDossier
       subtitle="Partner Distribution"
-      body='White-Label is not infrastructure outsourcing. It is cooperative distribution. You sell RTFCT to your clients under your brand. Every interface - Portal, reports, client dashboards - carries your logo, your color palette, your domain. We manage the backend process: the interception, the rtfct generation, the vault filing, the attestation export. The Machine-Readable Artifact never leaves our cryptographic perimeter. Your clients see your brand. We see the process. "Powered by RTFCT" appears in the footer as the co-brand lock. You invoice your clients. We invoice you. Everybody wins.'
-      ctas={[
-        { kind: "link", label: "Become a Partner", href: "/white-label", primary: true },
-        { kind: "link", label: "View Partner Terms", href: "/legal/partner-agreement" },
+      title="Powered by RTFCT"
+      whatItIs="Resell RTFCT under your brand. You manage the client relationship. We manage the process. Cooperative economics."
+      overview={
+        <p>
+          White-Label is not infrastructure outsourcing — it is cooperative distribution. You offer
+          enterprise-grade AI governance to your clients under your firm&rsquo;s brand identity.
+          Every surface — management portals, compliance reports, and client-facing dashboards —
+          carries your logo, your custom color palette, and your domain. CIVITAS manages the entire
+          underlying execution layer: the inference interception, rtfct compilation, VLT vault
+          filing, and attestation rendering. The Machine-Readable Artifact never leaves our
+          cryptographic perimeter. Your clients see your brand. We manage the engine.
+          &ldquo;Powered by RTFCT&rdquo; appears in the footer as a non-negotiable co-brand seal.
+          You invoice your clients; we invoice you at wholesale rates.
+        </p>
+      }
+      features={[
+        {
+          term: 'Complete Surface Customization',
+          body: 'Total brand application — logo, custom domain, and CSS palette — across all client-facing software surfaces.',
+        },
+        {
+          term: 'Multi-Tenant Partner Management',
+          body: 'Advanced administrative tools providing sub-account provisioning, client usage tracking, and automated wholesale billing oversight.',
+        },
+        {
+          term: 'Logical Process Isolation',
+          body: 'Client data and administrative access are strictly partitioned, while the underlying rtfct remains securely anchored in our cryptographic vault.',
+        },
+        {
+          term: 'Cryptographic Co-Brand Lock',
+          body: 'Non-removable, non-negotiable "Powered by RTFCT" verification footer lock rendered on all exports and interfaces.',
+        },
+        {
+          term: 'Cooperative Revenue Mechanics',
+          body: 'Partners set retail pricing independently while benefiting from predictable wholesale interaction pricing.',
+        },
+        {
+          term: 'Branded Attestation Exports',
+          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS cryptographic verification signatures.',
+        },
       ]}
+      callout={{
+        heading: 'Critical Architectural Requirement',
+        body: (
+          <p>
+            The rtfct (Machine-Readable Artifact) never leaves our vault perimeter under any
+            White-Label deployment. The partner retains 100% control over the client relationship,
+            retail billing, and front-end experience. CIVITAS LLC retains exclusive custody over the
+            interception engine, rtfct generation, and VLT filing layer.
+          </p>
+        ),
+      }}
+      useCases={{
+        heading: 'Partner Use Cases',
+        items: [
+          {
+            term: 'Enterprise Consulting Firms',
+            body: 'Embed turn-key AI compliance and governance practices into enterprise client offerings without building internal software infrastructure.',
+          },
+          {
+            term: 'Law Firms & Regulatory Practices',
+            body: 'Provide forensic AI auditing, litigation support, and regulatory readiness services under the firm\u2019s brand name.',
+          },
+          {
+            term: 'Managed Service Providers (MSPs)',
+            body: 'Integrate active AI guardrails and audit logging directly into managed security service suites.',
+          },
+          {
+            term: 'Vertical SaaS Platforms',
+            body: 'Native embedding of compliant AI audit logging into specialized legal, financial, or healthcare software platforms.',
+          },
+        ],
+      }}
     />
   )
 }

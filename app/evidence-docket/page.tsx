@@ -30,6 +30,7 @@ const DOCKET = [
 const DOWNLOADS = [
   { label: 'Sample MSA (PDF)', href: '/how-to/sample-msa' },
   { label: 'Sample SLA (PDF)', href: '/how-to/sample-sla' },
+  { label: 'Sample WLA (PDF)', href: '/how-to/sample-wla' },
 ]
 
 export default function EvidenceDocketPage() {
