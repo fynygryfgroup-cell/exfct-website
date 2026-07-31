@@ -239,7 +239,10 @@ const NAV_CSS = `
 .rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};}
 /* Both rails carve their height into the same number of slots, so a left
    button and a right button are exactly the same size. */
-.rft-rail-slot{flex:0 0 calc(100% / ${FRAME.railSlots});position:relative;}
+/* Definite height + min-height:0 — a percentage flex-basis alone lets the
+   slot grow to its rotated content's intrinsic size and push the rest of the
+   index off the bottom of the rail. */
+.rft-rail-slot{flex:0 0 auto;height:calc(100% / ${FRAME.railSlots});min-height:0;position:relative;}
 .rft-rail-button{width:100%;height:100%;background:transparent;border:0;border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;display:flex;align-items:center;justify-content:center;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
 .rft-rail-button:hover,.rft-rail-button:focus-visible{color:#CC5500;outline:none;}
 /* Rotated 180deg, so border-left renders on the visual right edge of the rail. */
