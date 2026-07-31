@@ -8,6 +8,8 @@ export const LS_SELECTED_PLAN = 'rtfct_selected_plan'
 export const LS_BILLING_INTERVAL = 'rtfct_billing_interval'
 export const LS_BILLING_PREFERENCE = 'rtfct_billing_preference'
 export const LS_PARTNER_REF = 'rtfct_partner_ref'
+/** Provisioned tenant ID, written by the portal once an operator is signed in. */
+export const LS_TENANT_ID = 'rtfct_tenant_id'
 
 export interface RecordTier {
   /** Base code without interval suffix, e.g. `community_s`. */

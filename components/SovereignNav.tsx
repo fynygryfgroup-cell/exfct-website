@@ -1,9 +1,6 @@
 "use client"
-import { useState } from 'react'
 import Link from 'next/link'
-
-export const PREMIUM_GOLD = '#C9A227'  // resting label
-export const BURNT_ORANGE = '#cc5500'  // hover / active
+import { FRAME, HAIRLINE } from '@/lib/frame'
 
 export interface NavChild {
   label: string
@@ -18,19 +15,15 @@ export interface NavItem {
   children: NavChild[]
 }
 
-// Left-frame navigation (RTFCT audit): five text-only vertical word-buttons
-// stacked up the 50px strip. Every sub-page is a real dedicated route — no
-// anchors. Words only, never icons.
+// Left-frame system index (240px rail). Five entries, each a real route:
+// HOME, PRODUCT, RESOURCES, HOW TO, SUPERMENU. The active entry is
+// highlighted and expands its sub-pages inline — no slide-out drawer.
+// Words only, never icons.
 export const NAV_ITEMS: NavItem[] = [
   {
-    label: 'Jurisdictions',
-    href: '/jurisdictions',
-    children: [
-      { label: 'United States', href: '/jurisdictions/united-states' },
-      { label: 'European Union', href: '/jurisdictions/european-union' },
-      { label: 'United Kingdom', href: '/jurisdictions/united-kingdom' },
-      { label: 'Global Patchwork', href: '/jurisdictions/global-patchwork' },
-    ],
+    label: 'Home',
+    href: '/',
+    children: [],
   },
   {
     label: 'Product',
@@ -42,15 +35,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
       { label: 'Roadmap 3 — Civitas Heart', href: '/product/roadmap-3-civitas-heart' },
       { label: 'White Label', href: '/product/white-label' },
-    ],
-  },
-  {
-    label: 'Roadmap',
-    href: '/roadmap',
-    children: [
-      { label: '2026', href: '/roadmap/2026' },
-      { label: '2027', href: '/roadmap/2027' },
-      { label: 'Past Milestones', href: '/roadmap/past-milestones' },
     ],
   },
   {
@@ -75,17 +59,19 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Sample SLA (PDF)', href: '/how-to/sample-sla', download: true },
     ],
   },
+  {
+    label: 'SuperMenu',
+    href: '/supermenu',
+    children: [],
+  },
 ]
 
 export const isNavActive = (href: string, pathname: string) =>
   href === pathname || (href !== '/' && pathname.startsWith(`${href}/`))
 
-const sectionOf = (activePath: string) =>
-  NAV_ITEMS.find(
-    (item) =>
-      isNavActive(item.href, activePath) ||
-      item.children.some((c) => !c.download && (c.href === activePath || activePath.startsWith(`${c.href}/`)))
-  )?.label ?? null
+const isSectionActive = (item: NavItem, pathname: string) =>
+  isNavActive(item.href, pathname) ||
+  item.children.some((c) => !c.download && isNavActive(c.href, pathname))
 
 function SubLink({ child, activePath, onNavigate }: { child: NavChild; activePath: string; onNavigate?: () => void }) {
   if (child.download) {
@@ -114,64 +100,48 @@ interface SovereignNavProps {
   onMobileClose?: () => void
 }
 
-// Fixed left frame — 50px vertical word-strip between the top/bottom bars, plus
-// a slide-out drawer of sub-pages. On mobile it becomes a full-screen overlay.
+// Fixed left frame — a 240px system index between the top/bottom bars. Every
+// entry is a link; the active section expands its sub-pages inline. On mobile
+// it becomes a full-screen overlay with the same index.
 export default function SovereignNav({ activePath, mobileOpen = false, onMobileClose }: SovereignNavProps) {
-  const [openSection, setOpenSection] = useState<string | null>(null)
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(() => sectionOf(activePath))
-
-  const active = NAV_ITEMS.find((i) => i.label === openSection) ?? null
+  const index = (onNavigate?: () => void) => (
+    <ul className="rft-index">
+      {NAV_ITEMS.map((item) => {
+        const active = isSectionActive(item, activePath)
+        return (
+          <li key={item.label} className="rft-index-item">
+            <Link
+              href={item.href}
+              className="rft-index-link"
+              data-active={active || undefined}
+              aria-current={activePath === item.href ? 'page' : undefined}
+              onClick={onNavigate}
+            >
+              {item.label}
+            </Link>
+            {active && item.children.length > 0 && (
+              <ul className="rft-index-children">
+                {item.children.map((child) => (
+                  <li key={child.label}>
+                    <SubLink child={child} activePath={activePath} onNavigate={onNavigate} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
 
   return (
     <>
-      {/* DESKTOP: 50px vertical strip. */}
-      <nav className="rft-leftstrip rft-desktop-frame" aria-label="Primary" style={{ background: '#050505' }}>
-        {NAV_ITEMS.map((item) => {
-          const isOpen = openSection === item.label
-          const isActive = isNavActive(item.href, activePath) || item.children.some((c) => !c.download && activePath.startsWith(c.href))
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => setOpenSection((cur) => (cur === item.label ? null : item.label))}
-              aria-expanded={isOpen}
-              className="rft-strip-button"
-              data-active={isOpen || isActive || undefined}
-              data-current={isActive || undefined}
-            >
-              {item.label}
-            </button>
-          )
-        })}
+      {/* DESKTOP: 240px system index rail. */}
+      <nav className="rft-leftrail rft-desktop-frame" aria-label="Primary" style={{ background: '#050505' }}>
+        {index()}
       </nav>
 
-      {/* DESKTOP: section drawer, slides out to the right of the strip. */}
-      <div
-        className="rft-leftdrawer rft-desktop-frame"
-        data-open={active ? true : undefined}
-        style={{ transform: active ? 'translateX(0)' : 'translateX(-100%)', background: '#050505' }}
-        aria-hidden={!active}
-      >
-        {active && (
-          <div className="rft-leftdrawer-inner">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="rft-drawer-title">{active.label}</h2>
-              <button type="button" onClick={() => setOpenSection(null)} aria-label="Close menu" className="rft-drawer-close">
-                Close ✕
-              </button>
-            </div>
-            <ul className="flex flex-col">
-              {active.children.map((child) => (
-                <li key={child.label}>
-                  <SubLink child={child} activePath={activePath} onNavigate={() => setOpenSection(null)} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-
-      {/* MOBILE: full-screen overlay with a vertical accordion. */}
+      {/* MOBILE: full-screen overlay with the same index. */}
       <div
         className="rft-mobile-overlay"
         data-open={mobileOpen || undefined}
@@ -179,42 +149,15 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
         aria-hidden={!mobileOpen}
       >
         {mobileOpen && (
-        <>
-        <div className="rft-mobile-overlay-head">
-          <span className="rft-drawer-title">Navigation</span>
-          <button type="button" onClick={onMobileClose} aria-label="Close menu" className="rft-drawer-close">
-            Close ✕
-          </button>
-        </div>
-        <ul className="flex flex-col">
-          {NAV_ITEMS.map((item) => {
-            const expanded = mobileExpanded === item.label
-            return (
-              <li key={item.label} className="flex flex-col border-b" style={{ borderColor: 'rgba(201,162,39,0.15)' }}>
-                <button
-                  type="button"
-                  onClick={() => setMobileExpanded((cur) => (cur === item.label ? null : item.label))}
-                  aria-expanded={expanded}
-                  className="rft-mobile-button"
-                  data-active={expanded || undefined}
-                >
-                  {item.label}
-                </button>
-                <ul
-                  className="flex flex-col overflow-hidden transition-all duration-300 ease-out"
-                  style={{ maxHeight: expanded ? `${item.children.length * 48 + 8}px` : '0px' }}
-                >
-                  {item.children.map((child) => (
-                    <li key={child.label}>
-                      <SubLink child={child} activePath={activePath} onNavigate={onMobileClose} />
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )
-          })}
-        </ul>
-        </>
+          <>
+            <div className="rft-mobile-overlay-head">
+              <span className="rft-drawer-title">Navigation</span>
+              <button type="button" onClick={onMobileClose} aria-label="Close menu" className="rft-drawer-close">
+                Close ✕
+              </button>
+            </div>
+            {index(onMobileClose)}
+          </>
         )}
       </div>
 
@@ -223,32 +166,26 @@ export default function SovereignNav({ activePath, mobileOpen = false, onMobileC
   )
 }
 
-// #050505 strip, gold #C9A227 labels, burnt-orange #cc5500 hover/active, white
-// drawer text. Montserrat, ALL CAPS, weight 400. Words only — no icons.
+// #050505 rail, white 11px ALL-CAPS labels of uniform size, gold #C9A227
+// active state, burnt-orange #cc5500 hover. Every edge is a 1px white hairline
+// at 15% opacity. Words only — no icons.
 const NAV_CSS = `
 .rft-desktop-frame{display:none;}
-@media (min-width:1024px){.rft-desktop-frame{display:block;}.rft-leftstrip.rft-desktop-frame{display:flex;}}
-.rft-leftstrip{position:fixed;top:96px;bottom:120px;left:0;width:50px;z-index:110;flex-direction:column;border-right:1px solid rgba(201,162,39,0.2);animation:rftFrameLeft 600ms cubic-bezier(0.4,0,0.2,1) 400ms both;}
-@keyframes rftFrameLeft{from{opacity:0;transform:translateX(-50px);}to{opacity:1;transform:translateX(0);}}
-@media (prefers-reduced-motion:reduce){.rft-leftstrip{animation:none;}}
-.rft-strip-button{flex:1 1 0;width:100%;background:transparent;border:1px solid rgba(201,162,39,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1;transition:color 200ms ease-in-out,background-color 200ms ease-in-out,border-color 200ms ease-in-out;display:flex;align-items:center;justify-content:center;}
-.rft-strip-button:hover,.rft-strip-button:focus-visible,.rft-strip-button[data-active]{color:#CC5500;border-color:rgba(204,85,0,0.6);outline:none;}
-/* Active page: 2px left border in burnt orange (spec II left-nav).
-   The strip button is rotated 180deg, so border-right renders on the visual
-   left edge of the strip. */
-.rft-strip-button[data-current]{border-right:2px solid #CC5500;color:#CC5500;}
-.rft-leftdrawer{position:fixed;top:96px;bottom:120px;left:50px;width:320px;z-index:109;border-right:1px solid rgba(201,162,39,0.25);box-shadow:16px 0 40px rgba(0,0,0,0.5);transition:transform 300ms ease-out;overflow-y:auto;pointer-events:none;}
-.rft-leftdrawer[data-open]{pointer-events:auto;}
-.rft-leftdrawer-inner{padding:32px 28px;}
+@media (min-width:${FRAME.desktopMin}px){.rft-desktop-frame{display:block;}}
+.rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};overflow-y:auto;}
+.rft-index{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;}
+.rft-index-item{border-bottom:1px solid ${HAIRLINE};}
+.rft-index-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:18px 20px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
+.rft-index-link:hover,.rft-index-link:focus-visible{color:#CC5500;outline:none;}
+.rft-index-link[data-active]{color:#C9A227;background:#0A0A1A;box-shadow:inset 2px 0 0 #C9A227;}
+.rft-index-children{list-style:none;margin:0;padding:0 0 12px 0;border-top:1px solid ${HAIRLINE};}
 .rft-drawer-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;}
-.rft-drawer-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:#C9A227;transition:color 200ms ease-in-out;}
-.rft-drawer-close:hover,.rft-drawer-close:focus-visible{color:#cc5500;outline:none;}
-.rft-subnav-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:0.08em;color:#FFFFFF;padding:12px 4px;transition:color 200ms ease-in-out;text-decoration:none;}
-.rft-subnav-link:hover,.rft-subnav-link:focus-visible,.rft-subnav-link[aria-current="page"]{color:#cc5500;outline:none;}
-.rft-mobile-overlay{position:fixed;inset:96px 0 64px 0;z-index:130;overflow-y:auto;padding:24px 24px 48px;transform:translateX(-100%);transition:transform 300ms ease-out;visibility:hidden;}
+.rft-drawer-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
+.rft-drawer-close:hover,.rft-drawer-close:focus-visible{color:#C9A227;outline:none;}
+.rft-subnav-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;padding:12px 20px 12px 32px;transition:color 200ms ease-in-out;text-decoration:none;opacity:0.8;}
+.rft-subnav-link:hover,.rft-subnav-link:focus-visible,.rft-subnav-link[aria-current="page"]{color:#CC5500;opacity:1;outline:none;}
+.rft-mobile-overlay{position:fixed;inset:${FRAME.top}px 0 ${FRAME.bottomMobile}px 0;z-index:130;overflow-y:auto;padding:24px 0 48px;transform:translateX(-100%);transition:transform 300ms ease-out;visibility:hidden;}
 .rft-mobile-overlay[data-open]{transform:translateX(0);visibility:visible;}
-.rft-mobile-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
-.rft-mobile-button{width:100%;text-align:left;background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#C9A227;padding:18px 4px;transition:color 200ms ease-in-out;}
-.rft-mobile-button:hover,.rft-mobile-button:focus-visible,.rft-mobile-button[data-active]{color:#cc5500;outline:none;}
-@media (min-width:1024px){.rft-mobile-overlay{display:none;}}
+.rft-mobile-overlay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding:0 20px;}
+@media (min-width:${FRAME.desktopMin}px){.rft-mobile-overlay{display:none;}}
 `

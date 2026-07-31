@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation'
 import ChromeBars from './ChromeBars'
 import SovereignNav from './SovereignNav'
 import AccessRail from './AccessRail'
+import SubBar from './SubBar'
+import { FRAME } from '@/lib/frame'
 
 // Universal institutional chrome.
 //
@@ -11,15 +13,15 @@ import AccessRail from './AccessRail'
 // EVERY surface — the opening slider AND every static page — so the chrome
 // reads identically everywhere. The only frameless surface is the intro
 // animation (Preloader), which hides the bars for its short duration via the
-// `rft-hero-intro` body class. The 50px left/right word-strips are hidden on
-// the slider (homepage) and emerge only on static pages.
+// `rft-hero-intro` body class. The 240px left index, the 72px right utility
+// rail and the 48px sub-bar are hidden on the slider (homepage) and emerge
+// only on static pages.
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
 
   const [leftMobileOpen, setLeftMobileOpen] = useState(false)
   const [rightMobileOpen, setRightMobileOpen] = useState(false)
-  const [railOpen, setRailOpen] = useState<string | null>(null)
 
   return (
     <div className="relative min-h-screen" style={{ background: '#050505' }}>
@@ -27,10 +29,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <ChromeBars
         onWordmarkTap={() => setLeftMobileOpen(true)}
         onMenuTap={() => setRightMobileOpen(true)}
-        showCommit={!isHome}
       />
 
-      {/* Left/right frames — hidden on the slider, present on static pages. */}
+      {/* Left/right frames + sub-bar — static pages only. */}
       {!isHome && (
         <>
           <SovereignNav
@@ -41,9 +42,8 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           <AccessRail
             mobileOpen={rightMobileOpen}
             onMobileClose={() => setRightMobileOpen(false)}
-            open={railOpen}
-            setOpen={setRailOpen}
           />
+          <SubBar activePath={pathname} />
         </>
       )}
 
@@ -51,8 +51,9 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
         // Homepage slider is locked WITHIN the universal rails: the top-bar
         // (96px) and bottom-bar (64px mobile / 120px desktop) clearance is
         // reserved so the slider viewport sits between the bars, not behind
-        // them. No left/right word-strips on the slider. The intro animation
-        // (Preloader) hides the bars for its duration via `rft-hero-intro`.
+        // them. No side rails and no sub-bar on the slider. The intro
+        // animation (Preloader) hides the bars for its duration via
+        // `rft-hero-intro`.
         <div
           className="pt-[96px] pb-[64px] lg:pb-[120px]"
           style={{ height: '100svh' }}
@@ -60,10 +61,23 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           {children}
         </div>
       ) : (
-        <div className="min-h-screen pt-[96px] pb-[64px] lg:pb-[120px] lg:pl-[50px] lg:pr-[50px]">
-          {children}
+        <div
+          className="min-h-screen pb-[64px] lg:pb-[120px]"
+          style={{ paddingTop: FRAME.top + FRAME.subBar }}
+        >
+          <div className="rft-content">{children}</div>
         </div>
       )}
+
+      <style dangerouslySetInnerHTML={{ __html: FRAME_CSS }} />
     </div>
   )
 }
+
+// The content zone is inset by the rails on desktop only; below the breakpoint
+// the rails collapse into overlays and the content runs full-bleed.
+const FRAME_CSS = `
+@media (min-width:${FRAME.desktopMin}px){
+  .rft-content{margin-left:${FRAME.left}px;margin-right:${FRAME.right}px;}
+}
+`
