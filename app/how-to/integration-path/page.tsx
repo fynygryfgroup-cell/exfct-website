@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import PipelineInspector from '@/components/PipelineInspector'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
@@ -6,11 +7,6 @@ export const metadata: Metadata = {
   description: "Sidecar architecture and inference pipelines: zero proxy routing, sub-millisecond overhead, Bring Your Own Policy.",
 }
 
-const PIPELINE = `[ YOUR APPLICATION ]  -->  [ LOCAL RTFCT SIDECAR ]  -->  [ MODEL ENDPOINT ]
-                                   |
-                          (SHA3-256 Seal)
-                                   |
-                           [ VLT VAULT LOG ]`
 
 export default function HowToIntegrationPathPage() {
   return (
@@ -27,12 +23,7 @@ export default function HowToIntegrationPathPage() {
           milliseconds of latency and introducing massive security vulnerabilities. RTFCT
           Interceptor operates as a local sidecar wrapper.
         </p>
-        <pre
-          className="overflow-x-auto p-6 text-[11px] leading-relaxed text-white/70 bg-[#0A0A1A]"
-          style={{ border: '1px solid rgba(255,255,255,0.15)' }}
-        >
-          <code>{PIPELINE}</code>
-        </pre>
+        <PipelineInspector />
       </HowToSection>
 
       <HowToSection heading="Why Sidecar Wins">
