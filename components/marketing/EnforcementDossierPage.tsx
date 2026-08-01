@@ -54,8 +54,7 @@ export interface EnforcementDossier {
   }
 }
 
-const ctaClass =
-  "inline-flex items-center justify-center border border-prague-gold px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
+const ctaClass = "prague-btn"
 
 export default function EnforcementDossierPage({
   dossier,
@@ -246,6 +245,7 @@ export default function EnforcementDossierPage({
             {dossier.compliance.body}
           </p>
           <Link href="/vanguard" className={`${ctaClass} mt-10`}>
+            <span className="a-btn-line" />
             BEGIN ONBOARDING
           </Link>
         </div>
@@ -260,6 +260,7 @@ export default function EnforcementDossierPage({
             {dossier.vanguard.body}
           </p>
           <Link href="/vanguard" className={`${ctaClass} mt-8`}>
+            <span className="a-btn-line" />
             {dossier.vanguard.ctaLabel}
           </Link>
         </div>
@@ -285,6 +286,7 @@ export default function EnforcementDossierPage({
               ))}
             </div>
             <Link href={callout.cta.href} className={`${ctaClass} mt-8`}>
+              <span className="a-btn-line" />
               {callout.cta.label}
             </Link>
           </div>
@@ -300,6 +302,7 @@ export default function EnforcementDossierPage({
             {dossier.customPolicy.body}
           </p>
           <Link href="/contact" className={`${ctaClass} mt-8`}>
+            <span className="a-btn-line" />
             LEARN ABOUT DEDICATED SUBSTRATE
           </Link>
         </div>

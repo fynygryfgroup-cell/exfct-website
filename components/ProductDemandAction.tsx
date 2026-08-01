@@ -41,9 +41,9 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
       <button
         type="button"
         onClick={preorder}
-        className="inline-block px-7 py-3 text-[13px] uppercase tracking-[0.05em]"
-        style={{ background: GOLD, color: "#050505" }}
+        className="prague-btn"
       >
+        <span className="a-btn-line" />
         {action.label}
       </button>
     )
@@ -90,9 +90,9 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
       />
       <button
         type="submit"
-        className="px-6 py-3 text-[12px] uppercase tracking-[0.05em]"
-        style={{ background: GOLD, color: "#050505" }}
+        className="prague-btn"
       >
+        <span className="a-btn-line" />
         {action.label}
       </button>
     </form>
@@ -100,9 +100,9 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="inline-block px-7 py-3 text-[13px] uppercase tracking-[0.05em]"
-      style={{ background: GOLD, color: "#050505" }}
+      className="prague-btn"
     >
+      <span className="a-btn-line" />
       {action.label}
     </button>
   )

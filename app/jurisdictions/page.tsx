@@ -152,18 +152,12 @@ export default function JurisdictionsPage() {
             Map your exposure across every jurisdiction
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/exposure"
-              className="inline-block text-xs tracking-[0.18em] uppercase px-7 py-4 border transition-colors duration-300"
-              style={{ color: '#C9A227', borderColor: '#C9A227' }}
-            >
+            <a href="/exposure" className="prague-btn">
+              <span className="a-btn-line" />
               Calculate Your Risk &rarr;
             </a>
-            <a
-              href="/coverage"
-              className="inline-block text-xs tracking-[0.18em] uppercase px-7 py-4 border transition-colors duration-300 text-white/70"
-              style={{ borderColor: 'rgba(255,255,255,0.25)' }}
-            >
+            <a href="/coverage" className="prague-btn-bone">
+              <span className="a-btn-line" />
               Access the Regulatory Feed &rarr;
             </a>
           </div>

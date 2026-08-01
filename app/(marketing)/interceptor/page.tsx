@@ -16,16 +16,12 @@ export default function InterceptorPage() {
             From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/pricing#interceptor"
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
+            <a href="/pricing#interceptor" className="prague-btn">
+              <span className="a-btn-line" />
               REVIEW INTERCEPTOR PRICING →
             </a>
-            <a
-              href="#gateway-architecture"
-              className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
-            >
+            <a href="#gateway-architecture" className="prague-btn-bone">
+              <span className="a-btn-line" />
               SEE THE ARCHITECTURE →
             </a>
           </div>
@@ -354,10 +350,8 @@ export default function InterceptorPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Interceptor is available for pre-order as a future add-on to any passive tier. Reserve enforcement before Wave 1 arrives.
           </p>
-          <a
-            href="/pricing#interceptor"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
-          >
+          <a href="/pricing#interceptor" className="prague-btn">
+            <span className="a-btn-line" />
             PRE-ORDER INTERCEPTOR →
           </a>
         </div>

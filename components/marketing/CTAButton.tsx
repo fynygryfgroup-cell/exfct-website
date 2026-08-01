@@ -14,33 +14,27 @@ export default function CTAButton({
   onClick,
   className = "",
 }: CTAButtonProps) {
-  const baseStyles =
-    "inline-flex items-center justify-center px-8 py-3 font-montserrat text-[13px] font-light tracking-[0.15em] uppercase transition-all duration-200 cursor-pointer"
-
-  const ctaStyles =
-    "border border-prague-gold bg-transparent text-prague-gold hover:bg-prague-gold/10"
-
-  const combinedStyles = `${baseStyles} ${ctaStyles} ${className}`
+  const combinedStyles = `prague-btn ${className}`
 
   if (href) {
     const isInternal = href.startsWith("/")
     if (isInternal) {
       return (
         <Link href={href} className={combinedStyles}>
-          {children}
+          <span className="a-btn-line" />{children}
         </Link>
       )
     }
     return (
       <a href={href} className={combinedStyles}>
-        {children}
+        <span className="a-btn-line" />{children}
       </a>
     )
   }
 
   return (
     <button onClick={onClick} className={combinedStyles}>
-      {children}
+      <span className="a-btn-line" />{children}
     </button>
   )
 }

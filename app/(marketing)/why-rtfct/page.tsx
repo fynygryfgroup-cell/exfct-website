@@ -167,10 +167,8 @@ export default function WhyRtfctPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
           </p>
-          <Link
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
+          <Link href="/pricing" className="prague-btn">
+            <span className="a-btn-line" />
             VIEW PRICING →
           </Link>
         </div>

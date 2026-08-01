@@ -26,16 +26,12 @@ export default function LoginPage(): JSX.Element {
             credentials. Building for the future? Apply for a Founder Pass below.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/founder-pass"
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
+            <Link href="/founder-pass" className="prague-btn">
+              <span className="a-btn-line" />
               Apply for Founder Pass →
             </Link>
-            <Link
-              href="/plans"
-              className="inline-block border border-prague-slate/50 bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:text-prague-bone"
-            >
+            <Link href="/plans" className="prague-btn-bone">
+              <span className="a-btn-line" />
               See Plans
             </Link>
           </div>

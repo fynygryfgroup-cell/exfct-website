@@ -111,17 +111,13 @@ export default function ProductSections() {
             Select your tier. Commit when ready.
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/plans"
-              className="inline-flex items-center justify-center gap-2 px-10 py-4 border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
-            >
+            <Link href="/plans" className="prague-btn">
+              <span className="a-btn-line" />
               See Plans
               <span className="opacity-50">&rarr;</span>
             </Link>
-            <Link
-              href="/founder-pass"
-              className="inline-flex items-center justify-center gap-2 px-10 py-4 border border-white/25 text-white/70 hover:text-white transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
-            >
+            <Link href="/founder-pass" className="prague-btn-bone">
+              <span className="a-btn-line" />
               Apply for Founder Pass
               <span className="opacity-50">&rarr;</span>
             </Link>

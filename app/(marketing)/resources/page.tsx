@@ -548,10 +548,8 @@ export default function ResourcesPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Access full documentation and begin your Architecture Review. Sovereign onboarding includes dedicated technical support for integration.
           </p>
-          <a
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
+          <a href="/pricing" className="prague-btn">
+            <span className="a-btn-line" />
             VIEW PRICING →
           </a>
         </div>

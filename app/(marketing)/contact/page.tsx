@@ -192,10 +192,8 @@ export default function ContactPage() {
                 <p className="text-prague-bone/60 mb-6">
                   Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor pre-order (deploys Q4 2026) is available to existing customers.
                 </p>
-                <a
-                  href="/pricing"
-                  className="inline-block border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-                >
+                <a href="/pricing" className="prague-btn">
+                  <span className="a-btn-line" />
                   BEGIN ONBOARDING →
                 </a>
               </div>
@@ -209,10 +207,8 @@ export default function ContactPage() {
                 <p className="text-prague-bone/60 mb-6">
                   The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
                 </p>
-                <a
-                  href="/vanguard"
-                  className="inline-block px-8 py-3 border border-prague-slate text-prague-gold hover:bg-prague-slate/20 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-                >
+                <a href="/vanguard" className="prague-btn">
+                  <span className="a-btn-line" />
                   APPLY FOR VANGUARD →
                 </a>
               </div>
@@ -250,10 +246,8 @@ export default function ContactPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Whether you are ready for Sovereign onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
           </p>
-          <a
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
+          <a href="/pricing" className="prague-btn">
+            <span className="a-btn-line" />
             VIEW PRICING →
           </a>
         </div>

@@ -99,10 +99,8 @@ function InterceptorAddOn() {
         Available for pre-order as a future add-on to any passive tier. Reserve enforcement before Wave 1 arrives.
       </p>
 
-      <a
-        href="/interceptor"
-        className="mt-8 inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
-      >
+      <a href="/interceptor" className="prague-btn mt-8">
+        <span className="a-btn-line" />
         JOIN THE WAITLIST →
       </a>
 
@@ -164,21 +162,19 @@ export default function DeployPage() {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setBillingPeriod("monthly")}
-                className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${
-                  billingPeriod === "monthly"
-                    ? "text-prague-gold border-b-2 border-prague-gold"
-                    : "text-prague-bone/50 hover:text-prague-bone/70"
-                }`}
+                className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${billingPeriod === "monthly"
+                  ? "text-prague-gold border-b-2 border-prague-gold"
+                  : "text-prague-bone/50 hover:text-prague-bone/70"
+                  }`}
               >
                 Monthly
               </button>
               <button
                 onClick={() => setBillingPeriod("yearly")}
-                className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${
-                  billingPeriod === "yearly"
-                    ? "text-prague-gold border-b-2 border-prague-gold"
-                    : "text-prague-bone/50 hover:text-prague-bone/70"
-                }`}
+                className={`font-montserrat font-light text-sm tracking-[0.1em] uppercase px-4 py-2 transition-colors duration-200 ${billingPeriod === "yearly"
+                  ? "text-prague-gold border-b-2 border-prague-gold"
+                  : "text-prague-bone/50 hover:text-prague-bone/70"
+                  }`}
               >
                 Yearly
                 <span className="ml-2 text-xs text-prague-gold/70">Save 17%</span>
@@ -225,16 +221,14 @@ export default function DeployPage() {
                 <p className="font-montserrat text-[11px] font-light text-prague-bone/50 mb-8">
                   36-month minimum commitment. Billed monthly or annually.
                 </p>
-                <a
-                  href={`/checkout?plan=${plan.code}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat font-light text-sm tracking-[0.1em] uppercase"
-                >
+                <a href={`/checkout?plan=${plan.code}`} className="prague-btn">
+                  <span className="a-btn-line" />
                   BEGIN ONBOARDING →
                 </a>
               </div>
             ))}
           </div>
-          
+
           <p className="text-center font-montserrat text-[10px] text-prague-bone/40 mt-12">
             Every tier is provisioned on Verified Ledger Technology. Commitment terms confirmed during your Architecture Review.
           </p>
@@ -278,10 +272,8 @@ export default function DeployPage() {
             <p className="font-montserrat text-sm font-light text-prague-gold mb-8">
               Vanguard membership is included with Sovereign Vault ($250,000/year). No additional cost.
             </p>
-            <a
-              href="/vanguard"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-            >
+            <a href="/vanguard" className="prague-btn">
+              <span className="a-btn-line" />
               APPLY FOR VANGUARD →
             </a>
           </div>

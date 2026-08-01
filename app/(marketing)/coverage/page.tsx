@@ -165,10 +165,8 @@ export default function CoveragePage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             RTFCT continuously maps emerging regulatory requirements to structural enforcement capabilities. As new frameworks take effect, your coverage infrastructure evolves automatically.
           </p>
-          <Link
-            href="/roadmap"
-            className="inline-block px-10 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-          >
+          <Link href="/roadmap" className="prague-btn">
+            <span className="a-btn-line" />
             VIEW REGULATORY ROADMAP →
           </Link>
         </div>
@@ -187,10 +185,8 @@ export default function CoveragePage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
           </p>
-          <Link
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
+          <Link href="/pricing" className="prague-btn">
+            <span className="a-btn-line" />
             VIEW PRICING →
           </Link>
         </div>

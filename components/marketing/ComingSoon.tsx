@@ -57,16 +57,12 @@ export default function ComingSoon({
             </p>
           )}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href={primaryCta.href}
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
+            <Link href={primaryCta.href} className="prague-btn">
+              <span className="a-btn-line" />
               {primaryCta.label}
             </Link>
-            <Link
-              href={secondaryCta.href}
-              className="inline-block border border-prague-slate/50 bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:text-prague-bone"
-            >
+            <Link href={secondaryCta.href} className="prague-btn-bone">
+              <span className="a-btn-line" />
               {secondaryCta.label}
             </Link>
           </div>

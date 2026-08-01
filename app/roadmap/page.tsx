@@ -105,7 +105,7 @@ export default function RoadmapPage() {
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Coverage against each wave.
           </h2>
-          
+
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -169,7 +169,7 @@ export default function RoadmapPage() {
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             These principles guide every decision about what we build and when we ship it.
           </p>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
@@ -213,10 +213,8 @@ export default function RoadmapPage() {
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Wave 1 enforcement begins August 2, 2026.
           </h2>
-          <a 
-            href="/plans"
-            className="inline-block border border-[#C9A227] bg-transparent px-10 py-4 text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-light"
-          >
+          <a href="/plans" className="prague-btn">
+            <span className="a-btn-line" />
             SEE PLANS
             <span className="ml-2">&rarr;</span>
           </a>

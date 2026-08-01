@@ -54,10 +54,8 @@ export default function ProductHeroSlide() {
               <p className="text-white/60 text-base lg:text-lg leading-relaxed font-light mb-9">
                 Sidecar Capture. Verified Ledger. Court-ready artifacts.
               </p>
-              <button
-                onClick={scrollToNext}
-                className="inline-flex items-center gap-3 font-montserrat text-[10px] tracking-[0.18em] uppercase text-[#C9A227] border border-[#C9A227]/25 px-7 py-3.5 transition-colors duration-300 hover:bg-[#C9A227]/5 hover:border-[#C9A227]/50"
-              >
+              <button onClick={scrollToNext} className="prague-btn">
+                <span className="a-btn-line" />
                 REVIEW THE FULL SUITE
                 <span className="opacity-50 text-base leading-none">&rarr;</span>
               </button>

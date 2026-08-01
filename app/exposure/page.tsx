@@ -30,7 +30,7 @@ export default function ExposurePage() {
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             AI coverage is not one-size-fits-all. Your exposure depends on your jurisdiction, industry, AI use cases, and system classifications. Use this assessment to understand your specific obligations.
           </p>
-          
+
           <div className="space-y-8">
             {[
               {
@@ -135,7 +135,7 @@ export default function ExposurePage() {
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             AI coverage is not a future problem. It is happening now, in waves. Understanding the timeline is critical to understanding your urgency.
           </p>
-          
+
           <div className="space-y-6">
             {[
               {
@@ -209,7 +209,7 @@ export default function ExposurePage() {
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             This matrix shows the coverage exposure for common industry and jurisdiction combinations. Find your cell to understand your likely obligations.
           </p>
-          
+
           <div className="overflow-x-auto">
             <table className="w-full min-w-max border border-[#1A1A1A]">
               <thead>
@@ -268,10 +268,8 @@ export default function ExposurePage() {
           <p className="text-[#FFFFFF]/60 mb-12 max-w-2xl mx-auto">
             Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural coverage for all four waves of enforcement.
           </p>
-          <a 
-            href="/vanguard"
-            className="inline-block border border-[#C9A227] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#C9A227] transition-colors duration-300 hover:bg-[#C9A227]/5"
-          >
+          <a href="/vanguard" className="prague-btn">
+            <span className="a-btn-line" />
             BEGIN ONBOARDING →
           </a>
         </div>

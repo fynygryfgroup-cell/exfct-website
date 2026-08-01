@@ -41,11 +41,14 @@
   --radius: 0px;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   background: #050505;
   color: #FFFFFF;
   font-family: var(--font-montserrat), Montserrat, sans-serif;
@@ -57,13 +60,23 @@ html, body {
 
 /* Weight enforcement (spec XIII.8): no font-weight above 400 anywhere.
    Clamp every banned Tailwind weight utility (500-900) back to 400. */
-.font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black,
-b, strong {
+.font-medium,
+.font-semibold,
+.font-bold,
+.font-extrabold,
+.font-black,
+b,
+strong {
   font-weight: 400 !important;
 }
 
 /* Every header on the site is Montserrat, ALL CAPS. No mixed-case titles. */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
   font-weight: 300;
   text-transform: uppercase;
@@ -74,16 +87,179 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 300 !important;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font-family: var(--font-montserrat), Montserrat, sans-serif;
 }
 
-p, li {
+p,
+li {
   line-height: 1.6 !important;
 }
 
-nav a, nav button {
+nav a,
+nav button {
   font-weight: 400 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase;
+}
+
+/* PRAGUE-style CTA button: rectangle draws in, then the two cross lines emerge. */
+.prague-btn,
+.prague-btn-light {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 2px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px 46px;
+  background-color: transparent;
+  border: none;
+  color: rgb(var(--prague-gold));
+  transition: color .3s ease-in, background-color .3s ease-in;
+}
+
+.prague-btn-light {
+  color: #050505;
+}
+
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-light::after,
+.prague-btn-light::before {
+  content: '';
+  display: block;
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.prague-btn::after,
+.prague-btn-light::after {
+  top: 0;
+  left: 0;
+  border: 1px solid transparent;
+  width: 0;
+  height: 0;
+  transition: border-color 0s ease-in 1.5s, width .3s ease-in 1.2s, height .3s ease-in .9s;
+}
+
+.prague-btn::before,
+.prague-btn-light::before {
+  bottom: 0;
+  right: 0;
+  border: 1px solid transparent;
+  width: 0;
+  height: 0;
+  transition: border-color 0s ease-in .9s, width .3s ease-in .6s, height .3s ease-in .3s;
+}
+
+.prague-btn .a-btn-line,
+.prague-btn-light .a-btn-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
+  content: '';
+  display: block;
+  position: absolute;
+  box-sizing: border-box;
+  top: 50%;
+  height: 1px;
+  width: 0;
+  background-color: rgb(var(--prague-gold));
+  transition: width .3s ease-in 0s, background-color .3s ease-in;
+}
+
+.prague-btn .a-btn-line::before,
+.prague-btn-light .a-btn-line::before {
+  left: -11px;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn-light .a-btn-line::after {
+  right: -11px;
+}
+
+.prague-btn:hover,
+.prague-btn-light:hover {
+  color: #050505;
+  background-color: rgb(var(--prague-gold));
+  text-decoration: none;
+}
+
+.prague-btn:hover .a-btn-line::after,
+.prague-btn:hover .a-btn-line::before,
+.prague-btn-light:hover .a-btn-line::after,
+.prague-btn-light:hover .a-btn-line::before {
+  background-color: #050505;
+}
+
+.prague-btn:hover::after,
+.prague-btn:hover::before,
+.prague-btn-light:hover::after,
+.prague-btn-light:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+.prague-btn:hover::after,
+.prague-btn-light:hover::after {
+  border-top-color: rgb(var(--prague-gold));
+  border-right-color: rgb(var(--prague-gold));
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn:hover::before,
+.prague-btn-light:hover::before {
+  border-bottom-color: rgb(var(--prague-gold));
+  border-left-color: rgb(var(--prague-gold));
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn:hover .a-btn-line::after,
+.prague-btn:hover .a-btn-line::before,
+.prague-btn-light:hover .a-btn-line::after,
+.prague-btn-light:hover .a-btn-line::before {
+  width: 22px;
+  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
+}
+
+/* Bone/white variant for dark backgrounds. */
+.prague-btn-bone {
+  color: #fff;
+}
+
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before {
+  background-color: #fff;
+}
+
+.prague-btn-bone:hover {
+  background-color: #fff;
+}
+
+.prague-btn-bone:hover::after {
+  border-top-color: #fff;
+  border-right-color: #fff;
+}
+
+.prague-btn-bone:hover::before {
+  border-bottom-color: #fff;
+  border-left-color: #fff;
 }

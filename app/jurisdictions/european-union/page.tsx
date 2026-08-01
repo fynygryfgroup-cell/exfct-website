@@ -51,11 +51,8 @@ export default function JurisdictionsEuropeanUnionPage() {
       ]}
     >
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
-        <Link
-          href="/product/interceptor#eu"
-          className="inline-block text-xs tracking-[0.18em] uppercase px-7 py-4 border transition-colors duration-300"
-          style={{ color: '#C9A227', borderColor: '#C9A227' }}
-        >
+        <Link href="/product/interceptor#eu" className="prague-btn">
+          <span className="a-btn-line" />
           See Interceptor EU Coverage &rarr;
         </Link>
       </section>

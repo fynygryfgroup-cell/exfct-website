@@ -248,8 +248,11 @@ function CheckoutFlow() {
                 <textarea name="message" rows={4} value={formData.message} onChange={handleChange} className={`${inputClass} resize-none`} placeholder="Additional context or requirements..." />
               </div>
               <div className="flex gap-4">
-                <button onClick={() => setStage(0)} className="border border-prague-slate/40 px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:border-prague-gold hover:text-prague-gold">BACK</button>
-                <button onClick={() => setStage(2)} disabled={!formData.fullName || !formData.organization || !formData.email || !formData.phone || !formData.vertical || !formData.budget} className="border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:opacity-50 disabled:cursor-not-allowed">CONTINUE →</button>
+                <button onClick={() => setStage(0)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
+                <button onClick={() => setStage(2)} disabled={!formData.fullName || !formData.organization || !formData.email || !formData.phone || !formData.vertical || !formData.budget} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
+                  <span className="a-btn-line" />
+                  CONTINUE →
+                </button>
               </div>
             </div>
           </div>
@@ -266,8 +269,9 @@ function CheckoutFlow() {
               {status === "success" && <p className="text-prague-gold font-montserrat text-sm">Invoice request transmitted.</p>}
               {status === "error" && <p className="text-prague-bone font-montserrat text-sm">ERROR · Treasury relay offline.</p>}
               <div className="flex gap-4">
-                <button onClick={() => setStage(1)} className="border border-prague-slate/40 px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:border-prague-gold hover:text-prague-gold">BACK</button>
-                <button onClick={submitInvoice} disabled={status === "submitting" || !webhookUrl} className="border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:opacity-50 disabled:cursor-not-allowed">
+                <button onClick={() => setStage(1)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
+                <button onClick={submitInvoice} disabled={status === "submitting" || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
+                  <span className="a-btn-line" />
                   {status === "submitting" ? "TRANSMITTING..." : "GENERATE INVOICE & PROCEED →"}
                 </button>
               </div>
@@ -299,14 +303,18 @@ function CheckoutFlow() {
                 <div className="border border-prague-gold p-10 text-center">
                   <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">ONBOARDING INITIATED.</p>
                   <p className="text-prague-bone/60 mb-8">Your MSA is executed and your invoice is in generation. The RTFCT team will contact you within one business day to finalize Sub-Vault provisioning.</p>
-                  <a href="/" className="inline-block border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5">RETURN TO BASE →</a>
+                  <a href="/" className="prague-btn">
+                    <span className="a-btn-line" />
+                    RETURN TO BASE →
+                  </a>
                 </div>
               )}
               {status === "error" && <p className="text-prague-bone font-montserrat text-sm">ERROR · Execution relay offline.</p>}
               {status !== "success" && (
                 <div className="flex gap-4">
-                  <button onClick={() => setStage(2)} className="border border-prague-slate/40 px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:border-prague-gold hover:text-prague-gold">BACK</button>
-                  <button onClick={executeMsa} disabled={status === "submitting" || !formData.agreedMsa || !webhookUrl} className="border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:opacity-50 disabled:cursor-not-allowed">
+                  <button onClick={() => setStage(2)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
+                  <button onClick={executeMsa} disabled={status === "submitting" || !formData.agreedMsa || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span className="a-btn-line" />
                     {status === "submitting" ? "EXECUTING..." : "EXECUTE MSA & COMPLETE →"}
                   </button>
                 </div>

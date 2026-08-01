@@ -133,10 +133,8 @@ export default function VerticalsPage() {
                   </ul>
                 </div>
 
-                <Link
-                  href={v.href}
-                  className="inline-flex items-center justify-center px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-                >
+                <Link href={v.href} className="prague-btn">
+                  <span className="a-btn-line" />
                   OPEN ENFORCEMENT DOSSIER →
                 </Link>
               </div>
@@ -158,10 +156,8 @@ export default function VerticalsPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural coverage for industries where failure has consequences.
           </p>
-          <Link
-            href="/resources"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
-          >
+          <Link href="/resources" className="prague-btn">
+            <span className="a-btn-line" />
             OPEN INTELLIGENCE LIBRARY →
           </Link>
         </div>

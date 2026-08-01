@@ -142,11 +142,8 @@ export default function ProductInterceptorPage() {
             </li>
           </ul>
 
-          <Link
-            href="/connect?pack=eu"
-            className="inline-block text-xs tracking-[0.18em] uppercase px-7 py-4 border transition-colors duration-300"
-            style={{ color: '#C9A227', borderColor: '#C9A227' }}
-          >
+          <Link href="/connect?pack=eu" className="prague-btn">
+            <span className="a-btn-line" />
             Deploy for EU AI Act &rarr;
           </Link>
         </div>

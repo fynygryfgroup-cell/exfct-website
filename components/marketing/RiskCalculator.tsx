@@ -143,18 +143,16 @@ export default function RiskCalculator() {
               </label>
               <button
                 onClick={() => setNeedInterceptor(!needInterceptor)}
-                className={`w-14 h-7 border transition-colors duration-200 flex items-center px-1 ${
-                  needInterceptor
-                    ? "bg-prague-gold/20 border-prague-gold"
-                    : "bg-transparent border-prague-slate/40"
-                }`}
+                className={`w-14 h-7 border transition-colors duration-200 flex items-center px-1 ${needInterceptor
+                  ? "bg-prague-gold/20 border-prague-gold"
+                  : "bg-transparent border-prague-slate/40"
+                  }`}
               >
                 <div
-                  className={`w-5 h-5 transition-all duration-200 ${
-                    needInterceptor
-                      ? "translate-x-6 bg-prague-gold"
-                      : "translate-x-0 bg-prague-slate"
-                  }`}
+                  className={`w-5 h-5 transition-all duration-200 ${needInterceptor
+                    ? "translate-x-6 bg-prague-gold"
+                    : "translate-x-0 bg-prague-slate"
+                    }`}
                 />
               </button>
             </div>
@@ -195,21 +193,19 @@ export default function RiskCalculator() {
             <div className="flex gap-4">
               <button
                 onClick={() => setBillingInterval("monthly")}
-                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${
-                  billingInterval === "monthly"
-                    ? "border-prague-gold text-prague-gold"
-                    : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
-                }`}
+                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${billingInterval === "monthly"
+                  ? "border-prague-gold text-prague-gold"
+                  : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
+                  }`}
               >
                 Monthly
               </button>
               <button
                 onClick={() => setBillingInterval("yearly")}
-                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${
-                  billingInterval === "yearly"
-                    ? "border-prague-gold text-prague-gold"
-                    : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
-                }`}
+                className={`flex-1 px-4 py-3 border font-montserrat text-sm tracking-wider uppercase transition-colors duration-200 ${billingInterval === "yearly"
+                  ? "border-prague-gold text-prague-gold"
+                  : "border-prague-slate/40 text-prague-bone/50 hover:border-prague-bone/40"
+                  }`}
               >
                 Yearly
                 <span className="ml-2 text-xs text-prague-gold/70">Save {savingsPercent}%</span>
@@ -279,17 +275,13 @@ export default function RiskCalculator() {
 
             <div className="pt-4">
               {isSovereign ? (
-                <a
-                  href="/contact"
-                  className="inline-block w-full text-center px-8 py-4 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-                >
+                <a href="/contact" className="prague-btn w-full">
+                  <span className="a-btn-line" />
                   CONTACT SALES →
                 </a>
               ) : (
-                <a
-                  href="/vanguard"
-                  className="inline-block w-full border border-prague-gold bg-transparent px-8 py-4 text-center font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-                >
+                <a href="/vanguard" className="prague-btn w-full">
+                  <span className="a-btn-line" />
                   DEPLOY THIS CONFIGURATION →
                 </a>
               )}
