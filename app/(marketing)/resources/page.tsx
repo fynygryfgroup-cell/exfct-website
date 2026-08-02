@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import PricingCta from '@/components/marketing/PricingCta'
 import ResourcesPageBody from '@/components/marketing/ResourcesPageBody'
 import { ResourceCard } from '@/components/resources/ResourceChrome'
 import {
@@ -162,6 +163,12 @@ export default function ResourcesPage() {
       </section>
 
       <ResourcesPageBody />
+
+      <PricingCta
+        heading="The archive is free. The coverage it describes starts here."
+        label="See Pricing"
+        secondary={{ label: 'Get Started', href: '/plans' }}
+      />
     </main>
   )
 }

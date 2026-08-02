@@ -9,8 +9,8 @@ export const FRAME = {
   left: 54,
   right: 54,
   subBar: 36,
-  /** Rail buttons are identical on both sides: six slots of equal height. */
-  railSlots: 6,
+  /** Rail buttons are identical on both sides: seven slots of equal height. */
+  railSlots: 7,
   /** Desktop breakpoint at which the left/right rails appear. */
   desktopMin: 1024,
 } as const

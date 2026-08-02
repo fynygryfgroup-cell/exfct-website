@@ -13,6 +13,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     heading: 'Product',
     links: [
       { label: 'Product Overview', href: '/product' },
+      { label: 'Vision — Today & Tomorrow', href: '/vision' },
       { label: 'RTFCT', href: '/product/rtfct' },
       { label: 'VLT', href: '/product/vlt' },
       { label: 'Interceptor', href: '/product/interceptor' },

@@ -24,6 +24,7 @@ interface Utility {
 }
 
 const UTILITIES: Utility[] = [
+  { label: 'PRICING', href: '/plans' },
   { label: 'ACCOUNT', href: '/login' },
   { label: "WHAT'S NEW", href: '/changelog' },
   { label: 'SUPPORT' },

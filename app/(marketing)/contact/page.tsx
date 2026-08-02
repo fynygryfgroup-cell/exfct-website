@@ -1,6 +1,10 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { useRouter } from "next/navigation"
+
+/** Grace period on the transmitted confirmation before the plans handoff. */
+const REDIRECT_DELAY_MS = 1800
 
 // Tertiary fallback when the same-origin webhook proxy (and thus the n8n
 // Factory Relay) is unreachable. Configurable inbox — see PR notes.
@@ -16,6 +20,7 @@ const PLAN_LABELS: Record<string, string> = {
 }
 
 export default function ContactPage() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -57,6 +62,7 @@ export default function ContactPage() {
       clearTimeout(timeout)
       setStatus("success")
       setFormData({ name: "", email: "", org: "", message: "" })
+      setTimeout(() => router.push("/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")
@@ -164,7 +170,9 @@ export default function ContactPage() {
                 </button>
 
                 {status === "success" && (
-                  <p className="font-montserrat text-sm text-prague-gold">Message transmitted.</p>
+                  <p className="font-montserrat text-sm text-prague-gold">
+                    Message transmitted. Taking you to the plans.
+                  </p>
                 )}
                 {status === "error" && (
                   <div className="border-l border-prague-gold pl-3 space-y-1">

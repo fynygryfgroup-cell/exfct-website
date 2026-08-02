@@ -1,3 +1,4 @@
+import PricingCta from '@/components/marketing/PricingCta'
 import type { Metadata } from 'next'
 import { ResourceCard, ResourceHeader } from '@/components/resources/ResourceChrome'
 import { formatDate, getWebinars } from '@/lib/content'
@@ -33,6 +34,11 @@ export default function WebinarsIndexPage() {
           ))}
         </div>
       </section>
+      <PricingCta
+        heading="The archive is free. The coverage it describes starts here."
+        label="See Pricing"
+        secondary={{ label: 'Get Started', href: '/plans' }}
+      />
     </main>
   )
 }
