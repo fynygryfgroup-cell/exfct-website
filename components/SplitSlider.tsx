@@ -177,7 +177,8 @@ function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) 
       <div className="rfth-copy-inner">
         <h2 className="rfth-headline">{s.headline}</h2>
         <p className="rfth-subhead">{s.subhead}</p>
-        <a className="rfth-cta" href={s.cta.href} onClick={onCtaClick}>
+        <a className="prague-btn" href={s.cta.href} onClick={onCtaClick}>
+          <span className="a-btn-line" />
           {s.cta.label} &rarr;
         </a>
       </div>

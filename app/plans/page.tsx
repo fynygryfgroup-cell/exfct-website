@@ -145,9 +145,9 @@ export default function PlansPage() {
                 <button
                   type="button"
                   onClick={() => selectTier(tier.base)}
-                  className="w-full py-3 text-[13px] uppercase tracking-[0.1em]"
-                  style={{ background: GOLD, color: "#050505" }}
+                  className="prague-btn w-full"
                 >
+                  <span className="a-btn-line" />
                   Select
                 </button>
               </div>
@@ -315,9 +315,9 @@ function BoundaryZone() {
           />
           <button
             type="submit"
-            className="px-6 py-3 text-[12px] uppercase tracking-[0.1em]"
-            style={{ background: "#C9A227", color: "#050505" }}
+            className="prague-btn"
           >
+            <span className="a-btn-line" />
             Notify Me
           </button>
         </form>

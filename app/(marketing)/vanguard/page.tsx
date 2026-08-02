@@ -487,8 +487,9 @@ export default function VanguardPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="prague-btn w-full disabled:cursor-not-allowed disabled:opacity-50"
                 >
+                  <span className="a-btn-line" />
                   {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
                 </button>
 
