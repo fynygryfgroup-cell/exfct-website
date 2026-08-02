@@ -121,7 +121,7 @@ Narration:
 ## SLIDE 11 — Next Steps
 
 - [Request a compliance review](/contact)
-- [Download the webinar slides](/resources/webinars/health-ai-compliance-time-bomb/download)
+- [Download the webinar slides](/downloads/webinars/health-ai-compliance-time-bomb.pdf)
 - [Explore RTFCT for healthcare](/resources/industry/healthcare)
 
 Narration:
