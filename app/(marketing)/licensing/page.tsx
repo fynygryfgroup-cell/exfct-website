@@ -268,6 +268,7 @@ export default function LicensingPage() {
             href="/vanguard"
             className="prague-btn mt-10"
           >
+            <span className="a-btn-line" aria-hidden="true" />
             REQUEST ARCHITECTURE REVIEW →
           </a>
         </div>

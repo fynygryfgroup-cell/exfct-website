@@ -3,55 +3,38 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
+/**
+ * Prague's `startBtnAnimate` (theme js/all.js): every `.a-btn.creative` gains
+ * `.anima` once the viewport has scrolled to within 1.4 screen heights of it,
+ * which is what makes the outline draw itself in. The same trigger is expressed
+ * here as an IntersectionObserver with a 40% bottom margin.
+ */
 const CTA_SELECTOR = '.prague-btn, .prague-btn-bone, .prague-btn-light'
-const REVEALED = 'rft-cta-revealed'
-const STAGGER_MS = 100
+const ANIMA = 'anima'
 
-// Scroll-triggered CTA entrance. Buttons rest at opacity 0 / translateY(20px)
-// and settle into place as their section enters the viewport, staggered so a
-// row of CTAs arrives in sequence rather than all at once.
-//
-// The resting state is gated behind the `rft-cta-armed` body class, which only
-// this component sets: without scripting, or with reduced motion requested,
-// every button renders in its final state.
 export default function CtaReveal() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const buttons = Array.from(document.querySelectorAll<HTMLElement>(CTA_SELECTOR))
 
-    document.body.classList.add('rft-cta-armed')
-
-    let batch = 0
-    let batchStartedAt = 0
+    if (typeof IntersectionObserver === 'undefined') {
+      buttons.forEach((button) => button.classList.add(ANIMA))
+      return
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
-
-          const now = performance.now()
-          // Entries arriving within one stagger window belong to the same
-          // viewport and are sequenced; a later arrival restarts the count.
-          if (now - batchStartedAt > STAGGER_MS * 4) {
-            batch = 0
-            batchStartedAt = now
-          }
-
-          const button = entry.target as HTMLElement
-          button.style.transitionDelay = `${batch * STAGGER_MS}ms`
-          button.classList.add(REVEALED)
-          batch += 1
-          observer.unobserve(button)
+          entry.target.classList.add(ANIMA)
+          observer.unobserve(entry.target)
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: '0px 0px 40% 0px', threshold: 0 },
     )
 
-    document.querySelectorAll<HTMLElement>(CTA_SELECTOR).forEach((button) => {
-      observer.observe(button)
-    })
+    buttons.forEach((button) => observer.observe(button))
 
     return () => observer.disconnect()
   }, [pathname])

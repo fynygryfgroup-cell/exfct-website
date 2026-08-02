@@ -107,70 +107,190 @@ nav button {
 }
 
 /* ---------------------------------------------------------------------------
-   CTA buttons (spec 1.2). Hairline outlines over a near-transparent gold wash;
-   no solid fills, no gradients, no radius. Weight is carried by the border and
-   the wash, both of which step up on hover and again on press.
-
-     primary   .prague-btn        gold hairline, 14px
-     secondary .prague-btn-bone   hairline grey, 12px
-     terminal  .prague-btn-light  1px hairline, no hover motion (legal surfaces)
+   CTA buttons — the Prague `.a-btn.creative` treatment, ported verbatim from
+   the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
+   gold. At rest the outline is a zero-size transparent box; `.anima` is added
+   by components/CtaReveal.tsx once the button scrolls into range and the
+   rectangle draws itself in corner by corner, the two 22px cross lines last.
+   Hover fills solid and inverts the text, as in the theme.
    --------------------------------------------------------------------------- */
 .prague-btn,
 .prague-btn-bone,
 .prague-btn-light {
   align-items: center;
-  background-color: rgba(201, 162, 39, 0.05);
-  border: 1px solid rgba(201, 162, 39, 0.3);
-  border-radius: 0;
+  background-color: transparent;
+  border: none;
   box-sizing: border-box;
   color: rgb(var(--prague-gold));
   display: inline-flex;
   font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 400;
   justify-content: center;
-  letter-spacing: 0.15em;
+  letter-spacing: 2px;
   line-height: 18px;
-  padding: 12px 24px;
+  padding: 15px 46px;
   position: relative;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color .2s ease-in, border-color .2s ease-in, color .2s ease-in;
+  transition: color .3s ease-in, background-color .3s ease-in;
 }
 
-.prague-btn:hover,
-.prague-btn-bone:hover {
-  background-color: rgba(201, 162, 39, 0.1);
-  border-color: rgba(201, 162, 39, 0.6);
-  color: #C9A227;
-  text-decoration: none;
-}
-
-.prague-btn:active,
-.prague-btn-bone:active {
-  background-color: rgba(201, 162, 39, 0.15);
-  border-color: #C9A227;
-}
-
-/* Secondary: hairline rather than gold, one step down in type scale. */
-.prague-btn-bone {
-  border-color: #1A1A1A;
-  font-size: 12px;
-}
-
-/* Terminal / legal: static outline, no hover response. */
 .prague-btn-light {
-  background-color: transparent;
-  border-color: #1A1A1A;
-  font-size: 12px;
-  transition: none;
+  color: #050505;
 }
 
-/* The drawn-rectangle flourish is retired; the markup span stays inert. */
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-bone::after,
+.prague-btn-bone::before,
+.prague-btn-light::after,
+.prague-btn-light::before {
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+.prague-btn::after,
+.prague-btn-bone::after,
+.prague-btn-light::after {
+  left: 0;
+  top: 0;
+  transition: border-color 0s ease-in 1.5s, width .3s ease-in 1.2s, height .3s ease-in .9s;
+}
+
+.prague-btn::before,
+.prague-btn-bone::before,
+.prague-btn-light::before {
+  bottom: 0;
+  right: 0;
+  transition: border-color 0s ease-in .9s, width .3s ease-in .6s, height .3s ease-in .3s;
+}
+
 .prague-btn .a-btn-line,
 .prague-btn-bone .a-btn-line,
 .prague-btn-light .a-btn-line {
-  display: none;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
+  background-color: rgb(var(--prague-gold));
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  height: 1px;
+  position: absolute;
+  top: 50%;
+  transition: width .3s ease-in 0s, background-color .3s ease-in;
+  width: 0;
+}
+
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::before {
+  left: -11px;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-light .a-btn-line::after {
+  right: -11px;
+}
+
+/* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
+.prague-btn.anima::after,
+.prague-btn.anima::before,
+.prague-btn-bone.anima::after,
+.prague-btn-bone.anima::before,
+.prague-btn-light.anima::after,
+.prague-btn-light.anima::before {
+  height: 100%;
+  width: 100%;
+}
+
+.prague-btn.anima::after,
+.prague-btn-light.anima::after {
+  border-right-color: rgb(var(--prague-gold));
+  border-top-color: rgb(var(--prague-gold));
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn.anima::before,
+.prague-btn-light.anima::before {
+  border-bottom-color: rgb(var(--prague-gold));
+  border-left-color: rgb(var(--prague-gold));
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn.anima .a-btn-line::after,
+.prague-btn.anima .a-btn-line::before,
+.prague-btn-bone.anima .a-btn-line::after,
+.prague-btn-bone.anima .a-btn-line::before,
+.prague-btn-light.anima .a-btn-line::after,
+.prague-btn-light.anima .a-btn-line::before {
+  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
+  width: 22px;
+}
+
+.prague-btn:hover,
+.prague-btn-light:hover {
+  background-color: rgb(var(--prague-gold));
+  color: #050505;
+  text-decoration: none;
+}
+
+.prague-btn:hover .a-btn-line::after,
+.prague-btn:hover .a-btn-line::before,
+.prague-btn-light:hover .a-btn-line::after,
+.prague-btn-light:hover .a-btn-line::before {
+  background-color: #050505;
+}
+
+/* Bone/white variant for dark backgrounds. */
+.prague-btn-bone {
+  color: #fff;
+}
+
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before {
+  background-color: #fff;
+}
+
+.prague-btn-bone.anima::after {
+  border-right-color: #fff;
+  border-top-color: #fff;
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn-bone.anima::before {
+  border-bottom-color: #fff;
+  border-left-color: #fff;
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn-bone:hover {
+  background-color: #fff;
+  color: #050505;
+  text-decoration: none;
+}
+
+.prague-btn-bone:hover .a-btn-line::after,
+.prague-btn-bone:hover .a-btn-line::before {
+  background-color: #050505;
 }
 /* ---------------------------------------------------------------------------
    RESOURCES — rendered markdown (RFT-127 Wave 02).
@@ -373,31 +493,20 @@ nav button {
   max-width: 100%;
 }
 
-/* CTA scroll entrance (see components/CtaReveal.tsx). The resting state only
-   applies once the observer is armed, so no-script and reduced-motion visitors
-   get the finished state immediately. */
-body.rft-cta-armed .prague-btn,
-body.rft-cta-armed .prague-btn-bone,
-body.rft-cta-armed .prague-btn-light {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .6s ease-out, transform .6s ease-out,
-    background-color .2s ease-in, border-color .2s ease-in, color .2s ease-in;
-}
-
-body.rft-cta-armed .prague-btn.rft-cta-revealed,
-body.rft-cta-armed .prague-btn-bone.rft-cta-revealed,
-body.rft-cta-armed .prague-btn-light.rft-cta-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+/* Reduced motion: the outline still resolves, it just does not draw itself. */
 @media (prefers-reduced-motion: reduce) {
-  body.rft-cta-armed .prague-btn,
-  body.rft-cta-armed .prague-btn-bone,
-  body.rft-cta-armed .prague-btn-light {
-    opacity: 1;
-    transform: none;
+  .prague-btn::after,
+  .prague-btn::before,
+  .prague-btn-bone::after,
+  .prague-btn-bone::before,
+  .prague-btn-light::after,
+  .prague-btn-light::before,
+  .prague-btn .a-btn-line::after,
+  .prague-btn .a-btn-line::before,
+  .prague-btn-bone .a-btn-line::after,
+  .prague-btn-bone .a-btn-line::before,
+  .prague-btn-light .a-btn-line::after,
+  .prague-btn-light .a-btn-line::before {
     transition: none;
   }
 }
