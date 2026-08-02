@@ -45,7 +45,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     links: [
       { label: 'Resources', href: '/resources' },
       { label: 'Whitepapers', href: '/resources/whitepapers' },
-      { label: 'Case Studies', href: '/resources/case-studies' },
+      { label: 'Industry', href: '/resources/industry' },
       { label: 'Blog', href: '/resources/blog' },
       { label: 'Webinars', href: '/resources/webinars' },
       { label: 'Evidence Docket', href: '/evidence-docket' },
