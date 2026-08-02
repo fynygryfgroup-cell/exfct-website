@@ -216,7 +216,7 @@ export default function RoadmapPage() {
           <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             SEE PLANS
-            <span className="ml-2">&rarr;</span>
+            
           </a>
         </div>
       </section>

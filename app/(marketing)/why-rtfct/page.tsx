@@ -169,7 +169,7 @@ export default function WhyRtfctPage() {
           </p>
           <Link href="/pricing" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING →
+            VIEW PRICING
           </Link>
         </div>
       </section>

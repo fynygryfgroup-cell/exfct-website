@@ -551,7 +551,7 @@ export default function ResourcesPage() {
           </p>
           <a href="/pricing" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING →
+            VIEW PRICING
           </a>
         </div>
       </section>

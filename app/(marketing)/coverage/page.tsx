@@ -167,7 +167,7 @@ export default function CoveragePage() {
           </p>
           <Link href="/roadmap" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW REGULATORY ROADMAP →
+            VIEW REGULATORY ROADMAP
           </Link>
         </div>
       </section>
@@ -187,7 +187,7 @@ export default function CoveragePage() {
           </p>
           <Link href="/pricing" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING →
+            VIEW PRICING
           </Link>
         </div>
       </section>

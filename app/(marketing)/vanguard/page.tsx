@@ -318,7 +318,7 @@ export default function VanguardPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact" className="prague-btn">
                   <span className="a-btn-line" />
-                  CONTACT THE TEAM →
+                  CONTACT THE TEAM
                 </a>
                 <button
                   type="button"
@@ -490,7 +490,7 @@ export default function VanguardPage() {
                   className="prague-btn w-full disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span className="a-btn-line" />
-                  {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
+                  {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION"}
                 </button>
 
                 {status === "error" && errorMsg && (
@@ -519,7 +519,7 @@ export default function VanguardPage() {
               rel="noopener noreferrer"
               className="text-prague-gold hover:brightness-110 transition-all underline underline-offset-4"
             >
-              Open directly →
+              Open directly
             </a>
           </p>
         </div>
@@ -540,7 +540,7 @@ export default function VanguardPage() {
           </p>
           <a href="/contact" className="prague-btn">
             <span className="a-btn-line" />
-            SPEAK WITH THE TEAM →
+            SPEAK WITH THE TEAM
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
             Vanguard seats are confirmed directly with the RTFCT team. Five seats remaining.

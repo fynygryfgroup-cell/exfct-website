@@ -101,7 +101,7 @@ function InterceptorAddOn() {
 
       <a href="/interceptor" className="prague-btn mt-8">
         <span className="a-btn-line" />
-        JOIN THE WAITLIST →
+        JOIN THE WAITLIST
       </a>
 
       <p className="mt-6 font-montserrat text-xs font-light text-prague-bone/50">
@@ -223,7 +223,7 @@ export default function DeployPage() {
                 </p>
                 <a href={`/checkout?plan=${plan.code}`} className="prague-btn">
                   <span className="a-btn-line" />
-                  BEGIN ONBOARDING →
+                  BEGIN ONBOARDING
                 </a>
               </div>
             ))}
@@ -274,7 +274,7 @@ export default function DeployPage() {
             </p>
             <a href="/vanguard" className="prague-btn">
               <span className="a-btn-line" />
-              APPLY FOR VANGUARD →
+              APPLY FOR VANGUARD
             </a>
           </div>
         </div>

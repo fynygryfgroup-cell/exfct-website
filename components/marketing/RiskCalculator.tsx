@@ -277,12 +277,12 @@ export default function RiskCalculator() {
               {isSovereign ? (
                 <a href="/contact" className="prague-btn w-full">
                   <span className="a-btn-line" />
-                  CONTACT SALES →
+                  CONTACT SALES
                 </a>
               ) : (
                 <a href="/vanguard" className="prague-btn w-full">
                   <span className="a-btn-line" />
-                  DEPLOY THIS CONFIGURATION →
+                  DEPLOY THIS CONFIGURATION
                 </a>
               )}
             </div>

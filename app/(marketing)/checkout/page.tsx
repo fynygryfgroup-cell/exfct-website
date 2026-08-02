@@ -252,7 +252,7 @@ function CheckoutFlow() {
                 <button onClick={() => setStage(0)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                 <button onClick={() => setStage(2)} disabled={!formData.fullName || !formData.organization || !formData.email || !formData.phone || !formData.vertical || !formData.budget} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                   <span className="a-btn-line" />
-                  CONTINUE →
+                  CONTINUE
                 </button>
               </div>
             </div>
@@ -273,7 +273,7 @@ function CheckoutFlow() {
                 <button onClick={() => setStage(1)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                 <button onClick={submitInvoice} disabled={status === "submitting" || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                   <span className="a-btn-line" />
-                  {status === "submitting" ? "TRANSMITTING..." : "GENERATE INVOICE & PROCEED →"}
+                  {status === "submitting" ? "TRANSMITTING..." : "GENERATE INVOICE & PROCEED"}
                 </button>
               </div>
               {!webhookUrl && <p className="font-montserrat text-xs text-prague-bone/40">Treasury relay not configured.</p>}
@@ -306,7 +306,7 @@ function CheckoutFlow() {
                   <p className="text-prague-bone/60 mb-8">Your MSA is executed and your invoice is in generation. The RTFCT team will contact you within one business day to finalize Sub-Vault provisioning.</p>
                   <a href="/" className="prague-btn">
                     <span className="a-btn-line" />
-                    RETURN TO BASE →
+                    RETURN TO BASE
                   </a>
                 </div>
               )}
@@ -316,7 +316,7 @@ function CheckoutFlow() {
                   <button onClick={() => setStage(2)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                   <button onClick={executeMsa} disabled={status === "submitting" || !formData.agreedMsa || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                     <span className="a-btn-line" />
-                    {status === "submitting" ? "EXECUTING..." : "EXECUTE MSA & COMPLETE →"}
+                    {status === "submitting" ? "EXECUTING..." : "EXECUTE MSA & COMPLETE"}
                   </button>
                 </div>
               )}

@@ -53,7 +53,7 @@ export default function JurisdictionsEuropeanUnionPage() {
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
         <Link href="/product/interceptor#eu" className="prague-btn">
           <span className="a-btn-line" />
-          See Interceptor EU Coverage &rarr;
+          See Interceptor EU Coverage
         </Link>
       </section>
     </SubPage>

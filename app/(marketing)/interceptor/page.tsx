@@ -18,11 +18,11 @@ export default function InterceptorPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/pricing#interceptor" className="prague-btn">
               <span className="a-btn-line" />
-              REVIEW INTERCEPTOR PRICING →
+              REVIEW INTERCEPTOR PRICING
             </a>
             <a href="#gateway-architecture" className="prague-btn-bone">
               <span className="a-btn-line" />
-              SEE THE ARCHITECTURE →
+              SEE THE ARCHITECTURE
             </a>
           </div>
         </div>
@@ -352,7 +352,7 @@ export default function InterceptorPage() {
           </p>
           <a href="/pricing#interceptor" className="prague-btn">
             <span className="a-btn-line" />
-            PRE-ORDER INTERCEPTOR →
+            PRE-ORDER INTERCEPTOR
           </a>
         </div>
       </section>

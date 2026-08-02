@@ -94,7 +94,7 @@ export default function ProductSections() {
                 <span className="mt-8 inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-[#C9A227]">
                   Explore
                   <span className="opacity-50 transition-transform duration-300 group-hover:translate-x-1">
-                    &rarr;
+                   
                   </span>
                 </span>
               </Link>
@@ -114,12 +114,12 @@ export default function ProductSections() {
             <Link href="/plans" className="prague-btn">
               <span className="a-btn-line" />
               See Plans
-              <span className="opacity-50">&rarr;</span>
+              
             </Link>
             <Link href="/founder-pass" className="prague-btn-bone">
               <span className="a-btn-line" />
               Apply for Founder Pass
-              <span className="opacity-50">&rarr;</span>
+              
             </Link>
           </div>
         </div>

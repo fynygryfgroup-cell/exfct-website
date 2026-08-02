@@ -28,7 +28,7 @@ export default function LoginPage(): JSX.Element {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/founder-pass" className="prague-btn">
               <span className="a-btn-line" />
-              Apply for Founder Pass →
+              Apply for Founder Pass
             </Link>
             <Link href="/plans" className="prague-btn-bone">
               <span className="a-btn-line" />

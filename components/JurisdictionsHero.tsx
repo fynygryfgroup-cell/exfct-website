@@ -12,11 +12,13 @@ export default function JurisdictionsHero() {
           wait. This is the regulatory landscape, and how RTFCT unifies compliance across it.
         </p>
         <div className="rft-jx-cta-row">
-          <a href="/exposure" className="rft-jx-cta">
-            Calculate Your Risk &rarr;
+          <a href="/exposure" className="prague-btn">
+            <span className="a-btn-line" />
+            Calculate Your Risk
           </a>
-          <a href="/coverage" className="rft-jx-cta rft-jx-cta-muted">
-            Access the Regulatory Feed &rarr;
+          <a href="/coverage" className="prague-btn-bone">
+            <span className="a-btn-line" />
+            Access the Regulatory Feed
           </a>
         </div>
       </div>

@@ -270,7 +270,7 @@ export default function ExposurePage() {
           </p>
           <a href="/vanguard" className="prague-btn">
             <span className="a-btn-line" />
-            BEGIN ONBOARDING →
+            BEGIN ONBOARDING
           </a>
         </div>
       </section>

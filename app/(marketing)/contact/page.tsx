@@ -160,7 +160,7 @@ export default function ContactPage() {
                   className="prague-btn disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span className="a-btn-line" />
-                  {status === "submitting" ? "TRANSMITTING..." : "SEND MESSAGE →"}
+                  {status === "submitting" ? "TRANSMITTING..." : "SEND MESSAGE"}
                 </button>
 
                 {status === "success" && (
@@ -195,7 +195,7 @@ export default function ContactPage() {
                 </p>
                 <a href="/pricing" className="prague-btn">
                   <span className="a-btn-line" />
-                  BEGIN ONBOARDING →
+                  BEGIN ONBOARDING
                 </a>
               </div>
 
@@ -210,7 +210,7 @@ export default function ContactPage() {
                 </p>
                 <a href="/vanguard" className="prague-btn">
                   <span className="a-btn-line" />
-                  APPLY FOR VANGUARD →
+                  APPLY FOR VANGUARD
                 </a>
               </div>
 
@@ -249,7 +249,7 @@ export default function ContactPage() {
           </p>
           <a href="/pricing" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING →
+            VIEW PRICING
           </a>
         </div>
       </section>

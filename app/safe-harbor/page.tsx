@@ -35,7 +35,7 @@ export default function SafeHarborPage(): JSX.Element {
           <div className="mt-12">
             <Link href="/pricing" className="prague-btn">
               <span className="a-btn-line" />
-              Initialize Your Substrate →
+              Initialize Your Substrate
             </Link>
           </div>
         </div>

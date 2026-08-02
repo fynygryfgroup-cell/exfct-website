@@ -154,11 +154,11 @@ export default function JurisdictionsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/exposure" className="prague-btn">
               <span className="a-btn-line" />
-              Calculate Your Risk &rarr;
+              Calculate Your Risk
             </a>
             <a href="/coverage" className="prague-btn-bone">
               <span className="a-btn-line" />
-              Access the Regulatory Feed &rarr;
+              Access the Regulatory Feed
             </a>
           </div>
         </div>

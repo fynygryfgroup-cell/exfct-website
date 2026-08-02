@@ -38,16 +38,14 @@ function StatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-2 border px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] ${
-        active
+      className={`inline-flex items-center gap-2 border px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] ${active
           ? "border-prague-gold/50 text-prague-gold"
           : "border-prague-slate/70 text-prague-bone/70"
-      }`}
+        }`}
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${
-          active ? "bg-prague-gold" : "bg-prague-slate"
-        }`}
+        className={`h-1.5 w-1.5 rounded-full ${active ? "bg-prague-gold" : "bg-prague-slate"
+          }`}
       />
       {status}
     </span>
@@ -264,11 +262,9 @@ export default function LicensingPage() {
             White-label licensing is available exclusively to Sovereign
             Licensees.
           </p>
-          <a
-            href="/vanguard"
-            className="mt-10 inline-flex items-center justify-center border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors hover:bg-prague-gold/5"
-          >
-            REQUEST ARCHITECTURE REVIEW →
+          <a href="/vanguard" className="prague-btn mt-10">
+            <span className="a-btn-line" />
+            REQUEST ARCHITECTURE REVIEW
           </a>
         </div>
       </section>

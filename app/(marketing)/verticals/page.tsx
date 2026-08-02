@@ -135,7 +135,7 @@ export default function VerticalsPage() {
 
                 <Link href={v.href} className="prague-btn">
                   <span className="a-btn-line" />
-                  OPEN ENFORCEMENT DOSSIER →
+                  OPEN ENFORCEMENT DOSSIER
                 </Link>
               </div>
             ))}
@@ -158,7 +158,7 @@ export default function VerticalsPage() {
           </p>
           <Link href="/resources" className="prague-btn">
             <span className="a-btn-line" />
-            OPEN INTELLIGENCE LIBRARY →
+            OPEN INTELLIGENCE LIBRARY
           </Link>
         </div>
       </section>

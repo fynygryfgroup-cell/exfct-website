@@ -144,7 +144,7 @@ export default function ProductInterceptorPage() {
 
           <Link href="/connect?pack=eu" className="prague-btn">
             <span className="a-btn-line" />
-            Deploy for EU AI Act &rarr;
+            Deploy for EU AI Act
           </Link>
         </div>
       </section>

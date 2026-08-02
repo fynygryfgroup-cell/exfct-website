@@ -57,7 +57,7 @@ export default function ProductHeroSlide() {
               <button onClick={scrollToNext} className="prague-btn">
                 <span className="a-btn-line" />
                 REVIEW THE FULL SUITE
-                <span className="opacity-50 text-base leading-none">&rarr;</span>
+                
               </button>
             </div>
           </div>
