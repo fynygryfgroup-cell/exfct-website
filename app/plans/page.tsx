@@ -282,8 +282,7 @@ function BoundaryZone() {
           <thead>
             <tr className="text-left uppercase tracking-[0.1em] text-[#F0F0F0]/60 text-[12px]">
               <th className="py-3 pr-4">Tier</th>
-              <th className="py-3 pr-4">Base Price</th>
-              <th className="py-3 pr-4">Per Device</th>
+              <th className="py-3 pr-4">Availability</th>
               <th className="py-3">Action</th>
             </tr>
           </thead>
@@ -291,8 +290,7 @@ function BoundaryZone() {
             {BOUNDARY_TIERS.map((t) => (
               <tr key={t.name} style={{ borderTop: "1px solid #1A1A1A" }}>
                 <td className="py-4 pr-4">{t.name}</td>
-                <td className="py-4 pr-4">{t.base}</td>
-                <td className="py-4 pr-4">{t.perDevice}</td>
+                <td className="py-4 pr-4 text-[#F0F0F0]/70">Not yet available</td>
                 <td className="py-4 text-[#F0F0F0]/50 text-[12px] uppercase tracking-[0.1em]">Notify Me</td>
               </tr>
             ))}
