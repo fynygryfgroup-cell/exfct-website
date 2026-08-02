@@ -266,7 +266,7 @@ export default function LicensingPage() {
           </p>
           <a
             href="/vanguard"
-            className="mt-10 inline-flex items-center justify-center border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors hover:bg-prague-gold/5"
+            className="prague-btn mt-10"
           >
             REQUEST ARCHITECTURE REVIEW →
           </a>

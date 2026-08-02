@@ -110,8 +110,6 @@ const dossier: EnforcementDossier = {
   ],
   pricing: {
     label: "FINANCE VERTICAL",
-    base: "$6,000 / month base",
-    perSystem: "+ $1,000 / month per AI system",
     note:
       "12-month minimum commitment. Regulatory reporting automation included.",
   },
@@ -137,7 +135,7 @@ const dossier: EnforcementDossier = {
   vanguard: {
     heading: "THE FINANCE VANGUARD COHORT",
     body:
-      "Be among the first 20 financial firms to deploy structural compliance. Vanguard members receive discounted base pricing ($5,000 / month), priority regulatory updates, and direct implementation support.",
+      "Be among the first 20 financial firms to deploy structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
     ctaLabel: "JOIN THE FINANCE VANGUARD",
   },
   customPolicy: {

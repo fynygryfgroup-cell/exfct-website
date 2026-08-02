@@ -85,7 +85,7 @@ const models = [
 ]
 
 const ctaClass =
-  "inline-flex items-center justify-center border border-prague-gold px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
+  "prague-btn"
 
 export default function EngagementPage(): JSX.Element {
   return (
