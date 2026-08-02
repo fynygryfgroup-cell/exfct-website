@@ -197,7 +197,7 @@ export default function ContactPage() {
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
-                <h3 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
                   Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor waitlist (deploys Q4 2026) is open to existing customers.
                 </p>
@@ -212,7 +212,7 @@ export default function ContactPage() {
                 <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                   VANGUARD PROGRAM
                 </p>
-                <h3 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
                 <p className="text-prague-bone/60 mb-6">
                   The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
                 </p>

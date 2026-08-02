@@ -112,7 +112,7 @@ export default function PlansPage() {
                 }}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl uppercase tracking-[0.05em]">{tier.name}</h3>
+                  <h2 className="text-xl uppercase tracking-[0.05em]">{tier.name}</h2>
                   {isStored && (
                     <span className="text-[10px] uppercase tracking-[0.15em]" style={{ color: GOLD }}>
                       Selected

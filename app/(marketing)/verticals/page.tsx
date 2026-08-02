@@ -113,7 +113,7 @@ export default function VerticalsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
               <div key={v.name} className="border border-prague-slate/30 p-8 flex flex-col">
-                <h3 className="font-montserrat text-2xl font-light mb-3">{v.name}</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-3">{v.name}</h2>
 
                 <p className="text-sm text-prague-bone/60 mb-6 flex-grow">
                   {v.description}

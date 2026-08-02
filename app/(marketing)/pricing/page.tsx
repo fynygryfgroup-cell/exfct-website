@@ -12,9 +12,9 @@ function InterceptorAddOn() {
         WAITLIST · DEPLOYS Q4 2026
       </div>
 
-      <h3 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
+      <h2 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
         Interceptor Enforcement Overlay
-      </h3>
+      </h2>
 
       <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
         Interceptor is future state. It carries no pricing until general availability.
@@ -123,7 +123,7 @@ export default function DeployPage() {
                 data-plan-code={planCode(plan.base, billingPeriod)}
                 className="border border-prague-gold/20 bg-transparent p-8 flex flex-col"
               >
-                <h3 className="font-montserrat text-2xl font-light mb-2">{plan.name}</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-2">{plan.name}</h2>
                 <p className="font-montserrat text-3xl font-light mb-1">
                   {formatUSD(billingPeriod === "monthly" ? plan.monthly : plan.yearly)}
                   <span className="text-base font-light text-prague-bone/50 ml-1">

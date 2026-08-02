@@ -76,9 +76,9 @@ export default function RoadmapPage() {
                 <p className="text-[#C9A227] text-xs font-light tracking-[0.18em] uppercase">
                   {horizon.name}
                 </p>
-                <h3 className="mt-3 text-2xl font-light text-white">
+                <h2 className="mt-3 text-2xl font-light text-white">
                   {horizon.period}
-                </h3>
+                </h2>
                 <ul className="mt-8 space-y-4 border-t border-[#1A1A1A]/50 pt-6">
                   {horizon.items.map((item) => (
                     <li

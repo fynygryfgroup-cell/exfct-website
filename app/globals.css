@@ -434,3 +434,32 @@ nav button {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* ---------------------------------------------------------------------------
+   Static page measure and section rhythm.
+
+   Every static surface is centred on a single ~900px column so the line length
+   stays readable inside the asymmetric rails, and consecutive sections are
+   separated by a centred white hairline at 60% width. Both rules live here
+   rather than on each page so a new page inherits the layout for free.
+--------------------------------------------------------------------------- */
+.rft-page {
+  margin-inline: auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.rft-page section + section::before,
+.rft-page main > section + section::before {
+  background: rgba(255, 255, 255, 0.6);
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 auto 3rem;
+  width: 60%;
+}
+
+/* Wide data tables keep their own measure and scroll rather than compress. */
+.rft-page table {
+  max-width: 100%;
+}

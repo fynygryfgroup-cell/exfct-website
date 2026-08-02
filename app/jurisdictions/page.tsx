@@ -135,9 +135,9 @@ export default function JurisdictionsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {UNIFIERS.map((u) => (
               <div key={u.title} className="border-t pt-6" style={{ borderColor: 'rgba(201,162,39,0.35)' }}>
-                <h3 className="text-lg font-light uppercase mb-4 text-[#C9A227] leading-snug">
+                <h2 className="text-lg font-light uppercase mb-4 text-[#C9A227] leading-snug">
                   {u.title}
-                </h3>
+                </h2>
                 <p className="text-sm font-normal text-white/70 leading-relaxed">{u.body}</p>
               </div>
             ))}

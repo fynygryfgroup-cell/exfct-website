@@ -142,9 +142,9 @@ export default function EnforcementDossierPage({
                 key={item.title}
                 className="border border-prague-slate/50 p-6 lg:p-8"
               >
-                <h3 className="text-xl font-light leading-snug text-white lg:text-2xl">
+                <h2 className="text-xl font-light leading-snug text-white lg:text-2xl">
                   {item.title}
-                </h3>
+                </h2>
                 <div className="mt-6 grid gap-6 lg:grid-cols-2">
                   <div>
                     <p className="text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -186,9 +186,9 @@ export default function EnforcementDossierPage({
                 key={feature.title}
                 className="border border-prague-slate/50 p-6"
               >
-                <h3 className="text-sm font-light uppercase tracking-[0.12em] text-prague-gold">
+                <h2 className="text-sm font-light uppercase tracking-[0.12em] text-prague-gold">
                   {feature.title}
-                </h3>
+                </h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-prague-bone/60">
                   {feature.description}
                 </p>

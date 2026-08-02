@@ -192,7 +192,7 @@ export default function ResourcesPageBody() {
                   <p className="text-prague-bronze font-montserrat text-xs tracking-wider uppercase mb-3">
                     {item.category}
                   </p>
-                  <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
+                  <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
                   <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
                   <div className="flex items-center justify-between gap-3 border-t border-prague-slate/20 pt-4">
                     <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
@@ -334,7 +334,7 @@ export default function ResourcesPageBody() {
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
-                <h3 className="font-montserrat text-lg font-light mb-3">{item.title}</h3>
+                <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
                 <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
                 <div className="border-t border-prague-slate/20 pt-4">
                   <div className="flex flex-wrap gap-3">

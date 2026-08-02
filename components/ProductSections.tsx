@@ -90,7 +90,7 @@ export default function ProductSections() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl font-light uppercase mb-4">{p.name}</h3>
+                <h2 className="text-2xl font-light uppercase mb-4">{p.name}</h2>
                 <p className="text-sm text-white/60 leading-relaxed flex-grow">{p.body}</p>
                 <span className="mt-8 inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-[#C9A227]">
                   Explore

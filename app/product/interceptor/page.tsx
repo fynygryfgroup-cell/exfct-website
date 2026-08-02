@@ -101,9 +101,9 @@ export default function ProductInterceptorPage() {
             <li>Retain records for 1,095+ days (exceeds EU maximum logging requirements).</li>
           </ul>
 
-          <h3 className="text-sm font-light uppercase tracking-[0.2em] mb-4 text-white">
+          <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-4 text-white">
             Key Features for EU
-          </h3>
+          </h2>
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-8">
             <li>
               <strong className="font-normal text-white">Pre-configured EU Policy Packs:</strong>{' '}
@@ -123,9 +123,9 @@ export default function ProductInterceptorPage() {
             </li>
           </ul>
 
-          <h3 className="text-sm font-light uppercase tracking-[0.2em] mb-4 text-white">
+          <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-4 text-white">
             Use Cases
-          </h3>
+          </h2>
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-10">
             <li>
               <strong className="font-normal text-white">High-Risk AI Systems:</strong> Enforce
