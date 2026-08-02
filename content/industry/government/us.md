@@ -1,0 +1,39 @@
+---
+title: "US: The FedRAMP + AI Executive Order Double Whammy"
+region: us
+vertical: government
+---
+## US: The FedRAMP + AI Executive Order Double Whammy
+
+Government agencies **can’t afford** compliance failures. But most are **one AI misstep away from disaster**.
+
+Start with **FedRAMP**. It requires **continuous monitoring, incident response, and third-party audits** for all cloud systems. Fail, and you’re looking at **suspended authorizations, lost contracts, or debarment**. Then there’s the **White House AI Executive Order (2023)**, which now mandates **bias audits, explainability reports, and red-team testing** for all AI systems used by federal agencies.
+
+But here’s the **real problem**: **Most government AI systems are black boxes.** You can’t **explain** how they make decisions. You can’t **audit** their training data. And you can’t **prove** they’re secure. And without that proof, **you’re out of the game**.
+
+## Why This Matters Now
+
+The **White House is cracking down**. In 2024, **OMB issued a memo** requiring all federal agencies to **implement the AI Executive Order** by 2025. In 2025, **FedRAMP is updating its guidelines** to include **AI-specific controls**. And the **DoD**? They’re **demanding AI compliance proofs** from all vendors.
+
+If you think you can **wait for clarity**, think again. By 2026, **every government AI system** will need to be **FedRAMP-compliant and AI Executive Order-ready**. And if you’re not prepared, **you’ll be left behind**.
+
+## How RTFCT Fixes This
+
+RTFCT is the **only platform** built for **government AI compliance**. Here’s how we protect you:
+
+**Sovereign Vault** stores your **AI data in FedRAMP-authorized infrastructure**, so you’re never at risk of **authorization suspension**. **Interceptor** enforces **FedRAMP and AI Executive Order policies in real time**, ensuring every AI decision is **logged, explainable, and bias-free**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every government requirement**—from **continuous monitoring to red-team testing**.
+
+No more **hoping** your AI is compliant. With RTFCT, you **know**.
+
+## The Stakes
+
+| **Without RTFCT** | **With RTFCT** |
+|-------------------|----------------|
+| Black-box AI → **FedRAMP suspension** | Explainable AI → **Authorization-ready** |
+| No bias audits → **Contract loss** | Automated audits → **Zero risk** |
+| Manual logs → **Human error risk** | Immutable audit trails → **Full compliance** |
+
+## Next Steps
+
+**Ready to future-proof your government AI compliance?**
+[Request a compliance review](/contact) | [Read the whitepapers](/resources/whitepapers)

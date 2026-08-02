@@ -53,7 +53,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/resources',
     children: [
       { label: 'Whitepapers', href: '/resources/whitepapers' },
-      { label: 'Case Studies', href: '/resources/case-studies' },
+      { label: 'Industry', href: '/resources/industry' },
       { label: 'Blog', href: '/resources/blog' },
       { label: 'Webinars', href: '/resources/webinars' },
     ],

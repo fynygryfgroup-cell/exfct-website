@@ -30,3 +30,5 @@ yarn-error.log*
 # Local env files
 .env*.local
 .env
+# Generated download artifacts (rebuilt from /content by scripts/build-pdfs.mjs)
+/public/downloads/

@@ -263,3 +263,172 @@ nav button {
   border-bottom-color: #fff;
   border-left-color: #fff;
 }
+/* ---------------------------------------------------------------------------
+   RESOURCES — rendered markdown (RFT-127 Wave 02).
+   Whitepapers, industry verticals, webinars, and blog posts are rendered from
+   the canonical MD under /content. Weight stays at 400; emphasis is carried by
+   colour, not by boldness. Sharp corners only.
+   --------------------------------------------------------------------------- */
+.rft-prose {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.rft-prose > *:first-child {
+  margin-top: 0;
+}
+
+.rft-prose h2,
+.rft-prose h3,
+.rft-prose h4 {
+  color: #C9A227;
+  font-weight: 300;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.rft-prose h2 {
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  margin: 3rem 0 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.rft-prose h3 {
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  margin: 2rem 0 0.75rem;
+}
+
+.rft-prose h4 {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.rft-prose h2 a,
+.rft-prose h3 a,
+.rft-prose h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rft-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.rft-prose strong {
+  color: #FFFFFF;
+  font-weight: 400;
+}
+
+.rft-prose em {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.rft-prose a {
+  color: #C9A227;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.rft-prose a:hover {
+  border-bottom-color: #C9A227;
+}
+
+.rft-prose ul,
+.rft-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+}
+
+.rft-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.rft-prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-prose ul > li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-prose ul > li::before {
+  background: #C9A227;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+.rft-prose blockquote {
+  border-left: 1px solid rgba(201, 162, 39, 0.5);
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.rft-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 2.5rem 0;
+}
+
+.rft-prose code {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+}
+
+.rft-prose pre {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.rft-prose pre code {
+  border: 0;
+  padding: 0;
+}
+
+/* Tables scroll horizontally on narrow viewports. */
+.rft-prose .rft-table-scroll,
+.rft-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rft-prose table {
+  border-collapse: collapse;
+  margin: 0 0 1.5rem;
+  white-space: nowrap;
+}
+
+.rft-prose th,
+.rft-prose td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 400;
+  padding: 0.65rem 1.25rem 0.65rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rft-prose th {
+  color: #C9A227;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
