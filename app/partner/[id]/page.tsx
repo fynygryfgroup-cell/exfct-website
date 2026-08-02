@@ -47,11 +47,8 @@ export default async function PartnerLandingPage({ params }: { params: Promise<{
         <p className="text-[#F0F0F0]/80 mb-10 max-w-2xl">
           Claim a Founder Pass: Core (RECORD) free immediately, Interceptor deferred until the Sovereign Gate unlocks.
         </p>
-        <Link
-          href={`/founder-pass?ref=${partner.id}`}
-          className="inline-block px-8 py-4 text-[13px] uppercase tracking-[0.05em]"
-          style={{ background: GOLD, color: "#050505" }}
-        >
+        <Link href={`/founder-pass?ref=${partner.id}`} className="prague-btn">
+          <span className="a-btn-line" />
           Claim Founder Pass
         </Link>
       </section>

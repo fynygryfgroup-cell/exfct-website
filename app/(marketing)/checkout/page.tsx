@@ -47,7 +47,8 @@ function PlanCard({ code, plan, selected, billingPeriod, onSelect }: { code: str
         <span className="text-base text-prague-bone/50 ml-1">/ {billingPeriod === "yearly" ? "yr" : "mo"}</span>
       </p>
       <p className="text-sm text-prague-bone/50 mb-6">{plan.description}</p>
-      <button onClick={(e) => { e.stopPropagation(); onSelect(code) }} className="w-full border border-prague-gold text-prague-gold hover:bg-prague-gold/5 px-6 py-3 font-montserrat text-sm uppercase tracking-wider transition-colors">
+      <button onClick={(e) => { e.stopPropagation(); onSelect(code) }} className="prague-btn w-full">
+        <span className="a-btn-line" />
         {selected ? "SELECTED" : "SELECT"}
       </button>
     </div>

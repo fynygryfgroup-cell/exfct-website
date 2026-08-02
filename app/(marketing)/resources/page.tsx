@@ -517,8 +517,9 @@ export default function ResourcesPage() {
               type="submit"
               disabled={subscribeStatus === "submitting" || !webhookUrl}
               title={!webhookUrl ? "Factory relay not configured" : undefined}
-              className="whitespace-nowrap border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
+              className="prague-btn whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
             >
+              <span className="a-btn-line" />
               {subscribeStatus === "submitting" ? "TRANSMITTING..." : "SUBSCRIBE"}
             </button>
           </form>

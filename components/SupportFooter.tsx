@@ -79,9 +79,9 @@ export default function SupportFooter({ source }: { source: string }) {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="px-7 py-3 text-[12px] uppercase tracking-[0.05em] disabled:opacity-60"
-                style={{ background: GOLD, color: "#050505" }}
+                className="prague-btn disabled:opacity-60"
               >
+                <span className="a-btn-line" />
                 {status === "submitting" ? "Submitting" : "Submit Inquiry"}
               </button>
               {status === "error" && (

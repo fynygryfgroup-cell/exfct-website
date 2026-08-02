@@ -157,8 +157,9 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="border border-prague-gold bg-transparent px-8 py-3 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="prague-btn disabled:cursor-not-allowed disabled:opacity-50"
                 >
+                  <span className="a-btn-line" />
                   {status === "submitting" ? "TRANSMITTING..." : "SEND MESSAGE →"}
                 </button>
 

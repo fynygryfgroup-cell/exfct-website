@@ -171,9 +171,9 @@ function CommitFlow() {
           <div>
             <button
               type="submit"
-              className="w-full md:max-w-[320px] py-3 text-[13px] uppercase tracking-[0.05em]"
-              style={{ background: GOLD, color: "#050505" }}
+              className="prague-btn w-full md:max-w-[320px]"
             >
+              <span className="a-btn-line" />
               Commit
             </button>
             <p className="text-[12px] text-[#F0F0F0] mt-4">

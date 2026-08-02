@@ -106,7 +106,8 @@ export default function WhiteLabelPage() {
               <label className={labelClass} style={{ color: GOLD }}>Use Case</label>
               <textarea name="useCase" rows={4} value={form.useCase} onChange={onChange} className={`${inputClass} resize-none`} style={inputStyle} />
             </div>
-            <button type="submit" className="w-full md:max-w-[320px] py-3 text-[13px] uppercase tracking-[0.05em]" style={{ background: GOLD, color: "#050505" }}>
+            <button type="submit" className="prague-btn w-full md:max-w-[320px]">
+              <span className="a-btn-line" />
               Commit $200,000
             </button>
           </form>

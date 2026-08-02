@@ -154,7 +154,8 @@ function FounderPassForm() {
               FynyGryf portfolio company
             </label>
 
-            <button type="submit" className="w-full md:max-w-[320px] py-3 text-[13px] uppercase tracking-[0.05em]" style={{ background: GOLD, color: "#050505" }}>
+            <button type="submit" className="prague-btn w-full md:max-w-[320px]">
+              <span className="a-btn-line" />
               Apply for Founder Pass
             </button>
           </form>
