@@ -372,3 +372,32 @@ nav button {
 .rft-page table {
   max-width: 100%;
 }
+
+/* CTA scroll entrance (see components/CtaReveal.tsx). The resting state only
+   applies once the observer is armed, so no-script and reduced-motion visitors
+   get the finished state immediately. */
+body.rft-cta-armed .prague-btn,
+body.rft-cta-armed .prague-btn-bone,
+body.rft-cta-armed .prague-btn-light {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease-out, transform .6s ease-out,
+    background-color .2s ease-in, border-color .2s ease-in, color .2s ease-in;
+}
+
+body.rft-cta-armed .prague-btn.rft-cta-revealed,
+body.rft-cta-armed .prague-btn-bone.rft-cta-revealed,
+body.rft-cta-armed .prague-btn-light.rft-cta-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.rft-cta-armed .prague-btn,
+  body.rft-cta-armed .prague-btn-bone,
+  body.rft-cta-armed .prague-btn-light {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
