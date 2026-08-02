@@ -69,9 +69,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Integration Path', href: '/how-to/integration-path' },
       { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
       { label: 'Provisioning', href: '/how-to/provisioning' },
-      { label: 'Sample MSA (PDF)', href: '/how-to/sample-msa', download: true },
-      { label: 'Sample SLA (PDF)', href: '/how-to/sample-sla', download: true },
-      { label: 'Sample WLA (PDF)', href: '/how-to/sample-wla', download: true },
     ],
   },
   {

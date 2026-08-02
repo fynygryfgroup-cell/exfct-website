@@ -13,7 +13,7 @@ const horizons = [
     name: "NEAR",
     period: "Q4 2026-Q1 2027",
     items: [
-      "Interceptor Core - US State AI laws (pre-order)",
+      "Interceptor Core - US State AI laws (waitlist)",
       "Interceptor EU",
       "Interceptor HIPAA",
       "Interceptor Legal",

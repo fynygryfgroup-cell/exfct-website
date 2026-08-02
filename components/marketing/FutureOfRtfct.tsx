@@ -12,7 +12,7 @@ export const HORIZONS: HorizonEntry[] = [
     items: [
       {
         term: 'Interceptor GA',
-        body: 'Inference-time enforcement leaves pre-order and enters general availability, so a policy is evaluated as the call is made rather than reconstructed afterwards.',
+        body: 'Inference-time enforcement leaves the waitlist and enters general availability, where it is priced for the first time, so a policy is evaluated as the call is made rather than reconstructed afterwards.',
       },
       {
         term: 'Expanded Policy Packs',

@@ -24,6 +24,33 @@ const nextConfig = {
         destination: '/terms',
         permanent: false,
       },
+      // Contract documents are not published. Anything that used to serve the
+      // MSA, SLA, or WLA lands on the plans page instead of a 404.
+      {
+        source: '/msa',
+        destination: '/plans',
+        permanent: false,
+      },
+      {
+        source: '/sla',
+        destination: '/plans',
+        permanent: false,
+      },
+      {
+        source: '/wla',
+        destination: '/plans',
+        permanent: false,
+      },
+      {
+        source: '/checkout/msa',
+        destination: '/plans',
+        permanent: false,
+      },
+      {
+        source: '/how-to/sample-:doc(msa|sla|wla)',
+        destination: '/plans',
+        permanent: false,
+      },
       // Direct .pdf links resolve to the HTML page, which carries the download CTA.
       {
         source: '/resources/whitepapers/:slug.pdf',

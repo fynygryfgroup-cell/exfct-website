@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RECORD_TIERS, formatUSD, yearlyDiscount } from '@/lib/plans'
+import { RECORD_TIERS, formatUSD } from '@/lib/plans'
 
 const GOLD = '#C9A227'
 const HAIRLINE = 'rgba(255,255,255,0.15)'
@@ -8,7 +8,7 @@ const PILLARS: { name: string; term: string; body: string }[] = [
   {
     name: 'rtfct',
     term: 'Machine-Readable Artifact',
-    body: 'Cryptographic proof of every interaction. The record is self-verifying, so it does not rely on the word of the party producing it.',
+    body: 'The lead product: cryptographic proof of every interaction. The record is self-verifying, so it does not rely on the word of the party producing it. Sidecar is how rtfct operates \u2014 it runs alongside the AI system rather than inside it, so the model stack does not have to change.',
   },
   {
     name: 'VLT',
@@ -45,8 +45,8 @@ export default function WhatIsRtfct() {
           What RTFCT is today
         </h2>
         <p className="text-lg font-normal text-[#F0F0F0]/85 leading-relaxed max-w-3xl">
-          RTFCT is compliance infrastructure that runs underneath an AI system rather than
-          alongside it. Four pieces are live and in production today.
+          RTFCT is compliance infrastructure that runs alongside an AI system rather than inside
+          it. Four pieces are live and in production today.
         </p>
         <dl className="max-w-3xl mt-10">
           {PILLARS.map((p) => (
@@ -63,7 +63,7 @@ export default function WhatIsRtfct() {
       <section className="px-8 lg:px-20 pb-12 max-w-5xl">
         <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">The tiers</h2>
         <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-8">
-          Seven record tiers, billed monthly or yearly, plus Interceptor as an add-on. Every tier
+          Seven record tiers, billed monthly or annually at a 17 percent discount. Every tier
           carries the whole standard — the tier sets volume, not entitlement.
         </p>
         <div className="overflow-x-auto">
@@ -72,7 +72,7 @@ export default function WhatIsRtfct() {
               <tr className="text-left uppercase tracking-[0.1em] text-[#F0F0F0]/60 text-[12px]">
                 <th className="py-3 pr-4">Tier</th>
                 <th className="py-3 pr-4">Monthly</th>
-                <th className="py-3 pr-4">Yearly (per month)</th>
+                <th className="py-3 pr-4">Annual</th>
                 <th className="py-3 pr-4">Records</th>
                 <th className="py-3 pr-4">Systems</th>
                 <th className="py-3">Seats</th>
@@ -83,7 +83,7 @@ export default function WhatIsRtfct() {
                 <tr key={tier.base} style={{ borderTop: `1px solid ${HAIRLINE}` }}>
                   <td className="py-4 pr-4">{tier.name}</td>
                   <td className="py-4 pr-4">{formatUSD(tier.monthly)}</td>
-                  <td className="py-4 pr-4">{formatUSD(yearlyDiscount(tier).monthlyEquivalent)}</td>
+                  <td className="py-4 pr-4">{formatUSD(tier.yearly)}</td>
                   <td className="py-4 pr-4">{tier.records}</td>
                   <td className="py-4 pr-4">{tier.systems}</td>
                   <td className="py-4">{tier.seats}</td>
@@ -93,8 +93,8 @@ export default function WhatIsRtfct() {
           </table>
         </div>
         <p className="text-sm text-white/50 leading-relaxed mt-6 max-w-3xl">
-          Interceptor is priced per tier as an add-on and can be pre-ordered today at no charge
-          until go-live. Full figures, the billing toggle, and the Founder Pass side door are on{' '}
+          Interceptor is future state and carries no pricing — it is waitlist only until general
+          availability. The billing toggle and the Founder Pass side door are on{' '}
           <Link href="/plans" className="underline" style={{ color: GOLD }}>
             the plans page
           </Link>

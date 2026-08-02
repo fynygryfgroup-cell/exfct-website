@@ -66,7 +66,7 @@ const models = [
     introduction:
       "The channel path. You do not use RTFCT. You sell it. The infrastructure is invisible. Your brand is absolute. Your clients see your logo, your domain, your legal disclaimers. You deliver structural compliance as a managed service.",
     details: [],
-    listLabel: "The white-label program (add-on to Sovereign Vault, $250,000 / year) includes:",
+    listLabel: "The white-label program (add-on to Sovereign Vault, $249,000 / year) includes:",
     included: [
       "White-label rights: $200,000 / year per sub-client instance",
       "Sub-vault architecture for client isolation",

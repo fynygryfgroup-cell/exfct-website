@@ -29,7 +29,7 @@ const SUB_NAV: SubBarItem[] = [
 
 const EXPRESS_ACTIONS: { label: string; href: string; download?: boolean }[] = [
   { label: 'Download Proof Pack', href: '/evidence-docket' },
-  { label: 'Pre-order Interceptor', href: '/plans' },
+  { label: 'Interceptor Waitlist', href: '/plans' },
   { label: 'Verify Cryptographic Vault Specs', href: '/product/vlt' },
   { label: 'Intelligence Archive', href: '/resources' },
 ]

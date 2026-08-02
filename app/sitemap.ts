@@ -48,8 +48,6 @@ const ROUTES = [
   "/terms",
   "/cancellation",
   "/safe-harbor",
-  "/msa",
-  "/sla",
 ]
 
 // Resource routes are derived from the canonical markdown under /content.

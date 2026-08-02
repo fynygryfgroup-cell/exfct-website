@@ -199,7 +199,7 @@ export default function ContactPage() {
                 </p>
                 <h3 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h3>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor pre-order (deploys Q4 2026) is available to existing customers.
+                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor waitlist (deploys Q4 2026) is open to existing customers.
                 </p>
                 <a href="/pricing" className="prague-btn">
                   <span className="a-btn-line" />

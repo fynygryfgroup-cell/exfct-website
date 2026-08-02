@@ -69,7 +69,7 @@ export default function ProductInterceptorPage() {
       }}
       actions={
         <ProductDemandAction
-          action={{ kind: 'preorder', label: 'Pre-order', code: 'interceptor_preorder_forensic' }}
+          action={{ kind: 'preorder', label: 'Join the waitlist', code: 'interceptor_preorder_forensic' }}
         />
       }
     >

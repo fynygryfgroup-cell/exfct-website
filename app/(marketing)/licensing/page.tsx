@@ -71,7 +71,7 @@ export default function LicensingPage() {
           </p>
           <p className="mt-10 max-w-3xl border-l border-prague-gold pl-6 font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
             The white-label program is an add-on to an active Sovereign Vault
-            license ($250,000 / year). A Sovereign Licensee maintains the
+            license ($249,000 / year). A Sovereign Licensee maintains the
             governing parent vault. Each client receives an isolated Sub-Vault
             with inherited policy and independent Coverage.
           </p>
@@ -169,7 +169,7 @@ export default function LicensingPage() {
               </span>
             </h3>
             <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-              Requires an active Sovereign Vault license ($250,000 / year), which
+              Requires an active Sovereign Vault license ($249,000 / year), which
               gates the white-label program. Each provisioned client Sub-Vault is
               billed at $200,000 / year. You set your own resale price; RTFCT
               provisions and supports each instance while you own the client
