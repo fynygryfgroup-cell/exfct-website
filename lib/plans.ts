@@ -84,17 +84,15 @@ export const INTERCEPTOR_TIERS: InterceptorTier[] = [
 // ZONE C — BOUNDARY (future). Waitlist only — no Lago plan.
 export interface BoundaryTier {
   name: string
-  base: string
-  perDevice: string
 }
 export const BOUNDARY_TIERS: BoundaryTier[] = [
-  { name: 'Community S', base: '$800/mo', perDevice: '$200/mo' },
-  { name: 'Community M', base: '$1,600/mo', perDevice: '$300/mo' },
-  { name: 'Community L', base: '$2,400/mo', perDevice: '$400/mo' },
-  { name: 'Forensic', base: '$3,500/mo', perDevice: '$600/mo' },
-  { name: 'Fortress', base: '$4,200/mo', perDevice: '$700/mo' },
-  { name: 'Dedicated', base: '$5,000/mo', perDevice: '$800/mo' },
-  { name: 'Sovereign Vault', base: '$7,500/mo', perDevice: '$1,200/mo' },
+  { name: 'Community S' },
+  { name: 'Community M' },
+  { name: 'Community L' },
+  { name: 'Forensic' },
+  { name: 'Fortress' },
+  { name: 'Dedicated' },
+  { name: 'Sovereign Vault' },
 ]
 
 export const planCode = (base: string, interval: BillingInterval) => `${base}_${interval}`

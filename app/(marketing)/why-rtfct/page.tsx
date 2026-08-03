@@ -145,7 +145,7 @@ export default function WhyRtfctPage() {
                   </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
+                  <h2 className="font-montserrat text-xl font-light mb-2">{item.title}</h2>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
                 </div>
               </div>

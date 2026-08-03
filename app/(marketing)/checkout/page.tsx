@@ -46,7 +46,7 @@ function StageIndicator({ currentStage }: { currentStage: number }) {
 function PlanCard({ code, plan, selected, billingPeriod, onSelect }: { code: string; plan: typeof PLAN_DETAILS[string]; selected: boolean; billingPeriod: "yearly" | "monthly"; onSelect: (code: string) => void }) {
   return (
     <div className={`border p-8 cursor-pointer transition-colors duration-300 ${selected ? "border-prague-gold" : "border-prague-gold/20 hover:border-prague-gold/50"}`} onClick={() => onSelect(code)}>
-      <h3 className="font-montserrat text-2xl font-light mb-2">{plan.tier}</h3>
+      <h2 className="font-montserrat text-2xl font-light mb-2">{plan.tier}</h2>
       <p className="font-montserrat text-3xl font-light mb-1">
         {billingPeriod === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
         <span className="text-base text-prague-bone/50 ml-1">/ {billingPeriod === "yearly" ? "yr" : "mo"}</span>

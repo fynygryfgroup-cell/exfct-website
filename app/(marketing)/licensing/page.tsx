@@ -95,9 +95,9 @@ export default function LicensingPage() {
               <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
                 PARENT VAULT
               </p>
-              <h3 className="mt-3 font-montserrat text-2xl font-light text-white">
+              <h2 className="mt-3 font-montserrat text-2xl font-light text-white">
                 Hartwell Legal Group
-              </h3>
+              </h2>
               <p className="mt-2 font-montserrat text-sm font-light text-prague-bone/60">
                 Sovereign Licensee · master policy authority
               </p>
@@ -115,9 +115,9 @@ export default function LicensingPage() {
                   <p className="font-montserrat text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
                     CHILD SUB-VAULT
                   </p>
-                  <h3 className="mt-3 min-h-12 font-montserrat text-lg font-light leading-snug text-white">
+                  <h2 className="mt-3 min-h-12 font-montserrat text-lg font-light leading-snug text-white">
                     {vault.name}
-                  </h3>
+                  </h2>
                   <div className="mt-5">
                     <StatusBadge status={vault.status} />
                   </div>
@@ -162,12 +162,12 @@ export default function LicensingPage() {
             <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
               WHITE-LABEL ADD-ON
             </p>
-            <h3 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
+            <h2 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
               $200,000 per year
               <span className="block text-xl text-prague-bone/60 lg:text-2xl">
                 per sub-client instance
               </span>
-            </h3>
+            </h2>
             <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
               Requires an active Sovereign Vault license ($249,000 / year), which
               gates the white-label program. Each provisioned client Sub-Vault is
@@ -230,9 +230,9 @@ export default function LicensingPage() {
                       <p className="font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/40">
                         SV-{String(index + 1).padStart(3, "0")}
                       </p>
-                      <h3 className="mt-1 font-montserrat text-lg font-light text-white">
+                      <h2 className="mt-1 font-montserrat text-lg font-light text-white">
                         {vault.name}
-                      </h3>
+                      </h2>
                       <p className="mt-1 font-montserrat text-xs font-light text-prague-bone/50">
                         Audit {vault.audit}
                       </p>
@@ -266,8 +266,9 @@ export default function LicensingPage() {
           </p>
           <a
             href="/vanguard"
-            className="mt-10 inline-flex items-center justify-center border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors hover:bg-prague-gold/5"
+            className="prague-btn mt-10"
           >
+            <span className="a-btn-line" aria-hidden="true" />
             REQUEST ARCHITECTURE REVIEW →
           </a>
         </div>

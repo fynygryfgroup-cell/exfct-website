@@ -5,6 +5,7 @@ import ChromeBars from './ChromeBars'
 import SovereignNav from './SovereignNav'
 import AccessRail from './AccessRail'
 import SubBar from './SubBar'
+import CtaReveal from './CtaReveal'
 import { FRAME } from '@/lib/frame'
 
 // Universal institutional chrome.
@@ -67,9 +68,13 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
           className="min-h-screen pb-[64px] lg:pb-[120px]"
           style={{ paddingTop: FRAME.top }}
         >
-          <div className="rft-content">{children}</div>
+          <div className="rft-content">
+            <div className="rft-page">{children}</div>
+          </div>
         </div>
       )}
+
+      <CtaReveal />
 
       <style dangerouslySetInnerHTML={{ __html: FRAME_CSS }} />
     </div>

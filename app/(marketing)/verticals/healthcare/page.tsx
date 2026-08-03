@@ -109,8 +109,6 @@ const dossier: EnforcementDossier = {
   ],
   pricing: {
     label: "HEALTHCARE VERTICAL",
-    base: "$5,000 / month base",
-    perSystem: "+ $800 / month per AI system",
     note:
       "12-month minimum commitment. BAA templates and breach notification tooling included.",
   },
@@ -136,7 +134,7 @@ const dossier: EnforcementDossier = {
   vanguard: {
     heading: "THE HEALTHCARE VANGUARD COHORT",
     body:
-      "Be among the first 20 healthcare organizations to deploy structural compliance. Vanguard members receive discounted base pricing ($4,000 / month), priority regulatory updates, and direct implementation support.",
+      "Be among the first 20 healthcare organizations to deploy structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
     ctaLabel: "JOIN THE HEALTHCARE VANGUARD",
   },
   customPolicy: {
