@@ -28,7 +28,7 @@ const PRODUCTS: ProductEntry[] = [
     name: 'Interceptor',
     subtitle: 'Inference-Time Enforcement',
     status: 'Pre-Order',
-    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy, or use the Civitas Heart ethical kernel. Zero latency. No proxy routing.',
+    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy — custom rules in standard YAML/JSON, no vendor lock-in. Zero latency. No proxy routing.',
     href: '/product/interceptor',
   },
   {
@@ -37,13 +37,6 @@ const PRODUCTS: ProductEntry[] = [
     status: 'Roadmap',
     body: 'The rtfct standard extended to every edge node. Mobile apps, IoT sensors, and autonomous systems generate rtfcts and file to VLT. Offline-first.',
     href: '/product/roadmap-2-boundary',
-  },
-  {
-    name: 'Civitas Heart',
-    subtitle: 'The Ethical Kernel',
-    status: 'Roadmap',
-    body: 'Moral attestation above legal compliance. Deontological, consequentialist, and virtue-based modules — not just regulatory checklists.',
-    href: '/product/roadmap-3-civitas-heart',
   },
   {
     name: 'White-Label',

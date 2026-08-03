@@ -5,6 +5,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/product/roadmap-3-civitas-heart',
+        destination: '/product',
+        permanent: true,
+      },
+      {
         source: '/compliance',
         destination: '/coverage',
         permanent: true,

@@ -11,13 +11,13 @@ export default function ProductWhiteLabelPage() {
     <ProductDossier
       subtitle="Partner Distribution"
       title="Powered by RTFCT"
-      whatItIs="Resell RTFCT under your brand. You manage the client relationship. We manage the process. Cooperative economics."
+      whatItIs="Resell RTFCT under your brand. You manage the client relationship. We manage the process. Cooperative distribution."
       overview={
         <p>
           White-Label is not infrastructure outsourcing — it is cooperative distribution. You offer
           enterprise-grade AI governance to your clients under your firm&rsquo;s brand identity.
           Every surface — management portals, compliance reports, and client-facing dashboards —
-          carries your logo, your custom color palette, and your domain. CIVITAS manages the entire
+          carries your logo, your custom color palette, and your domain. CIVITAS LLC manages the
           underlying execution layer: the inference interception, rtfct compilation, VLT vault
           filing, and attestation rendering. The Machine-Readable Artifact never leaves our
           cryptographic perimeter. Your clients see your brand. We manage the engine.
@@ -48,7 +48,7 @@ export default function ProductWhiteLabelPage() {
         },
         {
           term: 'Branded Attestation Exports',
-          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS cryptographic verification signatures.',
+          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS LLC cryptographic verification signatures.',
         },
       ]}
       callout={{

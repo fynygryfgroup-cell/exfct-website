@@ -44,10 +44,6 @@ export const HORIZONS: HorizonEntry[] = [
         term: 'Edge and IoT Compliance (UDBP)',
         body: 'The artifact extends to mobile, sensor, and autonomous nodes through the delegation boundary protocol, offline-first.',
       },
-      {
-        term: 'Ethical AI (Civitas Heart)',
-        body: 'Attestation above legal compliance — deontological, consequentialist, and virtue-based evaluation rather than a regulatory checklist.',
-      },
     ],
   },
 ]
