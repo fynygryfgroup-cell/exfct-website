@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import FutureOfRtfct from '@/components/marketing/FutureOfRtfct'
 
 // Static Product page surface below the hero: a discovery index of the six
 // canonical products. Pricing lives on /plans; this page is discovery only.
@@ -89,7 +90,7 @@ export default function ProductSections() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl font-light uppercase mb-4">{p.name}</h3>
+                <h2 className="text-2xl font-light uppercase mb-4">{p.name}</h2>
                 <p className="text-sm text-white/60 leading-relaxed flex-grow">{p.body}</p>
                 <span className="mt-8 inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-[#C9A227]">
                   Explore
@@ -103,6 +104,11 @@ export default function ProductSections() {
         </div>
       </section>
 
+      {/* THE FUTURE OF RTFCT — the product horizons behind the suite above */}
+      <section className="pb-8">
+        <FutureOfRtfct />
+      </section>
+
       {/* CLOSING CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
@@ -113,7 +119,12 @@ export default function ProductSections() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/plans" className="prague-btn">
               <span className="a-btn-line" />
-              See Plans
+              View Pricing
+              <span className="opacity-50">&rarr;</span>
+            </Link>
+            <Link href="/plans" className="prague-btn-bone">
+              <span className="a-btn-line" />
+              Get Started
               <span className="opacity-50">&rarr;</span>
             </Link>
             <Link href="/founder-pass" className="prague-btn-bone">

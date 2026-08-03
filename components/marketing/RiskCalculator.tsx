@@ -1,31 +1,24 @@
 "use client"
 
 import { useState, useMemo } from "react"
+import { RECORD_TIERS, planCode, type RecordTier } from "@/lib/plans"
 
-interface PlanRecommendation {
-  tier: string
-  monthlyCode: string
-  yearlyCode: string
-  monthlyPrice: number
-  yearlyPrice: number
+// Volume ceilings that map a record estimate onto a canonical tier. The last
+// tier absorbs everything above the previous ceiling.
+const TIER_CEILINGS: Record<string, number> = {
+  community_s: 200000,
+  community_m: 500000,
+  community_l: 750000,
+  forensic: 1000000,
+  fortress: 2500000,
+  dedicated: 5000000,
 }
 
-const planTiers: PlanRecommendation[] = [
-  { tier: "Community S", monthlyCode: "community_s_monthly", yearlyCode: "community_s_yearly", monthlyPrice: 2400, yearlyPrice: 24000 },
-  { tier: "Community M", monthlyCode: "community_m_monthly", yearlyCode: "community_m_yearly", monthlyPrice: 4800, yearlyPrice: 48000 },
-  { tier: "Community L", monthlyCode: "community_l_monthly", yearlyCode: "community_l_yearly", monthlyPrice: 7200, yearlyPrice: 72000 },
-  { tier: "Forensic", monthlyCode: "forensic_monthly", yearlyCode: "forensic_yearly", monthlyPrice: 12000, yearlyPrice: 120000 },
-  { tier: "Fortress", monthlyCode: "fortress_monthly", yearlyCode: "fortress_yearly", monthlyPrice: 18000, yearlyPrice: 180000 },
-  { tier: "Sovereign", monthlyCode: "sovereign_monthly", yearlyCode: "sovereign_yearly", monthlyPrice: 25000, yearlyPrice: 250000 },
-]
-
-function recommendPlan(records: number): PlanRecommendation {
-  if (records <= 10000) return planTiers[0]
-  if (records <= 50000) return planTiers[1]
-  if (records <= 150000) return planTiers[2]
-  if (records <= 300000) return planTiers[3]
-  if (records <= 1000000) return planTiers[4]
-  return planTiers[5]
+function recommendPlan(records: number): RecordTier {
+  return (
+    RECORD_TIERS.find((tier) => records <= (TIER_CEILINGS[tier.base] ?? Infinity)) ??
+    RECORD_TIERS[RECORD_TIERS.length - 1]
+  )
 }
 
 const LOG_MIN = Math.log10(10000)
@@ -53,48 +46,29 @@ function formatCurrency(n: number): string {
 
 export default function RiskCalculator() {
   const [recordSlider, setRecordSlider] = useState(0)
-  const [needInterceptor, setNeedInterceptor] = useState(false)
-  const [interceptorSystems, setInterceptorSystems] = useState(1)
   const [billingInterval, setBillingInterval] = useState<"monthly" | "yearly">("yearly")
 
   const records = useMemo(() => sliderToRecords(recordSlider), [recordSlider])
   const plan = useMemo(() => recommendPlan(records), [records])
 
-  const result = useMemo(() => {
-    const recordMonthly = plan.monthlyPrice
-    const recordYearly = plan.yearlyPrice
-
-    const interceptorMonthlyBase = 5000
-    const interceptorPerSystem = 800
-    const interceptorMonthly = needInterceptor
-      ? interceptorMonthlyBase + interceptorPerSystem * interceptorSystems
-      : 0
-    const interceptorYearlyPerSystem = interceptorPerSystem * 12
-    const interceptorYearly = needInterceptor
-      ? 60000 + interceptorYearlyPerSystem * interceptorSystems
-      : 0
-
-    const totalMonthly = recordMonthly + interceptorMonthly
-    const totalYearly = recordYearly + interceptorYearly
-
-    return {
-      planName: plan.tier,
-      planCode: billingInterval === "monthly" ? plan.monthlyCode : plan.yearlyCode,
-      recordMonthly,
-      recordYearly,
-      interceptorMonthly,
-      interceptorYearly,
-      totalMonthly,
-      totalYearly,
-    }
-  }, [plan, needInterceptor, interceptorSystems, billingInterval])
+  const result = useMemo(
+    () => ({
+      planName: plan.name,
+      planCode: planCode(plan.base, billingInterval),
+      recordMonthly: plan.monthly,
+      recordYearly: plan.yearly,
+      totalMonthly: plan.monthly,
+      totalYearly: plan.yearly,
+    }),
+    [plan, billingInterval],
+  )
 
   const savingsPercent = useMemo(() => {
     if (result.totalMonthly === 0) return 17
     return Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)
   }, [result.totalMonthly, result.totalYearly])
 
-  const isSovereign = plan.tier === "Sovereign"
+  const isSovereign = plan.base === "sovereign_vault"
 
   return (
     <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
@@ -106,7 +80,7 @@ export default function RiskCalculator() {
           Risk / Pricing Calculator
         </h2>
         <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
-          Estimate your infrastructure commitment based on record volume, enforcement requirements, and billing preference.
+          Estimate your infrastructure commitment based on record volume and billing preference.
         </p>
 
         <div className="space-y-10">
@@ -134,56 +108,6 @@ export default function RiskCalculator() {
               <span className="font-montserrat text-[10px] text-prague-bone/30">10M</span>
             </div>
           </div>
-
-          {/* Toggle: Need Interceptor */}
-          <div>
-            <div className="flex items-center justify-between">
-              <label className="font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase">
-                Need INTERCEPTOR?
-              </label>
-              <button
-                onClick={() => setNeedInterceptor(!needInterceptor)}
-                className={`w-14 h-7 border transition-colors duration-200 flex items-center px-1 ${needInterceptor
-                  ? "bg-prague-gold/20 border-prague-gold"
-                  : "bg-transparent border-prague-slate/40"
-                  }`}
-              >
-                <div
-                  className={`w-5 h-5 transition-all duration-200 ${needInterceptor
-                    ? "translate-x-6 bg-prague-gold"
-                    : "translate-x-0 bg-prague-slate"
-                    }`}
-                />
-              </button>
-            </div>
-          </div>
-
-          {/* Slider: Interceptor Systems (conditional) */}
-          {needInterceptor && (
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <label className="font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase">
-                  Number of AI Systems
-                </label>
-                <span className="font-montserrat text-sm text-prague-gold tracking-wider">
-                  {interceptorSystems}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={1}
-                max={50}
-                step={1}
-                value={interceptorSystems}
-                onChange={(e) => setInterceptorSystems(Number(e.target.value))}
-                className="w-full h-1 bg-prague-slate/30 appearance-none cursor-pointer accent-prague-gold [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-prague-gold [&::-webkit-slider-thumb]:rounded-none [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:bg-prague-gold [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-none"
-              />
-              <div className="flex justify-between mt-1">
-                <span className="font-montserrat text-[10px] text-prague-bone/30">1</span>
-                <span className="font-montserrat text-[10px] text-prague-bone/30">50</span>
-              </div>
-            </div>
-          )}
 
           {/* Select: Billing Interval */}
           <div>
@@ -232,7 +156,7 @@ export default function RiskCalculator() {
           </div>
 
           <div className="border-t border-prague-slate/20 pt-6 space-y-4">
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="font-montserrat text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
                   RECORD Plan
@@ -243,18 +167,6 @@ export default function RiskCalculator() {
                     : `${formatCurrency(result.recordYearly)}/yr`}
                 </p>
               </div>
-              {needInterceptor && (
-                <div>
-                  <p className="font-montserrat text-[10px] text-prague-bone/40 tracking-wider uppercase mb-1">
-                    INTERCEPTOR Add-on
-                  </p>
-                  <p className="font-montserrat text-sm text-prague-bone/60">
-                    {billingInterval === "monthly"
-                      ? `${formatCurrency(result.interceptorMonthly)}/mo`
-                      : `${formatCurrency(result.interceptorYearly)}/yr`}
-                  </p>
-                </div>
-              )}
               <div>
                 <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">
                   TOTAL

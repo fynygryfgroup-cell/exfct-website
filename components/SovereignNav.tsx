@@ -16,9 +16,9 @@ export interface NavItem {
   children: NavChild[]
 }
 
-// Left-frame system index. Five entries, each a real route: HOME, PRODUCT,
-// RESOURCES, HOW TO, SUPERMENU. Entries with sub-pages open a flyout to the
-// right of the rail. Words only, never icons.
+// Left-frame system index. Seven entries, each a real route: HOME,
+// JURISDICTIONS, PRODUCT, RESOURCES, HOW TO, PLANS, SUPERMENU. Entries with
+// sub-pages open a flyout to the right of the rail. Words only, never icons.
 export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Home',
@@ -43,6 +43,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'RTFCT', href: '/product/rtfct' },
       { label: 'VLT', href: '/product/vlt' },
       { label: 'Interceptor', href: '/product/interceptor' },
+      { label: 'Vision', href: '/vision' },
       { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
       { label: 'Roadmap 3 — Civitas Heart', href: '/product/roadmap-3-civitas-heart' },
       { label: 'White Label', href: '/product/white-label' },
@@ -68,10 +69,12 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Integration Path', href: '/how-to/integration-path' },
       { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
       { label: 'Provisioning', href: '/how-to/provisioning' },
-      { label: 'Sample MSA (PDF)', href: '/how-to/sample-msa', download: true },
-      { label: 'Sample SLA (PDF)', href: '/how-to/sample-sla', download: true },
-      { label: 'Sample WLA (PDF)', href: '/how-to/sample-wla', download: true },
     ],
+  },
+  {
+    label: 'Plans',
+    href: '/plans',
+    children: [],
   },
   {
     label: 'SuperMenu',

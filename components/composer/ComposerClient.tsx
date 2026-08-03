@@ -178,9 +178,9 @@ export function ComposerClient() {
           </div>
         </div>
         <div className="w-96 bg-[#0f1f2a] border-l border-[#355663] overflow-y-auto p-4">
-          <h3 className="text-xs font-light uppercase text-prague-bone/40 tracking-wider mb-3">
+          <h2 className="text-xs font-light uppercase text-prague-bone/40 tracking-wider mb-3">
             Live JSON Preview
-          </h3>
+          </h2>
           <pre className="text-[10px] text-prague-bone/60 font-montserrat overflow-x-auto whitespace-pre-wrap break-all">
             {JSON.stringify(watch(), null, 2)}
           </pre>

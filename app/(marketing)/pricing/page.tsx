@@ -3,100 +3,25 @@
 import { useState, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import RiskCalculator from "@/components/marketing/RiskCalculator"
-
-const recordPlans = [
-  {
-    tier: "Community S",
-    code: "community_s",
-    monthlyPrice: "$2,400",
-    yearlyPrice: "$24,000",
-    yearlyMonthlyEquiv: "$2,000",
-    monthlyCode: "community_s_monthly",
-    yearlyCode: "community_s_yearly",
-    description: "Entry-level structural coverage for teams beginning their AI governance journey.",
-  },
-  {
-    tier: "Community M",
-    code: "community_m",
-    monthlyPrice: "$4,800",
-    yearlyPrice: "$48,000",
-    yearlyMonthlyEquiv: "$4,000",
-    monthlyCode: "community_m_monthly",
-    yearlyCode: "community_m_yearly",
-    description: "Mid-tier coverage infrastructure for growing AI deployments.",
-  },
-  {
-    tier: "Community L",
-    code: "community_l",
-    monthlyPrice: "$7,200",
-    yearlyPrice: "$72,000",
-    yearlyMonthlyEquiv: "$6,000",
-    monthlyCode: "community_l_monthly",
-    yearlyCode: "community_l_yearly",
-    description: "Full-scale community coverage for organizations with significant AI footprint.",
-  },
-  {
-    tier: "Forensic",
-    code: "forensic",
-    monthlyPrice: "$12,000",
-    yearlyPrice: "$120,000",
-    yearlyMonthlyEquiv: "$10,000",
-    monthlyCode: "forensic_monthly",
-    yearlyCode: "forensic_yearly",
-    description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation.",
-  },
-  {
-    tier: "Fortress",
-    code: "fortress",
-    monthlyPrice: "$18,000",
-    yearlyPrice: "$180,000",
-    yearlyMonthlyEquiv: "$15,000",
-    monthlyCode: "fortress_monthly",
-    yearlyCode: "fortress_yearly",
-    description: "Dedicated single-tenant nodes with custom retention and support commitments.",
-  },
-  {
-    tier: "Sovereign",
-    code: "sovereign",
-    monthlyPrice: "$25,000",
-    yearlyPrice: "$250,000",
-    yearlyMonthlyEquiv: "$20,833",
-    monthlyCode: "sovereign_monthly",
-    yearlyCode: "sovereign_yearly",
-    description: "Sovereign infrastructure with full residency control and Sub-Vault licensing.",
-    highlighted: true,
-  },
-]
-
-const INTERCEPTOR_BASE_MONTHLY = 5000
-const INTERCEPTOR_PER_AI_SYSTEM_MONTHLY = 800
-
-function formatUSD(value: number) {
-  return `\$${value.toLocaleString("en-US")}`
-}
+import { RECORD_TIERS, TIER_DESCRIPTIONS, formatUSD, planCode } from "@/lib/plans"
 
 function InterceptorAddOn() {
   return (
-    <div
-      data-plan-code="interceptor_monthly"
-      className="border border-prague-gold/20 p-8"
-    >
+    <div className="border border-prague-gold/20 p-8">
       <div className="mb-5 inline-flex border border-prague-gold px-3 py-1 font-montserrat text-[10px] font-light uppercase tracking-[0.15em] text-prague-gold">
-        PRE-ORDER · DEPLOYS Q4 2026
+        WAITLIST · DEPLOYS Q4 2026
       </div>
 
-      <h3 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
+      <h2 className="font-montserrat text-lg font-light tracking-[0.05em] uppercase">
         Interceptor Enforcement Overlay
-      </h3>
+      </h2>
 
       <p className="font-montserrat text-sm text-prague-bone/50 mt-4">
-        Usage-based enforcement overlay, available for pre-order (deploys Q4 2026). Base {formatUSD(INTERCEPTOR_BASE_MONTHLY)}/mo
-        {" + "}
-        {formatUSD(INTERCEPTOR_PER_AI_SYSTEM_MONTHLY)}/mo per AI system.
+        Interceptor is future state. It carries no pricing until general availability.
       </p>
 
       <p className="mt-6 font-montserrat text-sm font-light text-prague-bone/60 max-w-2xl">
-        Available for pre-order as a future add-on to any passive tier. Reserve enforcement before Wave 1 arrives.
+        Join the waitlist to reserve enforcement against any record tier before Wave 1 arrives.
       </p>
 
       <a href="/interceptor" className="prague-btn mt-8">
@@ -176,7 +101,7 @@ export default function DeployPage() {
                   : "text-prague-bone/50 hover:text-prague-bone/70"
                   }`}
               >
-                Yearly
+                Annual
                 <span className="ml-2 text-xs text-prague-gold/70">Save 17%</span>
               </button>
             </div>
@@ -192,36 +117,38 @@ export default function DeployPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recordPlans.map((plan) => (
+            {RECORD_TIERS.map((plan) => (
               <div
-                key={plan.code}
-                data-plan-code={billingPeriod === "monthly" ? plan.monthlyCode : plan.yearlyCode}
+                key={plan.base}
+                data-plan-code={planCode(plan.base, billingPeriod)}
                 className="border border-prague-gold/20 bg-transparent p-8 flex flex-col"
               >
-                <h3 className="font-montserrat text-2xl font-light mb-2">{plan.tier}</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-2">{plan.name}</h2>
                 <p className="font-montserrat text-3xl font-light mb-1">
-                  {billingPeriod === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
+                  {formatUSD(billingPeriod === "monthly" ? plan.monthly : plan.yearly)}
                   <span className="text-base font-light text-prague-bone/50 ml-1">
                     / {billingPeriod === "monthly" ? "mo" : "yr"}
                   </span>
                 </p>
-                {billingPeriod === "yearly" && (
+                {billingPeriod === "yearly" ? (
                   <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                    {plan.yearlyMonthlyEquiv} / month equivalent
+                    {formatUSD(plan.monthly)} / month, discounted 17 percent
                   </p>
-                )}
-                {billingPeriod === "monthly" && (
+                ) : (
                   <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                    Billed monthly. Switch to yearly and save 17%.
+                    Billed monthly. Switch to annual and save 17%.
                   </p>
                 )}
                 <p className="text-sm text-prague-bone/50 mb-6 flex-grow">
-                  {plan.description}
+                  {TIER_DESCRIPTIONS[plan.base]}
+                </p>
+                <p className="font-montserrat text-[11px] font-light text-prague-bone/50 mb-2">
+                  {plan.records} records · {plan.systems} systems · {plan.seats} seats
                 </p>
                 <p className="font-montserrat text-[11px] font-light text-prague-bone/50 mb-8">
                   36-month minimum commitment. Billed monthly or annually.
                 </p>
-                <a href={`/checkout?plan=${plan.code}`} className="prague-btn">
+                <a href={`/checkout?plan=${plan.base}`} className="prague-btn">
                   <span className="a-btn-line" />
                   BEGIN ONBOARDING →
                 </a>
@@ -239,14 +166,14 @@ export default function DeployPage() {
       <section id="interceptor" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto">
           <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6 text-center">
-            ADD-ON
+            FUTURE STATE
           </p>
           <div className="flex flex-col items-center mb-12">
             <h2 className="font-montserrat text-3xl lg:text-4xl font-light text-center">
               Interceptor - inference-time enforcement
             </h2>
             <p className="mt-4 font-montserrat text-sm text-prague-bone/50 text-center max-w-2xl">
-              The Interceptor is a usage-based enforcement overlay, not a standalone tier. Available for pre-order now and deploys Q4 2026 — reserve it against any passive tier during onboarding.
+              The Interceptor is an enforcement overlay, not a standalone tier. It deploys Q4 2026 and is waitlist only — no pricing is published before general availability.
             </p>
           </div>
 
@@ -270,7 +197,7 @@ export default function DeployPage() {
               Seven organizations will define how sovereign AI infrastructure operates at scale. Vanguard members co-author policy templates, receive dedicated architecture support, and hold founding governance standing.
             </p>
             <p className="font-montserrat text-sm font-light text-prague-gold mb-8">
-              Vanguard membership is included with Sovereign Vault ($250,000/year). No additional cost.
+              Vanguard membership is included with Sovereign Vault. No additional cost.
             </p>
             <a href="/vanguard" className="prague-btn">
               <span className="a-btn-line" />

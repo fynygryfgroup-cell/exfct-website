@@ -109,8 +109,6 @@ const dossier: EnforcementDossier = {
   ],
   pricing: {
     label: "LEGAL VERTICAL",
-    base: "$5,500 / month base",
-    perSystem: "+ $900 / month per AI system",
     note: "12-month minimum commitment. Legal hold tooling included.",
   },
   included: [
@@ -134,7 +132,7 @@ const dossier: EnforcementDossier = {
   vanguard: {
     heading: "THE LEGAL VANGUARD COHORT",
     body:
-      "Be among the first 20 law firms to deploy structural legal compliance. Vanguard members receive discounted base pricing ($4,500 / month), priority regulatory updates, and direct implementation support.",
+      "Be among the first 20 law firms to deploy structural legal compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
     ctaLabel: "JOIN THE LEGAL VANGUARD",
   },
   callouts: [
@@ -142,7 +140,7 @@ const dossier: EnforcementDossier = {
       heading: "WHITE LABEL FOR LAW FIRMS",
       body: [
         "Law firms are not just clients. They are channel partners.",
-        "White-labeling is available to Sovereign Vault licensees ($250,000 / year) as an add-on priced at $200,000 / year per sub-client instance. Resell RTFCT compliance as a managed evidentiary service under your firm's brand. Your clients see your logo. They see your domain. They see your legal disclaimers. The infrastructure is invisible. Your authority is absolute.",
+        "White-labeling is available to Sovereign Vault licensees ($249,000 / year) as an add-on priced at $200,000 / year per sub-client instance. Resell RTFCT compliance as a managed evidentiary service under your firm's brand. Your clients see your logo. They see your domain. They see your legal disclaimers. The infrastructure is invisible. Your authority is absolute.",
       ],
       cta: {
         label: "EXPLORE SOVEREIGN VAULT",

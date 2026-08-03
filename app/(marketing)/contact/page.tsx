@@ -1,6 +1,10 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { useRouter } from "next/navigation"
+
+/** Grace period on the transmitted confirmation before the plans handoff. */
+const REDIRECT_DELAY_MS = 1800
 
 // Tertiary fallback when the same-origin webhook proxy (and thus the n8n
 // Factory Relay) is unreachable. Configurable inbox — see PR notes.
@@ -16,6 +20,7 @@ const PLAN_LABELS: Record<string, string> = {
 }
 
 export default function ContactPage() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -57,6 +62,7 @@ export default function ContactPage() {
       clearTimeout(timeout)
       setStatus("success")
       setFormData({ name: "", email: "", org: "", message: "" })
+      setTimeout(() => router.push("/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")
@@ -164,7 +170,9 @@ export default function ContactPage() {
                 </button>
 
                 {status === "success" && (
-                  <p className="font-montserrat text-sm text-prague-gold">Message transmitted.</p>
+                  <p className="font-montserrat text-sm text-prague-gold">
+                    Message transmitted. Taking you to the plans.
+                  </p>
                 )}
                 {status === "error" && (
                   <div className="border-l border-prague-gold pl-3 space-y-1">
@@ -189,9 +197,9 @@ export default function ContactPage() {
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
-                <h3 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor pre-order (deploys Q4 2026) is available to existing customers.
+                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor waitlist (deploys Q4 2026) is open to existing customers.
                 </p>
                 <a href="/pricing" className="prague-btn">
                   <span className="a-btn-line" />
@@ -204,7 +212,7 @@ export default function ContactPage() {
                 <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                   VANGUARD PROGRAM
                 </p>
-                <h3 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h3>
+                <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
                 <p className="text-prague-bone/60 mb-6">
                   The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
                 </p>

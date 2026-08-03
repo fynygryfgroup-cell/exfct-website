@@ -142,8 +142,6 @@ const dossier: EnforcementDossier = {
   ],
   pricing: {
     label: "EU STANDARD",
-    base: "$6,000 / month base",
-    perSystem: "+ $1,000 / month per AI system",
     note:
       "12-month minimum commitment. Conformity assessment package generation included.",
   },
@@ -172,7 +170,7 @@ const dossier: EnforcementDossier = {
   vanguard: {
     heading: "THE EU VANGUARD COHORT",
     body:
-      "Be among the first 20 organizations to deploy EU structural compliance. Vanguard members receive discounted base pricing ($5,000 / month), priority regulatory updates, and direct implementation support.",
+      "Be among the first 20 organizations to deploy EU structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
     ctaLabel: "JOIN THE EU VANGUARD",
   },
   customPolicy: {

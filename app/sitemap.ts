@@ -8,6 +8,8 @@ const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").repla
 const ROUTES = [
   "/",
   "/product",
+  "/vision",
+  "/plans",
   "/pricing",
   "/licensing",
   "/engagement",
@@ -46,8 +48,6 @@ const ROUTES = [
   "/terms",
   "/cancellation",
   "/safe-harbor",
-  "/msa",
-  "/sla",
 ]
 
 // Resource routes are derived from the canonical markdown under /content.

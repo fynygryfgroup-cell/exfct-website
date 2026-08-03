@@ -112,7 +112,7 @@ const SLIDES: Slide[] = [
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
     imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Interceptor, Forge, Gateway.',
-    cta: { label: 'REVIEW THE INTERCEPTOR ARCHITECTURE', href: '/interceptor' },
+    cta: { label: 'EXPLORE PLANS', href: '/plans' },
   },
   {
     id: 11,

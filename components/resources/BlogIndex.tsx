@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PricingCta from '@/components/marketing/PricingCta'
 import { ResourceHeader } from './ResourceChrome'
 import { formatDate, getBlogPage, getBlogPageCount, readingMinutes } from '@/lib/content'
 
@@ -71,6 +72,12 @@ export default function BlogIndex({ page }: { page: number }) {
           </div>
         </nav>
       )}
+
+      <PricingCta
+        heading="The archive is free. The coverage it describes starts here."
+        label="See Pricing"
+        secondary={{ label: 'Get Started', href: '/plans' }}
+      />
     </main>
   )
 }
