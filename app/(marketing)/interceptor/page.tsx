@@ -16,7 +16,7 @@ export default function InterceptorPage() {
             From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/pricing#interceptor" className="prague-btn">
+            <a href="/plans#interceptor" className="prague-btn">
               <span className="a-btn-line" />
               JOIN THE WAITLIST →
             </a>
@@ -283,7 +283,7 @@ export default function InterceptorPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Interceptor is future state and carries no pricing until general availability. Join the waitlist to reserve enforcement against your record tier before Wave 1 arrives.
           </p>
-          <a href="/pricing#interceptor" className="prague-btn">
+          <a href="/plans#interceptor" className="prague-btn">
             <span className="a-btn-line" />
             JOIN THE WAITLIST →
           </a>

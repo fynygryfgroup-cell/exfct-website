@@ -200,7 +200,7 @@ function InterceptorZone() {
   }
 
   return (
-    <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8" style={{ borderTop: "1px solid #1A1A1A" }}>
+    <section id="interceptor" className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8" style={{ borderTop: "1px solid #1A1A1A" }}>
       <h2 className="rtfct-display uppercase text-4xl mb-3">Interceptor</h2>
       <p className="text-[#F0F0F0] mb-4">Inference-time enforcement. Future state. Reserve now, at no charge.</p>
       <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mb-8">

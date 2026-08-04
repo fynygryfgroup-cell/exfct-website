@@ -67,7 +67,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     heading: 'Commercial',
     links: [
       { label: 'Plans', href: '/plans' },
-      { label: 'Pricing', href: '/pricing' },
+      { label: 'Pricing', href: '/plans' },
       { label: 'Vanguard Cohort', href: '/vanguard' },
       { label: 'Founder Pass', href: '/founder-pass' },
       { label: 'Contact', href: '/contact' },

@@ -201,7 +201,7 @@ export default function ContactPage() {
                 <p className="text-prague-bone/60 mb-6">
                   Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor waitlist (deploys Q4 2026) is open to existing customers.
                 </p>
-                <a href="/pricing" className="prague-btn">
+                <a href="/plans" className="prague-btn">
                   <span className="a-btn-line" />
                   BEGIN ONBOARDING →
                 </a>
@@ -255,7 +255,7 @@ export default function ContactPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Whether you are ready for Sovereign onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
           </p>
-          <a href="/pricing" className="prague-btn">
+          <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             VIEW PRICING →
           </a>
