@@ -45,7 +45,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Interceptor', href: '/product/interceptor' },
       { label: 'Vision', href: '/vision' },
       { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
-      { label: 'Roadmap 3 — Civitas Heart', href: '/product/roadmap-3-civitas-heart' },
       { label: 'White Label', href: '/product/white-label' },
     ],
   },

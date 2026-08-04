@@ -23,8 +23,9 @@ export default function ProductInterceptorPage() {
       overview={
         <p>
           Policy is not documentation — policy is architecture. Interceptor evaluates every AI
-          interaction in real time at inference. Bring Your Own Policy (BYOP) or activate the
-          Civitas Heart ethical kernel. Block, quarantine, or alert. Risk-scored. Automated.
+          interaction in real time at inference. Bring Your Own Policy (BYOP) engine. Ingest custom
+          corporate policies, statutory frameworks, or ethical rules formatted in standard YAML/JSON
+          without vendor lock-in. Block, quarantine, or alert. Risk-scored. Automated.
           Invisible to the end user. Zero added network latency. Zero proxy routing.
         </p>
       }

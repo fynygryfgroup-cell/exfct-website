@@ -6,7 +6,7 @@ import WhatIsRtfct from '@/components/marketing/WhatIsRtfct'
 export const metadata: Metadata = {
   title: 'Vision — What RTFCT Is and What It Will Become — RTFCT',
   description:
-    'RTFCT today: the rtfct artifact, the VLT vault, policy packs for every jurisdiction, and court-ready attestations in every tier. RTFCT tomorrow: Interceptor GA, unified compliance intelligence, the edge, and the ethical kernel.',
+    'RTFCT today: the rtfct artifact, the VLT vault, policy packs for every jurisdiction, and court-ready attestations in every tier. RTFCT tomorrow: Interceptor GA, unified compliance intelligence, and the edge.',
 }
 
 export default function VisionPage() {

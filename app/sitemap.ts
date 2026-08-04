@@ -32,7 +32,6 @@ const ROUTES = [
   "/product/vlt",
   "/product/interceptor",
   "/product/roadmap-2-boundary",
-  "/product/roadmap-3-civitas-heart",
   "/product/white-label",
   "/zero-contact",
   "/how-to/onboarding",
