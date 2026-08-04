@@ -7,7 +7,7 @@
 // optional: with no key configured every function reports `configured: false`
 // and the funnel falls back to the n8n path without error.
 
-const DEFAULT_LAGO_API_URL = "http://172.81.182.82:3000"
+const DEFAULT_LAGO_API_URL = "https://lago.fynygryfgroup.com"
 
 export interface LagoCustomer {
   externalId: string
