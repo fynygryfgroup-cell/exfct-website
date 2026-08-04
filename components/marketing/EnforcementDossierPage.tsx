@@ -67,7 +67,7 @@ export default function EnforcementDossierPage({
           <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.eyebrow}
           </p>
-          <h1 className="max-w-5xl text-5xl font-light leading-tight text-white lg:text-7xl">
+          <h1 className="max-w-5xl break-words text-4xl font-light leading-tight text-white sm:text-5xl lg:text-7xl">
             {dossier.title}
           </h1>
           <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
