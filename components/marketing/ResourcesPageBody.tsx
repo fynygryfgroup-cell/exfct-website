@@ -409,7 +409,7 @@ export default function ResourcesPageBody() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Access full documentation and begin your Architecture Review. Sovereign onboarding includes dedicated technical support for integration.
           </p>
-          <a href="/pricing" className="prague-btn">
+          <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             VIEW PRICING →
           </a>

@@ -15,6 +15,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/pricing',
+        destination: '/plans',
+        permanent: true,
+      },
+      {
         source: '/demo',
         destination: '/contact',
         permanent: false,

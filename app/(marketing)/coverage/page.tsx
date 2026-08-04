@@ -185,7 +185,7 @@ export default function CoveragePage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
           </p>
-          <Link href="/pricing" className="prague-btn">
+          <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             VIEW PRICING →
           </Link>
