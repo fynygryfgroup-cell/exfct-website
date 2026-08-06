@@ -40,7 +40,8 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:${FRAME.top}px;z-index:120;display:flex;align-items:center;justify-content:flex-start;padding:0 16px 0 12px;border-bottom:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:${FRAME.bottom}px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;border-top:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
-body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar{opacity:0;pointer-events:none;}
+.rft-subbar-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
+body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:0.65in;width:auto;display:block;}
 .rft-civitas-svg{height:0.85in;max-height:100%;width:auto;max-width:60vw;object-fit:contain;display:block;align-self:flex-end;}
