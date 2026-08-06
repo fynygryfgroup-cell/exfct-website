@@ -8,7 +8,7 @@ interface SubBarProps {
   onConsoleOpen: () => void
 }
 
-const N = 11
+const N = 12
 
 export default function SubBar({ onConsoleOpen }: SubBarProps) {
   const pathname = usePathname()
@@ -16,7 +16,6 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
   const { view, setView, activeSlide, goToSlide } = useHomeView()
   const wrapRef = useRef<HTMLDivElement>(null)
 
-  // Clicking outside the console is handled inside SystemConsole.
   useEffect(() => {
     // no-op: kept for future global sub-bar behaviour
   }, [pathname])
@@ -60,25 +59,30 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
             >
               &lt;
             </button>
-            {Array.from({ length: N }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === activeSlide ? 'true' : undefined}
-                data-active={i === activeSlide || undefined}
-                onClick={() => goToSlide(i)}
-                className="rft-subbar-dot"
-              >
-                <span className="rft-subbar-dot-mark" aria-hidden="true" />
-              </button>
-            ))}
+            {Array.from({ length: N }).map((_, i) => {
+              const isConsole = i === N - 1
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  role={isConsole ? undefined : 'tab'}
+                  aria-label={isConsole ? 'Open system console' : `Go to slide ${i + 1}`}
+                  aria-current={!isConsole && i === activeSlide ? 'true' : undefined}
+                  data-active={!isConsole && i === activeSlide ? 'true' : undefined}
+                  data-console={isConsole || undefined}
+                  data-index={i}
+                  onClick={() => (isConsole ? onConsoleOpen() : goToSlide(i))}
+                  className="rft-subbar-dot"
+                >
+                  <span className="rft-subbar-dot-mark" aria-hidden="true" />
+                </button>
+              )
+            })}
             <button
               type="button"
               aria-label="Next slide"
               onClick={() => goToSlide(activeSlide + 1)}
-              disabled={activeSlide === N - 1}
+              disabled={activeSlide >= N - 2}
               className="rft-subbar-arrow rft-subbar-arrow-next"
             >
               &gt;
@@ -113,8 +117,12 @@ const SUBBAR_CSS = `
 .rft-subbar-arrow:hover:not(:disabled),.rft-subbar-arrow:focus-visible:not(:disabled){color:#C9A227;outline:none;}
 .rft-subbar-dot{width:18px;height:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
 .rft-subbar-dot-mark{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35);transition:background-color 200ms ease-in-out,transform 200ms ease-in-out;}
-.rft-subbar-dot[data-active] .rft-subbar-dot-mark{background:#C9A227;transform:scale(1.35);}
+.rft-subbar-dot[data-active] .rft-subbar-dot-mark{background:#FFFFFF;transform:scale(1.35);}
+.rft-subbar-dot[data-index="10"] .rft-subbar-dot-mark{background:#C9A227;}
+.rft-subbar-dot[data-index="11"] .rft-subbar-dot-mark{background:#CC5500;}
 .rft-subbar-dot:hover .rft-subbar-dot-mark,.rft-subbar-dot:focus-visible .rft-subbar-dot-mark{background:#CC5500;outline:none;}
+.rft-subbar-dot[data-index="10"]:hover .rft-subbar-dot-mark,.rft-subbar-dot[data-index="10"]:focus-visible .rft-subbar-dot-mark{background:#C9A227;}
+.rft-subbar-dot[data-index="11"]:hover .rft-subbar-dot-mark,.rft-subbar-dot[data-index="11"]:focus-visible .rft-subbar-dot-mark{background:#CC5500;}
 .rft-console-trigger{display:flex;align-items:center;gap:10px;background:transparent;border:0;border-left:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;transition:color 200ms ease-in-out;}
 .rft-console-trigger:hover,.rft-console-trigger:focus-visible{color:#C9A227;outline:none;}
 .rft-console-hamburger{font-size:13px;}

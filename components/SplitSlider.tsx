@@ -151,23 +151,24 @@ const SLIDER_CSS = `
   .rfth-rail{right:14px;gap:12px;}
 }
 .rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 20px 120px;}
-.rfth-brief-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;max-width:1200px;margin:0 auto;}
-.rfth-brief-hero{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:40px;margin-bottom:20px;}
-.rfth-brief-hero-media{position:relative;min-height:320px;}
-.rfth-brief-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.rfth-brief-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:24px;}
-.rfth-brief-card{grid-column:span 4;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.1);}
-.rfth-brief-card:nth-child(n+5){grid-column:span 3;}
-.rfth-brief-card-media{position:relative;height:180px;}
-.rfth-brief-card-media img{width:100%;height:100%;object-fit:cover;display:block;}
-.rfth-brief-card-copy{padding:20px;}
-.rfth-brief-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.14em;color:#C9A227;margin-bottom:12px;}
-.rfth-brief-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.4vw,1.75rem);margin-bottom:12px;}
-.rfth-brief-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.72;line-height:1.5;font-size:clamp(0.875rem,1.2vw,1rem);margin-bottom:16px;}
-.rfth-brief-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:#C9A227;border:1px solid #C9A227;padding:10px 16px;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
-.rfth-brief-cta:hover,.rfth-brief-cta:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
-@media (max-width:1023px){.rfth-brief-hero{grid-template-columns:1fr;}.rfth-brief-card,.rfth-brief-card:nth-child(n+5){grid-column:1 / -1;}.rfth-brief-hero-media{min-height:220px;}}
-@media (max-width:767px){.rfth-brief{padding-left:16px;padding-right:16px;}.rfth-brief-card,.rfth-brief-card:nth-child(n+5){grid-column:1 / -1;}}
+.rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;}
+.rfth-exec-card{position:relative;overflow:hidden;background:rgba(5,5,5,0.35);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);min-height:260px;transition:border-color 400ms ease;cursor:pointer;}
+.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
+.rfth-exec-primary{grid-column:span 4;min-height:360px;}
+.rfth-exec-secondary{grid-column:span 3;}
+.rfth-exec-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 500ms ease-in-out;}
+.rfth-exec-layer .rfth-visual{position:absolute;inset:0;width:100%;height:100%;}
+.rfth-exec-layer-a{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
+.rfth-exec-layer-b{opacity:0;filter:blur(10px);transform:scale(1.04);pointer-events:none;}
+.rfth-exec-card:hover .rfth-exec-layer-a{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none;}
+.rfth-exec-card:hover .rfth-exec-layer-b{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
+.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
+.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
+.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
+.rfth-exec-metric{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.2;font-size:clamp(1.1rem,1.8vw,1.35rem);margin-bottom:12px;}
+.rfth-exec-tease{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.64;line-height:1.5;font-size:clamp(0.8rem,1vw,0.9rem);}
+@media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;min-height:300px;}}
+@media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
 `
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
@@ -205,50 +206,51 @@ function Visual({ s }: { s: Slide }) {
   )
 }
 
-function BriefMedia({ s }: { s: Slide }) {
-  const [failed, setFailed] = useState(false)
+function ExecCopy({ s, i }: { s: Slide; i: number }) {
   return (
-    <div className="rfth-brief-visual" role="img" aria-label={s.imageAlt}>
-      <div className="rfth-visual-fallback" aria-hidden="true" />
-      {!failed && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="rfth-visual-img" src={s.image} alt="" aria-hidden="true" loading="lazy" onError={() => setFailed(true)} />
-      )}
+    <div className="rfth-exec-copy">
+      <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
+      <h2 className="rfth-exec-title">{s.headline}</h2>
+      <p className="rfth-exec-body">{s.subhead}</p>
+      <a className="prague-btn" href={s.cta.href}>
+        <span className="a-btn-line" />
+        {s.cta.label}
+      </a>
     </div>
+  )
+}
+
+function ExecTease({ s }: { s: Slide }) {
+  return (
+    <div className="rfth-exec-tease">
+      <p className="rfth-exec-metric">{s.headline}</p>
+      <p className="rfth-exec-body">{s.subhead}</p>
+      <a className="prague-btn" href={s.cta.href}>
+        <span className="a-btn-line" />
+        {s.cta.label}
+      </a>
+    </div>
+  )
+}
+
+function ExecCard({ s, i }: { s: Slide; i: number }) {
+  const primary = i < 3
+  const a = primary ? <Visual s={s} /> : <ExecTease s={s} />
+  const b = primary ? <ExecCopy s={s} i={i} /> : <Visual s={s} />
+  return (
+    <article className={`rfth-exec-card ${primary ? 'rfth-exec-primary' : 'rfth-exec-secondary'}`}>
+      <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
+      <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
+    </article>
   )
 }
 
 function ExecutiveBrief() {
   return (
     <section className="rfth-brief" aria-label="Executive brief">
-      <div className="rfth-brief-grid">
-        <article className="rfth-brief-hero">
-          <div className="rfth-brief-hero-media">
-            <BriefMedia s={SLIDES[0]} />
-          </div>
-          <div className="rfth-brief-hero-copy">
-            <p className="rfth-brief-number">01 / {String(SLIDES.length).padStart(2, '0')}</p>
-            <h2 className="rfth-brief-title">{SLIDES[0].headline}</h2>
-            <p className="rfth-brief-body">{SLIDES[0].subhead}</p>
-            <a className="prague-btn" href={SLIDES[0].cta.href}>
-              <span className="a-btn-line" />
-              {SLIDES[0].cta.label}
-            </a>
-          </div>
-        </article>
-
-        {SLIDES.slice(1).map((s, i) => (
-          <article key={s.id} className="rfth-brief-card">
-            <div className="rfth-brief-card-media">
-              <BriefMedia s={s} />
-            </div>
-            <div className="rfth-brief-card-copy">
-              <p className="rfth-brief-number">{String(i + 2).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
-              <h2 className="rfth-brief-title">{s.headline}</h2>
-              <p className="rfth-brief-body">{s.subhead}</p>
-              <a className="rfth-brief-cta" href={s.cta.href}>{s.cta.label}</a>
-            </div>
-          </article>
+      <div className="rfth-exec-grid">
+        {SLIDES.map((s, i) => (
+          <ExecCard key={s.id} s={s} i={i} />
         ))}
       </div>
     </section>
