@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import PricingCta from '@/components/marketing/PricingCta'
 import SupportFooter from '@/components/SupportFooter'
 
 const GOLD = '#C9A227'
@@ -14,6 +15,8 @@ export interface HowToPageProps {
   source: string
   /** The strategic manifesto page carries no support footer. */
   supportFooter?: boolean
+  /** Pricing exit, on by default — every how-to ends at a plan. */
+  pricingCta?: boolean
 }
 
 // Shared scaffold for the HOW TO specifications: gold subtitle, uppercase H1,
@@ -25,6 +28,7 @@ export default function HowToPage({
   children,
   source,
   supportFooter = true,
+  pricingCta = true,
 }: HowToPageProps) {
   return (
     <main className="bg-[#050505] text-white font-montserrat min-h-full">
@@ -39,6 +43,14 @@ export default function HowToPage({
       </section>
 
       {children}
+
+      {pricingCta && (
+        <PricingCta
+          heading="Ready to run this for real?"
+          label="Choose Your Plan"
+          secondary={{ label: 'What RTFCT Is Today', href: '/vision' }}
+        />
+      )}
 
       {supportFooter && <SupportFooter source={source} />}
     </main>

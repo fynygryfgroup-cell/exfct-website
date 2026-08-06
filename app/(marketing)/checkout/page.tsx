@@ -2,17 +2,22 @@
 
 import { Suspense, useState, useRef } from "react"
 import { useSearchParams } from "next/navigation"
+import { RECORD_TIERS, TIER_DESCRIPTIONS, formatUSD } from "@/lib/plans"
 
-const PLAN_DETAILS: Record<string, { tier: string; yearlyPrice: string; monthlyPrice: string; description: string }> = {
-  community_s: { tier: "Community S", yearlyPrice: "$24,000", monthlyPrice: "$2,400", description: "Entry-level structural coverage for teams beginning their AI governance journey." },
-  community_m: { tier: "Community M", yearlyPrice: "$48,000", monthlyPrice: "$4,800", description: "Mid-tier coverage infrastructure for growing AI deployments." },
-  community_l: { tier: "Community L", yearlyPrice: "$72,000", monthlyPrice: "$7,200", description: "Full-scale community coverage for organizations with significant AI footprint." },
-  forensic: { tier: "Forensic", yearlyPrice: "$120,000", monthlyPrice: "$12,000", description: "Enhanced evidentiary capabilities with court-ready forensic artifact generation." },
-  fortress: { tier: "Fortress", yearlyPrice: "$180,000", monthlyPrice: "$18,000", description: "Dedicated single-tenant nodes with custom retention and support commitments." },
-  sovereign: { tier: "Sovereign", yearlyPrice: "$250,000", monthlyPrice: "$25,000", description: "Sovereign infrastructure with full residency control and Sub-Vault licensing." },
-}
+const PLAN_DETAILS: Record<string, { tier: string; yearlyPrice: string; monthlyPrice: string; description: string }> =
+  Object.fromEntries(
+    RECORD_TIERS.map((tier) => [
+      tier.base,
+      {
+        tier: tier.name,
+        yearlyPrice: formatUSD(tier.yearly),
+        monthlyPrice: formatUSD(tier.monthly),
+        description: TIER_DESCRIPTIONS[tier.base],
+      },
+    ]),
+  )
 
-const STAGE_LABELS = ["SELECT TIER", "ORGANIZATION PROFILE", "TREASURY ROUTING", "MSA EXECUTION"]
+const STAGE_LABELS = ["SELECT TIER", "ORGANIZATION PROFILE", "TREASURY ROUTING", "AGREEMENT EXECUTION"]
 
 const VERTICALS = ["Financial services", "Healthcare", "Legal", "Government", "Enterprise/SMB", "Non-Profit"]
 const BUDGETS = ["<$50k", "$50k-$250k", "$250k-$1M", "$1M+"]
@@ -41,7 +46,7 @@ function StageIndicator({ currentStage }: { currentStage: number }) {
 function PlanCard({ code, plan, selected, billingPeriod, onSelect }: { code: string; plan: typeof PLAN_DETAILS[string]; selected: boolean; billingPeriod: "yearly" | "monthly"; onSelect: (code: string) => void }) {
   return (
     <div className={`border p-8 cursor-pointer transition-colors duration-300 ${selected ? "border-prague-gold" : "border-prague-gold/20 hover:border-prague-gold/50"}`} onClick={() => onSelect(code)}>
-      <h3 className="font-montserrat text-2xl font-light mb-2">{plan.tier}</h3>
+      <h2 className="font-montserrat text-2xl font-light mb-2">{plan.tier}</h2>
       <p className="font-montserrat text-3xl font-light mb-1">
         {billingPeriod === "yearly" ? plan.yearlyPrice : plan.monthlyPrice}
         <span className="text-base text-prague-bone/50 ml-1">/ {billingPeriod === "yearly" ? "yr" : "mo"}</span>
@@ -252,7 +257,7 @@ function CheckoutFlow() {
                 <button onClick={() => setStage(0)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                 <button onClick={() => setStage(2)} disabled={!formData.fullName || !formData.organization || !formData.email || !formData.phone || !formData.vertical || !formData.budget} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                   <span className="a-btn-line" />
-                  CONTINUE
+                  CONTINUE →
                 </button>
               </div>
             </div>
@@ -273,7 +278,7 @@ function CheckoutFlow() {
                 <button onClick={() => setStage(1)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                 <button onClick={submitInvoice} disabled={status === "submitting" || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                   <span className="a-btn-line" />
-                  {status === "submitting" ? "TRANSMITTING..." : "GENERATE INVOICE & PROCEED"}
+                  {status === "submitting" ? "TRANSMITTING..." : "GENERATE INVOICE & PROCEED →"}
                 </button>
               </div>
               {!webhookUrl && <p className="font-montserrat text-xs text-prague-bone/40">Treasury relay not configured.</p>}
@@ -282,31 +287,31 @@ function CheckoutFlow() {
         </section>
       )}
 
-      {/* STAGE 3: MSA EXECUTION */}
+      {/* STAGE 3: AGREEMENT EXECUTION */}
       {stage === 3 && (
         <section className="py-20 px-8 lg:px-20">
           <div className="max-w-4xl mx-auto">
-            <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6 text-center">MSA EXECUTION</p>
+            <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6 text-center">AGREEMENT EXECUTION</p>
             <div className="border border-prague-gold/20 p-8 mb-8">
               <p className="text-prague-bone/70 mb-4">
                 By executing this agreement, you agree to the terms of the Civitas LLC Master Services Agreement v2.6, including the 1,095-day retention anchor, sovereign data portability, and all applicable vertical substrate schedules.
               </p>
               <p className="text-prague-bone/70 mb-4">
-                A copy of the full MSA is available at <a href="/msa" target="_blank" className="text-prague-gold underline">/msa</a>. Execution is binding and initiates the onboarding sequence.
+                The executed agreement is issued to you directly by the RTFCT team. Execution is binding and initiates the onboarding sequence.
               </p>
               <label className="flex items-center gap-4 cursor-pointer select-none">
                 <input type="checkbox" name="agreedMsa" checked={formData.agreedMsa} onChange={handleChange} className="h-4 w-4 accent-prague-gold" />
-                <span className="font-montserrat text-sm tracking-wider uppercase">I agree to execute the MSA and initiate onboarding.</span>
+                <span className="font-montserrat text-sm tracking-wider uppercase">I agree to execute the agreement and initiate onboarding.</span>
               </label>
             </div>
             <div className="flex flex-col items-center gap-4">
               {status === "success" && (
                 <div className="border border-prague-gold p-10 text-center">
                   <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">ONBOARDING INITIATED.</p>
-                  <p className="text-prague-bone/60 mb-8">Your MSA is executed and your invoice is in generation. The RTFCT team will contact you within one business day to finalize Sub-Vault provisioning.</p>
+                  <p className="text-prague-bone/60 mb-8">Your agreement is executed and your invoice is in generation. The RTFCT team will contact you within one business day to finalize Sub-Vault provisioning.</p>
                   <a href="/" className="prague-btn">
                     <span className="a-btn-line" />
-                    RETURN TO BASE
+                    RETURN TO BASE →
                   </a>
                 </div>
               )}
@@ -316,7 +321,7 @@ function CheckoutFlow() {
                   <button onClick={() => setStage(2)} className="prague-btn-bone"><span className="a-btn-line" />BACK</button>
                   <button onClick={executeMsa} disabled={status === "submitting" || !formData.agreedMsa || !webhookUrl} className="prague-btn disabled:opacity-50 disabled:cursor-not-allowed">
                     <span className="a-btn-line" />
-                    {status === "submitting" ? "EXECUTING..." : "EXECUTE MSA & COMPLETE"}
+                    {status === "submitting" ? "EXECUTING..." : "EXECUTE & COMPLETE →"}
                   </button>
                 </div>
               )}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import FutureOfRtfct from '@/components/marketing/FutureOfRtfct'
 
 // Static Product page surface below the hero: a discovery index of the six
 // canonical products. Pricing lives on /plans; this page is discovery only.
@@ -27,7 +28,7 @@ const PRODUCTS: ProductEntry[] = [
     name: 'Interceptor',
     subtitle: 'Inference-Time Enforcement',
     status: 'Pre-Order',
-    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy, or use the Civitas Heart ethical kernel. Zero latency. No proxy routing.',
+    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy — custom rules in standard YAML/JSON, no vendor lock-in. Zero latency. No proxy routing.',
     href: '/product/interceptor',
   },
   {
@@ -36,13 +37,6 @@ const PRODUCTS: ProductEntry[] = [
     status: 'Roadmap',
     body: 'The rtfct standard extended to every edge node. Mobile apps, IoT sensors, and autonomous systems generate rtfcts and file to VLT. Offline-first.',
     href: '/product/roadmap-2-boundary',
-  },
-  {
-    name: 'Civitas Heart',
-    subtitle: 'The Ethical Kernel',
-    status: 'Roadmap',
-    body: 'Moral attestation above legal compliance. Deontological, consequentialist, and virtue-based modules — not just regulatory checklists.',
-    href: '/product/roadmap-3-civitas-heart',
   },
   {
     name: 'White-Label',
@@ -89,18 +83,23 @@ export default function ProductSections() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl font-light uppercase mb-4">{p.name}</h3>
+                <h2 className="text-2xl font-light uppercase mb-4">{p.name}</h2>
                 <p className="text-sm text-white/60 leading-relaxed flex-grow">{p.body}</p>
                 <span className="mt-8 inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-[#C9A227]">
                   Explore
                   <span className="opacity-50 transition-transform duration-300 group-hover:translate-x-1">
-                   
+                    &rarr;
                   </span>
                 </span>
               </Link>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* THE FUTURE OF RTFCT — the product horizons behind the suite above */}
+      <section className="pb-8">
+        <FutureOfRtfct />
       </section>
 
       {/* CLOSING CTA */}
@@ -113,13 +112,18 @@ export default function ProductSections() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/plans" className="prague-btn">
               <span className="a-btn-line" />
-              See Plans
-              
+              View Pricing
+              <span className="opacity-50">&rarr;</span>
+            </Link>
+            <Link href="/plans" className="prague-btn-bone">
+              <span className="a-btn-line" />
+              Get Started
+              <span className="opacity-50">&rarr;</span>
             </Link>
             <Link href="/founder-pass" className="prague-btn-bone">
               <span className="a-btn-line" />
               Apply for Founder Pass
-              
+              <span className="opacity-50">&rarr;</span>
             </Link>
           </div>
         </div>

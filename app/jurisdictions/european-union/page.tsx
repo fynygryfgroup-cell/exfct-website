@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import PricingCta from '@/components/marketing/PricingCta'
 import SubPage from '@/components/SubPage'
 
 export const metadata: Metadata = {
@@ -56,6 +57,11 @@ export default function JurisdictionsEuropeanUnionPage() {
           See Interceptor EU Coverage
         </Link>
       </section>
+      <PricingCta
+        heading="Cover this jurisdiction, and every other one, from day one."
+        label="See Compliance Plans"
+        secondary={{ label: 'All Jurisdictions', href: '/jurisdictions' }}
+      />
     </SubPage>
   )
 }

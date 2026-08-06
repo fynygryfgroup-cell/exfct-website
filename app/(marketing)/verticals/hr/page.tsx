@@ -109,8 +109,6 @@ const dossier: EnforcementDossier = {
   ],
   pricing: {
     label: "HR VERTICAL",
-    base: "$4,500 / month base",
-    perSystem: "+ $700 / month per AI system",
     note: "12-month minimum commitment. Bias audit tooling included.",
   },
   included: [
@@ -136,7 +134,7 @@ const dossier: EnforcementDossier = {
   vanguard: {
     heading: "THE HR VANGUARD COHORT",
     body:
-      "Be among the first 20 employers to deploy structural HR compliance. Vanguard members receive discounted base pricing ($3,500 / month), priority regulatory updates, and direct implementation support.",
+      "Be among the first 20 employers to deploy structural HR compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
     ctaLabel: "JOIN THE HR VANGUARD",
   },
   customPolicy: {

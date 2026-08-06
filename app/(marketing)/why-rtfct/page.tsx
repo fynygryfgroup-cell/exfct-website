@@ -145,7 +145,7 @@ export default function WhyRtfctPage() {
                   </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
+                  <h2 className="font-montserrat text-xl font-light mb-2">{item.title}</h2>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
                 </div>
               </div>
@@ -167,7 +167,7 @@ export default function WhyRtfctPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
           </p>
-          <Link href="/pricing" className="prague-btn">
+          <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />
             VIEW PRICING
           </Link>

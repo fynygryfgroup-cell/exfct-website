@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { RECORD_TIERS, formatUSD } from "@/lib/plans"
 
 export interface CoverageItem {
   title: string
@@ -34,8 +35,6 @@ export interface EnforcementDossier {
   features: FeatureItem[]
   pricing: {
     label: string
-    base: string
-    perSystem: string
     note: string
   }
   included: string[]
@@ -68,7 +67,7 @@ export default function EnforcementDossierPage({
           <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.eyebrow}
           </p>
-          <h1 className="max-w-5xl text-5xl font-light leading-tight text-white lg:text-7xl">
+          <h1 className="max-w-5xl break-words text-4xl font-light leading-tight text-white sm:text-5xl lg:text-7xl">
             {dossier.title}
           </h1>
           <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
@@ -142,9 +141,9 @@ export default function EnforcementDossierPage({
                 key={item.title}
                 className="border border-prague-slate/50 p-6 lg:p-8"
               >
-                <h3 className="text-xl font-light leading-snug text-white lg:text-2xl">
+                <h2 className="text-xl font-light leading-snug text-white lg:text-2xl">
                   {item.title}
-                </h3>
+                </h2>
                 <div className="mt-6 grid gap-6 lg:grid-cols-2">
                   <div>
                     <p className="text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -186,9 +185,9 @@ export default function EnforcementDossierPage({
                 key={feature.title}
                 className="border border-prague-slate/50 p-6"
               >
-                <h3 className="text-sm font-light uppercase tracking-[0.12em] text-prague-gold">
+                <h2 className="text-sm font-light uppercase tracking-[0.12em] text-prague-gold">
                   {feature.title}
-                </h3>
+                </h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-prague-bone/60">
                   {feature.description}
                 </p>
@@ -199,7 +198,7 @@ export default function EnforcementDossierPage({
       </section>
 
       <section className="px-8 py-20 lg:px-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mx-auto max-w-6xl">
           <div className="border border-prague-gold/60 p-8 lg:p-10">
             <p className="text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
               PRICING
@@ -207,18 +206,52 @@ export default function EnforcementDossierPage({
             <h2 className="mt-5 text-2xl font-light text-white">
               {dossier.pricing.label}
             </h2>
-            <p className="mt-6 text-4xl font-light text-white">
-              {dossier.pricing.base}
+            <p className="mt-4 text-sm font-light leading-relaxed text-prague-bone/60">
+              Coverage is sold on the seven record tiers. Systems and seats are bundled into the
+              tier; there is no per-system charge.
             </p>
-            <p className="mt-2 text-sm font-light text-prague-bone/60">
-              {dossier.pricing.perSystem}
-            </p>
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-prague-slate/30">
+                    {['Tier', 'Monthly', 'Annual', 'Records', 'Systems', 'Seats'].map((head) => (
+                      <th
+                        key={head}
+                        className="px-4 py-3 text-xs font-light uppercase tracking-[0.12em] text-prague-gold"
+                      >
+                        {head}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {RECORD_TIERS.map((tier) => (
+                    <tr key={tier.base} className="border-b border-prague-slate/15">
+                      <td className="px-4 py-3 text-sm font-light text-white">{tier.name}</td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
+                        {formatUSD(tier.monthly)}/mo
+                      </td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
+                        {formatUSD(tier.yearly)}/yr
+                      </td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.records}</td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.systems}</td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.seats}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="mt-8 border-t border-prague-slate/30 pt-5 text-xs font-light leading-relaxed text-prague-bone/50">
-              {dossier.pricing.note}
+              {dossier.pricing.note} Annual billing is monthly less 17 percent.
             </p>
+            <a href="/plans" className="prague-btn mt-8">
+              <span className="a-btn-line" />
+              SEE PRICING →
+            </a>
           </div>
 
-          <div>
+          <div className="mt-12">
             <p className="mb-5 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
               WHAT IS INCLUDED
             </p>

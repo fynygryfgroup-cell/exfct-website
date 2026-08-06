@@ -92,6 +92,10 @@ export default function PlansPage() {
         <p className="text-[13px] uppercase tracking-[0.2em] mb-2" style={{ color: GOLD }}>
           Record — Available Now
         </p>
+        <p className="text-sm text-[#F0F0F0]/70 max-w-3xl">
+          Every tier includes rtfct, VLT, policy packs for all jurisdictions, and court-ready
+          attestations. What changes is volume, not coverage.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
           {RECORD_TIERS.map((tier) => {
             const code = planCode(tier.base, interval)
@@ -108,7 +112,7 @@ export default function PlansPage() {
                 }}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl uppercase tracking-[0.05em]">{tier.name}</h3>
+                  <h2 className="text-xl uppercase tracking-[0.05em]">{tier.name}</h2>
                   {isStored && (
                     <span className="text-[10px] uppercase tracking-[0.15em]" style={{ color: GOLD }}>
                       Selected
@@ -164,7 +168,7 @@ export default function PlansPage() {
         </p>
       </section>
 
-      {/* ZONE B — INTERCEPTOR (pre-order) */}
+      {/* ZONE B — INTERCEPTOR (waitlist) */}
       <InterceptorZone />
 
       {/* ZONE C — BOUNDARY (waitlist) */}
@@ -195,11 +199,11 @@ function InterceptorZone() {
   }
 
   return (
-    <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8" style={{ borderTop: "1px solid #1A1A1A" }}>
+    <section id="interceptor" className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8" style={{ borderTop: "1px solid #1A1A1A" }}>
       <h2 className="rtfct-display uppercase text-4xl mb-3">Interceptor</h2>
-      <p className="text-[#F0F0F0] mb-4">Inference-time enforcement. Pre-order now. No charge until go-live.</p>
+      <p className="text-[#F0F0F0] mb-4">Inference-time enforcement. Future state. Reserve now, at no charge.</p>
       <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mb-8">
-        Interceptor is in final development. Pre-order today to lock in 2026 pricing and receive priority activation. Cancel anytime.
+        Interceptor is in development and is not priced. Reserve against your tier today for priority activation; pricing is published at general availability. Cancel anytime.
       </p>
 
       {reserved && (
@@ -213,8 +217,7 @@ function InterceptorZone() {
           <thead>
             <tr className="text-left uppercase tracking-[0.1em] text-[#F0F0F0]/60 text-[12px]">
               <th className="py-3 pr-4">Tier</th>
-              <th className="py-3 pr-4">Base Price</th>
-              <th className="py-3 pr-4">Per System</th>
+              <th className="py-3 pr-4">Pricing</th>
               <th className="py-3">Action</th>
             </tr>
           </thead>
@@ -222,8 +225,7 @@ function InterceptorZone() {
             {INTERCEPTOR_TIERS.map((t) => (
               <tr key={t.code} style={{ borderTop: "1px solid #1A1A1A" }}>
                 <td className="py-4 pr-4">{t.name}</td>
-                <td className="py-4 pr-4">{t.base}</td>
-                <td className="py-4 pr-4">{t.perSystem}</td>
+                <td className="py-4 pr-4 text-[#F0F0F0]/50">Announced at general availability</td>
                 <td className="py-4">
                   <button
                     type="button"
@@ -232,7 +234,7 @@ function InterceptorZone() {
                     className="px-5 py-2 text-[12px] uppercase tracking-[0.1em] disabled:opacity-60"
                     style={{ border: `1px solid ${"#CC5500"}`, color: "#CC5500" }}
                   >
-                    {reserved === t.code ? "Reserved" : "Pre-order"}
+                    {reserved === t.code ? "Reserved" : "Reserve"}
                   </button>
                 </td>
               </tr>
@@ -279,8 +281,7 @@ function BoundaryZone() {
           <thead>
             <tr className="text-left uppercase tracking-[0.1em] text-[#F0F0F0]/60 text-[12px]">
               <th className="py-3 pr-4">Tier</th>
-              <th className="py-3 pr-4">Base Price</th>
-              <th className="py-3 pr-4">Per Device</th>
+              <th className="py-3 pr-4">Availability</th>
               <th className="py-3">Action</th>
             </tr>
           </thead>
@@ -288,8 +289,7 @@ function BoundaryZone() {
             {BOUNDARY_TIERS.map((t) => (
               <tr key={t.name} style={{ borderTop: "1px solid #1A1A1A" }}>
                 <td className="py-4 pr-4">{t.name}</td>
-                <td className="py-4 pr-4">{t.base}</td>
-                <td className="py-4 pr-4">{t.perDevice}</td>
+                <td className="py-4 pr-4 text-[#F0F0F0]/70">Not yet available</td>
                 <td className="py-4 text-[#F0F0F0]/50 text-[12px] uppercase tracking-[0.1em]">Notify Me</td>
               </tr>
             ))}

@@ -27,12 +27,6 @@ const DOCKET = [
   },
 ]
 
-const DOWNLOADS = [
-  { label: 'Sample MSA (PDF)', href: '/how-to/sample-msa' },
-  { label: 'Sample SLA (PDF)', href: '/how-to/sample-sla' },
-  { label: 'Sample WLA (PDF)', href: '/how-to/sample-wla' },
-]
-
 export default function EvidenceDocketPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif] min-h-full">
@@ -65,22 +59,16 @@ export default function EvidenceDocketPage() {
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-5xl p-6" style={{ background: '#0A0A1A', border: '1px solid #1A1A1A' }}>
           <p className="text-[12px] uppercase tracking-[0.14em] mb-4" style={{ color: GOLD }}>
-            Download
+            Contract documents
           </p>
-          <ul className="flex flex-col gap-3">
-            {DOWNLOADS.map((d) => (
-              <li key={d.href}>
-                <a
-                  href={d.href}
-                  download
-                  className="text-sm uppercase tracking-[0.14em] underline"
-                  style={{ color: GOLD }}
-                >
-                  {d.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="text-sm text-white/70">
+            Master services, service level, and white label agreements are issued directly during
+            onboarding rather than published here.{' '}
+            <Link href="/plans" className="underline" style={{ color: GOLD }}>
+              Start with a plan
+            </Link>
+            .
+          </p>
           <p className="text-sm text-white/70 mt-6">
             Vault specifications are documented on the{' '}
             <Link href="/product/vlt" className="underline" style={{ color: GOLD }}>

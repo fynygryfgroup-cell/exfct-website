@@ -82,12 +82,11 @@ describe('GlobalFrame', () => {
     expect(screen.queryByRole('menu', { name: 'Product', hidden: true })).not.toBeInTheDocument();
   });
 
-  it('exposes the HOW TO PDF downloads in the mobile index', () => {
+  it('keeps the contract documents off the mobile index', () => {
     renderAt('/how-to/portal');
     fireEvent.click(screen.getByLabelText('Open navigation'));
-    const msa = screen.getByText('Sample MSA (PDF)').closest('a');
-    expect(msa).toHaveAttribute('href', '/how-to/sample-msa');
-    expect(msa).toHaveAttribute('download');
+    expect(screen.getByText('Provisioning')).toBeInTheDocument();
+    expect(screen.queryByText(/Sample (MSA|SLA|WLA)/)).not.toBeInTheDocument();
   });
 
   it('renders the right utility rail as pages, with SUPPORT as a popup and no drawers', () => {

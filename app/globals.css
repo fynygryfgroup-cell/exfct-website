@@ -118,26 +118,38 @@ nav button {
   text-transform: uppercase;
 }
 
-/* PRAGUE-style CTA button: dark rectangle draws in on load, then the two cross lines emerge. */
+/* ---------------------------------------------------------------------------
+   CTA buttons — the Prague `.a-btn.creative` treatment, ported verbatim from
+   the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
+   gold. At rest the outline is a zero-size transparent box; `.anima` is added
+   by components/CtaReveal.tsx once the button scrolls into range and the
+   rectangle draws itself in corner by corner, the two 22px cross lines last.
+   Hover fills solid and inverts the text, as in the theme.
+   --------------------------------------------------------------------------- */
 .prague-btn,
 .prague-btn-bone,
 .prague-btn-light {
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  box-sizing: border-box;
+  color: rgb(var(--prague-gold));
+  display: inline-flex;
   font-family: var(--font-montserrat), Montserrat, sans-serif;
   font-size: 11px;
-  line-height: 18px;
-  letter-spacing: 2px;
   font-weight: 400;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  text-decoration: none;
-  position: relative;
-  box-sizing: border-box;
+  letter-spacing: 2px;
+  line-height: 18px;
   padding: 15px 46px;
-  background-color: #050505;
-  border: none;
-  color: #fff;
-  transition: color .3s ease-in, border-color .3s ease-in;
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .3s ease-in, background-color .3s ease-in;
+}
+
+.prague-btn-light {
+  color: #050505;
 }
 
 .prague-btn::after,
@@ -146,24 +158,21 @@ nav button {
 .prague-btn-bone::before,
 .prague-btn-light::after,
 .prague-btn-light::before {
+  border: 1px solid transparent;
+  box-sizing: border-box;
   content: '';
   display: block;
-  position: absolute;
-  box-sizing: border-box;
-  width: 0;
   height: 0;
-  border: 1px solid transparent;
-  transition: border-color .3s ease-in;
+  position: absolute;
+  width: 0;
 }
 
 .prague-btn::after,
 .prague-btn-bone::after,
 .prague-btn-light::after {
-  top: 0;
   left: 0;
-  border-top-color: #fff;
-  border-right-color: #fff;
-  animation: prague-draw-1 1.5s ease-out forwards;
+  top: 0;
+  transition: border-color 0s ease-in 1.5s, width .3s ease-in 1.2s, height .3s ease-in .9s;
 }
 
 .prague-btn::before,
@@ -171,57 +180,17 @@ nav button {
 .prague-btn-light::before {
   bottom: 0;
   right: 0;
-  border-bottom-color: #fff;
-  border-left-color: #fff;
-  animation: prague-draw-2 1.5s ease-out 0.3s forwards;
-}
-
-@keyframes prague-draw-1 {
-  0% {
-    width: 0;
-    height: 0;
-  }
-
-  30% {
-    width: 100%;
-    height: 0;
-  }
-
-  60%,
-  100% {
-    width: 100%;
-    height: 100%;
-  }
-}
-
-@keyframes prague-draw-2 {
-
-  0%,
-  20% {
-    width: 0;
-    height: 0;
-  }
-
-  50% {
-    width: 100%;
-    height: 0;
-  }
-
-  80%,
-  100% {
-    width: 100%;
-    height: 100%;
-  }
+  transition: border-color 0s ease-in .9s, width .3s ease-in .6s, height .3s ease-in .3s;
 }
 
 .prague-btn .a-btn-line,
 .prague-btn-bone .a-btn-line,
 .prague-btn-light .a-btn-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
   z-index: 20;
 }
 
@@ -231,28 +200,15 @@ nav button {
 .prague-btn-bone .a-btn-line::before,
 .prague-btn-light .a-btn-line::after,
 .prague-btn-light .a-btn-line::before {
+  background-color: rgb(var(--prague-gold));
+  box-sizing: border-box;
   content: '';
   display: block;
-  position: absolute;
-  box-sizing: border-box;
-  top: 50%;
   height: 1px;
+  position: absolute;
+  top: 50%;
+  transition: width .3s ease-in 0s, background-color .3s ease-in;
   width: 0;
-  background-color: #fff;
-  transition: background-color .3s ease-in;
-  animation: prague-line 0.4s ease-out 1.2s forwards;
-}
-
-@keyframes prague-line {
-
-  0%,
-  50% {
-    width: 0;
-  }
-
-  100% {
-    width: 22px;
-  }
 }
 
 .prague-btn .a-btn-line::before,
@@ -267,49 +223,304 @@ nav button {
   right: -11px;
 }
 
-/* Primary: gold on hover. */
+/* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
+.prague-btn.anima::after,
+.prague-btn.anima::before,
+.prague-btn-bone.anima::after,
+.prague-btn-bone.anima::before,
+.prague-btn-light.anima::after,
+.prague-btn-light.anima::before {
+  height: 100%;
+  width: 100%;
+}
+
+.prague-btn.anima::after,
+.prague-btn-light.anima::after {
+  border-right-color: rgb(var(--prague-gold));
+  border-top-color: rgb(var(--prague-gold));
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn.anima::before,
+.prague-btn-light.anima::before {
+  border-bottom-color: rgb(var(--prague-gold));
+  border-left-color: rgb(var(--prague-gold));
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn.anima .a-btn-line::after,
+.prague-btn.anima .a-btn-line::before,
+.prague-btn-bone.anima .a-btn-line::after,
+.prague-btn-bone.anima .a-btn-line::before,
+.prague-btn-light.anima .a-btn-line::after,
+.prague-btn-light.anima .a-btn-line::before {
+  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
+  width: 22px;
+}
+
 .prague-btn:hover,
 .prague-btn-light:hover {
-  color: #C9A227;
-  background-color: #050505;
-}
-
-.prague-btn:hover::after,
-.prague-btn-light:hover::after {
-  border-top-color: #C9A227;
-  border-right-color: #C9A227;
-}
-
-.prague-btn:hover::before,
-.prague-btn-light:hover::before {
-  border-bottom-color: #C9A227;
-  border-left-color: #C9A227;
+  background-color: rgb(var(--prague-gold));
+  color: #050505;
+  text-decoration: none;
 }
 
 .prague-btn:hover .a-btn-line::after,
 .prague-btn:hover .a-btn-line::before,
 .prague-btn-light:hover .a-btn-line::after,
 .prague-btn-light:hover .a-btn-line::before {
-  background-color: #C9A227;
-}
-
-/* Bone/secondary: blood orange on hover. */
-.prague-btn-bone:hover {
-  color: #CC5500;
   background-color: #050505;
 }
 
-.prague-btn-bone:hover::after {
-  border-top-color: #CC5500;
-  border-right-color: #CC5500;
+/* Bone/white variant for dark backgrounds. */
+.prague-btn-bone {
+  color: #fff;
 }
 
-.prague-btn-bone:hover::before {
-  border-bottom-color: #CC5500;
-  border-left-color: #CC5500;
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before {
+  background-color: #fff;
+}
+
+.prague-btn-bone.anima::after {
+  border-right-color: #fff;
+  border-top-color: #fff;
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn-bone.anima::before {
+  border-bottom-color: #fff;
+  border-left-color: #fff;
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn-bone:hover {
+  background-color: #fff;
+  color: #050505;
+  text-decoration: none;
 }
 
 .prague-btn-bone:hover .a-btn-line::after,
 .prague-btn-bone:hover .a-btn-line::before {
-  background-color: #CC5500;
+  background-color: #050505;
+}
+
+/* ---------------------------------------------------------------------------
+   RESOURCES — rendered markdown (RFT-127 Wave 02).
+   Whitepapers, industry verticals, webinars, and blog posts are rendered from
+   the canonical MD under /content. Weight stays at 400; emphasis is carried by
+   colour, not by boldness. Sharp corners only.
+   --------------------------------------------------------------------------- */
+.rft-prose {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.rft-prose>*:first-child {
+  margin-top: 0;
+}
+
+.rft-prose h2,
+.rft-prose h3,
+.rft-prose h4 {
+  color: #C9A227;
+  /* Clear the fixed top chrome when a table-of-contents anchor jumps here. */
+  scroll-margin-top: 120px;
+  font-weight: 300;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.rft-prose h2 {
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  margin: 3rem 0 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.rft-prose h3 {
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  margin: 2rem 0 0.75rem;
+}
+
+.rft-prose h4 {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.rft-prose h2 a,
+.rft-prose h3 a,
+.rft-prose h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rft-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.rft-prose strong {
+  color: #FFFFFF;
+  font-weight: 400;
+}
+
+.rft-prose em {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.rft-prose a {
+  color: #C9A227;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.rft-prose a:hover {
+  border-bottom-color: #C9A227;
+}
+
+.rft-prose ul,
+.rft-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+}
+
+.rft-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.rft-prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-prose ul>li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-prose ul>li::before {
+  background: #C9A227;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+.rft-prose blockquote {
+  border-left: 1px solid rgba(201, 162, 39, 0.5);
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.rft-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 2.5rem 0;
+}
+
+.rft-prose code {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+}
+
+.rft-prose pre {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.rft-prose pre code {
+  border: 0;
+  padding: 0;
+}
+
+/* Tables scroll horizontally on narrow viewports. */
+.rft-prose .rft-table-scroll,
+.rft-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rft-prose table {
+  border-collapse: collapse;
+  margin: 0 0 1.5rem;
+  white-space: nowrap;
+}
+
+.rft-prose th,
+.rft-prose td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 400;
+  padding: 0.65rem 1.25rem 0.65rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rft-prose th {
+  color: #C9A227;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Static page measure and section rhythm.
+
+   Every static surface is centred on a single ~900px column so the line length
+   stays readable inside the asymmetric rails, and consecutive sections are
+   separated by a centred white hairline at 60% width. Both rules live here
+   rather than on each page so a new page inherits the layout for free.
+--------------------------------------------------------------------------- */
+.rft-page {
+  margin-inline: auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.rft-page section+section::before,
+.rft-page main>section+section::before {
+  background: rgba(255, 255, 255, 0.6);
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 auto 3rem;
+  width: 60%;
+}
+
+/* Wide data tables keep their own measure and scroll rather than compress. */
+.rft-page table {
+  max-width: 100%;
+}
+
+/* Reduced motion: the outline still resolves, it just does not draw itself. */
+@media (prefers-reduced-motion: reduce) {
+
+  .prague-btn::after,
+  .prague-btn::before,
+  .prague-btn-bone::after,
+  .prague-btn-bone::before,
+  .prague-btn-light::after,
+  .prague-btn-light::before,
+  .prague-btn .a-btn-line::after,
+  .prague-btn .a-btn-line::before,
+  .prague-btn-bone .a-btn-line::after,
+  .prague-btn-bone .a-btn-line::before,
+  .prague-btn-light .a-btn-line::after,
+  .prague-btn-light .a-btn-line::before {
+    transition: none;
+  }
 }

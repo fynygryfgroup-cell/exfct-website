@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { getBlogPageCount, getBlogPosts, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").replace(/\/$/, "")
 
@@ -7,7 +8,8 @@ const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").repla
 const ROUTES = [
   "/",
   "/product",
-  "/pricing",
+  "/vision",
+  "/plans",
   "/licensing",
   "/engagement",
   "/verticals",
@@ -29,7 +31,6 @@ const ROUTES = [
   "/product/vlt",
   "/product/interceptor",
   "/product/roadmap-2-boundary",
-  "/product/roadmap-3-civitas-heart",
   "/product/white-label",
   "/zero-contact",
   "/how-to/onboarding",
@@ -45,13 +46,22 @@ const ROUTES = [
   "/terms",
   "/cancellation",
   "/safe-harbor",
-  "/msa",
-  "/sla",
 ]
+
+// Resource routes are derived from the canonical markdown under /content.
+function resourceRoutes(): string[] {
+  const routes = ["/resources/whitepapers", "/resources/industry", "/resources/webinars", "/resources/blog"]
+  routes.push(...getWhitepapers().map((paper) => `/resources/whitepapers/${paper.slug}`))
+  routes.push(...getVerticals().map((vertical) => `/resources/industry/${vertical.slug}`))
+  routes.push(...getWebinars().map((webinar) => `/resources/webinars/${webinar.slug}`))
+  routes.push(...getBlogPosts().map((post) => `/resources/blog/${post.slug}`))
+  for (let page = 2; page <= getBlogPageCount(); page += 1) routes.push(`/resources/blog/page/${page}`)
+  return routes
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
-  return ROUTES.map((route) => ({
+  return [...ROUTES, ...resourceRoutes()].map((route) => ({
     url: `${BASE_URL}${route}`,
     lastModified,
     changeFrequency: "monthly",

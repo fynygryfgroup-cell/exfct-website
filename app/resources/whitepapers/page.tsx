@@ -1,18 +1,44 @@
+import PricingCta from '@/components/marketing/PricingCta'
 import type { Metadata } from 'next'
-import SubPage from '@/components/SubPage'
+import { ResourceCard, ResourceHeader } from '@/components/resources/ResourceChrome'
+import { formatDate, getWhitepapers, readingMinutes } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: "Whitepapers — Resources — RTFCT",
-  description: "RTFCT whitepapers on structural AI compliance, the evidence substrate, and jurisdiction-aware enforcement.",
+  title: 'Whitepapers — Resources — RTFCT',
+  description:
+    'RTFCT whitepapers on regulatory theatre, the cost of inaction, inference-time enforcement, and the structural compliance imperative.',
 }
 
-export default function ResourcesWhitepapersPage() {
+export default function WhitepapersIndexPage() {
+  const whitepapers = getWhitepapers()
+
   return (
-    <SubPage
-      kicker="Resources"
-      title="Whitepapers"
-      intro="Long-form technical and regulatory analysis on structural compliance, the evidence substrate, and jurisdiction-aware enforcement."
-      sections={[{"heading":"The Structural Layer","body":"Why policy documents are not controls, and how inference-time enforcement changes the compliance posture of AI systems."},{"heading":"The 1,095-Day Anchor","body":"The evidentiary case for a fixed retention floor and what it means in EU, federal, and state discovery."},{"heading":"Jurisdiction-Aware Policy","body":"A model for mapping overlapping regimes onto a single set of versioned enforcement rules."},{"heading":"Get the Library","body":"Enter your work email to receive the full whitepaper library as PDF downloads."}]}
-    />
+    <main className="min-h-full bg-[#050505] font-['Montserrat',sans-serif] text-white">
+      <ResourceHeader
+        trail={[{ label: 'Resources', href: '/resources' }, { label: 'Whitepapers' }]}
+        kicker="Intelligence Archive"
+        title="Whitepapers"
+        intro="Long-form regulatory and technical analysis. Every paper is published from its markdown source and is available as a generated PDF."
+      />
+      <section className="px-8 pb-24 lg:px-20">
+        <div className="grid max-w-6xl grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
+          {whitepapers.map((paper) => (
+            <ResourceCard
+              key={paper.slug}
+              href={`/resources/whitepapers/${paper.slug}`}
+              kicker={`WP${paper.order}`}
+              title={paper.title}
+              description={paper.subtitle || undefined}
+              meta={`${formatDate(paper.published)}  ·  ${readingMinutes(paper.words)} MIN READ`}
+            />
+          ))}
+        </div>
+      </section>
+      <PricingCta
+        heading="The archive is free. The coverage it describes starts here."
+        label="See Pricing"
+        secondary={{ label: 'Get Started', href: '/plans' }}
+      />
+    </main>
   )
 }

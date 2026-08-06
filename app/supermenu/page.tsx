@@ -13,11 +13,11 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     heading: 'Product',
     links: [
       { label: 'Product Overview', href: '/product' },
+      { label: 'Vision — Today & Tomorrow', href: '/vision' },
       { label: 'RTFCT', href: '/product/rtfct' },
       { label: 'VLT', href: '/product/vlt' },
       { label: 'Interceptor', href: '/product/interceptor' },
       { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
-      { label: 'Roadmap 3 — Civitas Heart', href: '/product/roadmap-3-civitas-heart' },
       { label: 'White Label', href: '/product/white-label' },
     ],
   },
@@ -45,7 +45,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     links: [
       { label: 'Resources', href: '/resources' },
       { label: 'Whitepapers', href: '/resources/whitepapers' },
-      { label: 'Case Studies', href: '/resources/case-studies' },
+      { label: 'Industry', href: '/resources/industry' },
       { label: 'Blog', href: '/resources/blog' },
       { label: 'Webinars', href: '/resources/webinars' },
       { label: 'Evidence Docket', href: '/evidence-docket' },
@@ -67,7 +67,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     heading: 'Commercial',
     links: [
       { label: 'Plans', href: '/plans' },
-      { label: 'Pricing', href: '/pricing' },
+      { label: 'Pricing', href: '/plans' },
       { label: 'Vanguard Cohort', href: '/vanguard' },
       { label: 'Founder Pass', href: '/founder-pass' },
       { label: 'Contact', href: '/contact' },
