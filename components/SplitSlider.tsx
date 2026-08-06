@@ -350,10 +350,11 @@ export default function SplitSlider() {
 
       <div className="rfth-slides">
         {SLIDES.map((s, i) => {
+          const copyLeft = i % 2 !== 0
           const isFinal = i === N - 1
           const copy = <Copy s={s} />
-          const left = <Visual s={s} />
-          const right = copy
+          const left = copyLeft ? copy : <Visual s={s} />
+          const right = copyLeft ? <Visual s={s} /> : copy
           return (
             <article
               key={s.id}
