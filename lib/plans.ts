@@ -34,6 +34,16 @@ export const RECORD_TIERS: RecordTier[] = [
   { base: 'sovereign_vault', name: 'Sovereign Vault', monthly: 25000, yearly: 250000, records: 'Unlimited', systems: 'Unlimited', seats: 'Unlimited', highlighted: true },
 ]
 
+export const TIER_DESCRIPTIONS: Record<string, string> = {
+  community_s: '10k rtfct records, 1 system, 5 seats',
+  community_m: '50k rtfct records, 1 system, 10 seats',
+  community_l: '150k rtfct records, 1 system, 20 seats',
+  forensic: '300k rtfct records, 3 systems, 50 seats',
+  fortress: '500k rtfct records, 5 systems, 75 seats',
+  dedicated: 'Unlimited rtfct records, 10 systems, 100 seats',
+  sovereign_vault: 'Unlimited rtfct records, systems, and seats with sovereign isolation',
+}
+
 // ZONE A+ — WHITE LABEL (partner firm-as-client). Minimum yearly commitment.
 // Partners resell with their own markup; downstream economics are not RTFCT's concern.
 export interface WhiteLabelTier {
