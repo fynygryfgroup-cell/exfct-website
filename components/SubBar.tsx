@@ -51,6 +51,15 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
 
         {isHome && view === 'deck' && (
           <div className="rft-subbar-dots" role="tablist" aria-label="Slide navigation">
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={() => goToSlide(activeSlide - 1)}
+              disabled={activeSlide === 0}
+              className="rft-subbar-arrow rft-subbar-arrow-prev"
+            >
+              &lt;
+            </button>
             {Array.from({ length: N }).map((_, i) => (
               <button
                 key={i}
@@ -65,6 +74,15 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
                 <span className="rft-subbar-dot-mark" aria-hidden="true" />
               </button>
             ))}
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={() => goToSlide(activeSlide + 1)}
+              disabled={activeSlide === N - 1}
+              className="rft-subbar-arrow rft-subbar-arrow-next"
+            >
+              &gt;
+            </button>
           </div>
         )}
 
@@ -90,6 +108,9 @@ const SUBBAR_CSS = `
 .rft-view-button:hover,.rft-view-button:focus-visible{color:#CC5500;outline:none;}
 .rft-view-button[data-active]{color:#050505;background:#C9A227;}
 .rft-subbar-dots{position:absolute;left:50%;transform:translateX(-50%);height:100%;display:flex;align-items:center;gap:10px;}
+.rft-subbar-arrow{width:18px;height:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.5);transition:color 200ms ease-in-out;}
+.rft-subbar-arrow:disabled{opacity:0.25;cursor:default;}
+.rft-subbar-arrow:hover:not(:disabled),.rft-subbar-arrow:focus-visible:not(:disabled){color:#C9A227;outline:none;}
 .rft-subbar-dot{width:18px;height:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
 .rft-subbar-dot-mark{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35);transition:background-color 200ms ease-in-out,transform 200ms ease-in-out;}
 .rft-subbar-dot[data-active] .rft-subbar-dot-mark{background:#C9A227;transform:scale(1.35);}

@@ -11,7 +11,7 @@ export default function AccessRail() {
 }
 
 const RAIL_CSS = `
-.rft-rightrail{position:fixed;top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottom}px;right:0;width:${FRAME.right}px;z-index:110;border-left:1px solid ${HAIRLINE};}
+.rft-rightrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;right:0;width:${FRAME.right}px;z-index:110;border-left:1px solid ${HAIRLINE};}
 .rft-desktop-frame{display:none;}
 @media (min-width:${FRAME.desktopMin}px){.rft-rightrail.rft-desktop-frame{display:block;}}
 `

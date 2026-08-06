@@ -123,7 +123,7 @@ nav button {
    the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
    gold. At rest the outline is a zero-size transparent box; `.anima` is added
    by components/CtaReveal.tsx once the button scrolls into range and the
-   rectangle draws itself in corner by corner, the two 22px cross lines last.
+   rectangle draws itself in corner by corner, the two 18px cross lines last.
    Hover fills solid and inverts the text, as in the theme.
    --------------------------------------------------------------------------- */
 .prague-btn,
@@ -214,48 +214,48 @@ nav button {
 .prague-btn .a-btn-line::before,
 .prague-btn-bone .a-btn-line::before,
 .prague-btn-light .a-btn-line::before {
-  left: -11px;
+  left: -9px;
 }
 
 .prague-btn .a-btn-line::after,
 .prague-btn-bone .a-btn-line::after,
 .prague-btn-light .a-btn-line::after {
-  right: -11px;
+  right: -9px;
 }
 
 /* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
-.prague-btn.anima::after,
-.prague-btn.anima::before,
-.prague-btn-bone.anima::after,
-.prague-btn-bone.anima::before,
-.prague-btn-light.anima::after,
-.prague-btn-light.anima::before {
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-bone::after,
+.prague-btn-bone::before,
+.prague-btn-light::after,
+.prague-btn-light::before {
   height: 100%;
   width: 100%;
 }
 
-.prague-btn.anima::after,
-.prague-btn-light.anima::after {
+.prague-btn::after,
+.prague-btn-light::after {
   border-right-color: rgb(var(--prague-gold));
   border-top-color: rgb(var(--prague-gold));
   transition: width .3s ease-out, height .3s ease-out .3s;
 }
 
-.prague-btn.anima::before,
-.prague-btn-light.anima::before {
+.prague-btn::before,
+.prague-btn-light::before {
   border-bottom-color: rgb(var(--prague-gold));
   border-left-color: rgb(var(--prague-gold));
   transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
 }
 
-.prague-btn.anima .a-btn-line::after,
-.prague-btn.anima .a-btn-line::before,
-.prague-btn-bone.anima .a-btn-line::after,
-.prague-btn-bone.anima .a-btn-line::before,
-.prague-btn-light.anima .a-btn-line::after,
-.prague-btn-light.anima .a-btn-line::before {
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
   transition: width .3s ease-out 1.2s, background-color .3s ease-in;
-  width: 22px;
+  width: 18px;
 }
 
 .prague-btn:hover,
@@ -282,13 +282,13 @@ nav button {
   background-color: #fff;
 }
 
-.prague-btn-bone.anima::after {
+.prague-btn-bone::after {
   border-right-color: #fff;
   border-top-color: #fff;
   transition: width .3s ease-out, height .3s ease-out .3s;
 }
 
-.prague-btn-bone.anima::before {
+.prague-btn-bone::before {
   border-bottom-color: #fff;
   border-left-color: #fff;
   transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
@@ -303,6 +303,13 @@ nav button {
 .prague-btn-bone:hover .a-btn-line::after,
 .prague-btn-bone:hover .a-btn-line::before {
   background-color: #050505;
+}
+
+/* Minimum 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
+.prague-btn+.prague-btn,
+.prague-btn-bone+.prague-btn-bone,
+.prague-btn-light+.prague-btn-light {
+  margin-left: 20px;
 }
 
 /* ---------------------------------------------------------------------------

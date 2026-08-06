@@ -19,6 +19,6 @@ const NAV_CSS = `
 .rft-desktop-frame{display:none;}
 @media (min-width:${FRAME.desktopMin}px){
   .rft-leftrail.rft-desktop-frame{display:block;}
-  .rft-leftrail{position:fixed;top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};}
+  .rft-leftrail{position:fixed;top:${FRAME.top}px;bottom:${FRAME.bottom}px;left:0;width:${FRAME.left}px;z-index:110;border-right:1px solid ${HAIRLINE};}
 }
 `

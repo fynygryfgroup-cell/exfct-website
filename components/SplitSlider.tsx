@@ -150,15 +150,24 @@ const SLIDER_CSS = `
   .rfth-divider{display:none;}
   .rfth-rail{right:14px;gap:12px;}
 }
-.rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 32px 120px;}
-.rfth-brief-inner{max-width:54rem;margin:0 auto;}
-.rfth-brief-slide{padding:40px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
-.rfth-brief-slide:last-child{border-bottom:0;}
+.rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 20px 120px;}
+.rfth-brief-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;max-width:1200px;margin:0 auto;}
+.rfth-brief-hero{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:40px;margin-bottom:20px;}
+.rfth-brief-hero-media{position:relative;min-height:320px;}
+.rfth-brief-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.rfth-brief-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:24px;}
+.rfth-brief-card{grid-column:span 4;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.1);}
+.rfth-brief-card:nth-child(n+5){grid-column:span 3;}
+.rfth-brief-card-media{position:relative;height:180px;}
+.rfth-brief-card-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.rfth-brief-card-copy{padding:20px;}
 .rfth-brief-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.14em;color:#C9A227;margin-bottom:12px;}
-.rfth-brief-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.5rem,3vw,2.5rem);margin-bottom:16px;}
-.rfth-brief-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.72;line-height:1.6;font-size:clamp(1rem,1.35vw,1.125rem);margin-bottom:20px;}
-.rfth-brief-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:#C9A227;border:1px solid #C9A227;padding:12px 18px;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rfth-brief-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.4vw,1.75rem);margin-bottom:12px;}
+.rfth-brief-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.72;line-height:1.5;font-size:clamp(0.875rem,1.2vw,1rem);margin-bottom:16px;}
+.rfth-brief-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:#C9A227;border:1px solid #C9A227;padding:10px 16px;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
 .rfth-brief-cta:hover,.rfth-brief-cta:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+@media (max-width:1023px){.rfth-brief-hero{grid-template-columns:1fr;}.rfth-brief-card,.rfth-brief-card:nth-child(n+5){grid-column:1 / -1;}.rfth-brief-hero-media{min-height:220px;}}
+@media (max-width:767px){.rfth-brief{padding-left:16px;padding-right:16px;}.rfth-brief-card,.rfth-brief-card:nth-child(n+5){grid-column:1 / -1;}}
 `
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
@@ -196,16 +205,49 @@ function Visual({ s }: { s: Slide }) {
   )
 }
 
+function BriefMedia({ s }: { s: Slide }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div className="rfth-brief-visual" role="img" aria-label={s.imageAlt}>
+      <div className="rfth-visual-fallback" aria-hidden="true" />
+      {!failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="rfth-visual-img" src={s.image} alt="" aria-hidden="true" loading="lazy" onError={() => setFailed(true)} />
+      )}
+    </div>
+  )
+}
+
 function ExecutiveBrief() {
   return (
     <section className="rfth-brief" aria-label="Executive brief">
-      <div className="rfth-brief-inner">
-        {SLIDES.map((s, i) => (
-          <article key={s.id} className="rfth-brief-slide" id={`brief-${s.id}`}>
-            <p className="rfth-brief-number">{String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
-            <h2 className="rfth-brief-title">{s.headline}</h2>
-            <p className="rfth-brief-body">{s.subhead}</p>
-            <a className="rfth-brief-cta" href={s.cta.href}>{s.cta.label}</a>
+      <div className="rfth-brief-grid">
+        <article className="rfth-brief-hero">
+          <div className="rfth-brief-hero-media">
+            <BriefMedia s={SLIDES[0]} />
+          </div>
+          <div className="rfth-brief-hero-copy">
+            <p className="rfth-brief-number">01 / {String(SLIDES.length).padStart(2, '0')}</p>
+            <h2 className="rfth-brief-title">{SLIDES[0].headline}</h2>
+            <p className="rfth-brief-body">{SLIDES[0].subhead}</p>
+            <a className="prague-btn" href={SLIDES[0].cta.href}>
+              <span className="a-btn-line" />
+              {SLIDES[0].cta.label}
+            </a>
+          </div>
+        </article>
+
+        {SLIDES.slice(1).map((s, i) => (
+          <article key={s.id} className="rfth-brief-card">
+            <div className="rfth-brief-card-media">
+              <BriefMedia s={s} />
+            </div>
+            <div className="rfth-brief-card-copy">
+              <p className="rfth-brief-number">{String(i + 2).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
+              <h2 className="rfth-brief-title">{s.headline}</h2>
+              <p className="rfth-brief-body">{s.subhead}</p>
+              <a className="rfth-brief-cta" href={s.cta.href}>{s.cta.label}</a>
+            </div>
           </article>
         ))}
       </div>
@@ -308,11 +350,10 @@ export default function SplitSlider() {
 
       <div className="rfth-slides">
         {SLIDES.map((s, i) => {
-          const copyLeft = i % 2 === 0
           const isFinal = i === N - 1
           const copy = <Copy s={s} />
-          const left = copyLeft ? copy : <Visual s={s} />
-          const right = copyLeft ? <Visual s={s} /> : copy
+          const left = <Visual s={s} />
+          const right = copy
           return (
             <article
               key={s.id}
