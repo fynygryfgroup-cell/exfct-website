@@ -70,6 +70,18 @@ strong {
   font-weight: 400 !important;
 }
 
+/* Italics enforcement: no italic style anywhere. */
+i,
+em,
+.italic {
+  font-style: normal !important;
+}
+
+/* Underline enforcement: no decorative underlines except active hyperlinks. */
+u {
+  text-decoration: none !important;
+}
+
 /* Every header on the site is Montserrat, ALL CAPS. No mixed-case titles. */
 h1,
 h2,

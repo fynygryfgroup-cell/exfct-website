@@ -1,107 +1,79 @@
 "use client"
-import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { FRAME, HAIRLINE } from '@/lib/frame'
+import { useHomeView } from './HomeViewContext'
 
-// 48px sub-navigation bar, directly beneath the top bar on every static page.
-// It does not replace the left index or the right utility rail — it routes
-// visitors to the five most pertinent surfaces on the site.
-//
-//   JURISDICTIONS | INTERCEPTOR | ROADMAP | EVIDENCE DOCKET | EXPRESS
-//
-// The entries are flushed to the right edge of the content zone. EXPRESS is
-// not a route: it toggles a hairline-bounded dropdown that hangs from its own
-// button, styled like the left-rail flyouts — gold header, white actions,
-// 0.5px hairline dividers.
-
-interface SubBarItem {
-  label: string
-  href?: string
+interface SubBarProps {
+  onConsoleOpen: () => void
 }
 
-const SUB_NAV: SubBarItem[] = [
-  { label: 'Jurisdictions', href: '/jurisdictions' },
-  { label: 'Interceptor', href: '/product/interceptor' },
-  { label: 'Roadmap', href: '/roadmap' },
-  { label: 'Evidence Docket', href: '/evidence-docket' },
-  { label: 'Express' },
-]
+const N = 11
 
-const EXPRESS_ACTIONS: { label: string; href: string; download?: boolean }[] = [
-  { label: 'Download Proof Pack', href: '/evidence-docket' },
-  { label: 'Pre-order Interceptor', href: '/plans' },
-  { label: 'Verify Cryptographic Vault Specs', href: '/product/vlt' },
-]
-
-const isActive = (href: string, pathname: string) =>
-  href === pathname || pathname.startsWith(`${href}/`)
-
-export default function SubBar({ activePath }: { activePath: string }) {
-  const [expressOpen, setExpressOpen] = useState(false)
+export default function SubBar({ onConsoleOpen }: SubBarProps) {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const { view, setView, activeSlide, goToSlide } = useHomeView()
   const wrapRef = useRef<HTMLDivElement>(null)
 
-  // The dropdown collapses when the visitor clicks anywhere outside it,
-  // presses Escape, or clicks EXPRESS again.
+  // Clicking outside the console is handled inside SystemConsole.
   useEffect(() => {
-    if (!expressOpen) return
-    const onDown = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setExpressOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setExpressOpen(false)
-    }
-    document.addEventListener('mousedown', onDown)
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onDown)
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [expressOpen])
-
-  // Collapse on navigation.
-  useEffect(() => {
-    setExpressOpen(false)
-  }, [activePath])
+    // no-op: kept for future global sub-bar behaviour
+  }, [pathname])
 
   return (
     <div ref={wrapRef} className="rft-subbar-wrap">
-      <nav className="rft-subbar" aria-label="Express navigation" style={{ background: '#050505' }}>
-        {SUB_NAV.map((item) =>
-          item.href ? (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="rft-subbar-link"
-              data-active={isActive(item.href, activePath) || undefined}
-              aria-current={activePath === item.href ? 'page' : undefined}
-            >
-              {item.label}
-            </Link>
-          ) : (
-            <span key={item.label} className="rft-subbar-slot">
+      <nav className="rft-subbar" aria-label="System control">
+        <div className="rft-subbar-left">
+          {isHome ? (
+            <div className="rft-view-toggle" role="group" aria-label="Home view mode">
               <button
                 type="button"
-                className="rft-subbar-link"
-                aria-expanded={expressOpen}
-                data-dulled={expressOpen || undefined}
-                onClick={() => setExpressOpen((v) => !v)}
+                data-active={view === 'deck' || undefined}
+                onClick={() => setView('deck')}
+                className="rft-view-button"
               >
-                {item.label}
+                DECK VIEW
               </button>
+              <button
+                type="button"
+                data-active={view === 'executive' || undefined}
+                onClick={() => setView('executive')}
+                className="rft-view-button"
+              >
+                EXECUTIVE VIEW
+              </button>
+            </div>
+          ) : (
+            <span className="rft-subbar-void" />
+          )}
+        </div>
 
-              {expressOpen && (
-                <div className="rft-express" role="menu" aria-label="Express actions" style={{ background: '#050505' }}>
-                  <span className="rft-express-head">{item.label}</span>
-                  {EXPRESS_ACTIONS.map((a) => (
-                    <Link key={a.label} href={a.href} className="rft-express-action">
-                      {a.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </span>
-          )
+        {isHome && view === 'deck' && (
+          <div className="rft-subbar-dots" role="tablist" aria-label="Slide navigation">
+            {Array.from({ length: N }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === activeSlide ? 'true' : undefined}
+                data-active={i === activeSlide || undefined}
+                onClick={() => goToSlide(i)}
+                className="rft-subbar-dot"
+              >
+                <span className="rft-subbar-dot-mark" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
         )}
+
+        <div className="rft-subbar-right">
+          <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open system console">
+            <span>SYSTEM CONSOLE</span>
+            <span className="rft-console-hamburger" aria-hidden="true">☰</span>
+          </button>
+        </div>
       </nav>
 
       <style dangerouslySetInnerHTML={{ __html: SUBBAR_CSS }} />
@@ -109,22 +81,30 @@ export default function SubBar({ activePath }: { activePath: string }) {
   )
 }
 
-// The sub-bar spans the content zone between the rails on desktop and the
-// full viewport below the desktop breakpoint; the EXPRESS dropdown hangs from
-// its button. Every edge is a 1px white hairline at 15% opacity.
 const SUBBAR_CSS = `
-.rft-subbar{position:fixed;top:${FRAME.top}px;left:0;right:0;height:${FRAME.subBar}px;z-index:115;display:flex;align-items:stretch;justify-content:flex-end;border-bottom:1px solid ${HAIRLINE};}
-.rft-subbar-link{display:flex;align-items:center;white-space:nowrap;background:transparent;border:0;border-left:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:0 20px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
-.rft-subbar-link:hover,.rft-subbar-link:focus-visible{color:#CC5500;outline:none;}
-.rft-subbar-link[data-active]{color:#C9A227;background:#0A0A1A;}
-.rft-subbar-link[data-dulled]{color:rgba(255,255,255,0.15);}
-.rft-subbar-slot{position:relative;display:flex;align-items:stretch;}
-.rft-express{position:absolute;top:100%;right:0;min-width:260px;z-index:120;display:flex;flex-direction:column;border:1px solid ${HAIRLINE};}
-.rft-express-head{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;padding:12px 18px;border-bottom:1px solid ${HAIRLINE};}
-.rft-express-action{display:block;border-bottom:0.5px solid ${HAIRLINE};font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;text-decoration:none;padding:10px 18px;transition:color 200ms ease-in-out;}
-.rft-express-action:last-child{border-bottom:0;}
-.rft-express-action:hover,.rft-express-action:focus-visible{color:#CC5500;outline:none;}
+.rft-subbar{position:fixed;top:${FRAME.top}px;left:0;right:0;height:${FRAME.subBar}px;z-index:115;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid ${HAIRLINE};background:#050505;}
+.rft-subbar-left,.rft-subbar-right{display:flex;align-items:stretch;}
+.rft-subbar-void{display:inline-block;width:1px;}
+.rft-view-toggle{display:flex;align-items:stretch;}
+.rft-view-button{display:flex;align-items:center;background:transparent;border:0;border-right:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
+.rft-view-button:hover,.rft-view-button:focus-visible{color:#CC5500;outline:none;}
+.rft-view-button[data-active]{color:#050505;background:#C9A227;}
+.rft-subbar-dots{position:absolute;left:50%;transform:translateX(-50%);height:100%;display:flex;align-items:center;gap:10px;}
+.rft-subbar-dot{width:18px;height:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+.rft-subbar-dot-mark{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35);transition:background-color 200ms ease-in-out,transform 200ms ease-in-out;}
+.rft-subbar-dot[data-active] .rft-subbar-dot-mark{background:#C9A227;transform:scale(1.35);}
+.rft-subbar-dot:hover .rft-subbar-dot-mark,.rft-subbar-dot:focus-visible .rft-subbar-dot-mark{background:#CC5500;outline:none;}
+.rft-console-trigger{display:flex;align-items:center;gap:10px;background:transparent;border:0;border-left:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;transition:color 200ms ease-in-out;}
+.rft-console-trigger:hover,.rft-console-trigger:focus-visible{color:#C9A227;outline:none;}
+.rft-console-hamburger{font-size:13px;}
 @media (min-width:${FRAME.desktopMin}px){
   .rft-subbar{left:${FRAME.left}px;right:${FRAME.right}px;}
+}
+@media (max-width:${FRAME.desktopMin - 1}px){
+  .rft-view-button{padding:0 10px;font-size:8px;}
+  .rft-console-trigger span:first-child{display:none;}
+  .rft-console-hamburger{font-size:15px;}
+  .rft-subbar-dot-mark{width:5px;height:5px;}
+  .rft-subbar-dots{gap:6px;}
 }
 `

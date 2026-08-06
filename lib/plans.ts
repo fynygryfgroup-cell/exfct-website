@@ -25,8 +25,8 @@ export interface RecordTier {
 
 // ZONE A — RECORD (available now). Core rtfct + VLT.
 export const RECORD_TIERS: RecordTier[] = [
-  { base: 'community_s', name: 'Community S', monthly: 2400, yearly: 24000, records: '10k', systems: '1', seats: '5' },
-  { base: 'community_m', name: 'Community M', monthly: 4800, yearly: 48000, records: '50k', systems: '1', seats: '10' },
+  { base: 'community_s', name: 'Community S', monthly: 2000, yearly: 20000, records: '10k', systems: '1', seats: '5' },
+  { base: 'community_m', name: 'Community M', monthly: 4000, yearly: 40000, records: '50k', systems: '1', seats: '10' },
   { base: 'community_l', name: 'Community L', monthly: 7200, yearly: 72000, records: '150k', systems: '1', seats: '20' },
   { base: 'forensic', name: 'Forensic', monthly: 9600, yearly: 96000, records: '300k', systems: '3', seats: '50' },
   { base: 'fortress', name: 'Fortress', monthly: 15000, yearly: 150000, records: '500k', systems: '5', seats: '75' },

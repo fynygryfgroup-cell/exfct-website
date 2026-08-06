@@ -118,10 +118,9 @@ export default function PlansPage() {
                 {interval === "yearly" ? (
                   <>
                     <p className="text-3xl mb-1">
-                      {formatUSD(disc.monthlyEquivalent)}
-                      <span className="text-sm text-[#F0F0F0]/60 ml-1">/mo</span>
+                      {formatUSD(disc.yearlyTotal)}
+                      <span className="text-sm text-[#F0F0F0]/60 ml-1">/year</span>
                     </p>
-                    <p className="text-sm text-[#F0F0F0]/60">{formatUSD(disc.yearlyTotal)} billed yearly</p>
                     {disc.savings > 0 && (
                       <span
                         className="inline-block mt-2 text-[11px] uppercase tracking-[0.15em] px-2 py-1"

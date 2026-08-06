@@ -1,28 +1,9 @@
 "use client"
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useHomeView } from './HomeViewContext'
 import JurisdictionsHandoff from './JurisdictionsHandoff'
 import JurisdictionsHero from './JurisdictionsHero'
-
-// RFT — Global Patchwork split-slider.
-//
-// A full-width 50/50 split hero. Ten narrative slides plus a final transition
-// slide that hands off to the Jurisdictions section. Each transition flips the
-// sides: the copy alternates left <-> right and the imagery alternates the
-// opposite way. On every activation the physically-left half slides UP into
-// place and the physically-right half slides DOWN, both cross-fading over
-// 0.5s ease-in-out.
-//
-// Locked palette for this hero (Visual Physics Canon + burnt-orange accent):
-//   Void   #050505  · field / background
-//   Blue   #1A1A1A  · Institutional Blue (primary structure)
-//   Gold   #C9A227  · Premium Gold (wordmarks, arrows, CTAs, active state)
-//   Orange #cc5500  · Burnt Orange (sparingly — 10-15% accent)
-//   White  #FFFFFF  · text / readability
-//
-// Imagery is AI-generated raster served from /assets/slides/slide-NN.webp. Each
-// slot has a palette-only gradient fallback so the hero renders on-brand even
-// before an image is dropped in (or if one fails to load).
 
 interface Slide {
   id: number
@@ -159,7 +140,7 @@ const SLIDER_CSS = `
 .rfth-arrow:disabled{opacity:0.3;cursor:default;}
 .rfth-arrow svg{width:22px;height:22px;}
 .rfth-counter{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);user-select:none;}
-.rfth-counter b{font-weight:400;color:#C9A227;}
+.rfth-counter span.rfth-counter-active{font-weight:400;color:#C9A227;}
 .rfth-dots{display:flex;flex-direction:column;align-items:center;gap:2px;}
 .rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:7px;margin:-2px 0;background:transparent;border:0;}
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
@@ -169,6 +150,15 @@ const SLIDER_CSS = `
   .rfth-divider{display:none;}
   .rfth-rail{right:14px;gap:12px;}
 }
+.rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 32px 120px;}
+.rfth-brief-inner{max-width:54rem;margin:0 auto;}
+.rfth-brief-slide{padding:40px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+.rfth-brief-slide:last-child{border-bottom:0;}
+.rfth-brief-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.14em;color:#C9A227;margin-bottom:12px;}
+.rfth-brief-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.5rem,3vw,2.5rem);margin-bottom:16px;}
+.rfth-brief-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.72;line-height:1.6;font-size:clamp(1rem,1.35vw,1.125rem);margin-bottom:20px;}
+.rfth-brief-cta{display:inline-block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:#C9A227;border:1px solid #C9A227;padding:12px 18px;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rfth-brief-cta:hover,.rfth-brief-cta:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
 `
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
@@ -206,41 +196,41 @@ function Visual({ s }: { s: Slide }) {
   )
 }
 
+function ExecutiveBrief() {
+  return (
+    <section className="rfth-brief" aria-label="Executive brief">
+      <div className="rfth-brief-inner">
+        {SLIDES.map((s, i) => (
+          <article key={s.id} className="rfth-brief-slide" id={`brief-${s.id}`}>
+            <p className="rfth-brief-number">{String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
+            <h2 className="rfth-brief-title">{s.headline}</h2>
+            <p className="rfth-brief-body">{s.subhead}</p>
+            <a className="rfth-brief-cta" href={s.cta.href}>{s.cta.label}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function SplitSlider() {
   const N = SLIDES.length
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(0)
+  const { view, activeSlide, nextSlide, prevSlide, goToSlide } = useHomeView()
   const [transitioning, setTransitioning] = useState(false)
-  const activeRef = useRef(0)
   const lockedRef = useRef(false)
 
-  // §3 — the jurisdictions torn-photograph split IS the final slide. Reaching
-  // it (by scroll, arrow, or dot) plays the split entrance and then silently
-  // navigates to the full static /jurisdictions page — where the same hero sits
-  // above the jurisdiction grid, so the handoff is seamless.
   useEffect(() => {
-    if (active === N - 1) setTransitioning(true)
-  }, [active, N])
-
-  const goTo = useCallback(
-    (index: number) => {
-      const clamped = Math.max(0, Math.min(N - 1, index))
-      activeRef.current = clamped
-      setActive(clamped)
-    },
-    [N]
-  )
+    if (activeSlide === N - 1) setTransitioning(true)
+  }, [activeSlide, N])
 
   useEffect(() => {
+    if (view !== 'deck') return
     const root = rootRef.current
     if (!root) return
 
-    // Discrete cooldown for keyboard/touch (each gesture is one event).
     const COOLDOWN = 500
-    // Trackpad/mouse momentum fires a stream of wheel events for one flick;
-    // keep the slider locked until the stream goes idle for this long, so a
-    // single gesture only advances one slide.
     const WHEEL_IDLE = 260
 
     let unlockTimer: number | undefined
@@ -252,17 +242,14 @@ export default function SplitSlider() {
     }
 
     const advance = (dir: 1 | -1) => {
-      const next = activeRef.current + dir
-      if (next < 0 || next >= N) return
-      activeRef.current = next
-      setActive(next)
+      if (dir === 1) nextSlide()
+      else prevSlide()
     }
 
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) < 4) return
       e.preventDefault()
       if (lockedRef.current) {
-        // Still coasting on inertia — extend the lock so momentum can't advance again.
         scheduleUnlock(WHEEL_IDLE)
         return
       }
@@ -304,7 +291,11 @@ export default function SplitSlider() {
       root.removeEventListener('touchstart', onTouchStart)
       root.removeEventListener('touchend', onTouchEnd)
     }
-  }, [N])
+  }, [N, view, nextSlide, prevSlide])
+
+  if (view === 'executive') {
+    return <ExecutiveBrief />
+  }
 
   return (
     <section
@@ -315,9 +306,6 @@ export default function SplitSlider() {
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />
 
-      {/* Slides — exactly one is active at a time. Copy and imagery alternate
-          sides each transition; the physical left half slides up, the right
-          half slides down. */}
       <div className="rfth-slides">
         {SLIDES.map((s, i) => {
           const copyLeft = i % 2 === 0
@@ -328,13 +316,11 @@ export default function SplitSlider() {
           return (
             <article
               key={s.id}
-              className={`rfth-slide${i === active ? ' is-active' : ''}`}
-              aria-hidden={i === active ? undefined : true}
+              className={`rfth-slide${i === activeSlide ? ' is-active' : ''}`}
+              aria-hidden={i === activeSlide ? undefined : true}
               aria-label={`${s.id} of ${N}: ${s.headline}`}
             >
               {isFinal ? (
-                // The jurisdictions hero, full-bleed — the base the torn-photo
-                // overlay forms into before the silent handoff.
                 <JurisdictionsHero />
               ) : (
                 <div className="rfth-grid">
@@ -347,17 +333,15 @@ export default function SplitSlider() {
         })}
       </div>
 
-      {/* Center divider (desktop) */}
       <div className="rfth-divider" />
 
-      {/* Right rail: prev arrow, counter, dots, next arrow — vertically centered. */}
       <div className="rfth-rail">
         <button
           type="button"
           className="rfth-arrow"
           aria-label="Previous slide"
-          onClick={() => goTo(active - 1)}
-          disabled={active === 0}
+          onClick={() => goToSlide(activeSlide - 1)}
+          disabled={activeSlide === 0}
         >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -365,7 +349,7 @@ export default function SplitSlider() {
         </button>
 
         <div className="rfth-counter" aria-hidden="true">
-          <b>{String(active + 1).padStart(2, '0')}</b> / {String(N).padStart(2, '0')}
+          <span className="rfth-counter-active">{String(activeSlide + 1).padStart(2, '0')}</span> / {String(N).padStart(2, '0')}
         </div>
 
         <div className="rfth-dots" role="tablist" aria-label="Slide navigation">
@@ -375,9 +359,9 @@ export default function SplitSlider() {
               key={s.id}
               className="rfth-dot"
               role="tab"
-              aria-current={i === active ? 'true' : undefined}
+              aria-current={i === activeSlide ? 'true' : undefined}
               aria-label={`Go to slide ${s.id}: ${s.headline}`}
-              onClick={() => goTo(i)}
+              onClick={() => goToSlide(i)}
             >
               <span className="rfth-dot-mark" aria-hidden="true" />
             </button>
@@ -388,8 +372,8 @@ export default function SplitSlider() {
           type="button"
           className="rfth-arrow"
           aria-label="Next slide"
-          onClick={() => goTo(active + 1)}
-          disabled={active === N - 1}
+          onClick={() => goToSlide(activeSlide + 1)}
+          disabled={activeSlide === N - 1}
         >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -397,8 +381,6 @@ export default function SplitSlider() {
         </button>
       </div>
 
-      {/* §3 — torn-photograph hand-off to /jurisdictions. The universal top/
-          bottom bars (GlobalFrame) stay fixed above this overlay throughout. */}
       {transitioning && (
         <JurisdictionsHandoff onComplete={() => router.push('/jurisdictions')} />
       )}
