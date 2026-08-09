@@ -7,6 +7,7 @@ type ConsoleLeaf = { label: string; href: string }
 type ConsoleNode = { label: string; children: ConsoleItem[] }
 type ConsoleItem = ConsoleLeaf | ConsoleNode
 
+// Main navigation areas - these will display horizontally
 const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] } = {
   title: 'PRODUCT & TELEMETRY',
   groups: [
@@ -156,6 +157,23 @@ function Tree({
   )
 }
 
+function GroupColumn({ group }: { group: { label: string; items: ConsoleItem[] } }) {
+  return (
+    <div className="rft-console-group-column">
+      <h4 className="rft-console-group-label">{group.label}</h4>
+      <Tree items={group.items} />
+    </div>
+  )
+}
+
+function ItemColumn({ items }: { items: ConsoleItem[] }) {
+  return (
+    <div className="rft-console-group-column">
+      <Tree items={items} />
+    </div>
+  )
+}
+
 export default function SystemConsole({ onClose }: { onClose: () => void }) {
   const [activeTab, setActiveTab] = useState(0)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -183,7 +201,7 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
         <div className="rft-console-head">
           <span className="rft-console-title">SYSTEM CONSOLE</span>
           <button type="button" aria-label="Close console" onClick={onClose} className="rft-console-close">
-            Close ✕
+            Close [38m2715
           </button>
         </div>
 
@@ -203,22 +221,24 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
           ))}
         </div>
 
+        {/* HORIZONTAL LAYOUT: Main areas spread horizontally, subpages vertical below */}
         <div className="rft-console-body" role="tabpanel" aria-label={active.title}>
           {'groups' in active ? (
-            active.groups.map((g) => (
-              <div key={g.label} className="rft-console-group">
-                <span className="rft-console-group-label">{g.label}</span>
-                <Tree items={g.items} onNavigate={onClose} />
-              </div>
-            ))
+            <div className="rft-console-grid">
+              {active.groups.map((g) => (
+                <GroupColumn key={g.label} group={g} />
+              ))}
+            </div>
           ) : (
-            <Tree items={active.items} onNavigate={onClose} />
+            <div className="rft-console-grid">
+              <ItemColumn items={active.items} />
+            </div>
           )}
         </div>
 
         <div className="rft-console-foot">
           <span className="rft-console-copyright">
-            © 2026 Anthony Leavitt & FYNGYRYF GROUP, LLC. All Rights Reserved.
+            FYNYGRYF GROUP LLC. All Rights Reserved.
           </span>
         </div>
       </div>
@@ -230,7 +250,8 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
 
 const CONSOLE_CSS = `
 .rft-console-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);}
-.rft-console{position:fixed;top:${FRAME.top}px;right:0;bottom:${FRAME.bottom}px;width:min(420px,100vw);border-left:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;}
+/* Position on LEFT side, tied to System Console button */
+.rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(500px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
 .rft-console-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid ${HAIRLINE};}
 .rft-console-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;}
 .rft-console-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
@@ -240,18 +261,32 @@ const CONSOLE_CSS = `
 .rft-console-tab:last-child{border-right:0;}
 .rft-console-tab:hover,.rft-console-tab:focus-visible{color:#CC5500;outline:none;}
 .rft-console-tab[data-active]{color:#050505;background:#C9A227;}
+
+/* HORIZONTAL GRID: Main areas spread horizontally */
 .rft-console-body{flex:1 1 auto;overflow-y:auto;padding:20px;}
-.rft-console-group{margin-bottom:22px;}
+.rft-console-grid{display:flex;gap:24px;}
+
+/* Group columns - each main area */
+.rft-console-group-column{flex:1;min-width:0;}
 .rft-console-group-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;margin-bottom:8px;}
+
+/* List styling */
 .rft-console-list{list-style:none;margin:0;padding:0;}
 .rft-console-list li{margin:0;}
 .rft-console-link{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#FFFFFF;text-decoration:none;padding:8px 0;transition:color 200ms ease-in-out;}
 .rft-console-link:hover,.rft-console-link:focus-visible{color:#CC5500;outline:none;}
+
+/* Nested items - subpages */
 .rft-console-nested{margin-bottom:10px;}
-.rft-console-nested-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;margin-bottom:6px;}
+.rft-console-nested-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.6);margin-bottom:6px;}
+
 .rft-console-foot{flex:0 0 auto;padding:14px 20px;border-top:1px solid ${HAIRLINE};}
 .rft-console-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);}
-@media (max-width:${FRAME.desktopMin - 1}px){
-  .rft-console{top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottomMobile}px;}
+
+/* Responsive */
+@media (max-width:1024px) {
+  .rft-console{width:min(420px,100vw);left:0;right:0;}
+  .rft-console-grid{flex-wrap:wrap;}
+  .rft-console-group-column{flex:1 1 100%;}
 }
 `

@@ -34,7 +34,6 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
             FYNYGRYF GROUP LLC. All Rights Reserved.
           </span>
         </div>
-
       </footer>
 
       <style dangerouslySetInnerHTML={{ __html: BARS_CSS }} />
@@ -45,7 +44,7 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:${FRAME.top}px;z-index:120;display:flex;align-items:center;justify-content:flex-start;padding:0 16px 0 12px;border-bottom:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:${FRAME.bottom}px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;border-top:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
-.rft-bottombar-left{display:flex;align-items:center;}
+.rft-bottombar-left{display:flex;align-items:flex-end;}
 .rft-bottombar-right{display:flex;align-items:center;}
 .rft-subbar-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
 body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
@@ -56,7 +55,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}
   .rft-rtfct-svg{height:48px;}
-  .rft-civitas-svg{height:48px;max-width:50vw;}
+  .rft-civitas-svg{height:0.85in;max-width:50vw;}
   .rft-copyright{font-size:7px;writing-mode:horizontal-tb;text-orientation:initial;}
 }
 `
