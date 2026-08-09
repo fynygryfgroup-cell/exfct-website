@@ -23,13 +23,19 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
         </Link>
       </header>
 
-      {/* BOTTOM BAR — CIVITAS wordmark + strict copyright footer. */}
+      {/* BOTTOM BAR — CIVITAS wordmark + copyright in lower left */}
       <footer className="rft-bottombar" style={{ background: '#050505' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
-        <span className="rft-copyright" aria-label="Copyright">
-          © 2026 Anthony Leavitt & FYNGYRYF GROUP, LLC. All Rights Reserved.
-        </span>
+        <div className="rft-bottombar-left">
+          <span className="rft-copyright" aria-label="Copyright">
+            
+© 2026 Anthony Leavitt & FYNGYRYF GROUP, LLC. All Rights Reserved.
+          </span>
+        </div>
+        <div className="rft-bottombar-right">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
+        </div>
+
       </footer>
 
       <style dangerouslySetInnerHTML={{ __html: BARS_CSS }} />
@@ -40,6 +46,8 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:${FRAME.top}px;z-index:120;display:flex;align-items:center;justify-content:flex-start;padding:0 16px 0 12px;border-bottom:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:${FRAME.bottom}px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;border-top:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
+.rft-bottombar-left{display:flex;align-items:flex-end;}
+.rft-bottombar-right{display:flex;align-items:center;}
 .rft-subbar-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
 body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}

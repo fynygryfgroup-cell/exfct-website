@@ -1,4 +1,3 @@
-export { default as GlobalSidebar } from "./GlobalSidebar"
 export { default as ComingSoon } from "./ComingSoon"
 export { default as SplitSliderContainer } from "./SplitSliderContainer"
 export { default as SectionHeader } from "./SectionHeader"
