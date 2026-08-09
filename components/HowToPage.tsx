@@ -2,9 +2,6 @@ import type { ReactNode } from 'react'
 import PricingCta from '@/components/marketing/PricingCta'
 import SupportFooter from '@/components/SupportFooter'
 
-const GOLD = '#C9A227'
-const HAIRLINE = 'rgba(255,255,255,0.15)'
-
 export interface HowToPageProps {
   /** Small document label above the fold, e.g. "The Management Portal". */
   eyebrow: string
@@ -19,8 +16,8 @@ export interface HowToPageProps {
   pricingCta?: boolean
 }
 
-// Shared scaffold for the HOW TO specifications: gold subtitle, uppercase H1,
-// structured body, and the required support-disclosure footer.
+// Shared scaffold for the HOW TO specifications: standardized gold subtitle,
+// uppercase H1, structured body, and the required support-disclosure footer.
 export default function HowToPage({
   eyebrow,
   subtitle,
@@ -32,14 +29,10 @@ export default function HowToPage({
 }: HowToPageProps) {
   return (
     <main className="bg-[#050505] text-white font-montserrat min-h-full">
-      <section className="px-8 lg:px-20 pt-16 pb-10 max-w-5xl">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">{eyebrow}</p>
-        <p className="text-[13px] uppercase tracking-[0.2em] mb-4" style={{ color: GOLD }}>
-          {subtitle}
-        </p>
-        <h1 className="uppercase font-light leading-[1.08] text-[clamp(2rem,4.5vw,3.5rem)]">
-          {title}
-        </h1>
+      <section className="rtfct-section max-w-5xl">
+        <p className="rtfct-body-sm">{eyebrow}</p>
+        <p className="rtfct-eyebrow">{subtitle}</p>
+        <h1 className="rtfct-header-xl">{title}</h1>
       </section>
 
       {children}
@@ -59,9 +52,9 @@ export default function HowToPage({
 
 export function HowToSection({ heading, children }: { heading: string; children: ReactNode }) {
   return (
-    <section className="px-8 lg:px-20 pb-12 max-w-5xl">
-      <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">{heading}</h2>
-      <div className="text-base font-normal text-white/70 leading-relaxed max-w-3xl space-y-4">
+    <section className="rtfct-section max-w-5xl">
+      <h2 className="rtfct-header-md">{heading}</h2>
+      <div className="rtfct-body-md space-y-4 max-w-3xl">
         {children}
       </div>
     </section>
@@ -78,13 +71,20 @@ export function HowToTerms({ items }: { items: HowToTerm[] }) {
   return (
     <dl className="max-w-3xl">
       {items.map((i) => (
-        <div key={i.term} className="border-t py-5" style={{ borderColor: HAIRLINE }}>
-          <dt className="text-[13px] uppercase tracking-[0.12em] mb-2" style={{ color: GOLD }}>
-            {i.term}
-          </dt>
-          <dd className="text-sm font-normal text-white/70 leading-relaxed">{i.body}</dd>
+        <div key={i.term} className="border-t py-5" style={{ borderColor: 'rgba(255,255,255,0.15)' }}>
+          <dt className="text-sm font-light uppercase tracking-[0.12em] text-white">{i.term}</dt>
+          <dd className="mt-2 text-base font-normal text-white/70 leading-relaxed">{i.body}</dd>
         </div>
       ))}
     </dl>
+  )
+}
+
+export function HowToCallout({ heading, body }: { heading: string; body: ReactNode }) {
+  return (
+    <section className="rtfct-section max-w-5xl">
+      <h2 className="rtfct-header-md">{heading}</h2>
+      <div className="rtfct-body-md space-y-4 max-w-3xl">{body}</div>
+    </section>
   )
 }
