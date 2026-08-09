@@ -2,24 +2,24 @@ import type { Metadata } from 'next'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "rtfct — Machine-Readable Artifact — RTFCT",
+  title: "RTFCT — Machine-Readable Artifact — RTFCT",
   description: "The native cryptographic record format. Every AI interaction captured as a self-verifying, tamper-evident record that exports as The Attestation.",
 }
 
-export default function ProductRtfctPage() {
+export default function ProductRTFCTPage() {
   return (
     <ProductDossier
       subtitle="Machine-Readable Artifact"
-      title="rtfct: The Attestation"
+      title="RTFCT: The Attestation"
       whatItIs="The native cryptographic record format. Not a dashboard. Not a feature. It is the proof."
       overview={
         <p>
-          Every AI interaction leaves a mark. rtfct captures the complete state — input payload,
+          Every AI interaction leaves a mark. RTFCT captures the complete state — input payload,
           output response, model version, policy evaluation matrix, precise UTC timestamp, and
           SHA3-256 cryptographic hash — in a unified format that proves its own structural
           integrity. It cannot be altered, retrofitted, or deleted without invalidating the entire
           hash chain. It is the native language of AI accountability. When an enterprise must
-          present its operational state to a court, regulator, or internal audit committee, rtfct
+          present its operational state to a court, regulator, or internal audit committee, RTFCT
           exports as The Attestation — the court-ready presentation layer.
         </p>
       }
@@ -38,7 +38,7 @@ export default function ProductRtfctPage() {
         },
         {
           term: 'Immutable Append-Only Filing',
-          body: 'Once an rtfct unit is compiled, it enters an append-only state with zero post-generation editing or deletion vectors.',
+          body: 'Once an RTFCT unit is compiled, it enters an append-only state with zero post-generation editing or deletion vectors.',
         },
         {
           term: 'The Attestation Export',

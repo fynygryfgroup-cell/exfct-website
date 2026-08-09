@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 
 const ORANGE = "#CC5500"
 const INACTIVE = "#1A1A1A"
-// Destination after provisioning. The Connect backend (connect.rtfct.net/start,
+// Destination after provisioning. The Connect backend (connect.RTFCT.net/start,
 // RFT-98) is not yet live, so default to the in-site success page and let a
 // deployment point at Connect via env once it is deployed (RFT-159 AC #3).
 const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "/commit/success"
@@ -50,7 +50,7 @@ export default function ProcessingPage() {
       <div className="text-center max-w-xl">
         {phase !== "timeout" ? (
           <>
-            <h1 className="rtfct-display uppercase text-[clamp(1.75rem,4vw,2.75rem)] mb-4">
+            <h1 className="RTFCT-display uppercase text-[clamp(1.75rem,4vw,2.75rem)] mb-4">
               {phase === "ready" ? "Ready." : "Your environment is provisioning."}
             </h1>
             <p className="text-sm text-[#F0F0F0]/70 mb-12">
@@ -82,7 +82,7 @@ export default function ProcessingPage() {
           </>
         ) : (
           <>
-            <h1 className="rtfct-display uppercase text-[clamp(1.5rem,4vw,2.5rem)] mb-4">
+            <h1 className="RTFCT-display uppercase text-[clamp(1.5rem,4vw,2.5rem)] mb-4">
               Provisioning is taking longer than expected.
             </h1>
             <p className="text-sm text-[#F0F0F0]/70 mb-12">

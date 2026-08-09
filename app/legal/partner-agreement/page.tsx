@@ -10,7 +10,7 @@ const GOLD = "#C9A227"
 const SECTIONS: { heading: string; body: string }[] = [
   {
     heading: "1. Cooperative Distribution",
-    body: "The White-Label program authorizes the Partner to resell RTFCT to the Partner's clients under the Partner's brand. Every client-facing interface — Portal, reports, and dashboards — carries the Partner's logo, color palette, and domain. RTFCT operates the backend process: interception, rtfct generation, vault filing, and attestation export.",
+    body: "The White-Label program authorizes the Partner to resell RTFCT to the Partner's clients under the Partner's brand. Every client-facing interface — Portal, reports, and dashboards — carries the Partner's logo, color palette, and domain. RTFCT operates the backend process: interception, RTFCT generation, vault filing, and attestation export.",
   },
   {
     heading: "2. Cryptographic Perimeter",
@@ -30,7 +30,7 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "6. Trademarks",
-    body: "RTFCT is a trademark of Civitas LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
+    body: "RTFCT is a trademark of CIVITAS LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
   },
 ]
 
@@ -38,11 +38,11 @@ export default function PartnerAgreementPage() {
   return (
     <main className="min-h-full bg-[#050505] font-montserrat text-white">
       <article className="mx-auto max-w-3xl px-6 py-16 md:px-8 md:py-20">
-        <h1 className="rtfct-display uppercase text-[clamp(2rem,4.5vw,3rem)] leading-tight mb-3" style={{ color: GOLD }}>
+        <h1 className="RTFCT-display uppercase text-[clamp(2rem,4.5vw,3rem)] leading-tight mb-3" style={{ color: GOLD }}>
           Partner Agreement
         </h1>
         <p className="text-[11px] uppercase tracking-[0.12em] text-[#F0F0F0]/50 mb-10">
-          White-Label distribution · Civitas LLC
+          White-Label distribution · CIVITAS LLC
         </p>
         <div className="space-y-10">
           {SECTIONS.map((s) => (

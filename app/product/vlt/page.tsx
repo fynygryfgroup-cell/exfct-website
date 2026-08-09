@@ -15,7 +15,7 @@ export default function ProductVltPage() {
       overview={
         <p>
           Records are only as good as the vault that holds them. VLT is a hash-chained, time-locked,
-          and geographically distributed preservation substrate. Every rtfct filed into VLT is
+          and geographically distributed preservation substrate. Every RTFCT filed into VLT is
           cryptographically linked to the entry preceding it, creating an unbroken chain of custody.
           Every retention window is jurisdiction-aware and dynamically calculated: 1,095 days is the
           statutory floor, not the ceiling. Self-signed attestations are generated automatically

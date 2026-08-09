@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Civitas GaaS vs SaaS — How To — RTFCT",
+  title: "CIVITAS GaaS vs SaaS — How To — RTFCT",
   description: "Governance-as-a-Service: data sovereignty by design. Zero-payload storage, local sidecar deployment, cryptographic attestations.",
 }
 
@@ -31,10 +31,10 @@ const ROWS: { dimension: string; saas: string; gaas: string }[] = [
   },
 ]
 
-export default function HowToCivitasGaasVsSaasPage() {
+export default function HowToCIVITASGaasVsSaasPage() {
   return (
     <HowToPage
-      eyebrow="Civitas GaaS vs. Traditional SaaS"
+      eyebrow="CIVITAS GaaS vs. Traditional SaaS"
       subtitle="Architectural Comparison"
       title="Governance-as-a-Service: Data Sovereignty by Design"
       source="/how-to/civitas-gaas-vs-saas"

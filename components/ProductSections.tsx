@@ -61,7 +61,7 @@ export default function ProductSections() {
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto leading-relaxed">
               rtfct is the machine-readable artifact. VLT is the vault that holds it. Interceptor is
-              inference-time enforcement. Boundary carries the standard to the edge, and Civitas
+              inference-time enforcement. Boundary carries the standard to the edge, and CIVITAS
               Heart sits above legal compliance. White-Label puts it all under your brand.
             </p>
           </div>

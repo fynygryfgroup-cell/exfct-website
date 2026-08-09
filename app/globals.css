@@ -531,3 +531,257 @@ nav button {
     transition: none;
   }
 }
+/* ---------------------------------------------------------------------------
+   STANDARDIZED BUTTONS - Market Ready
+   All buttons now have:
+   - White borders (1px)
+   - White text
+   - Blood orange (#CC5500) text on hover only
+   - Standard size: 42px height, consistent padding
+   --------------------------------------------------------------------------- */
+
+/* Primary button - white border, white text, orange hover */
+.rtfct-btn {
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid rgb(var(--prague-bone));
+  box-sizing: border-box;
+  color: rgb(var(--prague-bone));
+  display: inline-flex;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  height: 42px;
+  justify-content: center;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 0 24px;
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease-in;
+  white-space: nowrap;
+}
+
+.rtfct-btn:hover,
+.rtfct-btn:focus-visible {
+  color: rgb(var(--rtfct-orange));
+  outline: none;
+}
+
+.rtfct-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary button - for less prominent actions */
+.rtfct-btn-secondary {
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-sizing: border-box;
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  height: 42px;
+  justify-content: center;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 0 24px;
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease-in, border-color 0.3s ease-in;
+  white-space: nowrap;
+}
+
+.rtfct-btn-secondary:hover,
+.rtfct-btn-secondary:focus-visible {
+  color: rgb(var(--rtfct-orange));
+  border-color: rgb(var(--rtfct-orange));
+  outline: none;
+}
+
+.rtfct-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Override existing Prague buttons to use new style */
+.prague-btn,
+.prague-btn-bone,
+.prague-btn-light {
+  border: 1px solid rgb(var(--prague-bone)) !important;
+  color: rgb(var(--prague-bone)) !important;
+  height: 42px !important;
+  padding: 0 24px !important;
+  background-color: transparent !important;
+}
+
+.prague-btn:hover,
+.prague-btn-bone:hover,
+.prague-btn-light:hover {
+  color: rgb(var(--rtfct-orange)) !important;
+  background-color: transparent !important;
+}
+
+/* Hide the old gold animations */
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-bone::after,
+.prague-btn-bone::before,
+.prague-btn-light::after,
+.prague-btn-light::before,
+.prague-btn .a-btn-line,
+.prague-btn-bone .a-btn-line,
+.prague-btn-light .a-btn-line,
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   STANDARDIZED TYPOGRAPHY - Market Ready
+   All text styles standardized for consistency across the site.
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* Standardized colors */
+  --text-primary: rgb(var(--prague-bone)); /* White */
+  --text-secondary: rgba(255, 255, 255, 0.7); /* White 70% */
+  --text-tertiary: rgba(255, 255, 255, 0.5); /* White 50% */
+  --text-gold: rgb(var(--prague-gold)); /* Gold for subtitles */
+  --text-orange: rgb(var(--rtfct-orange)); /* Blood orange for accents */
+
+  /* Standardized spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+
+  /* Standardized header sizes */
+  --header-xl: clamp(2.5rem, 5vw, 4rem); /* Above-fold main headers */
+  --header-lg: clamp(2rem, 4.5vw, 3.5rem); /* Below-fold section headers */
+  --header-md: clamp(1.5rem, 3vw, 2.5rem); /* Subsection headers */
+  --header-sm: 1.125rem; /* Small headers */
+
+  /* Standardized body text */
+  --body-lg: 1.125rem; /* Large body text */
+  --body-md: 1rem; /* Standard body text */
+  --body-sm: 0.875rem; /* Small body text */
+
+  /* Standardized eyebrow/subtitle */
+  --eyebrow-size: 0.875rem;
+  --eyebrow-letter-spacing: 0.2em;
+  --eyebrow-color: rgb(var(--prague-gold));
+
+  /* Standardized padding */
+  --section-padding-top: 4rem;
+  --section-padding-bottom: 3rem;
+  --page-padding-top: 4rem;
+}
+
+/* Standardized eyebrow/subtitle style */
+.rtfct-eyebrow {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--eyebrow-size);
+  font-weight: 300;
+  color: var(--eyebrow-color);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Standardized above-fold header */
+.rtfct-header-xl {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--header-xl);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Standardized below-fold header */
+.rtfct-header-lg {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--header-lg);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Standardized section header */
+.rtfct-header-md {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--header-md);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Standardized body text - large */
+.rtfct-body-lg {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--body-lg);
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 768px;
+}
+
+/* Standardized body text - medium */
+.rtfct-body-md {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--body-md);
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Standardized body text - small */
+.rtfct-body-sm {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: var(--body-sm);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+/* Standardized section spacing */
+.rtfct-section {
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .rtfct-section {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+/* Standardized page layout */
+.rtfct-page {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}

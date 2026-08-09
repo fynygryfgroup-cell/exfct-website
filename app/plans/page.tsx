@@ -58,7 +58,7 @@ export default function PlansPage() {
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
       <section className="px-6 lg:px-20 pt-16 pb-10 max-w-6xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] mb-4">
+        <h1 className="RTFCT-display uppercase text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] mb-4">
           Plans
         </h1>
         <p className="text-[#F0F0F0] text-lg">Select your tier. Commit when ready.</p>
@@ -93,7 +93,7 @@ export default function PlansPage() {
           Record — Available Now
         </p>
         <p className="text-sm text-[#F0F0F0]/70 max-w-3xl">
-          Every tier includes rtfct, VLT, policy packs for all jurisdictions, and court-ready
+          Every tier includes RTFCT, VLT, policy packs for all jurisdictions, and court-ready
           attestations. What changes is volume, not coverage.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
@@ -200,7 +200,7 @@ function InterceptorZone() {
 
   return (
     <section id="interceptor" className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8" style={{ borderTop: "1px solid #1A1A1A" }}>
-      <h2 className="rtfct-display uppercase text-4xl mb-3">Interceptor</h2>
+      <h2 className="RTFCT-display uppercase text-4xl mb-3">Interceptor</h2>
       <p className="text-[#F0F0F0] mb-4">Inference-time enforcement. Future state. Reserve now, at no charge.</p>
       <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mb-8">
         Interceptor is in development and is not priced. Reserve against your tier today for priority activation; pricing is published at general availability. Cancel anytime.
@@ -270,10 +270,10 @@ function BoundaryZone() {
 
   return (
     <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16" style={{ borderTop: "1px solid #1A1A1A" }}>
-      <h2 className="rtfct-display uppercase text-4xl mb-3">Boundary</h2>
+      <h2 className="RTFCT-display uppercase text-4xl mb-3">Boundary</h2>
       <p className="text-[#F0F0F0] mb-4">The edge protocol. Mobile, IoT, and edge governance. Planned for 2027.</p>
       <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mb-8">
-        Boundary extends the rtfct standard to every edge node. Pricing is planned for general availability. Join the waitlist to lock in priority access.
+        Boundary extends the RTFCT standard to every edge node. Pricing is planned for general availability. Join the waitlist to lock in priority access.
       </p>
 
       <div className="overflow-x-auto mb-8">

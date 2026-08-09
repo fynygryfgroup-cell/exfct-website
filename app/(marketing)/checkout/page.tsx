@@ -294,7 +294,7 @@ function CheckoutFlow() {
             <p className="font-montserrat text-sm text-prague-bronze tracking-wider uppercase mb-6 text-center">AGREEMENT EXECUTION</p>
             <div className="border border-prague-gold/20 p-8 mb-8">
               <p className="text-prague-bone/70 mb-4">
-                By executing this agreement, you agree to the terms of the Civitas LLC Master Services Agreement v2.6, including the 1,095-day retention anchor, sovereign data portability, and all applicable vertical substrate schedules.
+                By executing this agreement, you agree to the terms of the CIVITAS LLC Master Services Agreement v2.6, including the 1,095-day retention anchor, sovereign data portability, and all applicable vertical substrate schedules.
               </p>
               <p className="text-prague-bone/70 mb-4">
                 The executed agreement is issued to you directly by the RTFCT team. Execution is binding and initiates the onboarding sequence.

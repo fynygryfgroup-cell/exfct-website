@@ -18,7 +18,7 @@ export default function ProductWhiteLabelPage() {
           enterprise-grade AI governance to your clients under your firm&rsquo;s brand identity.
           Every surface — management portals, compliance reports, and client-facing dashboards —
           carries your logo, your custom color palette, and your domain. CIVITAS LLC manages the
-          underlying execution layer: the inference interception, rtfct compilation, VLT vault
+          underlying execution layer: the inference interception, RTFCT compilation, VLT vault
           filing, and attestation rendering. The Machine-Readable Artifact never leaves our
           cryptographic perimeter. Your clients see your brand. We manage the engine.
           &ldquo;Powered by RTFCT&rdquo; appears in the footer as a non-negotiable co-brand seal.
@@ -36,7 +36,7 @@ export default function ProductWhiteLabelPage() {
         },
         {
           term: 'Logical Process Isolation',
-          body: 'Client data and administrative access are strictly partitioned, while the underlying rtfct remains securely anchored in our cryptographic vault.',
+          body: 'Client data and administrative access are strictly partitioned, while the underlying RTFCT remains securely anchored in our cryptographic vault.',
         },
         {
           term: 'Cryptographic Co-Brand Lock',
@@ -55,10 +55,10 @@ export default function ProductWhiteLabelPage() {
         heading: 'Critical Architectural Requirement',
         body: (
           <p>
-            The rtfct (Machine-Readable Artifact) never leaves our vault perimeter under any
+            The RTFCT (Machine-Readable Artifact) never leaves our vault perimeter under any
             White-Label deployment. The partner retains 100% control over the client relationship,
             retail billing, and front-end experience. CIVITAS LLC retains exclusive custody over the
-            interception engine, rtfct generation, and VLT filing layer.
+            interception engine, RTFCT generation, and VLT filing layer.
           </p>
         ),
       }}
