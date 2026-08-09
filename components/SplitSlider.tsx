@@ -12,11 +12,13 @@ interface Slide {
   image: string
   imageAlt: string
   cta: { label: string; href: string }
+  contentType: 'image-first' | 'text-first'
 }
 
 const SLIDES: Slide[] = [
   {
     id: 1,
+    contentType: 'image-first',
     headline: 'THE FALSE SUMMER',
     subhead: 'Organizations think they have time. Regulators are not waiting.',
     image: '/assets/slides/slide-01.webp',
@@ -25,6 +27,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 2,
+    contentType: 'image-first',
     headline: 'THE COMPLIANCE STORM',
     subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
     image: '/assets/slides/slide-02.webp',
@@ -33,6 +36,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 3,
+    contentType: 'image-first',
     headline: '1,095 DAYS',
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
@@ -41,6 +45,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 4,
+    contentType: 'text-first',
     headline: '$20,000 PER VIOLATION',
     subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
     image: '/assets/slides/slide-04.webp',
@@ -49,6 +54,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 5,
+    contentType: 'text-first',
     headline: 'A POLICY IS NOT A CONTROL',
     subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
     image: '/assets/slides/slide-05.webp',
@@ -57,6 +63,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 6,
+    contentType: 'image-first',
     headline: 'THE STATE PATCHWORK',
     subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
     image: '/assets/slides/slide-06.webp',
@@ -65,6 +72,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 7,
+    contentType: 'image-first',
     headline: 'THE GLOBAL PATCHWORK',
     subhead: 'EU AI Act. US Federal Rules. 50 State Laws. No two are the same.',
     image: '/assets/slides/slide-07.webp',
@@ -73,6 +81,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 8,
+    contentType: 'text-first',
     headline: 'TRUMP EO 14409: JUNE 2, 2026',
     subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
     image: '/assets/slides/slide-08.webp',
@@ -81,6 +90,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 9,
+    contentType: 'text-first',
     headline: 'EU VOTE: JUNE 16, 2026',
     subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
     image: '/assets/slides/slide-09.webp',
@@ -89,6 +99,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 10,
+    contentType: 'image-first',
     headline: 'THE RTFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
@@ -97,6 +108,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 11,
+    contentType: 'image-first',
     headline: 'EXPLORE THE JURISDICTIONS',
     subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
     image: '/assets/slides/slide-11.webp',
@@ -146,6 +158,53 @@ const SLIDER_CSS = `
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
 .rfth-dot:hover .rfth-dot-mark{background-color:#8AFF00;}
 .rfth-dot[aria-current="true"] .rfth-dot-mark{width:8px;height:8px;background-color:#8AFF00;box-shadow:0 0 10px rgba(138,255,0,0.6);}
+
+/* Glassmorphic Executive View Enhancement */
+.exec-glass-overlay { 
+  position: absolute; 
+  inset: 0; 
+  opacity: 0; 
+  transition: opacity 0.3s ease-in-out; 
+  pointer-events: none; 
+}
+.rfth-exec-card:hover .exec-glass-overlay { 
+  opacity: 1; 
+  pointer-events: auto; 
+}
+.glassmorphic { 
+  background: rgba(5, 5, 5, 0.85); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px); 
+  width: 100%; 
+  height: 100%; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: flex-end; 
+  padding: 28px; 
+  box-sizing: border-box; 
+}
+.glassmorphic:hover { 
+  border-color: rgba(204, 85, 0, 0.5); 
+}
+.exec-text-overlay { 
+  width: 100%; 
+  height: 100%; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: flex-end; 
+  padding: 28px; 
+  box-sizing: border-box; 
+}
+.exec-image-overlay { 
+  width: 100%; 
+  height: 100%; 
+  position: relative; 
+}
+.exec-image-overlay .rfth-visual { 
+  position: absolute; 
+  inset: 0; 
+}
+
 @media (max-width:767px){
   .rfth-divider{display:none;}
   .rfth-rail{right:14px;gap:12px;}
@@ -209,7 +268,7 @@ function Visual({ s }: { s: Slide }) {
 function ExecCopy({ s, i }: { s: Slide; i: number }) {
   return (
     <div className="rfth-exec-copy">
-      <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
+      <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {'12'}</p>
       <h2 className="rfth-exec-title">{s.headline}</h2>
       <p className="rfth-exec-body">{s.subhead}</p>
       <a className="prague-btn" href={s.cta.href}>
@@ -235,21 +294,78 @@ function ExecTease({ s }: { s: Slide }) {
 
 function ExecCard({ s, i }: { s: Slide; i: number }) {
   const primary = i < 3
-  const a = primary ? <Visual s={s} /> : <ExecTease s={s} />
-  const b = primary ? <ExecCopy s={s} i={i} /> : <Visual s={s} />
+  const isImageFirst = s.contentType === 'image-first'
+  
+  // For primary cards (first 3), use the original layer-based approach
+  if (primary) {
+    const a = <Visual s={s} />
+    const b = <ExecCopy s={s} i={i} />
+    return (
+      <article className="rfth-exec-card rfth-exec-primary">
+        <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
+        <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
+      </article>
+    )
+  }
+  
+  // For secondary cards (4-11), use glassmorphic hover
+  // Image-first: show image by default, text on hover
+  // Text-first: show text by default, image on hover
   return (
-    <article className={`rfth-exec-card ${primary ? 'rfth-exec-primary' : 'rfth-exec-secondary'}`}>
-      <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
-      <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
+    <article className="rfth-exec-card rfth-exec-secondary">
+      {/* Base content - always visible */}
+      <div className="exec-base-content">
+        {isImageFirst ? (
+          <Visual s={s} />
+        ) : (
+          <div className="exec-text-overlay">
+            <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / 12</p>
+            <h3 className="rfth-exec-title">{s.headline}</h3>
+            <p className="rfth-exec-body">{s.subhead}</p>
+          </div>
+        )}
+      </div>
+      
+      {/* Glassmorphic overlay - shown on hover */}
+      <div className="exec-glass-overlay">
+        {isImageFirst ? (
+          <div className="glassmorphic exec-text-overlay">
+            <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / 12</p>
+            <h3 className="rfth-exec-title">{s.headline}</h3>
+            <p className="rfth-exec-body">{s.subhead}</p>
+            <a className="rtfct-btn" href={s.cta.href}>
+              {s.cta.label}
+            </a>
+          </div>
+        ) : (
+          <div className="glassmorphic exec-image-overlay">
+            <Visual s={s} />
+          </div>
+        )}
+      </div>
     </article>
   )
 }
 
+// 12th card - Whitepapers
+const WHITEPAPER_SLIDE: Slide = {
+  id: 12,
+  headline: 'WHITEPAPERS',
+  subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
+  image: '',
+  imageAlt: '',
+  cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
+  contentType: 'text-first',
+};
+
 function ExecutiveBrief() {
+  // 11 regular slides + 1 whitepaper = 12 total
+  const allCards = [...SLIDES, WHITEPAPER_SLIDE];
+  
   return (
     <section className="rfth-brief" aria-label="Executive brief">
       <div className="rfth-exec-grid">
-        {SLIDES.map((s, i) => (
+        {allCards.map((s, i) => (
           <ExecCard key={s.id} s={s} i={i} />
         ))}
       </div>

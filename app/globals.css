@@ -785,3 +785,98 @@ nav button {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* ---------------------------------------------------------------------------
+   STANDARDIZED PAGE LAYOUTS
+   --------------------------------------------------------------------------- */
+
+/* Above-the-Fold Hero Section (CENTERED) */
+.rtfct-hero {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem 3rem;
+}
+
+/* Below-the-Fold Section (LEFT-ALIGNED) */
+.rtfct-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  text-align: left;
+}
+
+/* Two-Column Layout */
+.rtfct-section-two-col {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.column-primary {
+  /* Primary content column */
+}
+
+.column-sidebar {
+  /* Sidebar for news, resources, related links */
+}
+
+/* Sidebar Card */
+.rtfct-sidebar-card {
+  background: rgba(5, 5, 5, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.3s ease-in;
+}
+
+.rtfct-sidebar-card:hover {
+  border-color: rgba(204, 85, 0, 0.55);
+}
+
+.rtfct-sidebar-title {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgb(var(--prague-gold));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.rtfct-sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rtfct-sidebar-list li {
+  margin-bottom: 0.75rem;
+}
+
+.rtfct-sidebar-list a {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.3s ease-in;
+}
+
+.rtfct-sidebar-list a:hover {
+  color: rgb(var(--rtfct-orange));
+}
+
+/* Responsive two-column */
+@media (max-width: 768px) {
+  .rtfct-section-two-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .column-sidebar {
+    order: -1; /* Sidebar on top on mobile */
+  }
+}
