@@ -23,13 +23,14 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
   return (
     <div ref={wrapRef} className="rft-subbar-wrap">
       <nav className="rft-subbar" aria-label="System control">
-        {/* LEFT SIDE - System Console button (moved from right) */}
+        {/* LEFT SIDE - System Console button */}
         <div className="rft-subbar-left">
           <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open system console">
             <span>SYSTEM CONSOLE</span>
           </button>
         </div>
 
+        {/* CENTER - Slide navigation (home page only) */}
         {isHome && view === 'deck' && (
           <div className="rft-subbar-center" role="tablist" aria-label="Slide navigation">
             <button
@@ -59,7 +60,7 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
           </div>
         )}
 
-        {/* RIGHT SIDE - DECK/EXEC buttons (moved from left) */}
+        {/* RIGHT SIDE - View toggle (HOME) or CTA buttons (STATIC PAGES) */}
         <div className="rft-subbar-right">
           {isHome ? (
             <div className="rft-view-toggle" role="group" aria-label="Home view mode">
@@ -81,7 +82,15 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
               </button>
             </div>
           ) : (
-            <span className="rft-subbar-void" />
+            /* STATIC PAGES: Show EXPRESS and PLANS as CTAs */
+            <div className="rft-cta-toggle" role="group" aria-label="Quick actions">
+              <a href="/evidence-docket" className="rft-cta-button">
+                EXPRESS
+              </a>
+              <a href="/plans" className="rft-cta-button">
+                PLANS
+              </a>
+            </div>
           )}
         </div>
       </nav>
@@ -96,14 +105,14 @@ const SUBBAR_CSS = `
 .rft-subbar-left,.rft-subbar-right,.rft-subbar-center{display:flex;align-items:stretch;}
 .rft-subbar-void{display:inline-block;width:1px;}
 .rft-view-toggle{display:flex;align-items:stretch;}
-/* BLACK BUTTONS WITH GOLD HOVER */
-.rft-view-button{display:flex;align-items:center;background:transparent;border:0;border-left:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out,border-color 200ms ease-in-out;}
+/* WHITE BUTTONS WITH BLOOD ORANGE HOVER */
+.rft-view-button{display:flex;align-items:center;background:transparent;border:1px solid rgba(255,255,255,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:42px;transition:color 200ms ease-in-out,border-color 200ms ease-in-out;}
 .rft-view-button:hover,.rft-view-button:focus-visible{color:#CC5500;border-color:#CC5500;outline:none;}
 .rft-view-button[data-active]{color:#050505;background:#CC5500;}
 
 /* SYSTEM CONSOLE ON LEFT */
-.rft-console-trigger{display:flex;align-items:center;gap:10px;background:transparent;border:0;border-right:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;transition:color 200ms ease-in-out;}
-.rft-console-trigger:hover,.rft-console-trigger:focus-visible{color:#CC5500;outline:none;}
+.rft-console-trigger{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid rgba(255,255,255,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:42px;transition:color 200ms ease-in-out,border-color 200ms ease-in-out;}
+.rft-console-trigger:hover,.rft-console-trigger:focus-visible{color:#CC5500;border-color:#CC5500;outline:none;}
 
 /* SIMPLIFIED COUNTER */
 .rft-subbar-center{position:absolute;left:50%;transform:translateX(-50%);height:100%;display:flex;align-items:center;gap:10px;}
@@ -114,12 +123,18 @@ const SUBBAR_CSS = `
 .rft-subbar-arrow:disabled{opacity:0.25;cursor:default;}
 .rft-subbar-arrow:hover:not(:disabled),.rft-subbar-arrow:focus-visible:not(:disabled){color:#CC5500;outline:none;}
 
+/* CTA BUTTONS FOR STATIC PAGES */
+.rft-cta-toggle{display:flex;align-items:stretch;}
+.rft-cta-button{display:flex;align-items:center;background:transparent;border:1px solid rgba(255,255,255,0.3);cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:42px;transition:color 200ms ease-in-out,border-color 200ms ease-in-out;text-decoration:none;}
+.rft-cta-button:hover,.rft-cta-button:focus-visible{color:#CC5500;border-color:#CC5500;outline:none;}
+
 @media (min-width:${FRAME.desktopMin}px){
   .rft-subbar{left:${FRAME.left}px;right:${FRAME.right}px;}
 }
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-view-button{padding:0 10px;font-size:8px;}
   .rft-console-trigger span:first-child{display:none;}
+  .rft-cta-button{padding:0 10px;font-size:8px;}
   .rft-subbar-counter{font-size:10px;}
 }
 `
