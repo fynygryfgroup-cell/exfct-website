@@ -300,6 +300,20 @@ nav button {
   text-decoration: none;
 }
 
+
+/* Standardized button sizing */
+.prague-btn, .prague-btn-bone, .prague-btn-light {
+  min-width: 180px;
+  height: 42px;
+  padding: 0 24px;
+}
+
+/* Standardized button spacing */
+.prague-btn + .prague-btn,
+.prague-btn-bone + .prague-btn-bone,
+.prague-btn-light + .prague-btn-light {
+  margin-left: 20px;
+}
 .prague-btn-bone:hover .a-btn-line::after,
 .prague-btn-bone:hover .a-btn-line::before {
   background-color: #050505;
