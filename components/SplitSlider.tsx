@@ -263,6 +263,7 @@ const SLIDER_CSS = `
   .rfth-exec-grid{gap:12px;padding-left:16px;padding-right:16px;}
   .rfth-exec-card[style*="grid-column: span 4"],.rfth-exec-card[style*="grid-column: span 3"]{grid-column:1 / -1;min-height:240px;}
 }
+`
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
   return (
