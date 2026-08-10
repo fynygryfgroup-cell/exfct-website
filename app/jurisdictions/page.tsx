@@ -92,6 +92,14 @@ export default function JurisdictionsPage() {
 
       {/* JURISDICTION GRID */}
       <section className="px-8 lg:px-20 pb-24">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+            The Global Patchwork
+          </p>
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-center mb-16 max-w-4xl mx-auto">
+            Six Jurisdictional Regimes
+          </h2>
+        </div>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {JURISDICTIONS.map((j) => (
             <article
