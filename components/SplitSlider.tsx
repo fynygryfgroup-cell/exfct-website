@@ -381,25 +381,14 @@ function ExecCard({ s, i }: { s: Slide; i: number }) {
   )
 }
 
-// 12th card - Whitepapers
-const WHITEPAPER_SLIDE: Slide = {
-  id: 12,
-  headline: 'WHITEPAPERS',
-  subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
-  image: '',
-  imageAlt: '',
-  cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
-  contentType: 'text-first',
-};
-
-
 function ExecutiveBrief() {
   // 12 cards: 11 slides + 1 whitepaper
   const cards = [
-    // Card 1-11: Regular slides
+    // Card 1-11: Regular slides with proper text-light/text-heavy classification
     ...SLIDES.map(s => ({
       ...s,
-      // Determine if text-light or text-heavy based on subhead length
+      // Text-light slides: short subhead (< 100 chars) - show text by default, image on hover
+      // Text-heavy slides: long subhead (>= 100 chars) - show image by default, text on glassmorphic hover
       type: s.subhead.length < 100 ? 'text-light' : 'text-heavy'
     })),
     // Card 12: Whitepapers
@@ -426,7 +415,7 @@ function ExecutiveBrief() {
           // Link to respective pages
           const href = isJurisdictions ? '/jurisdictions' : isWhitepapers ? '/resources/whitepapers' : card.cta.href
           
-          // For text-light: show text by default, image on hover
+          // For text-light: show text by default, image on glassmorphic hover
           // For text-heavy: show image by default, text on glassmorphic hover
           const isTextLight = card.type === 'text-light'
           
@@ -468,7 +457,7 @@ function ExecutiveBrief() {
               {/* Glassmorphic overlay - shown on hover */}
               <div className="exec-glass-overlay">
                 {isTextLight ? (
-                  // Text-light: show image on hover
+                  // Text-light: show image on glassmorphic hover
                   card.image && (
                     <div className="glassmorphic exec-image-overlay">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -496,8 +485,6 @@ function ExecutiveBrief() {
     </section>
   )
 }
-
-
 export default function SplitSlider() {
   const N = SLIDES.length
   const router = useRouter()

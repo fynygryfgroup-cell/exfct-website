@@ -21,7 +21,7 @@ export function useHomeView() {
 }
 
 export function HomeViewProvider({ children }: { children: ReactNode }) {
-  const [view, setView] = useState<HomeView>('executive')
+  const [view, setView] = useState<HomeView>('deck')
   const [activeSlide, setActiveSlide] = useState(0)
 
   const goToSlide = useCallback((i: number) => {
