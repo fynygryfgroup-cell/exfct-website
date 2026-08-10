@@ -226,7 +226,6 @@ const SLIDER_CSS = `
 .rfth-exec-tease{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.64;line-height:1.5;font-size:clamp(0.8rem,1vw,0.9rem);}
 @media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;min-height:300px;}}
 @media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
-`
 
 /* Executive View - 12 Card Grid Layout */
 .rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;padding:48px 20px 120px;}
