@@ -27,12 +27,19 @@ const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] }
         { label: 'Vision', href: '/product' },
         { label: 'RTFCT', href: '/product/rtfct' },
         { label: 'VLT', href: '/product/vlt' },
+        { label: 'Vanguard', href: '/vanguard' },
+        { label: 'Founders Pass', href: '/founder-pass' },
         { label: 'White Label', href: '/product/white-label' },
         {
-          label: 'Roadmap',
+          label: 'Interceptor',
           children: [
             { label: 'Interceptor US', href: '/product/interceptor' },
             { label: 'Interceptor EU', href: '/eu-coverage' },
+          ],
+        },
+        {
+          label: 'Roadmap',
+          children: [
             { label: 'Boundary Protocols', href: '/product/roadmap-2-boundary' },
             {
               label: 'Verticals',
@@ -71,10 +78,12 @@ const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] }
       ],
     },
     {
-      label: 'PLANS',
+      label: 'ROADMAP',
       items: [
-        { label: 'Plans', href: '/plans' },
-        { label: 'Pricing', href: '/pricing' },
+        { label: 'Product Roadmap', href: '/roadmap' },
+        { label: '2026 Milestones', href: '/roadmap/2026' },
+        { label: '2027 Milestones', href: '/roadmap/2027' },
+        { label: 'Past Milestones', href: '/roadmap/past-milestones' },
       ],
     },
   ],
@@ -97,6 +106,7 @@ const TAB2 = {
         { label: 'Master Services Agreement', href: '/msa' },
         { label: 'Service Level Agreement', href: '/sla' },
         { label: 'White Label Agreement', href: '/white-label' },
+        { label: 'Partner Agreement', href: '/legal/partner-agreement' },
       ],
     },
     {
@@ -201,7 +211,7 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
         <div className="rft-console-head">
           <span className="rft-console-title">SYSTEM CONSOLE</span>
           <button type="button" aria-label="Close console" onClick={onClose} className="rft-console-close">
-            Close [38m2715
+            Close
           </button>
         </div>
 
@@ -236,9 +246,14 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
+        {/* PLANS button in bottom bar */}
         <div className="rft-console-foot">
+          <a href="/plans" className="rft-plans-button">
+            PLANS
+          </a>
           <span className="rft-console-copyright">
-            FYNYGRYF GROUP LLC. All Rights Reserved.
+            
+9 2026 FYNYGRYF GROUP LLC. All Rights Reserved.
           </span>
         </div>
       </div>
@@ -250,8 +265,8 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
 
 const CONSOLE_CSS = `
 .rft-console-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);}
-/* Position on LEFT side, tied to System Console button */
-.rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(500px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
+/* Position on LEFT side, tied to System Console button, expanded width */
+.rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(600px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
 .rft-console-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid ${HAIRLINE};}
 .rft-console-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;}
 .rft-console-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
@@ -262,12 +277,12 @@ const CONSOLE_CSS = `
 .rft-console-tab:hover,.rft-console-tab:focus-visible{color:#CC5500;outline:none;}
 .rft-console-tab[data-active]{color:#050505;background:#C9A227;}
 
-/* HORIZONTAL GRID: Main areas spread horizontally */
+/* HORIZONTAL GRID: Main areas spread horizontally, double-stack for Product & Telemetry */
 .rft-console-body{flex:1 1 auto;overflow-y:auto;padding:20px;}
-.rft-console-grid{display:flex;gap:24px;}
+.rft-console-grid{display:flex;gap:24px;flex-wrap:wrap;}
 
 /* Group columns - each main area */
-.rft-console-group-column{flex:1;min-width:0;}
+.rft-console-group-column{flex:1;min-width:180px;}
 .rft-console-group-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;margin-bottom:8px;}
 
 /* List styling */
@@ -280,7 +295,10 @@ const CONSOLE_CSS = `
 .rft-console-nested{margin-bottom:10px;}
 .rft-console-nested-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.6);margin-bottom:6px;}
 
-.rft-console-foot{flex:0 0 auto;padding:14px 20px;border-top:1px solid ${HAIRLINE};}
+/* PLANS button in bottom bar - white with orange background */
+.rft-console-foot{flex:0 0 auto;padding:14px 20px;border-top:1px solid ${HAIRLINE};display:flex;align-items:center;justify-content:space-between;}
+.rft-plans-button{background:#CC5500;color:#FFFFFF;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;padding:10px 20px;transition:background-color 200ms ease-in-out;text-decoration:none;}
+.rft-plans-button:hover,.rft-plans-button:focus-visible{background:#C9A227;outline:none;}
 .rft-console-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);}
 
 /* Responsive */
