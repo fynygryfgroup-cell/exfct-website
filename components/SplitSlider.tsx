@@ -152,7 +152,7 @@ const SLIDER_CSS = `
 .rfth-arrow svg{width:22px;height:22px;}
 .rfth-counter{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);user-select:none;}
 .rfth-counter span.rfth-counter-active{font-weight:400;color:#C9A227;}
-.rfth-dots{display:flex;flex-direction:column;align-items:center;gap:2px;}
+
 .rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:7px;margin:-2px 0;background:transparent;border:0;}
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
 .rfth-dot:hover .rfth-dot-mark{background-color:#8AFF00;}
@@ -607,51 +607,7 @@ export default function SplitSlider() {
 
       <div className="rfth-divider" />
 
-      <div className="rfth-rail">
-        <button
-          type="button"
-          className="rfth-arrow"
-          aria-label="Previous slide"
-          onClick={() => goToSlide(activeSlide - 1)}
-          disabled={activeSlide === 0}
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-
-        <div className="rfth-counter" aria-hidden="true">
-          <span className="rfth-counter-active">{String(activeSlide + 1).padStart(2, '0')}</span> / {String(N).padStart(2, '0')}
-        </div>
-
-        <div className="rfth-dots" role="tablist" aria-label="Slide navigation">
-          {SLIDES.map((s, i) => (
-            <button
-              type="button"
-              key={s.id}
-              className="rfth-dot"
-              role="tab"
-              aria-current={i === activeSlide ? 'true' : undefined}
-              aria-label={`Go to slide ${s.id}: ${s.headline}`}
-              onClick={() => goToSlide(i)}
-            >
-              <span className="rfth-dot-mark" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="rfth-arrow"
-          aria-label="Next slide"
-          onClick={() => goToSlide(activeSlide + 1)}
-          disabled={activeSlide === N - 1}
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
+      
 
       {transitioning && (
         <JurisdictionsHandoff onComplete={() => router.push('/jurisdictions')} />
