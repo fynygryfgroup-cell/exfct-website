@@ -41,7 +41,7 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
               disabled={activeSlide === 0}
               className="rft-subbar-arrow rft-subbar-arrow-prev"
             >
-              <span className="arrow-icon">^</span>
+              <span className="arrow-icon">&lt;</span>
             </button>
             
             {/* SIMPLIFIED COUNTER in framed container */}
@@ -59,7 +59,7 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
               disabled={activeSlide >= N - 2}
               className="rft-subbar-arrow rft-subbar-arrow-next"
             >
-              <span className="arrow-icon">v</span>
+              <span className="arrow-icon">&gt;</span>
             </button>
           </div>
         )}
@@ -72,7 +72,7 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
                 type="button"
                 data-active={view === 'deck' || undefined}
                 onClick={() => setView('deck')}
-                className="rft-view-button rft-deck-button"
+                className="rft-view-button"
               >
                 <span className="btn-line" />
                 DECK
@@ -88,6 +88,11 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
                 EXECUTIVE
                 <span className="btn-line" />
               </button>
+              <a href="/plans" className="rft-view-button">
+                <span className="btn-line" />
+                PLANS
+                <span className="btn-line" />
+              </a>
             </div>
           ) : (
             /* STATIC PAGES: Show EXPRESS and PLANS as CTAs */
@@ -126,12 +131,6 @@ const SUBBAR_CSS = `
 .rft-view-button{display:flex;align-items:center;gap:8px;background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:100%;position:relative;transition:background-color 200ms ease-in-out,color 200ms ease-in-out;}
 .rft-view-button:hover,.rft-view-button:focus-visible{color:#CC5500;outline:none;}
 .rft-view-button[data-active]{background:#C9A227;color:#FFFFFF;}
-
-/* DECK button always yellow */
-.rft-deck-button{background:#C9A227;}
-.rft-deck-button:hover,.rft-deck-button:focus-visible{color:#FFFFFF;}
-.rft-deck-button .btn-line{background:rgba(255,255,255,0.3);}
-.rft-deck-button:hover .btn-line{background:#FFFFFF;}
 
 /* Cross-bar animation */
 .rft-view-button .btn-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.3);transition:background-color 200ms ease-in-out;}

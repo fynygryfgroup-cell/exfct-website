@@ -61,7 +61,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 .rft-bottombar-plans:hover,.rft-bottombar-plans:focus-visible{background:#C9A227;outline:none;}
 
 /* Copyright - raised above bottom bar to sit on right frame element */
-.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:-${FRAME.bottom}px;}
+.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 135px);}
 
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}
