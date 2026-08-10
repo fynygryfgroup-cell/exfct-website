@@ -46,7 +46,7 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:${FRAME.top}px;z-index:120;display:flex;align-items:center;justify-content:flex-start;padding:0 16px 0 12px;border-bottom:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:${FRAME.bottom}px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;border-top:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
-.rft-bottombar-left{display:flex;align-items:flex-end;}
+.rft-bottombar-left{display:flex;align-items:flex-end;bottom:0;}
 .rft-bottombar-right{display:flex;align-items:center;gap:20px;}
 .rft-subbar-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
 body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
@@ -59,7 +59,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 .rft-bottombar-plans:hover,.rft-bottombar-plans:focus-visible{background:#C9A227;outline:none;}
 
 /* Copyright - raised above bottom bar to sit on right frame element */
-.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 142px);}
+.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 150px);}
 
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}

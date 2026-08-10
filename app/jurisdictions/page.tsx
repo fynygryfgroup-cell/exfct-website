@@ -151,18 +151,14 @@ export default function JurisdictionsPage() {
           <h2 className="uppercase font-light text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mb-8">
             Map your exposure across every jurisdiction
           </h2>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/plans" className="prague-btn">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <a href="/exposure" className="prague-btn">
               <span className="a-btn-line" />
-              See Compliance Plans &rarr;
-            </a>
-            <a href="/exposure" className="prague-btn-bone">
-              <span className="a-btn-line" />
-              Calculate Your Risk
+              CALCULATE RISK
             </a>
             <a href="/coverage" className="prague-btn-bone">
               <span className="a-btn-line" />
-              Access the Regulatory Feed
+              REGULATORY FEED
             </a>
           </div>
         </div>
