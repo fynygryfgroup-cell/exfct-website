@@ -32,10 +32,6 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
           </a>
         </div>
         <div className="rft-bottombar-right">
-          {/* PLANS button - white with orange background */}
-          <a href="/plans" className="rft-bottombar-plans">
-            PLANS
-          </a>
           <span className="rft-copyright">
             © 2026 FYNYGRYF GROUP LLC. All Rights Reserved.
           </span>
@@ -63,7 +59,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 .rft-bottombar-plans:hover,.rft-bottombar-plans:focus-visible{background:#C9A227;outline:none;}
 
 /* Copyright - raised above bottom bar to sit on right frame element */
-.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 135px);}
+.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 142px);}
 
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}
