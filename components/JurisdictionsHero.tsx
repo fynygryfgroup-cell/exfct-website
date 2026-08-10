@@ -13,10 +13,10 @@ export default function JurisdictionsHero() {
         </p>
         <div className="rft-jx-cta-row">
           <a href="/exposure" className="rtfct-btn">
-            Calculate Your Risk
+            CALCULATE RISK
           </a>
           <a href="/coverage" className="rtfct-btn-secondary">
-            Access the Regulatory Feed
+            REGULATORY FEED
           </a>
         </div>
       </div>
@@ -29,7 +29,7 @@ export default function JurisdictionsHero() {
 const HERO_CSS = `
 .rft-jx-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;min-height:calc(100vh - 216px);background:#050505;padding:96px 32px;}
 .rft-jx-copy-inner{width:100%;max-width:64rem;}
-.rft-jx-cta-row{display:flex;flex-direction:column;gap:1rem;justify-content:center;}
+.rft-jx-cta-row{display:flex;flex-direction:column;gap:1.25rem;justify-content:center;}
 @media (min-width:640px){
   .rft-jx-cta-row{flex-direction:row;}
 }

@@ -258,7 +258,7 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
 
 const CONSOLE_CSS = `
 .rft-console-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);}
-/* Position on LEFT side, tied to System Console button, expanded width */
+/* Position on LEFT side, tied to System Console button, expanded width - FIXED */
 .rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(800px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
 .rft-console-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid ${HAIRLINE};}
 .rft-console-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;}

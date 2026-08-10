@@ -58,7 +58,7 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 .rft-bottombar-plans{background:#CC5500;color:#FFFFFF;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;padding:10px 20px;transition:background-color 200ms ease-in-out;text-decoration:none;}
 .rft-bottombar-plans:hover,.rft-bottombar-plans:focus-visible{background:#C9A227;outline:none;}
 
-/* Copyright - raised above bottom bar to sit on right frame element */
+/* Copyright - raised above bottom bar to sit on right frame element - FIXED */
 .rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);writing-mode:vertical-rl;text-orientation:mixed;position:relative;top:calc(-${FRAME.bottom}px - 150px);}
 
 @media (max-width:${FRAME.desktopMin - 1}px){
