@@ -23,7 +23,7 @@ const SLIDES: Slide[] = [
     subhead: 'Organizations think they have time. Regulators are not waiting.',
     image: '/assets/slides/slide-01.webp',
     imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
-    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
+    cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
     subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
     image: '/assets/slides/slide-02.webp',
     imageAlt: 'A storm breaking over a city skyline lit by lightning.',
-    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
+    cta: { label: 'CALCULATE RISK', href: '/exposure' },
   },
   {
     id: 3,
@@ -41,7 +41,7 @@ const SLIDES: Slide[] = [
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
     imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
-    cta: { label: 'REVIEW THE INTERCEPTOR ARCHITECTURE', href: '/interceptor' },
+    cta: { label: 'SEE ARCHITECTURE', href: '/interceptor' },
   },
   {
     id: 4,
@@ -50,7 +50,7 @@ const SLIDES: Slide[] = [
     subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
     image: '/assets/slides/slide-04.webp',
     imageAlt: 'A bar chart contrasting the annual RTFCT cost against uncapped violation fines.',
-    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
+    cta: { label: 'GET FRAMEWORK', href: '/resources' },
   },
   {
     id: 5,
@@ -59,7 +59,7 @@ const SLIDES: Slide[] = [
     subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
     image: '/assets/slides/slide-05.webp',
     imageAlt: 'A gavel coming down on a stack of papers labelled Policy.',
-    cta: { label: 'ACCESS THE REGULATORY FEED', href: '/coverage' },
+    cta: { label: 'REGULATORY FEED', href: '/coverage' },
   },
   {
     id: 6,
@@ -68,7 +68,7 @@ const SLIDES: Slide[] = [
     subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
     image: '/assets/slides/slide-06.webp',
     imageAlt: 'A fractured map of the United States, each state a different shade, cracks running between them.',
-    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
+    cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {
     id: 7,
@@ -77,7 +77,7 @@ const SLIDES: Slide[] = [
     subhead: 'EU AI Act. US Federal Rules. 50 State Laws. No two are the same.',
     image: '/assets/slides/slide-07.webp',
     imageAlt: 'A world map overlaid with intersecting jurisdiction circles.',
-    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
+    cta: { label: 'GET FRAMEWORK', href: '/resources' },
   },
   {
     id: 8,
@@ -86,7 +86,7 @@ const SLIDES: Slide[] = [
     subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
     image: '/assets/slides/slide-08.webp',
     imageAlt: 'The US Capitol building with a clock overlay marking a countdown.',
-    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
+    cta: { label: 'CALCULATE RISK', href: '/exposure' },
   },
   {
     id: 9,
@@ -95,7 +95,7 @@ const SLIDES: Slide[] = [
     subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
     image: '/assets/slides/slide-09.webp',
     imageAlt: 'The EU flag with a countdown timer over its ring of stars.',
-    cta: { label: 'DOWNLOAD THE EVIDENCE DOCKET', href: '/resources' },
+    cta: { label: 'GET DOCKET', href: '/resources' },
   },
   {
     id: 10,
@@ -104,7 +104,7 @@ const SLIDES: Slide[] = [
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
     imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Interceptor, Forge, Gateway.',
-    cta: { label: 'EXPLORE PLANS', href: '/plans' },
+    cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {
     id: 11,
@@ -113,7 +113,7 @@ const SLIDES: Slide[] = [
     subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
     image: '/assets/slides/slide-11.webp',
     imageAlt: 'A globe with glowing latitude and longitude lines and hotspots over key jurisdictions.',
-    cta: { label: 'EXPLORE JURISDICTIONS', href: '/jurisdictions' },
+    cta: { label: 'EXPLORE', href: '/jurisdictions' },
   },
 ]
 
