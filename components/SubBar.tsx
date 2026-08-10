@@ -72,7 +72,7 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
                 type="button"
                 data-active={view === 'deck' || undefined}
                 onClick={() => setView('deck')}
-                className="rft-view-button"
+                className="rft-view-button rft-deck-button"
               >
                 <span className="btn-line" />
                 DECK
@@ -122,10 +122,16 @@ const SUBBAR_CSS = `
 .rft-console-trigger{display:flex;align-items:center;gap:10px;background:#CC5500;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:100%;transition:background-color 200ms ease-in-out;}
 .rft-console-trigger:hover,.rft-console-trigger:focus-visible{background:#C9A227;outline:none;}
 
-/* DECK/EXEC BUTTONS - Yellow background when active, white text */
+/* DECK/EXEC BUTTONS - DECK always yellow, EXECUTIVE yellow when active, both white text */
 .rft-view-button{display:flex;align-items:center;gap:8px;background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;color:#FFFFFF;padding:0 16px;height:100%;position:relative;transition:background-color 200ms ease-in-out,color 200ms ease-in-out;}
 .rft-view-button:hover,.rft-view-button:focus-visible{color:#CC5500;outline:none;}
-.rft-view-button[data-active]{background:#C9A227;color:#050505;}
+.rft-view-button[data-active]{background:#C9A227;color:#FFFFFF;}
+
+/* DECK button always yellow */
+.rft-deck-button{background:#C9A227;}
+.rft-deck-button:hover,.rft-deck-button:focus-visible{color:#FFFFFF;}
+.rft-deck-button .btn-line{background:rgba(255,255,255,0.3);}
+.rft-deck-button:hover .btn-line{background:#FFFFFF;}
 
 /* Cross-bar animation */
 .rft-view-button .btn-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.3);transition:background-color 200ms ease-in-out;}

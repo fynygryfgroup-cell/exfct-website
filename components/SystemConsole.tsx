@@ -30,31 +30,6 @@ const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] }
         { label: 'Vanguard', href: '/vanguard' },
         { label: 'Founders Pass', href: '/founder-pass' },
         { label: 'White Label', href: '/product/white-label' },
-        {
-          label: 'Interceptor',
-          children: [
-            { label: 'Interceptor US', href: '/product/interceptor' },
-            { label: 'Interceptor EU', href: '/eu-coverage' },
-          ],
-        },
-        {
-          label: 'Roadmap',
-          children: [
-            { label: 'Boundary Protocols', href: '/product/roadmap-2-boundary' },
-            {
-              label: 'Verticals',
-              children: [
-                { label: 'Healthcare', href: '/verticals/healthcare' },
-                { label: 'Finance', href: '/verticals/finance' },
-                { label: 'Legal', href: '/verticals/legal' },
-                { label: 'Government', href: '/verticals/government' },
-                { label: 'Enterprise', href: '/verticals' },
-                { label: 'Education', href: '/verticals' },
-                { label: 'Human Resources', href: '/verticals/hr' },
-              ],
-            },
-          ],
-        },
       ],
     },
     {
@@ -84,6 +59,25 @@ const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] }
         { label: '2026 Milestones', href: '/roadmap/2026' },
         { label: '2027 Milestones', href: '/roadmap/2027' },
         { label: 'Past Milestones', href: '/roadmap/past-milestones' },
+        {
+          label: 'Interceptor',
+          children: [
+            { label: 'Interceptor US', href: '/product/interceptor' },
+            { label: 'Interceptor EU', href: '/eu-coverage' },
+          ],
+        },
+        {
+          label: 'Verticals',
+          children: [
+            { label: 'Healthcare', href: '/verticals/healthcare' },
+            { label: 'Finance', href: '/verticals/finance' },
+            { label: 'Legal', href: '/verticals/legal' },
+            { label: 'Government', href: '/verticals/government' },
+            { label: 'Enterprise', href: '/verticals' },
+            { label: 'Education', href: '/verticals' },
+            { label: 'Human Resources', href: '/verticals/hr' },
+          ],
+        },
       ],
     },
   ],
@@ -253,7 +247,7 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
           </a>
           <span className="rft-console-copyright">
             
-9 2026 FYNYGRYF GROUP LLC. All Rights Reserved.
+© 2026 FYNYGRYF GROUP LLC. All Rights Reserved.
           </span>
         </div>
       </div>
@@ -266,7 +260,7 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
 const CONSOLE_CSS = `
 .rft-console-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,0.7);}
 /* Position on LEFT side, tied to System Console button, expanded width */
-.rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(600px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
+.rft-console{position:fixed;top:${FRAME.top + FRAME.subBar}px;left:${FRAME.left}px;bottom:${FRAME.bottom}px;width:min(800px,100vw - ${FRAME.left * 2}px);border:1px solid ${HAIRLINE};display:flex;flex-direction:column;overflow:hidden;background:#050505;}
 .rft-console-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid ${HAIRLINE};}
 .rft-console-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;}
 .rft-console-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
