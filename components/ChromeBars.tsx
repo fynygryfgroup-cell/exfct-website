@@ -26,8 +26,10 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
       {/* BOTTOM BAR — CIVITAS wordmark on left, copyright on right (raised above bar) */}
       <footer className="rft-bottombar" style={{ background: '#050505' }}>
         <div className="rft-bottombar-left">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
+          <a href="https://civitasllc.com" aria-label="CIVITAS" target="_blank" rel="noopener noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
+          </a>
         </div>
         <div className="rft-bottombar-right">
           {/* PLANS button - white with orange background */}

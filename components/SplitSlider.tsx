@@ -228,6 +228,42 @@ const SLIDER_CSS = `
 @media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
 `
 
+/* Executive View - 12 Card Grid Layout */
+.rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;padding:48px 20px 120px;}
+.rfth-exec-card{position:relative;overflow:hidden;background:rgba(5,5,5,0.2);border:1px solid rgba(255,255,255,0.08);min-height:260px;transition:all 400ms ease;cursor:pointer;text-decoration:none;color:inherit;}
+.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
+
+/* Base content - always visible */
+.exec-base{position:relative;width:100%;height:100%;}
+.exec-text-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
+.exec-image-content{position:absolute;inset:0;}
+.exec-card-image{width:100%;height:100%;object-fit:cover;}
+
+/* Glassmorphic overlay - shown on hover */
+.exec-glass-overlay{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 400ms ease,visibility 400ms ease;pointer-events:none;}
+.rfth-exec-card:hover .exec-glass-overlay{opacity:1;visibility:visible;pointer-events:auto;}
+.glassmorphic{background:rgba(5,5,5,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);}
+
+/* Glassmorphic overlays */
+.glassmorphic.exec-image-overlay{position:absolute;inset:0;}
+.glassmorphic.exec-image-overlay img{width:100%;height:100%;object-fit:cover;}
+.glassmorphic.exec-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
+
+/* Text styling for cards */
+.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
+.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
+.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
+
+/* Responsive */
+@media (max-width:1023px){
+  .rfth-exec-grid{gap:12px;}
+  .rfth-exec-card[style*="grid-column: span 4"],.rfth-exec-card[style*="grid-column: span 3"]{grid-column:span 6;min-height:300px;}
+}
+@media (max-width:767px){
+  .rfth-exec-grid{gap:12px;padding-left:16px;padding-right:16px;}
+  .rfth-exec-card[style*="grid-column: span 4"],.rfth-exec-card[style*="grid-column: span 3"]{grid-column:1 / -1;min-height:240px;}
+}
+
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
   return (
     <div className="rfth-copy">
@@ -356,20 +392,111 @@ const WHITEPAPER_SLIDE: Slide = {
   contentType: 'text-first',
 };
 
+
 function ExecutiveBrief() {
-  // 11 regular slides + 1 whitepaper = 12 total
-  const allCards = [...SLIDES, WHITEPAPER_SLIDE];
-  
+  // 12 cards: 11 slides + 1 whitepaper
+  const cards = [
+    // Card 1-11: Regular slides
+    ...SLIDES.map(s => ({
+      ...s,
+      // Determine if text-light or text-heavy based on subhead length
+      type: s.subhead.length < 100 ? 'text-light' : 'text-heavy'
+    })),
+    // Card 12: Whitepapers
+    {
+      id: 12,
+      headline: 'WHITEPAPERS',
+      subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
+      image: '',
+      imageAlt: '',
+      cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
+      contentType: 'text-first',
+      type: 'text-light'
+    }
+  ]
+
   return (
     <section className="rfth-brief" aria-label="Executive brief">
       <div className="rfth-exec-grid">
-        {allCards.map((s, i) => (
-          <ExecCard key={s.id} s={s} i={i} />
-        ))}
+        {cards.map((card, index) => {
+          // Special handling for card 11 (Jurisdictions) and 12 (Whitepapers)
+          const isJurisdictions = index === 10  // 11th card (0-indexed)
+          const isWhitepapers = index === 11  // 12th card
+          
+          // Link to respective pages
+          const href = isJurisdictions ? '/jurisdictions' : isWhitepapers ? '/resources/whitepapers' : card.cta.href
+          
+          // For text-light: show text by default, image on hover
+          // For text-heavy: show image by default, text on glassmorphic hover
+          const isTextLight = card.type === 'text-light'
+          
+          return (
+            <a
+              key={card.id}
+              href={href}
+              className="rfth-exec-card"
+              style={{
+                gridColumn: index < 3 ? 'span 4' : 'span 3',
+                minHeight: index < 3 ? '360px' : '260px'
+              }}
+            >
+              {/* Base content - always visible */}
+              <div className="exec-base">
+                {isTextLight ? (
+                  // Text-light: show text by default
+                  <div className="exec-text-content">
+                    <p className="rfth-exec-number">{String(index + 1).padStart(2, '0')} / 12</p>
+                    <h3 className="rfth-exec-title">{card.headline}</h3>
+                    <p className="rfth-exec-body">{card.subhead}</p>
+                  </div>
+                ) : (
+                  // Text-heavy: show image by default
+                  card.image && (
+                    <div className="exec-image-content">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={card.image}
+                        alt={card.imageAlt || card.headline}
+                        className="exec-card-image"
+                        loading="lazy"
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+
+              {/* Glassmorphic overlay - shown on hover */}
+              <div className="exec-glass-overlay">
+                {isTextLight ? (
+                  // Text-light: show image on hover
+                  card.image && (
+                    <div className="glassmorphic exec-image-overlay">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={card.image}
+                        alt={card.imageAlt || card.headline}
+                        className="exec-hover-image"
+                        loading="lazy"
+                      />
+                    </div>
+                  )
+                ) : (
+                  // Text-heavy: show text on glassmorphic hover
+                  <div className="glassmorphic exec-text-overlay">
+                    <p className="rfth-exec-number">{String(index + 1).padStart(2, '0')} / 12</p>
+                    <h3 className="rfth-exec-title">{card.headline}</h3>
+                    <p className="rfth-exec-body">{card.subhead}</p>
+                  </div>
+                )}
+              </div>
+            </a>
+          )
+        })}
       </div>
     </section>
   )
 }
+
 
 export default function SplitSlider() {
   const N = SLIDES.length
