@@ -8,7 +8,7 @@ type ConsoleNode = { label: string; children: ConsoleItem[] }
 type ConsoleItem = ConsoleLeaf | ConsoleNode
 
 // Main navigation areas - these will display horizontally
-const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] } = {
+const TAB1 = {
   title: 'PRODUCT & TELEMETRY',
   groups: [
     {
@@ -30,54 +30,6 @@ const TAB1: { title: string; groups: { label: string; items: ConsoleItem[] }[] }
         { label: 'Vanguard', href: '/vanguard' },
         { label: 'Founders Pass', href: '/founder-pass' },
         { label: 'White Label', href: '/product/white-label' },
-      ],
-    },
-    {
-      label: 'RESOURCES',
-      items: [
-        { label: 'White Papers', href: '/resources/whitepapers' },
-        { label: 'Industry', href: '/resources' },
-        { label: 'Blog', href: '/resources/blog' },
-        { label: 'Webinars', href: '/resources/webinars' },
-      ],
-    },
-    {
-      label: 'HOW TO',
-      items: [
-        { label: 'Zero-Contact', href: '/zero-contact' },
-        { label: 'Onboarding', href: '/how-to/onboarding' },
-        { label: 'Portal', href: '/how-to/portal' },
-        { label: 'Integration Path', href: '/how-to/integration-path' },
-        { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
-        { label: 'Provisioning', href: '/how-to/provisioning' },
-      ],
-    },
-    {
-      label: 'ROADMAP',
-      items: [
-        { label: 'Product Roadmap', href: '/roadmap' },
-        { label: '2026 Milestones', href: '/roadmap/2026' },
-        { label: '2027 Milestones', href: '/roadmap/2027' },
-        { label: 'Past Milestones', href: '/roadmap/past-milestones' },
-        {
-          label: 'Interceptor',
-          children: [
-            { label: 'Interceptor US', href: '/product/interceptor' },
-            { label: 'Interceptor EU', href: '/eu-coverage' },
-          ],
-        },
-        {
-          label: 'Verticals',
-          children: [
-            { label: 'Healthcare', href: '/verticals/healthcare' },
-            { label: 'Finance', href: '/verticals/finance' },
-            { label: 'Legal', href: '/verticals/legal' },
-            { label: 'Government', href: '/verticals/government' },
-            { label: 'Enterprise', href: '/verticals' },
-            { label: 'Education', href: '/verticals' },
-            { label: 'Human Resources', href: '/verticals/hr' },
-          ],
-        },
       ],
     },
   ],
@@ -123,7 +75,54 @@ const TAB3 = {
   ],
 }
 
-const TABS = [TAB1, TAB2, TAB3]
+const TAB4 = {
+  title: 'VERTICALS',
+  items: [
+    { label: 'Healthcare', href: '/verticals/healthcare' },
+    { label: 'Finance', href: '/verticals/finance' },
+    { label: 'Legal', href: '/verticals/legal' },
+    { label: 'Government', href: '/verticals/government' },
+    { label: 'Enterprise', href: '/verticals' },
+    { label: 'Education', href: '/verticals' },
+    { label: 'Human Resources', href: '/verticals/hr' },
+  ],
+}
+
+const TAB5 = {
+  title: 'ROADMAP',
+  groups: [
+    {
+      label: 'MILESTONES',
+      items: [
+        { label: 'Product Roadmap', href: '/roadmap' },
+        { label: '2026 Milestones', href: '/roadmap/2026' },
+        { label: '2027 Milestones', href: '/roadmap/2027' },
+        { label: 'Past Milestones', href: '/roadmap/past-milestones' },
+      ],
+    },
+    {
+      label: 'INTERCEPTORS',
+      items: [
+        { label: 'Interceptor US', href: '/product/interceptor' },
+        { label: 'Interceptor EU', href: '/eu-coverage' },
+      ],
+    },
+  ],
+}
+
+const TAB6 = {
+  title: 'HOW TO',
+  items: [
+    { label: 'Zero-Contact', href: '/zero-contact' },
+    { label: 'Onboarding', href: '/how-to/onboarding' },
+    { label: 'Portal', href: '/how-to/portal' },
+    { label: 'Integration Path', href: '/how-to/integration-path' },
+    { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
+    { label: 'Provisioning', href: '/how-to/provisioning' },
+  ],
+}
+
+const TABS = [TAB1, TAB2, TAB3, TAB4, TAB5, TAB6]
 
 function isNode(item: ConsoleItem): item is ConsoleNode {
   return 'children' in item && !('href' in item)
@@ -265,11 +264,13 @@ const CONSOLE_CSS = `
 .rft-console-title{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;}
 .rft-console-close{background:transparent;border:0;cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#FFFFFF;transition:color 200ms ease-in-out;}
 .rft-console-close:hover,.rft-console-close:focus-visible{color:#C9A227;outline:none;}
-.rft-console-tabs{flex:0 0 auto;display:flex;border-bottom:1px solid ${HAIRLINE};}
-.rft-console-tab{flex:1 1 0;min-width:0;background:transparent;border:0;border-right:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#FFFFFF;padding:14px 8px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
-.rft-console-tab:last-child{border-right:0;}
+/* Tabs in 2 rows of 3 */
+.rft-console-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid ${HAIRLINE};}
+.rft-console-tab{background:transparent;border:0;border-right:1px solid ${HAIRLINE};border-bottom:1px solid ${HAIRLINE};cursor:pointer;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;text-transform:uppercase;letter-spacing:0.1em;color:#FFFFFF;padding:14px 8px;transition:color 200ms ease-in-out,background-color 200ms ease-in-out;}
+.rft-console-tab:nth-child(3n){border-right:0;}
+.rft-console-tab:nth-child(-n+3){border-bottom:0;}
 .rft-console-tab:hover,.rft-console-tab:focus-visible{color:#CC5500;outline:none;}
-.rft-console-tab[data-active]{color:#050505;background:#C9A227;}
+.rft-console-tab[data-active]{color:#050505;background:#C9A227;border-right-color:#C9A227;border-bottom-color:#C9A227;}
 
 /* HORIZONTAL GRID: Main areas spread horizontally, double-stack for Product & Telemetry */
 .rft-console-body{flex:1 1 auto;overflow-y:auto;padding:20px;}
