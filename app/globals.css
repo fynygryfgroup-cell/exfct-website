@@ -894,3 +894,5 @@ nav button {
     order: -1; /* Sidebar on top on mobile */
   }
 }
+/* Typography fix: ensure Montserrat fallback */
+html, body { font-family: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
