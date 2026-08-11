@@ -33,11 +33,9 @@ export default function SafeHarborPage(): JSX.Element {
             ))}
           </div>
           <div className="mt-12">
-            <Link
-              href="/pricing"
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
-              Initialize Your Substrate →
+            <Link href="/plans" className="prague-btn">
+              <span className="a-btn-line" />
+              Initialize Your Substrate
             </Link>
           </div>
         </div>

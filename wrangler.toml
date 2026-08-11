@@ -1,6 +1,4 @@
-account_id = "a68c761a76c1510d93e855b68a989f9f"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "rtfct-core"
-database_id = "503cab42-40f2-4bdd-b170-663742c5f62e"
+name = "rtfct-website"
+pages_build_output_dir = ".vercel/output/static"
+compatibility_flags = ["nodejs_compat"]
+compatibility_date = "2024-09-23"

@@ -1,0 +1,19 @@
+{
+  "name": "rtfct-connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RTFCT Connect service — unified sovereign Cloudflare Worker (RFT-98)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "4.12.30"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260702.1",
+    "typescript": "5.8.3",
+    "wrangler": "4.86.0"
+  }
+}

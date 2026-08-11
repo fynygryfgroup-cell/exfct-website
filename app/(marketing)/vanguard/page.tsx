@@ -5,9 +5,16 @@ import { useRef, useState } from "react"
 const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
-const WEBHOOK_URL = `${
-  process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ?? "https://helix.fynygryfgroup.com/webhook"
-}/vanguard-lead`
+// Same-origin proxy — forwards server-side to the n8n Factory Relay
+// (rtfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
+const PROXY_URL = "/api/webhook-proxy"
+
+// Tertiary fallback inbox when both the proxy and the secure form are
+// unreachable. Configurable — see PR notes.
+const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_MAILTO = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
+  "RTFCT Vanguard Application",
+)}`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
 const BUDGETS = ["<$50k", "$50k-$250k", "$250k-$1M", "$1M+"]
@@ -103,15 +110,12 @@ export default function VanguardPage() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 15000)
     try {
-      const res = await fetch(WEBHOOK_URL, {
+      const res = await fetch(PROXY_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-RTFCT-Source": "rtfct-website-vanguard",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: "rtfct-website-vanguard",
-          timestamp: new Date().toISOString(),
+          path: "rtfct-vanguard",
+          source: "/vanguard",
           form_data: form,
         }),
         signal: abortRef.current.signal,
@@ -306,11 +310,25 @@ export default function VanguardPage() {
           {status === "success" ? (
             <div className="border border-prague-gold p-10 text-center">
               <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">
-                APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.
+                APPLICATION RECEIVED.
               </p>
-              <p className="text-prague-bone/60">
-                Your application enters the Portal Development / Beta Testing cohort. We review applications within five business days.
+              <p className="text-prague-bone/60 mb-8">
+                Your application is in review. The RTFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
               </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/contact" className="prague-btn">
+                  <span className="a-btn-line" />
+                  CONTACT THE TEAM
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="prague-btn-bone"
+                >
+                  <span className="a-btn-line" />
+                  SUBMIT ANOTHER APPLICATION
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -375,11 +393,10 @@ export default function VanguardPage() {
                     return (
                       <label
                         key={fw}
-                        className={`flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors font-montserrat text-sm tracking-wider uppercase ${
-                          checked
-                            ? "border-prague-gold text-prague-gold"
-                            : "border-prague-slate/40 text-prague-bone/70 hover:border-prague-slate"
-                        }`}
+                        className={`flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors font-montserrat text-sm tracking-wider uppercase ${checked
+                          ? "border-prague-gold text-prague-gold"
+                          : "border-prague-slate/40 text-prague-bone/70 hover:border-prague-slate"
+                          }`}
                       >
                         <input
                           type="checkbox"
@@ -470,15 +487,25 @@ export default function VanguardPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full border border-prague-gold bg-transparent px-8 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="prague-btn w-full disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION →"}
+                  <span className="a-btn-line" />
+                  {status === "submitting" ? "SUBMITTING..." : "SUBMIT APPLICATION"}
                 </button>
 
                 {status === "error" && errorMsg && (
-                  <p className="mt-4 border-l border-prague-gold pl-3 text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
-                    ERROR · {errorMsg}
-                  </p>
+                  <div className="mt-4 border-l border-prague-gold pl-3 space-y-2">
+                    <p className="text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
+                      ERROR · {errorMsg}
+                    </p>
+                    <p className="text-center font-montserrat text-sm text-prague-bone/60">
+                      Still stuck? Email your application to{" "}
+                      <a href={FALLBACK_MAILTO} className="text-prague-gold underline underline-offset-4 hover:brightness-110">
+                        {FALLBACK_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
               </div>
             </form>
@@ -492,7 +519,7 @@ export default function VanguardPage() {
               rel="noopener noreferrer"
               className="text-prague-gold hover:brightness-110 transition-all underline underline-offset-4"
             >
-              Open directly →
+              Open directly
             </a>
           </p>
         </div>
@@ -511,14 +538,12 @@ export default function VanguardPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
           </p>
-          <a
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
-            VIEW PRICING →
+          <a href="/contact" className="prague-btn">
+            <span className="a-btn-line" />
+            SPEAK WITH THE TEAM
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
-            Access is negotiated during Sovereign onboarding. Five seats remaining.
+            Vanguard seats are confirmed directly with the RTFCT team. Five seats remaining.
           </p>
         </div>
       </section>

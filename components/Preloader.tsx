@@ -8,9 +8,11 @@ const LETTERS = [
   { char: 'C', weight: 300 },
   { char: 'T', weight: 400 },
 ]
-const LETTER_MS = 130
-const HOLD_MS = 500
-const EXIT_MS = 700
+// One slow, deliberate pass — the letters write themselves once rather than
+// flickering through three fast sweeps.
+const LETTER_MS = 340
+const HOLD_MS = 700
+const EXIT_MS = 900
 
 interface Props { onComplete?: () => void }
 
@@ -20,21 +22,30 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
+  // The RTFCT intro animation is the ONLY frameless surface. Hide the universal
+  // Prague top/bottom bars while it holds the screen, then release them as the
+  // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {
+    document.body.classList.add('rft-hero-intro')
     const ids: ReturnType<typeof setTimeout>[] = []
     LETTERS.forEach((_, i) => {
       ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
     })
     ids.push(setTimeout(() => {
       setOut(true)
+      // Reveal the frame as the intro slides up, so the bars fade in beneath it.
+      document.body.classList.remove('rft-hero-intro')
       setTimeout(() => cb.current?.(), EXIT_MS)
     }, LETTERS.length * LETTER_MS + HOLD_MS))
-    return () => ids.forEach(clearTimeout)
+    return () => {
+      ids.forEach(clearTimeout)
+      document.body.classList.remove('rft-hero-intro')
+    }
   }, [])
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-[#0f1f2a] flex items-center justify-center"
+      className="fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center"
       style={{
         transform: out ? 'translateY(-100%)' : 'translateY(0)',
         transition: out ? `transform ${EXIT_MS}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
@@ -47,9 +58,9 @@ export default function Preloader({ onComplete }: Props) {
             className="font-['Montserrat',sans-serif] text-7xl md:text-9xl select-none tracking-[0.15em]"
             style={{
               fontWeight: l.weight,
-              color: i <= lit ? '#FFFFFF' : '#0f1f2a',
+              color: i <= lit ? '#FFFFFF' : '#050505',
               textShadow: i <= lit ? '0 0 60px rgba(255,255,255,0.18)' : 'none',
-              transition: 'color 60ms ease, text-shadow 60ms ease',
+              transition: 'color 260ms ease, text-shadow 260ms ease',
             }}
           >
             {l.char}

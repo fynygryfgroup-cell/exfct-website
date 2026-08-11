@@ -16,16 +16,12 @@ export default function InterceptorPage() {
             From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/pricing#interceptor"
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
-              REVIEW INTERCEPTOR PRICING →
+            <a href="/plans#interceptor" className="prague-btn">
+              <span className="a-btn-line" />
+              JOIN THE WAITLIST →
             </a>
-            <a
-              href="/architecture"
-              className="inline-block px-10 py-4 border border-prague-slate/40 text-prague-bone hover:border-prague-gold hover:text-prague-gold transition-all duration-300 font-montserrat text-sm tracking-wider uppercase font-light"
-            >
+            <a href="#gateway-architecture" className="prague-btn-bone">
+              <span className="a-btn-line" />
               SEE THE ARCHITECTURE →
             </a>
           </div>
@@ -75,7 +71,7 @@ export default function InterceptorPage() {
                 Interceptor sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Interceptor, where it is evaluated against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Requests that violate policy are blocked before the AI system responds. Requests that pass policy evaluation are logged with cryptographic signatures and forwarded. Every interaction generates a court-ready evidentiary artifact.
+                Every inference request is logged to the VLT with a cryptographic signature and forwarded, whether it is allowed or held for review. Every interaction generates a court-ready evidentiary artifact, regardless of the enforcement outcome.
               </p>
               <div className="border-l-2 border-prague-gold pl-6">
                 <p className="text-prague-bone/80 italic">
@@ -88,10 +84,6 @@ export default function InterceptorPage() {
                 {
                   label: "REAL-TIME EVALUATION",
                   desc: "Every inference request evaluated against your policy matrix before reaching the AI system. Sub-millisecond latency overhead.",
-                },
-                {
-                  label: "ACTIVE BLOCKING",
-                  desc: "Policy-violating interactions are blocked in real-time. Not detected after the fact. Not flagged for review. Blocked.",
                 },
                 {
                   label: "CRYPTOGRAPHIC SIGNING",
@@ -114,8 +106,8 @@ export default function InterceptorPage() {
         </div>
       </section>
 
-      {/* SECTION 3: ARCHITECTURE DIAGRAM PLACEHOLDER */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      {/* SECTION 3: GATEWAY ARCHITECTURE */}
+      <section id="gateway-architecture" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
             ARCHITECTURE
@@ -139,7 +131,7 @@ export default function InterceptorPage() {
                   <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">INTERCEPTOR</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">Policy Evaluation</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">SHA3-256 Signing</p>
-                  <p className="font-montserrat text-[9px] text-prague-bone/40">Block / Forward</p>
+                  <p className="font-montserrat text-[9px] text-prague-bone/40">Allow / Hold</p>
                 </div>
                 <div className="flex justify-center">
                   <span className="text-prague-gold font-montserrat text-lg">&rarr;</span>
@@ -165,6 +157,32 @@ export default function InterceptorPage() {
           <p className="text-center font-montserrat text-xs text-prague-bone/40 mt-8">
             Simplified architecture diagram. Full technical specification available in Documentation.
           </p>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-16">
+            {[
+              {
+                num: "01",
+                title: "INTERCEPT",
+                desc: "Every inference request is intercepted in the request path before it reaches the AI system. No request bypasses the gateway.",
+              },
+              {
+                num: "02",
+                title: "EVALUATE",
+                desc: "The request is evaluated against your active coverage policy matrix at inference time. Jurisdiction-specific rules resolve in sub-millisecond latency.",
+              },
+              {
+                num: "03",
+                title: "LOG & FORWARD",
+                desc: "Every request is logged to the VLT with a SHA3-256 signature and forwarded — allowed or held for review. The evidentiary artifact is created regardless of the outcome.",
+              },
+            ].map((item) => (
+              <div key={item.num} className="border border-prague-slate/30 p-6">
+                <p className="text-prague-gold font-montserrat text-3xl font-light mb-3">{item.num}</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">{item.title}</p>
+                <p className="text-sm text-prague-bone/50 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -184,16 +202,6 @@ export default function InterceptorPage() {
                 label: "TOXIC ASSET DETECTION",
                 narrative: "If it is not in the VLT, it is a Toxic Asset.",
                 desc: "Unlogged inference is not just an inventory gap. It is liability. Every shadow AI call is an evidentiary hole a regulator will find.",
-              },
-              {
-                label: "FROM STOP TO STEER",
-                narrative: "Interceptor Rewrite Engine",
-                desc: "When a policy triggers, the system does not just block. It rewrites the prompt to comply and resubmits. Self-correction, not rejection.",
-              },
-              {
-                label: "SOVEREIGN NODES",
-                narrative: "Your data never leaves your perimeter.",
-                desc: "SaaS-level coverage is a liability. Data egress to a third-party vendor is itself a privacy risk. Interceptor deploys inside your infrastructure.",
               },
               {
                 label: "THE JURISDICTIONAL ENGINE",
@@ -235,96 +243,29 @@ export default function InterceptorPage() {
         </div>
       </section>
 
-      {/* SECTION 4: INTERCEPTOR PRICING */}
+      {/* SECTION 4: INTERCEPTOR AVAILABILITY */}
       <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            AVAILABLE NOW
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+            WAITLIST · DEPLOYS Q4 2026
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
-            Interceptor pricing
+          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            Interceptor availability
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            The Interceptor is a usage-based enforcement overlay, not a standalone tier. Base pricing includes the enforcement gateway. Usage scales with connected AI systems.
+          <p className="text-prague-bone/60 max-w-3xl mx-auto">
+            The Interceptor is an enforcement overlay, not a standalone tier, and it is not yet
+            generally available. Pricing is published at general availability. Until then the
+            waitlist is the only commitment, and it costs nothing.
           </p>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div
-              data-plan-code="interceptor_monthly"
-              className="border border-prague-slate/30 p-8"
-            >
-              <h3 className="font-montserrat text-2xl font-light mb-4">Monthly</h3>
-              <p className="text-3xl font-light mb-1">
-                $5,000
-                <span className="text-base font-light text-prague-bone/50 ml-1">base / mo</span>
-              </p>
-              <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                + $800/mo per AI system
-              </p>
-              <div className="border-t border-prague-slate/20 pt-6 space-y-3">
-                <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
-                <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
-                <p className="text-sm text-prague-bone/60">Billed monthly. No long-term commitment.</p>
-              </div>
-              <p className="font-montserrat text-[10px] text-prague-bone/30 mt-6 tracking-wider uppercase">
-                Lago Plan Code: interceptor_monthly
-              </p>
-            </div>
-
-            <div
-              data-plan-code="interceptor_yearly"
-              className="border border-prague-gold/50 p-8"
-            >
-              <h3 className="font-montserrat text-2xl font-light mb-4">Yearly</h3>
-              <p className="text-3xl font-light mb-1">
-                $60,000
-                <span className="text-base font-light text-prague-bone/50 ml-1">base / yr</span>
-              </p>
-              <p className="font-montserrat text-sm text-prague-bone/40 mb-6">
-                + $9,600/yr per AI system
-              </p>
-              <div className="border-t border-prague-slate/20 pt-6 space-y-3">
-                <p className="text-sm text-prague-bone/60">Inference-time policy enforcement</p>
-                <p className="text-sm text-prague-bone/60">Real-time blocking of policy-violating requests</p>
-                <p className="text-sm text-prague-bone/60">SHA3-256 cryptographic signing</p>
-                <p className="text-sm text-prague-bone/60">36-month commitment. Priority support SLA.</p>
-              </div>
-              <p className="font-montserrat text-[10px] text-prague-bone/30 mt-6 tracking-wider uppercase">
-                Lago Plan Code: interceptor_yearly
-              </p>
-            </div>
-          </div>
-
-          <div className="max-w-4xl mx-auto mt-12">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-prague-slate/30">
-                  <th className="font-montserrat text-xs text-prague-gold tracking-wider uppercase text-left py-3 px-4">Configuration</th>
-                  <th className="font-montserrat text-xs text-prague-gold tracking-wider uppercase text-left py-3 px-4">Monthly Cost</th>
-                  <th className="font-montserrat text-xs text-prague-gold tracking-wider uppercase text-left py-3 px-4">Yearly Cost</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { config: "Base (gateway only)", monthly: "$5,000/mo", yearly: "$60,000/yr" },
-                  { config: "Base + 1 AI system", monthly: "$5,800/mo", yearly: "$69,600/yr" },
-                  { config: "Base + 5 AI systems", monthly: "$9,000/mo", yearly: "$108,000/yr" },
-                  { config: "Base + 10 AI systems", monthly: "$13,000/mo", yearly: "$156,000/yr" },
-                  { config: "Base + 25 AI systems", monthly: "$25,000/mo", yearly: "$300,000/yr" },
-                  { config: "Base + 50 AI systems", monthly: "$45,000/mo", yearly: "$540,000/yr" },
-                ].map((row, i) => (
-                  <tr key={i} className="border-b border-prague-slate/15">
-                    <td className="text-sm text-prague-bone/60 py-3 px-4">{row.config}</td>
-                    <td className="font-montserrat text-sm text-prague-bone/50 py-3 px-4">{row.monthly}</td>
-                    <td className="font-montserrat text-sm text-prague-bone/50 py-3 px-4">{row.yearly}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="font-montserrat text-[11px] text-prague-bone/40 mt-6">
-              Configurations above show the $5,000 monthly base plus $800 per connected AI system.
-            </p>
+          <p className="text-prague-bone/60 max-w-3xl mx-auto mt-6">
+            Record coverage is available today across seven tiers, each carrying rtfct, the VLT,
+            policy packs for all jurisdictions, and court-ready attestations.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+            <a href="/plans" className="prague-btn">
+              <span className="a-btn-line" />
+              SEE PRICING →
+            </a>
           </div>
         </div>
       </section>
@@ -340,13 +281,11 @@ export default function InterceptorPage() {
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Interceptor is available now as an add-on to any passive tier. Deploy enforcement before Wave 1 arrives.
+            Interceptor is future state and carries no pricing until general availability. Join the waitlist to reserve enforcement against your record tier before Wave 1 arrives.
           </p>
-          <a
-            href="/pricing#interceptor"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
-          >
-            SUBSCRIBE TO INTERCEPTOR →
+          <a href="/plans#interceptor" className="prague-btn">
+            <span className="a-btn-line" />
+            JOIN THE WAITLIST →
           </a>
         </div>
       </section>

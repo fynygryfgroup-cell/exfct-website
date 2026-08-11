@@ -1,278 +1,184 @@
-"use client"
+import type { Metadata } from "next"
+import {
+  EnforcementDossierPage,
+  type EnforcementDossier,
+} from "@/components/marketing"
 
-export default function EuCoveragePage() {
-  return (
-    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-6">
-            EU COVERAGE
-          </p>
-          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            EU AI Act enforcement. Structurally covered.
-          </h1>
-          <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
-            Articles 12, 19, and 72. Annex I and Annex III. Full coverage at the infrastructure level.
-          </p>
-        </div>
-      </section>
+export const metadata: Metadata = {
+  title: "EU Standard Enforcement — RTFCT",
+  description:
+    "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
+}
 
-      {/* SECTION 2: EU AI ACT OVERVIEW */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div>
-              <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
-                THE EU AI ACT
-              </p>
-              <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-                The world's first comprehensive AI regulation.
-              </h2>
-              <p className="text-[#f5f0e8]/60 mb-8">
-                The EU AI Act is the first comprehensive legal framework for AI. It applies to all AI systems used in the EU, regardless of where the operator is based. Non-compliance can result in fines of up to 35M EUR or 7% of global revenue.
-              </p>
-            </div>
-            <div className="space-y-8">
-              <div>
-                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">
-                  KEY DATES
-                </p>
-                <div className="space-y-2">
-                  {[
-                    { date: 'AUGUST 2, 2026', desc: 'Article 50 transparency enforcement begins' },
-                    { date: 'DECEMBER 2, 2027', desc: 'Annex III high-risk enforcement begins' },
-                    { date: 'AUGUST 2, 2028', desc: 'Annex I safety-critical enforcement begins' }
-                  ].map((item, i) => (
-                    <div key={i} className="border border-[#355663] p-3">
-                      <p className="text-[#e6ce7e] font-light">{item.date}</p>
-                      <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">
-                  SCOPE
-                </p>
-                <p className="text-[#f5f0e8]/60">
-                  Applies to all AI systems used in the EU, including systems developed outside the EU but used by EU residents.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+const dossier: EnforcementDossier = {
+  eyebrow: "EU STANDARD",
+  title: "EU STANDARD ENFORCEMENT. ARTICLE BY ARTICLE.",
+  subtitle:
+    "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
+  context:
+    "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to 35 million EUR or 7% of global turnover, plus market withdrawal, plus criminal liability for individuals.",
+  dates: [
+    "NOW: GDPR applies to all AI systems processing personal data of EU residents",
+    "AUGUST 2, 2026: EU AI Act Article 50 applies to all general-purpose AI and high-risk systems",
+    "AUGUST 2, 2026: EU AI Act transparency obligations (Article 52) apply to chatbots and biometric systems",
+    "AUGUST 2, 2026: EU AI Act human oversight requirements (Article 14) become enforceable for high-risk systems",
+    "Q4 2026: First market surveillance authority enforcement actions with evidentiary requirements",
+    "2027: EU AI Act Annex III expansion to additional high-risk categories",
+    "2027: Full conformity assessment body accreditation requirements",
+  ],
+  scope:
+    "Applies to all organizations placing AI systems on the EU market, putting AI into service in the EU, or using AI outputs that affect EU residents. Includes EU-based entities, non-EU providers serving EU users, and global enterprises with EU data subjects.",
+  coverageHeading: "RTFCT EU COVERAGE",
+  coverageIntro:
+    "How the RTFCT EU Standard meets the requirements structurally, Article by Article.",
+  coverageItems: [
+    {
+      title: "ARTICLE 6 (CLASSIFICATION OF HIGH-RISK AI SYSTEMS)",
+      requirement:
+        "AI systems used in critical infrastructure, education, employment, law enforcement, and legal contexts must be classified as high-risk and subject to full conformity obligations.",
+      solution:
+        "Automatic classification tagging at deployment time. Every AI system is tagged with its risk classification based on intended use case and deployment context. Classification metadata is cryptographically sealed and immutable.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 10 (DATA AND DATA GOVERNANCE)",
+      requirement:
+        "High-risk AI systems must be trained on datasets with appropriate data governance, bias mitigation, and representativeness.",
+      solution:
+        "Training data provenance logging. Every training dataset is logged with source, bias audit results, and representativeness metrics. Data governance documentation is generated automatically and appended to the system technical file.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 13 (TECHNICAL DOCUMENTATION)",
+      requirement:
+        "High-risk AI systems must maintain comprehensive technical documentation including system architecture, performance metrics, and risk management.",
+      solution:
+        "The VLT automatically generates technical documentation from every inference log, system change, and performance metric. The documentation is cryptographically signed and updated in real time. Conformity assessment packages are generated with one click.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 14 (HUMAN OVERSIGHT)",
+      requirement:
+        "High-risk AI systems must be designed for effective human oversight. Humans must be able to understand, monitor, and override AI outputs.",
+      solution:
+        "Human oversight is structurally enforced through mandatory approval gates. Every high-risk AI output is logged with the human reviewer identity, approval timestamp, and override record. The oversight chain is immutable and auditable.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 15 (ACCURACY, ROBUSTNESS, AND CYBERSECURITY)",
+      requirement:
+        "High-risk AI systems must achieve appropriate accuracy, robustness, and cybersecurity throughout their lifecycle.",
+      solution:
+        "Continuous performance monitoring and deviation detection. Accuracy and robustness metrics are logged for every inference. Cybersecurity events are captured in the VLT with forensic detail. Performance degradation triggers automatic alert and documentation.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 50 (GENERAL-PURPOSE AI MODELS)",
+      requirement:
+        "General-purpose AI models with systemic risk must maintain systemic risk documentation, security testing records, and incident reporting.",
+      solution:
+        "The VLT captures every general-purpose AI model invocation with systemic risk metadata, red-team testing results, and security incident logs. Systemic risk documentation is generated automatically and updated continuously.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 52 (TRANSPARENCY OBLIGATIONS)",
+      requirement:
+        "AI systems interacting with humans must disclose that they are AI. Users must be informed of AI-generated content.",
+      solution:
+        "Automated transparency disclosure logging. Every AI-generated interaction is logged with the disclosure timestamp, user acknowledgment, and content classification. The transparency record proves compliance with Article 52.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 71 (POST-MARKET MONITORING)",
+      requirement:
+        "Providers must establish post-market monitoring systems to collect and review performance data throughout the AI system lifecycle.",
+      solution:
+        "The VLT is the post-market monitoring system. Every inference, every user complaint, every performance deviation, and every system update is logged continuously. Post-market monitoring reports are generated automatically in regulator-ready format.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "ARTICLE 85 (REMEDIES AND PENALTIES)",
+      requirement:
+        "Non-compliant AI systems are subject to market withdrawal, fines, and criminal liability. Evidence of compliance must be defensible.",
+      solution:
+        "The complete evidentiary chain in the VLT provides defensible proof of compliance. Every system change, every training update, every inference, and every human oversight record is cryptographically sealed. The compliance record is court- and regulator-ready.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+    {
+      title: "GDPR ALIGNMENT (ARTICLES 5, 13, 14, 15, 22, 35)",
+      requirement:
+        "AI systems processing personal data must comply with data protection principles, transparency obligations, data subject rights, and DPIA requirements.",
+      solution:
+        "The VLT logs every personal data processing operation with purpose limitation, data minimization, and retention period metadata. Data subject access requests are fulfilled automatically from the VLT. DPIA documentation is generated from the system risk profile and inference logs.",
+      coverage: "FULL STRUCTURAL COVERAGE",
+    },
+  ],
+  features: [
+    {
+      title: "Article-by-Article Compliance Mapping",
+      description:
+        "Every EU AI Act Article is mapped to a specific VLT structural feature. No gaps.",
+    },
+    {
+      title: "Conformity Assessment Package Generation",
+      description:
+        "One-click generation of technical documentation, risk management files, and post-market monitoring reports for notified bodies.",
+    },
+    {
+      title: "Multi-Lingual Transparency Disclosure",
+      description:
+        "Automatic generation of Article 52 disclosures in all 24 EU languages.",
+    },
+    {
+      title: "Market Surveillance Evidence",
+      description:
+        "Automated production of evidence packages for market surveillance authorities.",
+    },
+    {
+      title: "Cross-Border Alignment",
+      description:
+        "Automatic handling of dual EU and US jurisdiction requirements for global enterprises.",
+    },
+  ],
+  pricing: {
+    label: "EU STANDARD",
+    note:
+      "12-month minimum commitment. Conformity assessment package generation included.",
+  },
+  included: [
+    "Article 6 automatic classification tagging",
+    "Article 10 training data governance and provenance logging",
+    "Article 13 technical documentation auto-generation",
+    "Article 14 human oversight enforcement and logging",
+    "Article 15 accuracy, robustness, and cybersecurity monitoring",
+    "Article 50 general-purpose AI model systemic risk logging",
+    "Article 52 transparency disclosure automation",
+    "Article 71 post-market monitoring and reporting",
+    "Article 85 defensible compliance evidence",
+    "GDPR Articles 5, 13, 14, 15, 22, 35 alignment",
+    "Multi-lingual transparency disclosure (24 EU languages)",
+    "Market surveillance evidence package generation",
+    "Cross-border EU and US coverage",
+    "Priority EU regulatory update notifications",
+    "1,095-day immutable VLT retention",
+  ],
+  compliance: {
+    heading: "EU COMPLIANCE",
+    body:
+      "The EU AI Act is not a future problem. It is an August 2026 enforcement reality. The RTFCT EU Standard provides structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The conformity assessment package is ready before the auditor arrives.",
+  },
+  vanguard: {
+    heading: "THE EU VANGUARD COHORT",
+    body:
+      "Be among the first 20 organizations to deploy EU structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
+    ctaLabel: "JOIN THE EU VANGUARD",
+  },
+  customPolicy: {
+    body:
+      "Have your own proprietary compliance framework or internal governance policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+  },
+}
 
-      {/* SECTION 3: RTFCT EU COVERAGE */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
-            RTFCT EU COVERAGE
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            How RTFCT Interceptor EU meets the requirements.
-          </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            RTFCT Interceptor EU extends the base Interceptor Core to provide full coverage for EU AI Act obligations. Every requirement is structurally met through infrastructure, not policy documents.
-          </p>
-          
-          <div className="space-y-8">
-            {[
-              {
-                article: 'ARTICLE 12',
-                title: 'LOGGING OBLIGATIONS',
-                requirement: 'High-risk AI systems must maintain comprehensive logs of their operation and decisions.',
-                rtfctSolution: 'VLT automatically logs every inference request and response with SHA3-256 cryptographic signatures. Logs are immutable and tamper-proof.',
-                coverage: 'FULL STRUCTURAL COVERAGE'
-              },
-              {
-                article: 'ARTICLE 19',
-                title: 'RECORD-KEEPING OBLIGATIONS',
-                requirement: 'Operators must retain logs and records for the duration specified in the regulation (minimum 6 months, up to 10 years for certain systems).',
-                rtfctSolution: 'VLT provides 1,095-day (3-year) immutable storage for all artifacts, exceeding the EU AI Act maximum requirement for Annex I systems by 12 months.',
-                coverage: 'FULL STRUCTURAL COVERAGE (EXCEEDS REQUIREMENTS)'
-              },
-              {
-                article: 'ARTICLE 72',
-                title: 'POST-MARKET MONITORING',
-                requirement: 'Operators must continuously monitor AI system performance and coverage after deployment.',
-                rtfctSolution: 'Interceptor EU provides continuous monitoring with real-time alerts. Every interaction is checked for coverage, and violations are blocked automatically.',
-                coverage: 'FULL STRUCTURAL COVERAGE'
-              },
-              {
-                article: 'ANNEX I',
-                title: 'SAFETY-CRITICAL AI SYSTEMS',
-                requirement: 'Safety-embedded AI systems (medical devices, transportation, etc.) face the most stringent coverage requirements.',
-                rtfctSolution: 'Interceptor EU provides enhanced enforcement for Annex I systems, including additional policy checks, stricter access controls, and priority incident response.',
-                coverage: 'FULL STRUCTURAL COVERAGE (ENHANCED)'
-              },
-              {
-                article: 'ANNEX III',
-                title: 'HIGH-RISK AI SYSTEMS',
-                requirement: 'High-risk AI systems in education, employment, essential services, etc. face stringent operator obligations.',
-                rtfctSolution: 'Interceptor EU provides full enforcement for all Annex III categories, including automated logging, record-keeping, and post-market monitoring.',
-                coverage: 'FULL STRUCTURAL COVERAGE'
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-[#355663] p-6">
-                <div className="flex items-start gap-6">
-                  <div className="flex-shrink-0">
-                    <p className="text-[#e6ce7e] text-2xl font-light">{item.article}</p>
-                    <p className="text-sm text-[#a0906a]">{item.title}</p>
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">
-                      REQUIREMENT
-                    </p>
-                    <p className="text-[#f5f0e8]/60 mb-4">{item.requirement}</p>
-                    <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">
-                      RTFCT SOLUTION
-                    </p>
-                    <p className="text-[#f5f0e8]/60 mb-4">{item.rtfctSolution}</p>
-                    <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-1">
-                      COVERAGE
-                    </p>
-                    <p className="text-[#e6ce7e] text-sm font-light">{item.coverage}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: ADDITIONAL FEATURES */}
-      <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
-            ADDITIONAL FEATURES
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            EU-specific capabilities.
-          </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
-            Beyond the core EU AI Act coverage, Interceptor EU includes additional features for European organizations.
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'EU DATA RESIDENCY',
-                desc: 'R2 storage with EU data residency options. All artifacts can be stored exclusively in EU data centers.',
-                icon: '🌍'
-              },
-              {
-                title: 'GDPR COMPATIBILITY',
-                desc: 'Full compatibility with GDPR requirements for data processing, retention, and subject rights.',
-                icon: '🔒'
-              },
-              {
-                title: 'MULTI-LINGUAL DISCLOSURES',
-                desc: 'Automatic disclosure generation in all official EU languages for Article 50 coverage.',
-                icon: '🗣️'
-              },
-              {
-                title: 'EU-SPECIFIC POLICY TEMPLATES',
-                desc: 'Pre-configured policy templates for EU AI Act coverage, including Annex I and Annex III categories.',
-                icon: '📋'
-              },
-              {
-                title: 'REGULATORY REPORTING',
-                desc: 'Automated generation of regulatory reports in formats required by EU authorities.',
-                icon: '📊'
-              },
-              {
-                title: 'CROSS-BORDER COVERAGE',
-                desc: 'Automatic handling of cross-border AI system deployments within the EU.',
-                icon: '✈️'
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-[#355663] p-6 text-center">
-                <p className="text-3xl mb-4">{item.icon}</p>
-                <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-2">{item.title}</p>
-                <p className="text-sm text-[#f5f0e8]/60">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: PRICING */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
-            PRICING
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Interceptor EU investment.
-          </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-2xl mx-auto text-center">
-            Interceptor EU is available as an add-on to any passive RTFCT tier. Pricing is transparent and predictable.
-          </p>
-          
-          <div className="max-w-2xl mx-auto">
-            <div className="border border-[#e6ce7e] p-8 text-center">
-              <p className="text-[#e6ce7e] text-sm font-light tracking-wider uppercase mb-4">
-                INTERCEPTOR EU
-              </p>
-              <p className="text-5xl font-light mb-4">€7,500</p>
-              <p className="text-lg text-[#f5f0e8]/60 mb-2">/ month base</p>
-              <p className="text-sm text-[#a0906a] mb-6">+ €1,200 / month per AI system</p>
-              <p className="text-xs text-[#a0906a] mb-8">36-month minimum commitment. EU data residency included.</p>
-              <a 
-                href="/vanguard"
-                className="inline-block border border-[#e6ce7e] bg-transparent px-8 py-3 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
-              >
-                BEGIN ONBOARDING →
-              </a>
-            </div>
-          </div>
-          
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 mt-16 text-center">
-            WHAT IS INCLUDED
-          </p>
-          <div className="space-y-4">
-            {[
-              'Full EU AI Act coverage (Articles 12, 19, 72, Annex I, Annex III)',
-              'EU data residency with R2 storage',
-              'GDPR compatibility',
-              'Multi-lingual disclosure generation',
-              'EU-specific policy templates',
-              'Regulatory reporting automation',
-              'Cross-border coverage handling',
-              'Priority EU regulatory update notifications'
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3">
-                <span className="text-[#e6ce7e] flex-shrink-0">✓</span>
-                <p className="text-[#f5f0e8]/60">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: CTA */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
-            EU COVERAGE
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            The EU AI Act is coming. Be ready.
-          </h2>
-          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
-            Wave 1 enforcement begins August 2, 2026. Wave 3 begins December 2, 2027. Organizations without structural EU AI Act coverage will face immediate regulatory exposure. Interceptor EU provides the infrastructure-level enforcement you need.
-          </p>
-          <a 
-            href="/vanguard"
-            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
-          >
-            BEGIN ONBOARDING →
-          </a>
-        </div>
-      </section>
-    </main>
-  )
+export default function EuCoveragePage(): JSX.Element {
+  return <EnforcementDossierPage dossier={dossier} />
 }

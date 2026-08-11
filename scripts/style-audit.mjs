@@ -17,20 +17,27 @@ import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
 
-// The locked palette. Lowercased, both #rgb and #rrggbb forms.
+// The locked palette (RTFCT.NET definitive spec, July 2026).
+// Lowercased, both #rgb and #rrggbb forms.
 const ALLOWED_HEX = new Set([
-  '#0f1f2a', // Obsidian (background)
-  '#355663', // Slate
-  '#e6ce7e', // Gold (Premium / Sovereign Gold — hover, active, LIVE)
-  '#f5f0e8', // Bone
-  '#c4a35a', // Bronze Gold — default nav/link color + secondary body text (RFT-143/RFT-144)
-  '#a0906a', // Deep Bronze — block headers, non-live/coming-soon links, tertiary metadata (RFT-143/RFT-144)
-  '#2d5a27', // Emerald — Interceptor pulse indicators ONLY
+  '#050505', // Void / Bar Black — background + universal chrome bars
+  '#0a0a1a', // Card ink — plan / summary card backgrounds
+  '#1a1a1a', // Hairline — borders, inactive dots, toggle track
+  '#c9a227', // Accent gold — buttons, links, highlights, borders
+  '#cc5500', // Burnt orange — hero spark, active-page indicator, PRE-ORDER / ROADMAP
+  '#8aff00', // Accent lime — hero slider pagination ONLY
+  '#f0f0f0', // Warm white — secondary text (AAA)
   '#fff',
   '#ffffff',
   '#000',
   '#000000',
 ])
+
+// The Global Patchwork homepage hero + Jurisdictions section use only the
+// globally-allowed palette above (Void, Institutional Blue, Premium Gold,
+// Burnt Orange, White), so no hero-specific allowlist is required.
+const HERO_ALLOWED_HEX = new Set()
+const HERO_PATHS = ['components/SplitSlider']
 
 // Files/dirs that are off-limits (portal, composer tooling, generated, tests).
 const SKIP_DIRS = new Set([
@@ -73,6 +80,7 @@ for (const file of files) {
     for (const m of matches) {
       const hex = m.toLowerCase()
       if (ALLOWED_HEX.has(hex)) continue
+      if (HERO_ALLOWED_HEX.has(hex) && HERO_PATHS.some((p) => rel.includes(p))) continue
       violations.push({ file: rel, line: i + 1, hex: m, text: line.trim() })
     }
   })
@@ -89,7 +97,7 @@ if (process.argv.includes('--json')) {
       console.error(`  ${v.file}:${v.line}  ${v.hex}`)
       console.error(`      ${v.text}`)
     }
-    console.error('\nAllowed palette: #0f1f2a (Obsidian), #355663 (Slate), #e6ce7e (Gold), #f5f0e8 (Bone), #c4a35a (Bronze Gold), #a0906a (Deep Bronze), #2d5a27 (Emerald / Interceptor pulse only).')
+    console.error('\nAllowed palette: #050505 (Void), #0A0A1A (Card), #1A1A1A (Hairline), #C9A227 (Gold), #CC5500 (Burnt Orange), #8AFF00 (Lime / slider pagination only), #F0F0F0 (Warm White).')
   }
 }
 

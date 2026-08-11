@@ -2,17 +2,17 @@
 
 export default function ExposurePage() {
   return (
-    <main className="bg-[#0f1f2a] text-white font-['Montserrat',sans-serif]">
+    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* SECTION 1: HERO */}
       <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-6">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-6">
             EXPOSURE
           </p>
           <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
             Map your regulatory exposure.
           </h1>
-          <p className="text-xl lg:text-2xl text-[#f5f0e8]/60 mb-12 max-w-3xl mx-auto">
+          <p className="text-xl lg:text-2xl text-[#FFFFFF]/60 mb-12 max-w-3xl mx-auto">
             Understand which AI regulations apply to your organization and when they take effect.
           </p>
         </div>
@@ -21,16 +21,16 @@ export default function ExposurePage() {
       {/* SECTION 2: EXPOSURE ASSESSMENT */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
             EXPOSURE ASSESSMENT
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Which regulations apply to you?
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             AI coverage is not one-size-fits-all. Your exposure depends on your jurisdiction, industry, AI use cases, and system classifications. Use this assessment to understand your specific obligations.
           </p>
-          
+
           <div className="space-y-8">
             {[
               {
@@ -98,21 +98,21 @@ export default function ExposurePage() {
                 ]
               }
             ].map((item, i) => (
-              <div key={i} className="border border-[#355663] p-6">
-                <p className="text-[#e6ce7e] text-xl font-light mb-4">{item.category}</p>
-                <p className="text-[#f5f0e8]/60 mb-4">{item.desc}</p>
-                <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-2">
+              <div key={i} className="border border-[#1A1A1A] p-6">
+                <p className="text-[#C9A227] text-xl font-light mb-4">{item.category}</p>
+                <p className="text-[#FFFFFF]/60 mb-4">{item.desc}</p>
+                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
                   KEY QUESTIONS
                 </p>
-                <ul className="space-y-1 text-sm text-[#f5f0e8]/60 list-disc list-inside mb-4">
+                <ul className="space-y-1 text-sm text-[#FFFFFF]/60 list-disc list-inside mb-4">
                   {item.questions.map((q, j) => (
                     <li key={j}>{q}</li>
                   ))}
                 </ul>
-                <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-2">
+                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
                   COVERAGE IMPLICATIONS
                 </p>
-                <ul className="space-y-1 text-sm text-[#e6ce7e] list-disc list-inside">
+                <ul className="space-y-1 text-sm text-[#C9A227] list-disc list-inside">
                   {item.implications.map((imp, j) => (
                     <li key={j}>{imp}</li>
                   ))}
@@ -124,18 +124,18 @@ export default function ExposurePage() {
       </section>
 
       {/* SECTION 3: REGULATORY TIMELINE */}
-      <section className="py-20 px-8 lg:px-20 bg-[#0f1f2a]">
+      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
             REGULATORY TIMELINE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             When do these regulations take effect?
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             AI coverage is not a future problem. It is happening now, in waves. Understanding the timeline is critical to understanding your urgency.
           </p>
-          
+
           <div className="space-y-6">
             {[
               {
@@ -144,7 +144,7 @@ export default function ExposurePage() {
                 desc: 'EU AI Act Article 50 transparency enforcement begins. Chatbot identification and AI-generated content disclosure become mandatory.',
                 affected: 'All organizations using AI systems accessible to EU users',
                 urgency: 'IMMEDIATE',
-                urgencyColor: '#e6ce7e'
+                urgencyColor: '#C9A227'
               },
               {
                 wave: 'WAVE 2',
@@ -152,7 +152,7 @@ export default function ExposurePage() {
                 desc: 'US State AI Laws coverage. Colorado SB 24-205 and California CCPA Automated Decision-Making rules become enforceable.',
                 affected: 'Organizations operating in Colorado and California using AI for automated decisions',
                 urgency: 'HIGH',
-                urgencyColor: '#e6ce7e'
+                urgencyColor: '#C9A227'
               },
               {
                 wave: 'WAVE 3',
@@ -160,7 +160,7 @@ export default function ExposurePage() {
                 desc: 'EU AI Act Annex III enforcement. Full high-risk operator obligations for AI systems in education, employment, essential services, and certain other categories.',
                 affected: 'Operators of high-risk AI systems in EU and organizations serving EU users',
                 urgency: 'HIGH',
-                urgencyColor: '#e6ce7e'
+                urgencyColor: '#C9A227'
               },
               {
                 wave: 'WAVE 4',
@@ -168,22 +168,22 @@ export default function ExposurePage() {
                 desc: 'EU AI Act Annex I enforcement. Full enforcement for safety-critical AI systems (medical devices, transportation, etc.).',
                 affected: 'Operators of safety-critical AI systems in EU and organizations serving EU users',
                 urgency: 'CRITICAL',
-                urgencyColor: '#e6ce7e'
+                urgencyColor: '#C9A227'
               }
             ].map((item, i) => (
-              <div key={i} className="border border-[#355663] p-6">
+              <div key={i} className="border border-[#1A1A1A] p-6">
                 <div className="flex items-start gap-6">
                   <div className="flex-shrink-0">
-                    <p className="text-[#e6ce7e] text-2xl font-light">{item.wave}</p>
-                    <p className="text-sm text-[#a0906a]">{item.date}</p>
+                    <p className="text-[#C9A227] text-2xl font-light">{item.wave}</p>
+                    <p className="text-sm text-[#C9A227]">{item.date}</p>
                   </div>
                   <div className="flex-1">
-                    <p className="text-[#f5f0e8]/60 mb-4">{item.desc}</p>
-                    <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-2">
+                    <p className="text-[#FFFFFF]/60 mb-4">{item.desc}</p>
+                    <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
                       AFFECTED ORGANIZATIONS
                     </p>
-                    <p className="text-sm text-[#f5f0e8]/60 mb-2">{item.affected}</p>
-                    <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-1">
+                    <p className="text-sm text-[#FFFFFF]/60 mb-2">{item.affected}</p>
+                    <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-1">
                       URGENCY
                     </p>
                     <p className="text-sm font-light" style={{ color: item.urgencyColor }}>
@@ -200,30 +200,30 @@ export default function ExposurePage() {
       {/* SECTION 4: EXPOSURE MATRIX */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
             EXPOSURE MATRIX
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Your industry + jurisdiction = your exposure.
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-16 max-w-3xl mx-auto text-center">
+          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             This matrix shows the coverage exposure for common industry and jurisdiction combinations. Find your cell to understand your likely obligations.
           </p>
-          
+
           <div className="overflow-x-auto">
-            <table className="w-full min-w-max border border-[#355663]">
+            <table className="w-full min-w-max border border-[#1A1A1A]">
               <thead>
                 <tr>
-                  <th className="border border-[#355663] p-4 text-left text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-left text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     INDUSTRY / JURISDICTION
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     EU
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     US
                   </th>
-                  <th className="border border-[#355663] p-4 text-center text-[#e6ce7e] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     GLOBAL
                   </th>
                 </tr>
@@ -240,16 +240,16 @@ export default function ExposurePage() {
                   { industry: 'Media/Entertainment', eu: 'LOW (EU AI Act transparency)', us: 'LOW (State AI laws)', global: 'LOW-MEDIUM' }
                 ].map((row, i) => (
                   <tr key={i}>
-                    <td className="border border-[#355663] p-4 text-[#f5f0e8]/60 font-light">{row.industry}</td>
-                    <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.eu}</td>
-                    <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.us}</td>
-                    <td className="border border-[#355663] p-4 text-center text-[#f5f0e8]/60">{row.global}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-[#FFFFFF]/60 font-light">{row.industry}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.eu}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.us}</td>
+                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.global}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[#a0906a] mt-4">
+          <p className="text-xs text-[#C9A227] mt-4">
             Note: This matrix provides general guidance only. Your specific exposure may vary based on your exact use cases, system classifications, and other factors. Consult with legal counsel for a definitive assessment.
           </p>
         </div>
@@ -258,21 +258,19 @@ export default function ExposurePage() {
       {/* SECTION 5: CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#e6ce7e] mb-12" />
-          <p className="text-[#c4a35a] text-sm font-light tracking-wider uppercase mb-4">
+          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4">
             UNDERSTAND YOUR EXPOSURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Knowledge is the first step. Action is the next.
           </h2>
-          <p className="text-[#f5f0e8]/60 mb-12 max-w-2xl mx-auto">
+          <p className="text-[#FFFFFF]/60 mb-12 max-w-2xl mx-auto">
             Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural coverage for all four waves of enforcement.
           </p>
-          <a 
-            href="/vanguard"
-            className="inline-block border border-[#e6ce7e] bg-transparent px-10 py-4 text-sm font-light uppercase tracking-[0.15em] text-[#e6ce7e] transition-colors duration-300 hover:bg-[#e6ce7e]/5"
-          >
-            BEGIN ONBOARDING →
+          <a href="/vanguard" className="prague-btn">
+            <span className="a-btn-line" />
+            BEGIN ONBOARDING
           </a>
         </div>
       </section>

@@ -66,8 +66,8 @@ export default function WhyRtfctPage() {
                 <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your coverage matrix before it reaches the AI system.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">ACTIVE BLOCKING</p>
-                <p className="text-prague-bone/60 text-sm">Non-covered interactions are blocked before the AI system responds. Not detected after the fact. Blocked in real-time.</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">COMPLETE LOGGING</p>
+                <p className="text-prague-bone/60 text-sm">Every interaction is logged to the VLT with a cryptographic signature, whether it is allowed or held for review. The record is created regardless of the outcome.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>
@@ -145,7 +145,7 @@ export default function WhyRtfctPage() {
                   </span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-montserrat text-xl font-light mb-2">{item.title}</h3>
+                  <h2 className="font-montserrat text-xl font-light mb-2">{item.title}</h2>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
                 </div>
               </div>
@@ -167,11 +167,9 @@ export default function WhyRtfctPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
           </p>
-          <Link
-            href="/pricing"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-          >
-            VIEW PRICING →
+          <Link href="/plans" className="prague-btn">
+            <span className="a-btn-line" />
+            VIEW PRICING
           </Link>
         </div>
       </section>

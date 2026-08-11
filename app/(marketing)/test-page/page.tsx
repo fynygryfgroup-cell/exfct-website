@@ -121,7 +121,7 @@ export default function TestPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <PricingCard
               tier="Community S"
-              price="$24,000"
+              price="$19,920"
               period="/yr"
               description="Entry-level structural coverage for small AI inventories."
               features={[
@@ -135,7 +135,7 @@ export default function TestPage() {
             />
             <PricingCard
               tier="Fortress"
-              price="$180,000"
+              price="$124,500"
               period="/yr"
               description="For enterprises requiring isolated coverage."
               features={[
@@ -150,7 +150,7 @@ export default function TestPage() {
             />
             <PricingCard
               tier="Sovereign"
-              price="$250,000"
+              price="$249,000"
               period="/yr"
               description="Single-tenant sovereign infrastructure."
               features={[
@@ -164,7 +164,7 @@ export default function TestPage() {
             />
             <PricingCard
               tier="Forensic"
-              price="$120,000"
+              price="$79,680"
               period="/yr"
               description="Framework-mapped evidence for regulated institutions."
               features={[

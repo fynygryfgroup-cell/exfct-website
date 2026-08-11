@@ -26,12 +26,12 @@ describe('TerminalPanel', () => {
     expect(screen.getByText(/mistral-large.*ALLOWED/)).toBeInTheDocument();
   });
 
-  it('renders BLOCKED intercept log', () => {
+  it('renders HELD intercept log', () => {
     render(<TerminalPanel />);
-    expect(screen.getByText(/claude-3-opus.*BLOCKED/)).toBeInTheDocument();
+    expect(screen.getByText(/claude-3-opus.*HELD/)).toBeInTheDocument();
   });
 
-  it('renders block rule detail', () => {
+  it('renders held rule detail', () => {
     render(<TerminalPanel />);
     expect(screen.getByText(/TRAIGA.*disclosure required/)).toBeInTheDocument();
   });
@@ -49,7 +49,7 @@ describe('TerminalPanel', () => {
 
   it('renders the cursor prompt', () => {
     const { container } = render(<TerminalPanel />);
-    const promptSpan = container.querySelector('.text-\\[\\#e6ce7e\\]');
+    const promptSpan = container.querySelector('.text-\\[\\#C9A227\\]');
     expect(promptSpan).toBeInTheDocument();
     // There should be a blinking cursor element
     const cursor = container.querySelector('.animate-pulse');

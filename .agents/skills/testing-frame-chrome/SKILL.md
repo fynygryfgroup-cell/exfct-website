@@ -37,8 +37,8 @@ console.log('CONTROL BAR DISPLAY:', controlBar ? getComputedStyle(controlBar).di
 ```
 
 Expected desktop values:
-- Top frame: **108px** (static), RTFCT wordmark <=72px
-- Bottom frame: **120px** (static), CIVITAS wordmark <=96px
+- Top frame: **96px** (static), RTFCT wordmark <=72px (note: dimensions have varied over time — 96px as of RFT-155/NVC-001; assert against `ChromeBars.tsx` `.rft-topbar`/`.rft-bottombar` rather than a hard-coded number)
+- Bottom frame: **120px** (static), CIVITAS wordmark <=96px (mobile bottom collapses to 64px)
 - Left nav: **280px expanded / 72px collapsed** (see Tiered Nav below), visible
 - Right rail: 72px, visible (Sovereign Access Rail)
 - Control bar: hidden (display: none)
@@ -62,10 +62,67 @@ wmctrl -r :ACTIVE: -e 0,50,30,560,1100   # ~560px wide window → <1024px viewpo
 ```
 Then hard-reload. Restore with `wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz`.
 
-Expected mobile values:
-- Top frame: **108px** (static, same as desktop)
-- Bottom frame: **120px** (static, same as desktop), CIVITAS wordmark **48px**
-- Control bar: **48px**, positioned at `bottom: 120px` (floats above the 120px footer). Content area uses `pb-[168px]` on mobile (120 footer + 48 control bar) so nothing is clipped; `lg:pb-[120px]` on desktop where the control bar is hidden.
+### Hitting a specific CSS width (phone ~390px / tablet ~820px)
+Browser zoom (`ctrl+plus`) is unreliable for this — the shortcut often does not register when focus is in
+the page, and you can silently keep testing at the wrong width. Resize the **window** at 100% zoom instead,
+and always assert the width in the page before trusting any measurement:
+```bash
+xrandr | head -2                                     # real screen size (may differ from tool coordinate space)
+wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz
+wmctrl -r :ACTIVE: -e 0,0,0,836,1150                 # → innerWidth ~804 (tablet); ~420 → ~390 phone
+xdotool getactivewindow getwindowgeometry
+```
+```js
+// assert before measuring anything
+console.log(innerWidth, document.documentElement.clientWidth);
+```
+Chrome enforces a minimum window width (~400–500px physical on some boxes), so an exact 390px viewport may
+not be reachable. Report the effective width you actually tested rather than claiming the target.
+
+### Mobile layout-integrity sweep (overflow / CTA `anima` / measure)
+One snippet covers the usual regressions; run it after scrolling the page top-to-bottom **progressively**
+(a single jump to the bottom can skip `CtaReveal`'s IntersectionObserver and produce a false `anima` failure):
+```js
+const de=document.documentElement;
+const btns=[...document.querySelectorAll('.prague-btn,.prague-btn-bone,.prague-btn-light')];
+const p=document.querySelector('.rft-page'), pr=p&&p.getBoundingClientRect();
+console.log(JSON.stringify({url:location.pathname,innerWidth,clientW:de.clientWidth,
+  docScrollW:de.scrollWidth, overflowPx:de.scrollWidth-de.clientWidth,
+  btns:btns.length,
+  missingAnima:btns.filter(b=>!b.classList.contains('anima')).length,
+  overflowingBtns:btns.filter(b=>{const r=b.getBoundingClientRect();return r.right>innerWidth+1||r.left<-1}).length,
+  tooSmall:btns.filter(b=>b.getBoundingClientRect().height<40).length,
+  page:pr&&{left:Math.round(pr.left),right:Math.round(pr.right),w:Math.round(pr.width)}}));
+```
+`overflowPx > 0` is the failure. To find the culprit, walk the ancestor chain reporting
+`scrollWidth > clientWidth` — the chain terminates at the offending element. Distinguish this **page-level**
+overflow from the *intended* internal scrolling of `.overflow-x-auto` table wrappers
+(`wrapper.scrollWidth > wrapper.clientWidth` while `de.scrollWidth == de.clientWidth` is the healthy state).
+
+**Hero H1 overflow — recurring pattern to re-check after any hero typography change.** The enforcement
+dossier template (`components/marketing/EnforcementDossierPage.tsx`, rendering `/eu-coverage` and all five
+`/verticals/*`) has long unbroken hero words (`ENFORCEMENT.`, `STRUCTURALLY`). When the H1 has no mobile type
+step-down, at ~390px it exceeds its column and pushes the whole document ~38px wider than the viewport with
+the heading visibly clipped. This was fixed by adding `break-words` plus a mobile step
+(`break-words text-4xl ... sm:text-5xl lg:text-7xl`). Because one component drives six routes, always sweep
+**all six** and assert the breakpoint ladder is intact, not just that overflow is gone:
+```js
+const h1=document.querySelector('h1'), cs=getComputedStyle(h1), de=document.documentElement;
+console.log(JSON.stringify({overflowPx:de.scrollWidth-de.clientWidth,
+  h1cw:h1.clientWidth, h1sw:h1.scrollWidth, fontSize:cs.fontSize, overflowWrap:cs.overflowWrap}));
+```
+Expected steps: **36px** mobile / **48px** tablet (~804px) / **72px** desktop. Checking the computed
+`fontSize` is what distinguishes "the fix works" from "the page merely got wider", and catches the opposite
+regression where a mobile step-down leaks into tablet/desktop and shrinks the hero everywhere.
+
+Expected mobile values (source of truth is `lib/frame.ts`: `top 96`, `bottom 120`, `bottomMobile 64`,
+`desktopMin 1024` — assert against those constants, not hard-coded numbers, and note the chrome markup has
+changed over time; as of the pricing-consolidation work the mobile controls live in `ChromeBars.tsx` as a
+wordmark button `aria-label="Open navigation"` (LEFT nav overlay) plus a text `Menu` button (RIGHT utilities
+overlay), and the RIGHT overlay's first item is `PRICING → /plans`):
+- Top frame: **96px** (static, same as desktop)
+- Bottom frame: **64px** (mobile collapses from the 120px desktop bar), CIVITAS wordmark **48px**
+- Older layout — control bar: **48px**, positioned at `bottom: 120px` (floats above the 120px footer). Content area uses `pb-[168px]` on mobile (120 footer + 48 control bar) so nothing is clipped; `lg:pb-[120px]` on desktop where the control bar is hidden.
   - Background: `#f5f0e8` (Bone White) = `rgb(245, 240, 232)`
   - Border-top: 1px solid Sovereign Slate
   - Left icon: hamburger (Menu icon, 24px)
@@ -73,6 +130,33 @@ Expected mobile values:
   - Icon color: `rgba(53, 86, 99, 0.6)` (Sovereign Slate at 60%)
 - Left nav: hidden
 - Right rail: hidden
+
+### Emulating `prefers-reduced-motion` (or any media feature) over CDP
+There is no GUI path to this without opening devtools, so drive `Emulation.setEmulatedMedia` over the
+debugger port (`29229`, sometimes `9222`). Two traps make this easy to get wrong:
+
+1. **The override dies with the session.** As soon as the websocket that set it disconnects, Chrome reverts.
+   A script that sets the media feature and exits will leave you measuring the *normal* branch while
+   believing you tested reduced motion. Hold the socket open for the duration of the test and re-assert on
+   `Page.frameNavigated` so it survives reloads.
+2. **Node needs a flag.** On the Node in this environment (20.x) the global `WebSocket` is not enabled by
+   default; `node script.mjs` fails with `ReferenceError: WebSocket is not defined`. Run
+   `node --experimental-websocket script.mjs`.
+
+Always confirm in-page before asserting anything:
+```js
+console.log(matchMedia('(prefers-reduced-motion: reduce)').matches); // must be true
+```
+Restore with `value: 'no-preference'` afterwards.
+
+**What to expect for the Prague CTAs under reduced motion:** the buttons must stay *visible and usable* —
+`anima` still applied (`CtaReveal.tsx` has no motion query), `::after` width ≈ the button's own width rather
+than the ~2px collapsed rest state, gold `rgb(201, 162, 39)` border (white for `-bone`), 22px cross lines,
+`opacity 1`. Note that the media-query block in `app/globals.css` targets `.prague-btn::after`
+(specificity 0,1,1) while `.prague-btn.anima::after` (0,2,1) re-declares `transition`, so the higher
+specificity wins and the draw animation is **not** actually suppressed — computed `transition-duration`
+reads `0.3s`, not `0s`. Do not report a non-zero duration as a CTA failure; the user-facing requirement is
+visibility/usability. Flag it only as an a11y polish item.
 
 ## Typography Verification (Montserrat-only, weight ceiling, ultra-thin wordmarks)
 The brand directive may lock fonts to Montserrat weights 100–400 only (no bold/medium/semibold anywhere) with ultra-thin wordmarks. To verify computed styles WITHOUT opening devtools (keeps recordings clean), drive the already-running Chrome via its CDP endpoint (`http://localhost:29229`) from a Node script — `playwright`/`puppeteer` may not be installed, but Node 20+ has a global `WebSocket`, which is enough:
@@ -116,9 +200,13 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 - **Click-outside closes it**: a `mousedown` listener + `identityRef` closes the dropdown when clicking anywhere outside. Verify by opening ⋮ then clicking the page body — the LOGIN link should disappear from the DOM.
 
 ## Route reconciliation (single global template)
-SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` is the sole chrome for every route EXCEPT the homepage `/`. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome) and `GlobalFrame.tsx` only bypasses `isHome`. There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` now render inside GlobalFrame like every other interior page.
-- Verify: on `/product`, click DEPLOY (`/pricing`) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right 72px Access Rail) must persist.
-- ONLY `/` (homepage, immersive slider) renders WITHOUT GlobalFrame chrome.
+SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` wraps every route. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome). There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` render inside GlobalFrame like every other interior page.
+- Verify: on `/product`, click DEPLOY (`/plans` — `/pricing` is retired and 308-redirects to `/plans`; there should be zero `/pricing` hrefs anywhere) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right Access Rail) must persist.
+
+### Homepage `/` frame + frameless intro (RFT-155 / NVC-001)
+The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it renders the universal top/bottom rails (RTFCT + CIVITAS wordmark bars) but NOT the left/right word-strips, and reserves the rail clearance (`pt-[96px] pb-[64px] lg:pb-[120px]`, `height:100svh`) so the slider renders WITHIN the rails.
+- The ONLY frameless surface is the **intro animation** (`Preloader.tsx`), which toggles the `rft-hero-intro` body class (hides both bars via opacity in `ChromeBars.tsx`) while the letters play, then removes it on exit so the rails fade in for the slider and all subsequent pages. `SplitSlider` must NOT set `rft-hero-intro` (that was the RFT-158 bug that left the whole slider frameless).
+- **Capturing the frameless intro reliably:** a hard browser reload of `/` holds the previous page's paint until first paint, so it's hard to land on the Preloader letters. Instead, from an interior page (e.g. `/product`) click the top-bar RTFCT wordmark — this client-side nav remounts `Home` → `Preloader` and the letters appear instantly; screenshot ~0.3s after the click. Then wait ~2s and the rails fade back in with the slider visible.
 
 ### Top-bar logo
 Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.

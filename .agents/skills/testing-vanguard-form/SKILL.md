@@ -1,77 +1,79 @@
 ---
 name: testing-vanguard-form
-description: Test the native Vanguard application form on /vanguard end-to-end (validation, webhook payload, success/error UX, fallback link). Use when verifying the Vanguard lead form or its n8n webhook submission.
+description: Test the Vanguard (/vanguard) and Contact (/contact) marketing forms end-to-end — same-origin /api/webhook-proxy forwarding, payload/source routing, success/error UX, and tertiary mailto fallback. Use when verifying either lead form or the n8n webhook proxy.
 ---
 
-# Testing the Vanguard Application Form
+# Testing the Vanguard + Contact Forms
 
-The `/vanguard` page (`app/(marketing)/vanguard/page.tsx`, a `"use client"` component)
-has a native form that POSTs JSON to an n8n webhook and shows a success panel. It
-preserves a Nextcloud fallback link.
+Both marketing forms now POST **same-origin** to `/api/webhook-proxy`
+(`app/api/webhook-proxy/route.ts`, edge runtime), which forwards **server-side** to the
+n8n relay via `forwardToN8n` in `lib/provisioning.ts`. This bypasses the old
+browser-side mixed-content/CSP problems (see RFT-95 / PR #75).
 
-## Local setup (webhook is mocked)
-The real webhook `https://helix.fynygryfgroup.com/webhook/vanguard-lead` may not exist
-yet (no DNS / no n8n in the sovereign infra as of this writing). To test the client
-behavior and payload, point the form at a local mock:
+- `/vanguard` (`app/(marketing)/vanguard/page.tsx`, `"use client"`) → posts
+  `{ path:"rtfct-vanguard", source:"/vanguard", form_data:{...} }`.
+- `/contact` (`app/(marketing)/contact/page.tsx`) → posts
+  `{ path:"rtfct-vanguard", source:"/contact", ...formData }` (name/email/org/message).
+- The proxy **allowlists only `rtfct-vanguard`**, strips the `path` field, adds a server
+  `timestamp`, then forwards to `${webhookBase}/rtfct-vanguard`. Returns **200** on
+  upstream 2xx, **502** on upstream non-2xx/network error, **400** on invalid JSON or
+  unknown path.
+- Webhook base resolution order (server-side): `N8N_WEBHOOK_URL` →
+  `NEXT_PUBLIC_N8N_WEBHOOK_URL` → default `https://helix.fynygryfgroup.com/webhook`.
 
-1. Mock server (captures the POST body to a file), e.g. a small Node HTTP server on
-   port 5999 handling `OPTIONS` (CORS preflight, `Access-Control-Allow-Origin: *`) and
-   `POST /webhook/vanguard-lead` → write body to a JSON file, return `{ "ok": true }`.
-2. Start dev with the env override (the URL is `${NEXT_PUBLIC_N8N_WEBHOOK_URL}/vanguard-lead`):
-   `NEXT_PUBLIC_N8N_WEBHOOK_URL=http://localhost:5999/webhook npm run dev`
-   Next.js inlines `NEXT_PUBLIC_*` at build/serve time, so set it before starting dev.
-3. Navigate to `http://localhost:3000/vanguard`, scroll to the "APPLICATION" section.
+## Local setup (mock the relay — preferred, no secrets)
+Because the proxy reads the base **server-side**, set `N8N_WEBHOOK_URL` (not the
+`NEXT_PUBLIC_` one, though either works) so the mock is used:
+
+1. Mock n8n on port 5999: a tiny Node HTTP server that logs/captures the POST body to a
+   file for `POST /webhook/rtfct-vanguard` and returns `{ "ok": true }` (200). Make the
+   failure case toggle-able (e.g. return 500 when a flag file exists) so you can test the
+   fallback. No CORS handling is needed — the browser only ever talks to the same-origin
+   Next.js route; only the server dials the mock.
+2. `N8N_WEBHOOK_URL=http://localhost:5999/webhook npm run dev`
+3. Fast server-layer sanity check before touching the browser:
+   - `curl -XPOST localhost:3000/api/webhook-proxy -H 'Content-Type: application/json' -d '{"path":"rtfct-vanguard","source":"/contact","name":"x"}'` → 200, mock captures body with `path` stripped + `timestamp` added.
+   - `curl ... -d '{"path":"evil"}'` → 400 (not forwarded).
 
 ## Live endpoint testing (deployed Cloudflare Pages preview)
-The webhook is live at `https://helix.fynygryfgroup.com/webhook/vanguard-lead` (HTTPS via
-Cloudflare Tunnel). To test the real submission, use the PR's **per-deployment** preview URL
-(e.g. `https://<hash>.rtfct-website.pages.dev/vanguard`) — the branch alias
-(`devin-<n>-<branch>.rtfct-website.pages.dev`) can lag behind the newest build/edge cache, so
-grab the fresh `https://<hash>.rtfct-website.pages.dev` URL from the Cloudflare Pages bot
-comment on the PR and confirm the served CSP/bundle before testing.
-- Capture the outgoing request by wrapping `window.fetch` in the console BEFORE submitting
-  (store url/method/headers/body + resolved status on `window.__capture`). The Network tab
-  also works, but wrapping fetch reliably captures the body + final status.
-- Verify the POST returns **HTTP 200** and the payload uses camelCase keys.
-
-## CRITICAL gotcha: CSP `connect-src` must allow the webhook origin
-The site sets a strict CSP in `next.config.js` (`headers()`), including `connect-src`.
-If the webhook origin is NOT in `connect-src`, the browser HARD-BLOCKS the fetch and the
-form shows the network-failure fallback ("Transmission failed…") with `TypeError: Failed to
-fetch` in the console — even though the payload is perfect and `curl` gets 200.
-- This is NOT CORS and NOT mixed-content. Distinguish it: a `fetch(url, {mode:"no-cors"})`
-  or even a plain GET to the webhook origin will ALSO throw (CORS/mixed-content would not
-  behave this way), while top-level navigation to the origin and `curl` both work (neither
-  is subject to `connect-src`).
-- Confirm by curling the deployed page and grepping the `content-security-policy` header for
-  `connect-src`; it must list the exact webhook origin (e.g. `https://helix.fynygryfgroup.com`).
-- Fix: add the origin to `connect-src` in `next.config.js`. It must match whatever
-  `NEXT_PUBLIC_N8N_WEBHOOK_URL` resolves to at build time; if that env var changes to another
-  instance, `connect-src` must be updated too or the browser will block the submit again.
+Use the PR's **per-deployment** preview URL (`https://<hash>.rtfct-website.pages.dev/vanguard`)
+from the Cloudflare Pages bot comment; branch aliases can lag behind the newest build.
+Since the form is now same-origin, `connect-src 'self'` already covers it — no webhook
+origin needs to be in CSP anymore. The real relay must be reachable from the Cloudflare
+edge (use the HTTPS tunnel `https://helix.fynygryfgroup.com/webhook`, not raw `:5678`).
 
 ## What to verify (adversarial)
-- **Empty submit blocked**: submit with empty fields → native "Please fill out this field."
-  and NO POST reaches the mock. (Form has NO `noValidate`; also has explicit JS checks.)
-- **Happy path**: fill all fields, ≥1 framework, all 3 selects → success panel reads exactly
-  `APPLICATION RECEIVED. THE SOVEREIGN EVALUATION BEGINS.` Verify the captured JSON has
-  `source: "rtfct-website-vanguard"`, an ISO8601 `timestamp`, and `form_data` with every
-  field incl. `frameworks` as an array.
-- **Stale-error fix**: fill everything EXCEPT frameworks → submit → error
-  "Select at least one regulatory framework." Then check a framework → the error must
-  CLEAR, not flip to "Transmission failed…". (Error is held in `errorMsg` state, cleared
-  by `clearError()` on any field change.)
-- **Fallback link**: `href="https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"`,
-  target=_blank.
+- **Happy path (/vanguard)**: fill all fields, ≥1 framework, all 3 selects → success panel
+  reads `APPLICATION RECEIVED.` AND the mock capture shows a POST to
+  `/webhook/rtfct-vanguard` with `source:"/vanguard"`, `form_data` containing every field
+  (`regulatoryFrameworks` as an array), an ISO `timestamp`, and **no `path` key**.
+  Inspecting the captured upstream payload (not just the success screen) is what proves the
+  proxy actually forwarded correctly.
+- **Relay failure / fallback (/vanguard)**: force the mock to 500 → proxy returns 502 →
+  error UI `ERROR · Submission failed. …` plus tertiary link
+  `Still stuck? Email your application to info@rtfct.io`
+  (`href=mailto:info@rtfct.io?subject=RTFCT%20Vanguard%20Application`). Confirm via the
+  mock log that the POST was actually received (fallback fires on a real upstream failure).
+- **Contact form (/contact)**: fill name/email/org/message → `Message transmitted.` AND
+  mock capture shows `source:"/contact"` + fields, no `path` key. Its fallback mailto
+  includes a body with the form data.
+- **Empty submit blocked**: native validation (`required`) blocks and no POST reaches the mock.
+- **Fallback links preserved**: Nextcloud secure form
+  `https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW` (target=_blank).
 
 ## Gotchas
-- The computer-use `type` action sometimes drops the leading character or the `@` in
-  emails. After typing text fields, verify the DOM `text="..."` value; if wrong,
-  `triple_click` the field and retype. Do this BEFORE submitting or the email regex
-  (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) will reject a mangled address and derail the happy path.
-- To reach the JS framework validation, ALL other required fields (4 text + valid email +
-  3 selects) must be valid first — otherwise native/earlier validation fires instead.
-- Native `<select>` dropdowns: click to open, then click the option row.
+- Filling the /vanguard form: the field vertical layout shifts with scroll position, so a
+  set of hardcoded click coordinates from one scroll offset will MISS after a reload. After
+  clicking, verify the field's DOM `text="..."`/`selectedindex` in the annotated DOM before
+  submitting; refill if empty. Prefer scrolling so the whole form (text inputs → SUBMIT) is
+  in one viewport, then fill top-to-bottom.
+- The computer-use `type` action sometimes drops the leading char or `@` in emails. Verify
+  the DOM value; if mangled, `triple_click` and retype before submitting (email regex
+  `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` will reject a bad address and derail the happy path).
+- Native `<select>`: click to open, then click the option row; re-screenshot to confirm.
+- On a Next.js dev restart the browser tab may reset to a blank page — just re-navigate.
 
 ## Devin Secrets Needed
-None for local mock testing (no auth). Testing the live endpoint would require the n8n
-backend on helix to actually exist.
+None for local mock testing (no auth). Live-endpoint testing needs the n8n relay on helix
+to be reachable; the Cloudflare Pages env var (`NEXT_PUBLIC_N8N_WEBHOOK_URL` /
+`N8N_WEBHOOK_URL`) must be set post-deploy for production forwarding.

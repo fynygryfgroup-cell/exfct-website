@@ -23,7 +23,7 @@ export default function ComingSoon({
   description,
   tags,
   status = "PENDING",
-  primaryCta = { label: "Apply for Vanguard →", href: "/vanguard" },
+  primaryCta = { label: "Apply for Vanguard", href: "/vanguard" },
   secondaryCta = { label: "Contact Us", href: "/contact" },
 }: ComingSoonProps): JSX.Element {
   return (
@@ -32,13 +32,13 @@ export default function ComingSoon({
         <div className="max-w-2xl mx-auto">
           <div className="mb-6 flex items-center justify-center gap-3">
             <p
-              className="text-[#c4a35a] font-montserrat text-sm tracking-[0.2em] uppercase"
+              className="text-[#C9A227] font-montserrat text-sm tracking-[0.2em] uppercase"
               style={{ fontWeight: 300 }}
             >
               {eyebrow}
             </p>
             <span
-              className="inline-flex items-center border border-[#a0906a] px-2 py-[2px] text-[9px] uppercase text-[#a0906a]"
+              className="inline-flex items-center border border-[#C9A227] px-2 py-[2px] text-[9px] uppercase text-[#C9A227]"
               style={{ fontWeight: 500, letterSpacing: "0.1em" }}
             >
               {status}
@@ -50,23 +50,19 @@ export default function ComingSoon({
           <p className="text-prague-bone/70 leading-[1.7] mb-8">{description}</p>
           {tags && tags.length > 0 && (
             <p
-              className="text-[#a0906a] text-xs uppercase tracking-[0.12em] mb-10"
+              className="text-[#C9A227] text-xs uppercase tracking-[0.12em] mb-10"
               style={{ fontWeight: 300 }}
             >
               {tags.join("  ·  ")}
             </p>
           )}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href={primaryCta.href}
-              className="inline-block border border-prague-gold bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-gold transition-colors duration-300 hover:bg-prague-gold/5"
-            >
+            <Link href={primaryCta.href} className="prague-btn">
+              <span className="a-btn-line" />
               {primaryCta.label}
             </Link>
-            <Link
-              href={secondaryCta.href}
-              className="inline-block border border-prague-slate/50 bg-transparent px-10 py-4 font-montserrat text-sm font-light uppercase tracking-[0.15em] text-prague-bone/70 transition-colors duration-300 hover:text-prague-bone"
-            >
+            <Link href={secondaryCta.href} className="prague-btn-bone">
+              <span className="a-btn-line" />
               {secondaryCta.label}
             </Link>
           </div>

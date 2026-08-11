@@ -7,19 +7,27 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        institutional: "#355663",
-        gold: "#e6ce7e",
-        // Bronze text hierarchy (RFT-143)
-        bronze: "#c4a35a",
-        "bronze-deep": "#a0906a",
-        // Prague Architecture Design System
+        // RTFCT.NET definitive palette (July 2026). Prague tokens are remapped
+        // onto this palette so legacy `prague-*` utilities inherit it globally.
+        institutional: "#1A1A1A",
+        gold: "#C9A227",
+        bronze: "#C9A227",
+        "bronze-deep": "#C9A227",
+        // Spec palette tokens.
+        void: "#050505",
+        "rtfct-gold": "#C9A227",
+        "rtfct-orange": "#CC5500",
+        "rtfct-lime": "#8AFF00",
+        "warm-white": "#F0F0F0",
+        "card-ink": "#0A0A1A",
+        hairline: "#1A1A1A",
         prague: {
-          obsidian: "#0f1f2a",
-          slate: "#355663",
-          gold: "#e6ce7e",
-          bone: "#f5f0e8",
-          bronze: "#c4a35a",
-          "bronze-deep": "#a0906a",
+          obsidian: "#050505",
+          slate: "#1A1A1A",
+          gold: "#C9A227",
+          bone: "#FFFFFF",
+          bronze: "#C9A227",
+          "bronze-deep": "#C9A227",
         },
       },
       fontFamily: {

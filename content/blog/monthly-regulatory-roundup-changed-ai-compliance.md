@@ -1,0 +1,52 @@
+---
+title: "MONTHLY REGULATORY ROUNDUP: WHAT CHANGED IN AI COMPLIANCE"
+date: 2026-09-02
+category: "Return on Investment"
+excerpt: "AI compliance regulations are evolving rapidly, with new laws, enforcement actions, and guidance issued monthly. Organizations that fail to stay updated risk fines, lawsuits, and reputational damage.
+Recent developments include:"
+---
+## THE REGULATORY EXPOSURE
+
+AI compliance regulations are evolving rapidly, with new laws, enforcement actions, and guidance issued monthly. Organizations that fail to stay updated risk fines, lawsuits, and reputational damage.
+Recent developments include:
+
+- Colorado SB 24-205: Effective July 1, 2026, with $20K per violation for AI governance failures.
+- EU AI Act: Enforcement begins for high-risk AI systems, with €35M fines for non-compliance.
+- FTC Guidance: New AI-specific rules for unfair or deceptive practices.
+- HHS Audits: Expanded HIPAA audits for AI systems in healthcare.
+
+## STRUCTURAL REQUIREMENTS
+
+To stay compliant, organizations must:
+
+- Monitor Regulatory Updates: Track changes in AI, data protection, and industry-specific laws.
+- Update Compliance Frameworks: Adjust policies, controls, and documentation to reflect new requirements.
+- Conduct Gap Analyses: Identify missing controls in existing AI systems.
+- Train Teams: Ensure employees and vendors understand new obligations.
+
+## COMMON FAILURE MODES
+
+Organizations encounter the following gaps:
+
+- Lack of Awareness: Failing to monitor regulatory updates leaves organizations vulnerable to new fines.
+- Slow Adaptation: Manual processes cannot quickly update compliance frameworks.
+- Gap Analyses: Without automated tools, organizations miss critical compliance gaps.
+- Training Gaps: Employees and vendors unaware of new requirements increase risk.
+
+## RTFCT MECHANISM
+
+RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
+
+- Regulatory Feed: Real-time updates on new laws, enforcement actions, and guidance.
+- Gap Analysis Tools: Automated assessments to identify missing controls.
+- Compliance Frameworks: Pre-built templates for updating policies and documentation.
+- Training Modules: On-demand courses for employees and vendors.
+
+July 2026 Updates:
+
+- Colorado SB 24-205: Effective July 1, 2026.
+- EU AI Act: Enforcement begins for high-risk AI systems.
+- FTC Guidance: New rules for AI transparency and bias mitigation.
+- HHS Audits: Expanded to include AI systems in healthcare.
+
+[REVIEW THE PENALTY MATRIX](/resources/whitepapers)

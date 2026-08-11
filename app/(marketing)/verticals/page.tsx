@@ -4,34 +4,40 @@ import Link from "next/link"
 
 const verticals = [
   {
-    name: "Municipal government",
-    description: "AI-powered constituent services, permitting, and public safety systems require transparent, auditable governance. RTFCT provides FOIA-ready artifact generation and public records coverage for municipal AI deployments.",
-    tier: "Community S",
-    regulations: ["State public records laws", "Local AI ordinances", "EO 14110", "NIST AI RMF"],
-  },
-  {
-    name: "State agency",
-    description: "State-level AI deployments face multi-framework coverage obligations from procurement standards to ADMT laws. RTFCT automates jurisdiction-specific enforcement across Colorado SB 24-205, California CCPA, and Texas TRAIGA.",
-    tier: "Community M",
-    regulations: ["Colorado SB 24-205", "California AB 2013", "Texas TRAIGA", "StateRAMP"],
-  },
-  {
-    name: "Financial services",
-    description: "SEC, FINRA, and DORA requirements demand real-time supervision of AI-driven trading, advisory, and communication tools. RTFCT provides structural enforcement with market abuse detection and 1,095-day immutable record retention.",
-    tier: "Fortress",
-    regulations: ["SEC Investment Advisers Act", "FINRA Rule 4511", "DORA (EU)", "MiFID II"],
+    name: "Legal",
+    href: "/verticals/legal",
+    description: "Governance for law firms, legal departments, and discovery teams, with privilege-safe evidence and matter isolation.",
+    regulations: ["ABA Model Rules", "Texas TRAIGA", "eDiscovery", "State bar ethics"],
   },
   {
     name: "Healthcare",
-    description: "HIPAA coverage for AI systems requires PHI detection, redaction, and access logging at inference time. RTFCT structurally enforces privacy rules before AI responses are delivered, with breach notification automation.",
-    tier: "Forensic",
-    regulations: ["HIPAA Security Rule", "HIPAA Privacy Rule", "Colorado SB 24-205", "HITECH Act"],
+    href: "/verticals/healthcare",
+    description: "HIPAA coverage for clinical AI, administrative systems, and patient-facing tools.",
+    regulations: ["HIPAA", "HITECH", "Colorado SB 26-189", "FDA AI/ML guidance"],
   },
   {
-    name: "Legal / Forensics",
-    description: "Attorney-client privilege, conflict detection, and court-ready evidentiary packages demand the highest standard of AI governance. RTFCT provides client matter isolation with sub-vault architecture and legal hold automation.",
-    tier: "Sovereign",
-    regulations: ["ABA Model Rules", "State Bar regulations", "eDiscovery standards", "FRE 901/902"],
+    name: "Finance",
+    href: "/verticals/finance",
+    description: "SEC, FINRA, DORA, and MiFID II compliance for trading, advisory, and communication AI.",
+    regulations: ["SEC Investment Advisers Act", "FINRA Rule 4511", "DORA (EU)", "MiFID II"],
+  },
+  {
+    name: "Government",
+    href: "/verticals/government",
+    description: "FedRAMP path, EO 14110, and public-sector AI governance for federal, state, and municipal systems.",
+    regulations: ["EO 14110", "FedRAMP path", "FISMA", "FOIA"],
+  },
+  {
+    name: "HR",
+    href: "/verticals/hr",
+    description: "Employment AI compliance for hiring, evaluation, and workforce management.",
+    regulations: ["Illinois AIVIA", "NYC Local Law 144", "EEOC", "California CCPA ADM"],
+  },
+  {
+    name: "EU Standard",
+    href: "/eu-coverage",
+    description: "Article-by-Article EU AI Act coverage, GDPR alignment, and multi-lingual transparency.",
+    regulations: ["EU AI Act", "GDPR", "Conformity assessment", "Post-market monitoring"],
   },
 ]
 
@@ -75,7 +81,7 @@ export default function VerticalsPage() {
               },
               {
                 label: "ARCHITECTURE DEEP-DIVES",
-                detail: "Gateway, VLT, and sovereign node specifications.",
+                detail: "Gateway, VLT, and deployment specifications.",
                 href: "/resources#architecture-deep-dives",
               },
               {
@@ -107,11 +113,7 @@ export default function VerticalsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
               <div key={v.name} className="border border-prague-slate/30 p-8 flex flex-col">
-                <h3 className="font-montserrat text-2xl font-light mb-3">{v.name}</h3>
-
-                <span className="inline-block self-start mb-6 px-3 py-1 font-montserrat text-[10px] tracking-wider uppercase border border-prague-gold text-prague-gold">
-                  {v.tier}
-                </span>
+                <h2 className="font-montserrat text-2xl font-light mb-3">{v.name}</h2>
 
                 <p className="text-sm text-prague-bone/60 mb-6 flex-grow">
                   {v.description}
@@ -131,11 +133,9 @@ export default function VerticalsPage() {
                   </ul>
                 </div>
 
-                <Link
-                  href="/resources#sector-briefs"
-                  className="inline-flex items-center justify-center px-6 py-3 border border-prague-gold text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-wider uppercase"
-                >
-                  READ SECTOR BRIEF →
+                <Link href={v.href} className="prague-btn">
+                  <span className="a-btn-line" />
+                  OPEN ENFORCEMENT DOSSIER
                 </Link>
               </div>
             ))}
@@ -156,11 +156,9 @@ export default function VerticalsPage() {
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural coverage for industries where failure has consequences.
           </p>
-          <Link
-            href="/resources"
-            className="inline-block border border-prague-gold bg-transparent px-10 py-4 text-prague-gold hover:bg-prague-gold/5 transition-colors duration-300 font-montserrat text-sm tracking-[0.15em] uppercase font-light"
-          >
-            OPEN INTELLIGENCE LIBRARY →
+          <Link href="/resources" className="prague-btn">
+            <span className="a-btn-line" />
+            OPEN INTELLIGENCE LIBRARY
           </Link>
         </div>
       </section>
