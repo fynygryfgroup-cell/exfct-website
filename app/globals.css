@@ -1,134 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  /* RTFCT.NET definitive palette (July 2026). Prague tokens remapped onto it. */
-  --prague-obsidian: 5 5 5;
-  --prague-slate: 26 26 26;
-  --prague-gold: 201 162 39;
-  --prague-bone: 255 255 255;
-  --prague-bronze: 201 162 39;
-  --prague-bronze-deep: 201 162 39;
-
-  /* Spec palette. */
-  --rtfct-void: 5 5 5;
-  --rtfct-gold: 201 162 39;
-  --rtfct-orange: 204 85 0;
-  --rtfct-lime: 138 255 0;
-  --rtfct-warm-white: 240 240 240;
-
-  /* shadcn-compatible mappings */
-  --background: 5 5 5;
-  --foreground: 255 255 255;
-  --card: 10 10 26;
-  --card-foreground: 255 255 255;
-  --popover: 10 10 26;
-  --popover-foreground: 255 255 255;
-  --primary: 201 162 39;
-  --primary-foreground: 5 5 5;
-  --secondary: 26 26 26;
-  --secondary-foreground: 255 255 255;
-  --muted: 26 26 26;
-  --muted-foreground: 240 240 240;
-  --accent: 201 162 39;
-  --accent-foreground: 5 5 5;
-  --destructive: 204 85 0;
-  --destructive-foreground: 255 255 255;
-  --border: 26 26 26;
-  --input: 26 26 26;
-  --ring: 201 162 39;
-  --radius: 0px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  background: #050505;
-  color: #FFFFFF;
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-weight: 400;
-  line-height: 1.6;
-  margin: 0;
-  padding: 0;
-}
-
-/* Weight enforcement (spec XIII.8): no font-weight above 400 anywhere.
-   Clamp every banned Tailwind weight utility (500-900) back to 400. */
-.font-medium,
-.font-semibold,
-.font-bold,
-.font-extrabold,
-.font-black,
-b,
-strong {
-  font-weight: 400 !important;
-}
-
-/* Italics enforcement: no italic style anywhere. */
-i,
-em,
-.italic {
-  font-style: normal !important;
-}
-
-/* Underline enforcement: no decorative underlines except active hyperlinks. */
-u {
-  text-decoration: none !important;
-}
-
-/* Every header on the site is Montserrat, ALL CAPS. No mixed-case titles. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-weight: 300;
-  text-transform: uppercase;
-}
-
-/* Display / hero headlines: weight 300. */
-.rtfct-display {
-  font-weight: 300 !important;
-}
-
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-}
-
-p,
-li {
-  line-height: 1.6 !important;
-}
-
-nav a,
-nav button {
-  font-weight: 400 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------------------------
-   CTA buttons — the Prague `.a-btn.creative` treatment, ported verbatim from
-   the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
-   gold. At rest the outline is a zero-size transparent box; `.anima` is added
-   by components/CtaReveal.tsx once the button scrolls into range and the
-   rectangle draws itself in corner by corner, the two 18px cross lines last.
-   Hover fills solid and inverts the text, as in the theme.
-   --------------------------------------------------------------------------- */
-.prague-btn,
-.prague-btn-bone,
-.prague-btn-light {
+/* Prague Button Styles */
+.prague-btn, .prague-btn-bone, .prague-btn-light {
   align-items: center;
   background-color: transparent;
   border: none;
@@ -141,23 +12,18 @@ nav button {
   justify-content: center;
   letter-spacing: 2px;
   line-height: 18px;
-  padding: 15px 46px;
+  min-width: 180px;
+  height: 42px;
+  padding: 0 24px;
   position: relative;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color .3s ease-in, background-color .3s ease-in;
+  transition: color 0.3s ease-in, background-color 0.3s ease-in;
 }
 
-.prague-btn-light {
-  color: #050505;
-}
-
+/* Animation pseudo-elements */
 .prague-btn::after,
-.prague-btn::before,
-.prague-btn-bone::after,
-.prague-btn-bone::before,
-.prague-btn-light::after,
-.prague-btn-light::before {
+.prague-btn::before {
   border: 1px solid transparent;
   box-sizing: border-box;
   content: '';
@@ -167,39 +33,30 @@ nav button {
   width: 0;
 }
 
-.prague-btn::after,
-.prague-btn-bone::after,
-.prague-btn-light::after {
+.prague-btn::after {
   left: 0;
   top: 0;
-  transition: border-color 0s ease-in 1.5s, width .3s ease-in 1.2s, height .3s ease-in .9s;
+  transition: border-color 0s ease-in 1.5s, width 0.3s ease-in 1.2s, height 0.3s ease-in 0.9s;
 }
 
-.prague-btn::before,
-.prague-btn-bone::before,
-.prague-btn-light::before {
+.prague-btn::before {
   bottom: 0;
   right: 0;
-  transition: border-color 0s ease-in .9s, width .3s ease-in .6s, height .3s ease-in .3s;
+  transition: border-color 0s ease-in 0.9s, width 0.3s ease-in 0.6s, height 0.3s ease-in 0.3s;
 }
 
-.prague-btn .a-btn-line,
-.prague-btn-bone .a-btn-line,
-.prague-btn-light .a-btn-line {
-  bottom: 0;
-  left: 0;
+/* Cross-bar */
+.prague-btn .a-btn-line {
   position: absolute;
-  right: 0;
   top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
 }
 
 .prague-btn .a-btn-line::after,
-.prague-btn .a-btn-line::before,
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before,
-.prague-btn-light .a-btn-line::after,
-.prague-btn-light .a-btn-line::before {
+.prague-btn .a-btn-line::before {
   background-color: rgb(var(--prague-gold));
   box-sizing: border-box;
   content: '';
@@ -207,692 +64,74 @@ nav button {
   height: 1px;
   position: absolute;
   top: 50%;
-  transition: width .3s ease-in 0s, background-color .3s ease-in;
+  transition: width 0.3s ease-in 0s, background-color 0.3s ease-in;
   width: 0;
 }
 
-.prague-btn .a-btn-line::before,
-.prague-btn-bone .a-btn-line::before,
-.prague-btn-light .a-btn-line::before {
+.prague-btn .a-btn-line::before {
   left: -9px;
 }
 
-.prague-btn .a-btn-line::after,
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-light .a-btn-line::after {
+.prague-btn .a-btn-line::after {
   right: -9px;
 }
 
-/* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
-.prague-btn::after,
-.prague-btn::before,
-.prague-btn-bone::after,
-.prague-btn-bone::before,
-.prague-btn-light::after,
-.prague-btn-light::before {
-  height: 100%;
-  width: 100%;
-}
-
-.prague-btn::after,
-.prague-btn-light::after {
-  border-right-color: rgb(var(--prague-gold));
-  border-top-color: rgb(var(--prague-gold));
-  transition: width .3s ease-out, height .3s ease-out .3s;
-}
-
-.prague-btn::before,
-.prague-btn-light::before {
-  border-bottom-color: rgb(var(--prague-gold));
-  border-left-color: rgb(var(--prague-gold));
-  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
-}
-
-.prague-btn .a-btn-line::after,
-.prague-btn .a-btn-line::before,
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before,
-.prague-btn-light .a-btn-line::after,
-.prague-btn-light .a-btn-line::before {
-  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
-  width: 18px;
-}
-
-.prague-btn:hover,
-.prague-btn-light:hover {
+/* Hover states */
+.prague-btn:hover {
   background-color: rgb(var(--prague-gold));
   color: #050505;
-  text-decoration: none;
 }
 
 .prague-btn:hover .a-btn-line::after,
-.prague-btn:hover .a-btn-line::before,
-.prague-btn-light:hover .a-btn-line::after,
-.prague-btn-light:hover .a-btn-line::before {
+.prague-btn:hover .a-btn-line::before {
   background-color: #050505;
+  width: 18px;
 }
 
-/* Bone/white variant for dark backgrounds. */
+/* Bone variant (white text, transparent background) */
 .prague-btn-bone {
-  color: #fff;
-}
-
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before {
-  background-color: #fff;
-}
-
-.prague-btn-bone::after {
-  border-right-color: #fff;
-  border-top-color: #fff;
-  transition: width .3s ease-out, height .3s ease-out .3s;
-}
-
-.prague-btn-bone::before {
-  border-bottom-color: #fff;
-  border-left-color: #fff;
-  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+  color: rgb(var(--prague-gold));
+  background-color: transparent;
 }
 
 .prague-btn-bone:hover {
-  background-color: #fff;
+  background-color: rgb(var(--prague-gold));
   color: #050505;
-  text-decoration: none;
 }
 
-
-/* Standardized button sizing */
-.prague-btn, .prague-btn-bone, .prague-btn-light {
-  min-width: 180px;
-  height: 42px;
-  padding: 0 24px;
-}
-
-/* Standardized button spacing */
-.prague-btn + .prague-btn,
-.prague-btn-bone + .prague-btn-bone,
-.prague-btn-light + .prague-btn-light {
-  margin-left: 20px;
-}
-.prague-btn-bone:hover .a-btn-line::after,
-.prague-btn-bone:hover .a-btn-line::before {
-  background-color: #050505;
-}
-
-/* Minimum 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
-.prague-btn+.prague-btn,
-.prague-btn-bone+.prague-btn-bone,
-.prague-btn-light+.prague-btn-light {
+/* Spacing between buttons */
+.prague-btn + .prague-btn {
   margin-left: 20px;
 }
 
-/* ---------------------------------------------------------------------------
-   RESOURCES — rendered markdown (RFT-127 Wave 02).
-   Whitepapers, industry verticals, webinars, and blog posts are rendered from
-   the canonical MD under /content. Weight stays at 400; emphasis is carried by
-   colour, not by boldness. Sharp corners only.
-   --------------------------------------------------------------------------- */
-.rft-prose {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.95rem;
-  line-height: 1.75;
-}
-
-.rft-prose>*:first-child {
-  margin-top: 0;
-}
-
-.rft-prose h2,
-.rft-prose h3,
-.rft-prose h4 {
-  color: #C9A227;
-  /* Clear the fixed top chrome when a table-of-contents anchor jumps here. */
-  scroll-margin-top: 120px;
-  font-weight: 300;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.rft-prose h2 {
-  border-top: 1px solid rgba(201, 162, 39, 0.35);
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  margin: 3rem 0 1.25rem;
-  padding-top: 1.25rem;
-}
-
-.rft-prose h3 {
-  color: #FFFFFF;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  margin: 2rem 0 0.75rem;
-}
-
-.rft-prose h4 {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  margin: 1.5rem 0 0.5rem;
-}
-
-.rft-prose h2 a,
-.rft-prose h3 a,
-.rft-prose h4 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.rft-prose p {
-  margin: 0 0 1.25rem;
-}
-
-.rft-prose strong {
-  color: #FFFFFF;
-  font-weight: 400;
-}
-
-.rft-prose em {
-  color: rgba(255, 255, 255, 0.6);
-  font-style: italic;
-}
-
-.rft-prose a {
-  color: #C9A227;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
-}
-
-.rft-prose a:hover {
-  border-bottom-color: #C9A227;
-}
-
-.rft-prose ul,
-.rft-prose ol {
-  margin: 0 0 1.25rem;
-  padding-left: 1.1rem;
-}
-
-.rft-prose li {
-  margin-bottom: 0.5rem;
-}
-
-.rft-prose ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.rft-prose ul>li {
-  padding-left: 1.1rem;
+/* Hero section styles */
+.rft-jx-hero {
   position: relative;
-}
-
-.rft-prose ul>li::before {
-  background: #C9A227;
-  content: "";
-  height: 1px;
-  left: 0;
-  position: absolute;
-  top: 0.85em;
-  width: 0.6rem;
-}
-
-.rft-prose blockquote {
-  border-left: 1px solid rgba(201, 162, 39, 0.5);
-  color: rgba(255, 255, 255, 0.62);
-  margin: 0 0 1.25rem;
-  padding: 0.25rem 0 0.25rem 1.25rem;
-}
-
-.rft-prose hr {
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  margin: 2.5rem 0;
-}
-
-.rft-prose code {
-  background: #0A0A1A;
-  border: 1px solid #1A1A1A;
-  font-size: 0.85em;
-  padding: 0.1rem 0.35rem;
-}
-
-.rft-prose pre {
-  background: #0A0A1A;
-  border: 1px solid #1A1A1A;
-  overflow-x: auto;
-  padding: 1rem;
-}
-
-.rft-prose pre code {
-  border: 0;
-  padding: 0;
-}
-
-/* Tables scroll horizontally on narrow viewports. */
-.rft-prose .rft-table-scroll,
-.rft-prose table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.rft-prose table {
-  border-collapse: collapse;
-  margin: 0 0 1.5rem;
-  white-space: nowrap;
-}
-
-.rft-prose th,
-.rft-prose td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  font-weight: 400;
-  padding: 0.65rem 1.25rem 0.65rem 0;
-  text-align: left;
-  vertical-align: top;
-}
-
-.rft-prose th {
-  color: #C9A227;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* ---------------------------------------------------------------------------
-   Static page measure and section rhythm.
-
-   Every static surface is centred on a single ~900px column so the line length
-   stays readable inside the asymmetric rails, and consecutive sections are
-   separated by a centred white hairline at 60% width. Both rules live here
-   rather than on each page so a new page inherits the layout for free.
---------------------------------------------------------------------------- */
-.rft-page {
-  margin-inline: auto;
-  max-width: 900px;
-  width: 100%;
-}
-
-.rft-page section+section::before,
-.rft-page main>section+section::before {
-  background: rgba(255, 255, 255, 0.6);
-  content: '';
-  display: block;
-  height: 1px;
-  margin: 0 auto 3rem;
-  width: 60%;
-}
-
-/* Wide data tables keep their own measure and scroll rather than compress. */
-.rft-page table {
-  max-width: 100%;
-}
-
-/* Reduced motion: the outline still resolves, it just does not draw itself. */
-@media (prefers-reduced-motion: reduce) {
-
-  .prague-btn::after,
-  .prague-btn::before,
-  .prague-btn-bone::after,
-  .prague-btn-bone::before,
-  .prague-btn-light::after,
-  .prague-btn-light::before,
-  .prague-btn .a-btn-line::after,
-  .prague-btn .a-btn-line::before,
-  .prague-btn-bone .a-btn-line::after,
-  .prague-btn-bone .a-btn-line::before,
-  .prague-btn-light .a-btn-line::after,
-  .prague-btn-light .a-btn-line::before {
-    transition: none;
-  }
-}
-/* ---------------------------------------------------------------------------
-   STANDARDIZED BUTTONS - Market Ready
-   All buttons now have:
-   - White borders (1px)
-   - White text
-   - Blood orange (#CC5500) text on hover only
-   - Standard size: 42px height, consistent padding
-   --------------------------------------------------------------------------- */
-
-/* Primary button - white border, white text, orange hover */
-.rtfct-btn {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  background-color: transparent;
-  border: 1px solid rgb(var(--prague-bone));
-  box-sizing: border-box;
-  color: rgb(var(--prague-bone));
-  display: inline-flex;
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  height: 42px;
   justify-content: center;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  padding: 0 24px;
-  position: relative;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.3s ease-in;
-  white-space: nowrap;
-}
-
-.rtfct-btn:hover,
-.rtfct-btn:focus-visible {
-  color: rgb(var(--rtfct-orange));
-  outline: none;
-}
-
-.rtfct-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Secondary button - for less prominent actions */
-.rtfct-btn-secondary {
-  align-items: center;
-  background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-sizing: border-box;
-  color: rgba(255, 255, 255, 0.7);
-  display: inline-flex;
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  height: 42px;
-  justify-content: center;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  padding: 0 24px;
-  position: relative;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.3s ease-in, border-color 0.3s ease-in;
-  white-space: nowrap;
-}
-
-.rtfct-btn-secondary:hover,
-.rtfct-btn-secondary:focus-visible {
-  color: rgb(var(--rtfct-orange));
-  border-color: rgb(var(--rtfct-orange));
-  outline: none;
-}
-
-.rtfct-btn-secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Override existing Prague buttons to use new style */
-.prague-btn,
-.prague-btn-bone,
-.prague-btn-light {
-  border: 1px solid rgb(var(--prague-bone)) !important;
-  color: rgb(var(--prague-bone)) !important;
-  height: 42px !important;
-  padding: 0 24px !important;
-  background-color: transparent !important;
-}
-
-.prague-btn:hover,
-.prague-btn-bone:hover,
-.prague-btn-light:hover {
-  color: rgb(var(--rtfct-orange)) !important;
-  background-color: transparent !important;
-}
-
-/* Hide the old gold animations */
-.prague-btn::after,
-.prague-btn::before,
-.prague-btn-bone::after,
-.prague-btn-bone::before,
-.prague-btn-light::after,
-.prague-btn-light::before,
-.prague-btn .a-btn-line,
-.prague-btn-bone .a-btn-line,
-.prague-btn-light .a-btn-line,
-.prague-btn .a-btn-line::after,
-.prague-btn .a-btn-line::before,
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before,
-.prague-btn-light .a-btn-line::after,
-.prague-btn-light .a-btn-line::before {
-  display: none !important;
-}
-
-/* ---------------------------------------------------------------------------
-   STANDARDIZED TYPOGRAPHY - Market Ready
-   All text styles standardized for consistency across the site.
-   --------------------------------------------------------------------------- */
-
-:root {
-  /* Standardized colors */
-  --text-primary: rgb(var(--prague-bone)); /* White */
-  --text-secondary: rgba(255, 255, 255, 0.7); /* White 70% */
-  --text-tertiary: rgba(255, 255, 255, 0.5); /* White 50% */
-  --text-gold: rgb(var(--prague-gold)); /* Gold for subtitles */
-  --text-orange: rgb(var(--rtfct-orange)); /* Blood orange for accents */
-
-  /* Standardized spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 3rem;
-  --spacing-2xl: 4rem;
-
-  /* Standardized header sizes */
-  --header-xl: clamp(2.5rem, 5vw, 4rem); /* Above-fold main headers */
-  --header-lg: clamp(2rem, 4.5vw, 3.5rem); /* Below-fold section headers */
-  --header-md: clamp(1.5rem, 3vw, 2.5rem); /* Subsection headers */
-  --header-sm: 1.125rem; /* Small headers */
-
-  /* Standardized body text */
-  --body-lg: 1.125rem; /* Large body text */
-  --body-md: 1rem; /* Standard body text */
-  --body-sm: 0.875rem; /* Small body text */
-
-  /* Standardized eyebrow/subtitle */
-  --eyebrow-size: 0.875rem;
-  --eyebrow-letter-spacing: 0.2em;
-  --eyebrow-color: rgb(var(--prague-gold));
-
-  /* Standardized padding */
-  --section-padding-top: 4rem;
-  --section-padding-bottom: 3rem;
-  --page-padding-top: 4rem;
-}
-
-/* Standardized eyebrow/subtitle style */
-.rtfct-eyebrow {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--eyebrow-size);
-  font-weight: 300;
-  color: var(--eyebrow-color);
-  letter-spacing: var(--eyebrow-letter-spacing);
-  text-transform: uppercase;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Standardized above-fold header */
-.rtfct-header-xl {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--header-xl);
-  font-weight: 300;
-  color: var(--text-primary);
-  line-height: 1.08;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Standardized below-fold header */
-.rtfct-header-lg {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--header-lg);
-  font-weight: 300;
-  color: var(--text-primary);
-  line-height: 1.08;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Standardized section header */
-.rtfct-header-md {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--header-md);
-  font-weight: 400;
-  color: var(--text-primary);
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: var(--spacing-md);
-}
-
-/* Standardized body text - large */
-.rtfct-body-lg {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--body-lg);
-  font-weight: 400;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  max-width: 768px;
-}
-
-/* Standardized body text - medium */
-.rtfct-body-md {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--body-md);
-  font-weight: 400;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-/* Standardized body text - small */
-.rtfct-body-sm {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: var(--body-sm);
-  font-weight: 400;
-  color: var(--text-tertiary);
-  line-height: 1.5;
-}
-
-/* Standardized section spacing */
-.rtfct-section {
-  padding-top: var(--section-padding-top);
-  padding-bottom: var(--section-padding-bottom);
-  padding-left: 2rem;
-  padding-right: 2rem;
-}
-
-@media (min-width: 1024px) {
-  .rtfct-section {
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-}
-
-/* Standardized page layout */
-.rtfct-page {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ---------------------------------------------------------------------------
-   STANDARDIZED PAGE LAYOUTS
-   --------------------------------------------------------------------------- */
-
-/* Above-the-Fold Hero Section (CENTERED) */
-.rtfct-hero {
   text-align: center;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 4rem 2rem 3rem;
+  width: 100%;
+  min-height: calc(100vh - 216px);
+  background: #050505;
+  padding: 96px 32px;
 }
 
-/* Below-the-Fold Section (LEFT-ALIGNED) */
-.rtfct-section {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-  text-align: left;
+.rft-jx-copy-inner {
+  width: 100%;
+  max-width: 64rem;
 }
 
-/* Two-Column Layout */
-.rtfct-section-two-col {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 4rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
+.rft-jx-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
 }
 
-.column-primary {
-  /* Primary content column */
-}
-
-.column-sidebar {
-  /* Sidebar for news, resources, related links */
-}
-
-/* Sidebar Card */
-.rtfct-sidebar-card {
-  background: rgba(5, 5, 5, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  transition: border-color 0.3s ease-in;
-}
-
-.rtfct-sidebar-card:hover {
-  border-color: rgba(204, 85, 0, 0.55);
-}
-
-.rtfct-sidebar-title {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: rgb(var(--prague-gold));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-.rtfct-sidebar-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.rtfct-sidebar-list li {
-  margin-bottom: 0.75rem;
-}
-
-.rtfct-sidebar-list a {
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  transition: color 0.3s ease-in;
-}
-
-.rtfct-sidebar-list a:hover {
-  color: rgb(var(--rtfct-orange));
-}
-
-/* Responsive two-column */
-@media (max-width: 768px) {
-  .rtfct-section-two-col {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  
-  .column-sidebar {
-    order: -1; /* Sidebar on top on mobile */
+@media (min-width: 640px) {
+  .rft-jx-cta-row {
+    flex-direction: row;
   }
 }
-/* Typography fix: ensure Montserrat fallback */
-html, body { font-family: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
