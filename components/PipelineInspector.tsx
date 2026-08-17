@@ -185,11 +185,11 @@ export default function PipelineInspector() {
 const INSPECTOR_CSS = `
 .inspector-container {
   --bg-color: #050505;
-  --card-bg: #090909;
+  --card-bg: #050505;
   --border-color: #1a1a1a;
   --gold-accent: #C9A227;
   --text-main: #FFFFFF;
-  --text-muted: #888888;
+  --text-muted: rgba(240, 240, 240, 0.55);
   --font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 100%;
   max-width: 900px;
@@ -209,7 +209,7 @@ const INSPECTOR_CSS = `
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #070707;
+  background-color: #050505;
 }
 
 .inspector-title {
@@ -225,9 +225,9 @@ const INSPECTOR_CSS = `
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 1px;
-  color: #00FF66;
-  background: rgba(0, 255, 102, 0.05);
-  border: 1px solid rgba(0, 255, 102, 0.2);
+  color: #C9A227;
+  background: rgba(201, 162, 39, 0.05);
+  border: 1px solid rgba(201, 162, 39, 0.2);
   padding: 4px 8px;
   border-radius: 2px;
 }
@@ -236,7 +236,7 @@ const INSPECTOR_CSS = `
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--border-color);
-  background-color: #040404;
+  background-color: #050505;
 }
 
 .pipeline-stage {
@@ -313,7 +313,7 @@ const INSPECTOR_CSS = `
   font-size: 11px;
   font-weight: 300;
   line-height: 1.6;
-  color: #CCCCCC;
+  color: #F0F0F0;
   margin: 0;
 }
 
@@ -325,8 +325,8 @@ const INSPECTOR_CSS = `
 }
 
 .metric-card {
-  background: #020202;
-  border: 1px solid #141414;
+  background: #050505;
+  border: 1px solid #1A1A1A;
   padding: 10px;
   border-radius: 2px;
 }
@@ -346,27 +346,27 @@ const INSPECTOR_CSS = `
 }
 
 .json-viewer {
-  background-color: #020202;
+  background-color: #050505;
   border: 1px solid var(--border-color);
   padding: 16px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family);
   font-size: 10px;
   line-height: 1.5;
-  color: #A0A0A0;
+  color: rgba(240, 240, 240, 0.65);
   overflow-x: auto;
   border-radius: 2px;
   margin: 0;
 }
 
 .json-key { color: var(--gold-accent); }
-.json-string { color: #88C0D0; }
-.json-number { color: #B48EAD; }
-.json-boolean { color: #A3BE8C; }
+.json-string { color: #F0F0F0; }
+.json-number { color: #C9A227; }
+.json-boolean { color: #CC5500; }
 
 .inspector-footer {
   padding: 12px 20px;
   border-top: 1px solid var(--border-color);
-  background-color: #040404;
+  background-color: #050505;
   font-size: 9px;
   color: var(--text-muted);
   display: flex;

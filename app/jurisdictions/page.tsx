@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import JurisdictionsHero from '@/components/JurisdictionsHero'
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ interface Jurisdiction {
   status: string
   penalty: string
   detail: string
+  href: string
   accent?: boolean
 }
 
@@ -24,6 +26,7 @@ const JURISDICTIONS: Jurisdiction[] = [
     penalty: '€35M OR 7% OF GLOBAL TURNOVER',
     detail:
       'Tier-1 prohibitions already in force. Revenue-based penalties apply to any operator whose AI systems touch EU residents, regardless of where the operator sits.',
+    href: '/jurisdictions/european-union',
     accent: true,
   },
   {
@@ -33,6 +36,7 @@ const JURISDICTIONS: Jurisdiction[] = [
     penalty: 'PERMANENT FEDERAL RECORD',
     detail:
       'The "voluntary" 30-day federal review places model documentation into the permanent record. Absence of history becomes evidence of negligence.',
+    href: '/jurisdictions/united-states',
   },
   {
     region: 'COLORADO',
@@ -41,6 +45,7 @@ const JURISDICTIONS: Jurisdiction[] = [
     penalty: '$20,000 PER VIOLATION · UNCAPPED',
     detail:
       'The first comprehensive US state AI law. Per-violation, uncapped exposure — a single high-risk decision can eclipse a full year of structural coverage.',
+    href: '/jurisdictions/united-states',
     accent: true,
   },
   {
@@ -50,22 +55,25 @@ const JURISDICTIONS: Jurisdiction[] = [
     penalty: 'PER-DAY CIVIL PENALTIES',
     detail:
       'Transparency and training-data disclosure obligations with escalating daily penalties for non-compliance.',
+    href: '/jurisdictions/united-states',
   },
   {
-    region: 'ILLINOIS · TEXAS · UTAH',
-    law: 'State AI & Biometric Statutes',
-    status: 'STAGGERED EFFECTIVE DATES',
-    penalty: 'INCOMPATIBLE DEFINITIONS',
+    region: 'UNITED KINGDOM',
+    law: 'Multi-Regulator Framework',
+    status: 'SECTOR-LED ENFORCEMENT',
+    penalty: 'UP TO £17.5M OR 4% OF TURNOVER',
     detail:
-      'No two states define an "AI system", a "consequential decision", or a "deployer" the same way. There is no federal preemption to reconcile them.',
+      'No single AI law. The ICO, FCA, CMA, Ofcom, MHRA, and HSE each enforce AI compliance within their own domain — flexible, but complex.',
+    href: '/jurisdictions/united-kingdom',
   },
   {
-    region: 'THE PATCHWORK',
+    region: 'THE GLOBAL PATCHWORK',
     law: '50+ Overlapping Regimes',
     status: 'NO PREEMPTION',
     penalty: 'COMPOUNDING EXPOSURE',
     detail:
       'Every jurisdiction adds a new definition, a new anchor date, and a new penalty schedule. Policy documents cannot keep pace. Structure can.',
+    href: '/jurisdictions/global-patchwork',
   },
 ]
 
@@ -94,13 +102,13 @@ export default function JurisdictionsPage() {
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {JURISDICTIONS.map((j) => (
-            <article
+            <Link
               key={j.region}
-              className="border p-8 flex flex-col h-full"
-              style={{
-                borderColor: j.accent ? '#cc5500' : 'rgba(26,26,26,0.55)',
-                backgroundColor: 'rgba(26,26,26,0.12)',
-              }}
+              href={j.href}
+              className={`border p-8 flex flex-col h-full transition-colors hover:border-[#C9A227] ${
+                j.accent ? 'border-[#CC5500]' : 'border-[#1A1A1A]'
+              }`}
+              style={{ backgroundColor: 'rgba(26,26,26,0.12)' }}
             >
               <p
                 className="text-xs font-light tracking-[0.18em] uppercase mb-4"
@@ -118,7 +126,7 @@ export default function JurisdictionsPage() {
               <p className="text-sm font-normal text-white/70 leading-relaxed mt-auto">
                 {j.detail}
               </p>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
@@ -154,15 +162,15 @@ export default function JurisdictionsPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/plans" className="prague-btn">
               <span className="a-btn-line" />
-              See Compliance Plans &rarr;
+              See Plans
             </a>
             <a href="/exposure" className="prague-btn-bone">
               <span className="a-btn-line" />
-              Calculate Your Risk
+              Calculate Risk
             </a>
             <a href="/coverage" className="prague-btn-bone">
               <span className="a-btn-line" />
-              Access the Regulatory Feed
+              Regulatory Feed
             </a>
           </div>
         </div>

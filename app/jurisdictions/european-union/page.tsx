@@ -1,67 +1,215 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import PricingCta from '@/components/marketing/PricingCta'
-import SubPage from '@/components/SubPage'
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "European Union — Jurisdictions — RTFCT",
-  description: "The EU AI Act: risk tiers, high-risk enforcement timelines, and revenue-based penalties up to €35M or 7% of global turnover.",
-}
+  title: "European Union — The EU AI Act: Global Standard-Setter | RTFCT",
+  description: "The EU AI Act is the most advanced AI regulation globally. Even with delayed implementation, it sets the standard for compliance. RTFCT handles it all.",
+};
+
+const IMPLEMENTATION_TIMELINE = [
+  {
+    phase: "Phase 1: Prohibitions",
+    date: "FEBRUARY 2, 2025",
+    description: "Unacceptable risk AI systems (e.g., social scoring, biometric categorization) are banned.",
+  },
+  {
+    phase: "Phase 2: GPAI Rules (2nd Wave)",
+    date: "AUGUST 2, 2025",
+    description: "General-Purpose AI (GPAI) systems must comply with transparency and risk management obligations.",
+  },
+  {
+    phase: "Phase 3: High-Risk Systems (3rd Wave)",
+    date: "AUGUST 2, 2026",
+    description: "High-risk AI systems (Annex III) must undergo conformity assessments, CE marking, and logging.",
+  },
+  {
+    phase: "Phase 4: Full Enforcement",
+    date: "2027",
+    description: "All provisions, including obligations for deployers and national authorities, are fully enforced.",
+  },
+];
+
+const HIGH_RISK_SYSTEMS = [
+  {
+    category: "Biometric Identification",
+    description: "Remote biometric identification systems (e.g., facial recognition in public spaces).",
+  },
+  {
+    category: "Critical Infrastructure",
+    description: "AI systems for managing critical infrastructure (e.g., water, gas, heating, electricity).",
+  },
+  {
+    category: "Education & Vocational Training",
+    description: "AI systems for determining access to educational institutions or vocational training.",
+  },
+  {
+    category: "Employment & Worker Management",
+    description: "AI systems for recruitment, performance evaluation, or termination of employment contracts.",
+  },
+  {
+    category: "Essential Services",
+    description: "AI systems for credit scoring, access to essential private services (e.g., healthcare, insurance).",
+  },
+  {
+    category: "Law Enforcement",
+    description: "AI systems for assessing the reliability of evidence, polygraphs, or criminal risk assessments.",
+  },
+];
+
+const COMPLIANCE_REQUIREMENTS = [
+  {
+    requirement: "Risk Management System",
+    description: "Implement a risk management system to identify, evaluate, and mitigate risks throughout the AI system's lifecycle.",
+  },
+  {
+    requirement: "Data Governance",
+    description: "Ensure training, validation, and testing datasets are relevant, representative, and free from errors or biases.",
+  },
+  {
+    requirement: "Technical Documentation",
+    description: "Maintain comprehensive technical documentation, including system architecture, data provenance, and decision trees.",
+  },
+  {
+    requirement: "Human Oversight",
+    description: "Design systems to allow for human intervention or override at any stage of the AI system's operation.",
+  },
+  {
+    requirement: "Logging & Record-Keeping",
+    description: "Log all AI system operations for traceability and retain records for at least 10 years.",
+  },
+  {
+    requirement: "Transparency Obligations",
+    description: "Inform users when they are interacting with AI systems and provide clear explanations of system capabilities and limitations.",
+  },
+  {
+    requirement: "Conformity Assessment",
+    description: "Undergo third-party conformity assessments for high-risk systems and obtain CE marking before market placement.",
+  },
+];
 
 export default function JurisdictionsEuropeanUnionPage() {
   return (
-    <SubPage
-      kicker="Jurisdictions"
-      title="European Union"
-      intro="The most far-reaching AI regime in force. Revenue-based penalties apply to any operator whose systems touch EU residents, wherever the operator sits."
-      callout={
-        <div className="border p-6" style={{ borderColor: 'rgba(255,255,255,0.15)', backgroundColor: '#0A0A1A' }}>
-          <h2 className="text-2xl font-light uppercase mb-2" style={{ color: '#CC5500' }}>
-            EU AI Act Article 50 Enforcement Begins August 2, 2026
-          </h2>
-          <p className="text-sm font-normal text-white/70 leading-relaxed">
-            Interceptor Core + EU Policy Packs = Full compliance for transparency and disclosure
-            obligations.
-          </p>
+    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
+      {/* Hero Section */}
+      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
+        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          European Union
+        </p>
+        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
+          EU AI Act: The Global Standard-Setter
+        </h1>
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+          The EU AI Act is the most advanced and comprehensive AI regulation globally. Even with a reduced
+          implementation schedule, it sets the standard for compliance worldwide. Its risk-based approach
+          and extraterritorial reach mean that any business operating in the EU market must comply—or face
+          penalties of up to €35M or 7% of global turnover.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <Link href="/plans" className="prague-btn">
+            <span className="a-btn-line" />SEE PLANS
+          </Link>
+          <Link href="/exposure" className="prague-btn-bone">
+            <span className="a-btn-line" />CALCULATE RISK
+          </Link>
         </div>
-      }
-      sections={[
-        { heading: 'Risk Tiers', body: 'Prohibited, high-risk, limited, and minimal. Tier-1 prohibitions are already in force; high-risk obligations phase in toward December 2027.' },
-        { heading: 'Penalties', body: 'Up to €35M or 7% of global annual turnover, whichever is higher — assessed per infringement and indifferent to where the operator is domiciled.' },
-        { heading: 'Extraterritorial Reach', body: 'Placing an AI system on the EU market, or affecting EU residents, is sufficient to trigger the Act regardless of establishment.' },
-        { heading: 'How RTFCT Aligns', body: 'A single inference-time interceptor plus the 1,095-day evidence ledger satisfies the strictest common denominator across every tier.' },
-        {
-          heading: 'Interceptor EU Coverage',
-          body: (
-            <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <span className="text-white">Article 50:</span> Transparency/disclosure (Interceptor
-                logs + attestations).
-              </li>
-              <li>
-                <span className="text-white">Annex III:</span> High-risk systems (pre-configured
-                policy packs).
-              </li>
-              <li>
-                <span className="text-white">GDPR Alignment:</span> Data governance (retention,
-                access controls).
-              </li>
-            </ul>
-          ),
-        },
-      ]}
-    >
-      <section className="px-8 lg:px-20 pb-24 max-w-5xl">
-        <Link href="/product/interceptor#eu" className="prague-btn">
-          <span className="a-btn-line" />
-          See Interceptor EU Coverage
-        </Link>
       </section>
-      <PricingCta
-        heading="Cover this jurisdiction, and every other one, from day one."
-        label="See Compliance Plans"
-        secondary={{ label: 'All Jurisdictions', href: '/jurisdictions' }}
-      />
-    </SubPage>
-  )
+
+      {/* Implementation Timeline */}
+      <section className="px-8 lg:px-20 py-24">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+            Phased Implementation
+          </p>
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+            EU AI Act Timeline
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+            {IMPLEMENTATION_TIMELINE.map((phase) => (
+              <article key={phase.phase} className="border border-white/10 p-8 flex flex-col">
+                <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
+                  {phase.date}
+                </p>
+                <h3 className="text-xl font-light uppercase mb-4 leading-tight">{phase.phase}</h3>
+                <p className="text-sm text-white/70 leading-relaxed mt-auto">
+                  {phase.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* High-Risk Systems */}
+      <section className="px-8 lg:px-20 py-24 bg-black/20">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+            Annex III
+          </p>
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+            High-Risk AI Systems
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+            {HIGH_RISK_SYSTEMS.map((system) => (
+              <article key={system.category} className="border border-white/10 p-8 flex flex-col">
+                <h3 className="text-xl font-light uppercase mb-4 leading-tight">{system.category}</h3>
+                <p className="text-sm text-white/70 leading-relaxed mt-auto">
+                  {system.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Compliance Requirements */}
+      <section className="px-8 lg:px-20 py-24">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+            Mandatory Obligations
+          </p>
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+            Compliance Requirements for High-Risk AI
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {COMPLIANCE_REQUIREMENTS.map((req) => (
+              <article key={req.requirement} className="border border-white/10 p-8 flex flex-col">
+                <h3 className="text-lg font-light uppercase mb-4 leading-tight">{req.requirement}</h3>
+                <p className="text-sm text-white/70 leading-relaxed mt-auto">
+                  {req.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RTFCT Solution */}
+      <section className="px-8 lg:px-20 py-24">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+            The Only Structural Solution
+          </p>
+          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
+            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+          </h2>
+          <p className="text-lg text-white/70 mb-8 leading-relaxed">
+            The EU AI Act is complex, but RTFCT simplifies compliance. Our structural layer automatically
+            enforces risk management, data governance, and transparency obligations—so you can focus on
+            innovation, not regulation.
+          </p>
+          <p className="text-lg text-white/70 mb-12 leading-relaxed">
+            With RTFCT, you’re not just compliant—you’re future-proof.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <Link href="/product" className="prague-btn">
+              <span className="a-btn-line" />EXPLORE
+            </Link>
+            <Link href="/plans" className="prague-btn-bone">
+              <span className="a-btn-line" />SEE PLANS
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

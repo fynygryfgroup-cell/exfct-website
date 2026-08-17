@@ -6,7 +6,7 @@ export default function JurisdictionsHero() {
     <section className="rft-jx-hero">
       <div className="rft-jx-copy-inner">
         <p className="rft-jx-eyebrow">The Global Patchwork</p>
-        <h1 className="rft-jx-headline">Explore the Jurisdictions</h1>
+        <h1 className="rft-jx-headline">Six Jurisdictional Regimes</h1>
         <p className="rft-jx-subhead">
           EU AI Act. US federal rules. Fifty state laws. No two are the same — and none of them
           wait. This is the regulatory landscape, and how RTFCT unifies compliance across it.
@@ -14,11 +14,11 @@ export default function JurisdictionsHero() {
         <div className="rft-jx-cta-row">
           <a href="/exposure" className="prague-btn">
             <span className="a-btn-line" />
-            Calculate Your Risk
+            Calculate Risk
           </a>
           <a href="/coverage" className="prague-btn-bone">
             <span className="a-btn-line" />
-            Access the Regulatory Feed
+            Regulatory Feed
           </a>
         </div>
       </div>

@@ -1,7 +1,10 @@
 "use client"
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react'
 
 export type HomeView = 'deck' | 'executive'
+
+const LAST_SLIDE = 10
+const VISITED_KEY = 'rtfct-visited'
 
 interface HomeViewContextValue {
   view: HomeView
@@ -21,19 +24,33 @@ export function useHomeView() {
 }
 
 export function HomeViewProvider({ children }: { children: ReactNode }) {
+  // First visit lands on DECK; every subsequent visit lands on EXECUTIVE.
+  // The default stays 'deck' for SSR; localStorage is consulted after mount.
   const [view, setView] = useState<HomeView>('deck')
   const [activeSlide, setActiveSlide] = useState(0)
 
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(VISITED_KEY)) {
+        setView('executive')
+      } else {
+        window.localStorage.setItem(VISITED_KEY, '1')
+      }
+    } catch {
+      // localStorage unavailable (private mode): keep the deck default.
+    }
+  }, [])
+
   const goToSlide = useCallback((i: number) => {
     setActiveSlide((prev) => {
-      const next = Math.max(0, Math.min(i, 10))
+      const next = Math.max(0, Math.min(i, LAST_SLIDE))
       if (next === prev) return prev
       return next
     })
   }, [])
 
   const nextSlide = useCallback(() => {
-    setActiveSlide((prev) => (prev < 10 ? prev + 1 : prev))
+    setActiveSlide((prev) => (prev < LAST_SLIDE ? prev + 1 : prev))
   }, [])
 
   const prevSlide = useCallback(() => {
