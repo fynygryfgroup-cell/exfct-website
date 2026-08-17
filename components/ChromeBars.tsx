@@ -28,7 +28,7 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
         <span className="rft-copyright" aria-label="Copyright">
-          © 2026 Anthony Leavitt & FYNGYRYF GROUP, LLC. All Rights Reserved.
+          © 2026 Anthony Leavitt & FYNYGRYF GROUP, LLC. All Rights Reserved.
         </span>
       </footer>
 

@@ -12,6 +12,7 @@ interface Slide {
   image: string
   imageAlt: string
   cta: { label: string; href: string }
+  wave?: string
 }
 
 const SLIDES: Slide[] = [
@@ -21,7 +22,8 @@ const SLIDES: Slide[] = [
     subhead: 'Organizations think they have time. Regulators are not waiting.',
     image: '/assets/slides/slide-01.webp',
     imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
-    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
+    cta: { label: 'REVIEW MATRIX', href: '/exposure' },
+    wave: 'WAVE 1',
   },
   {
     id: 2,
@@ -29,7 +31,8 @@ const SLIDES: Slide[] = [
     subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
     image: '/assets/slides/slide-02.webp',
     imageAlt: 'A storm breaking over a city skyline lit by lightning.',
-    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
+    cta: { label: 'CALCULATE RISK', href: '/exposure' },
+    wave: 'WAVE 2',
   },
   {
     id: 3,
@@ -37,7 +40,8 @@ const SLIDES: Slide[] = [
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
     imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
-    cta: { label: 'REVIEW THE INTERCEPTOR ARCHITECTURE', href: '/interceptor' },
+    cta: { label: 'EXPLORE', href: '/interceptor' },
+    wave: 'WAVE 3',
   },
   {
     id: 4,
@@ -45,7 +49,7 @@ const SLIDES: Slide[] = [
     subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
     image: '/assets/slides/slide-04.webp',
     imageAlt: 'A bar chart contrasting the annual RTFCT cost against uncapped violation fines.',
-    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
+    cta: { label: 'GET FRAMEWORK', href: '/resources' },
   },
   {
     id: 5,
@@ -53,7 +57,7 @@ const SLIDES: Slide[] = [
     subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
     image: '/assets/slides/slide-05.webp',
     imageAlt: 'A gavel coming down on a stack of papers labelled Policy.',
-    cta: { label: 'ACCESS THE REGULATORY FEED', href: '/coverage' },
+    cta: { label: 'REGULATORY FEED', href: '/coverage' },
   },
   {
     id: 6,
@@ -61,7 +65,7 @@ const SLIDES: Slide[] = [
     subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
     image: '/assets/slides/slide-06.webp',
     imageAlt: 'A fractured map of the United States, each state a different shade, cracks running between them.',
-    cta: { label: 'REVIEW THE PENALTY MATRIX', href: '/exposure' },
+    cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {
     id: 7,
@@ -69,7 +73,7 @@ const SLIDES: Slide[] = [
     subhead: 'EU AI Act. US Federal Rules. 50 State Laws. No two are the same.',
     image: '/assets/slides/slide-07.webp',
     imageAlt: 'A world map overlaid with intersecting jurisdiction circles.',
-    cta: { label: 'DOWNLOAD THE FRAMEWORK', href: '/resources' },
+    cta: { label: 'GET FRAMEWORK', href: '/resources' },
   },
   {
     id: 8,
@@ -77,7 +81,8 @@ const SLIDES: Slide[] = [
     subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
     image: '/assets/slides/slide-08.webp',
     imageAlt: 'The US Capitol building with a clock overlay marking a countdown.',
-    cta: { label: 'CALCULATE YOUR RISK', href: '/exposure' },
+    cta: { label: 'CALCULATE RISK', href: '/exposure' },
+    wave: 'WAVE 2',
   },
   {
     id: 9,
@@ -85,7 +90,8 @@ const SLIDES: Slide[] = [
     subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
     image: '/assets/slides/slide-09.webp',
     imageAlt: 'The EU flag with a countdown timer over its ring of stars.',
-    cta: { label: 'DOWNLOAD THE EVIDENCE DOCKET', href: '/resources' },
+    cta: { label: 'GET DOCKET', href: '/resources' },
+    wave: 'WAVE 3',
   },
   {
     id: 10,
@@ -93,7 +99,7 @@ const SLIDES: Slide[] = [
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
     imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Interceptor, Forge, Gateway.',
-    cta: { label: 'EXPLORE PLANS', href: '/plans' },
+    cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {
     id: 11,
@@ -101,9 +107,27 @@ const SLIDES: Slide[] = [
     subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
     image: '/assets/slides/slide-11.webp',
     imageAlt: 'A globe with glowing latitude and longitude lines and hotspots over key jurisdictions.',
-    cta: { label: 'EXPLORE JURISDICTIONS', href: '/jurisdictions' },
+    cta: { label: 'EXPLORE', href: '/jurisdictions' },
   },
 ]
+
+// The Executive View is a 12-card grid: cards 1-11 mirror the deck slides,
+// card 12 opens the whitepaper library.
+const EXEC_CARDS: Slide[] = [
+  ...SLIDES,
+  {
+    id: 12,
+    headline: 'THE WHITEPAPER LIBRARY',
+    subhead: 'Frameworks, evidence dockets, and regulatory analysis. The complete RTFCT archive.',
+    image: '/assets/slides/slide-07.webp',
+    imageAlt: 'A world map overlaid with intersecting jurisdiction circles.',
+    cta: { label: 'EXPLORE', href: '/resources/whitepapers' },
+  },
+]
+
+// Text-heavy cards show their image by default and reveal copy on hover;
+// text-light cards show copy by default and reveal their image on hover.
+const TEXT_HEAVY_IDS = new Set([4, 5, 8, 9])
 
 const SLIDER_CSS = `
 .rfth{position:relative;width:100%;height:100%;overflow:hidden;background:#050505;}
@@ -152,10 +176,12 @@ const SLIDER_CSS = `
 }
 .rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 20px 120px;}
 .rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;}
-.rfth-exec-card{position:relative;overflow:hidden;background:rgba(5,5,5,0.35);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);min-height:260px;transition:border-color 400ms ease;cursor:pointer;}
-.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
-.rfth-exec-primary{grid-column:span 4;min-height:360px;}
+.rfth-exec-link{display:block;text-decoration:none;color:inherit;}
+.rfth-exec-primary{grid-column:span 4;}
 .rfth-exec-secondary{grid-column:span 3;}
+.rfth-exec-card{position:relative;overflow:hidden;height:100%;background:rgba(5,5,5,0.35);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-height:260px;transition:border-color 400ms ease;cursor:pointer;}
+.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
+.rfth-exec-primary .rfth-exec-card{min-height:360px;}
 .rfth-exec-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 500ms ease-in-out;}
 .rfth-exec-layer .rfth-visual{position:absolute;inset:0;width:100%;height:100%;}
 .rfth-exec-layer-a{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
@@ -163,11 +189,12 @@ const SLIDER_CSS = `
 .rfth-exec-card:hover .rfth-exec-layer-a{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none;}
 .rfth-exec-card:hover .rfth-exec-layer-b{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
 .rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
+.rfth-exec-wave{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:#C9A227;margin-bottom:10px;}
 .rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
 .rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
 .rfth-exec-metric{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.2;font-size:clamp(1.1rem,1.8vw,1.35rem);margin-bottom:12px;}
 .rfth-exec-tease{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.64;line-height:1.5;font-size:clamp(0.8rem,1vw,0.9rem);}
-@media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;min-height:300px;}}
+@media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;}.rfth-exec-card{min-height:300px;}}
 @media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
 `
 
@@ -175,6 +202,7 @@ function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) 
   return (
     <div className="rfth-copy">
       <div className="rfth-copy-inner">
+        {s.wave && <p className="rfth-exec-wave">{s.wave}</p>}
         <h2 className="rfth-headline">{s.headline}</h2>
         <p className="rfth-subhead">{s.subhead}</p>
         <a className="prague-btn" href={s.cta.href} onClick={onCtaClick}>
@@ -209,13 +237,17 @@ function Visual({ s }: { s: Slide }) {
 function ExecCopy({ s, i }: { s: Slide; i: number }) {
   return (
     <div className="rfth-exec-copy">
-      <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</p>
+      {s.wave && i < 3 ? (
+        <p className="rfth-exec-wave">{s.wave}</p>
+      ) : (
+        <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {String(EXEC_CARDS.length).padStart(2, '0')}</p>
+      )}
       <h2 className="rfth-exec-title">{s.headline}</h2>
       <p className="rfth-exec-body">{s.subhead}</p>
-      <a className="prague-btn" href={s.cta.href}>
+      <span className="prague-btn">
         <span className="a-btn-line" />
         {s.cta.label}
-      </a>
+      </span>
     </div>
   )
 }
@@ -223,33 +255,45 @@ function ExecCopy({ s, i }: { s: Slide; i: number }) {
 function ExecTease({ s }: { s: Slide }) {
   return (
     <div className="rfth-exec-tease">
+      {s.wave && <p className="rfth-exec-wave">{s.wave}</p>}
       <p className="rfth-exec-metric">{s.headline}</p>
       <p className="rfth-exec-body">{s.subhead}</p>
-      <a className="prague-btn" href={s.cta.href}>
+      <span className="prague-btn">
         <span className="a-btn-line" />
         {s.cta.label}
-      </a>
+      </span>
     </div>
   )
 }
 
 function ExecCard({ s, i }: { s: Slide; i: number }) {
   const primary = i < 3
-  const a = primary ? <Visual s={s} /> : <ExecTease s={s} />
-  const b = primary ? <ExecCopy s={s} i={i} /> : <Visual s={s} />
+  // Text-heavy cards lead with their image and reveal copy on hover;
+  // text-light cards lead with copy and reveal their image on hover.
+  const textHeavy = TEXT_HEAVY_IDS.has(s.id)
+  const copy = primary ? <ExecCopy s={s} i={i} /> : <ExecTease s={s} />
+  const a = textHeavy ? <Visual s={s} /> : copy
+  const b = textHeavy ? copy : <Visual s={s} />
   return (
-    <article className={`rfth-exec-card ${primary ? 'rfth-exec-primary' : 'rfth-exec-secondary'}`}>
-      <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
-      <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
-    </article>
+    <a
+      className={`rfth-exec-link ${primary ? 'rfth-exec-primary' : 'rfth-exec-secondary'}`}
+      href={s.cta.href}
+      aria-label={`${s.headline} — ${s.cta.label}`}
+    >
+      <article className="rfth-exec-card">
+        <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
+        <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
+      </article>
+    </a>
   )
 }
 
 function ExecutiveBrief() {
   return (
     <section className="rfth-brief" aria-label="Executive brief">
+      <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />
       <div className="rfth-exec-grid">
-        {SLIDES.map((s, i) => (
+        {EXEC_CARDS.map((s, i) => (
           <ExecCard key={s.id} s={s} i={i} />
         ))}
       </div>

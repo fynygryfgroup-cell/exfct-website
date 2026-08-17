@@ -17,6 +17,28 @@
   --rtfct-orange: 204 85 0;
   --rtfct-lime: 138 255 0;
   --rtfct-warm-white: 240 240 240;
+  --rtfct-white: 255 255 255;
+  --rtfct-hairline: 26 26 26;
+  --rtfct-card: 10 10 26;
+
+  /* Spacing scale. */
+  --rtfct-space-1: 4px;
+  --rtfct-space-2: 8px;
+  --rtfct-space-3: 16px;
+  --rtfct-space-4: 24px;
+  --rtfct-space-5: 40px;
+  --rtfct-space-6: 64px;
+  --rtfct-space-7: 96px;
+
+  /* Type scale. */
+  --rtfct-font: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --rtfct-header-xl-size: clamp(32px, 4vw, 52px);
+  --rtfct-header-lg-size: clamp(24px, 3vw, 36px);
+  --rtfct-header-md-size: clamp(18px, 2vw, 24px);
+  --rtfct-body-lg-size: 18px;
+  --rtfct-body-md-size: 15px;
+  --rtfct-body-sm-size: 13px;
+  --rtfct-eyebrow-size: 11px;
 
   /* shadcn-compatible mappings */
   --background: 5 5 5;
@@ -51,7 +73,7 @@ html,
 body {
   background: #050505;
   color: #FFFFFF;
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-family: var(--rtfct-font);
   font-weight: 400;
   line-height: 1.6;
   margin: 0;
@@ -99,6 +121,72 @@ h6 {
   font-weight: 300 !important;
 }
 
+/* ---------------------------------------------------------------------------
+   RTFCT typography system — shared classes for eyebrows, headers, and body
+   copy so every surface pulls from the same scale instead of ad-hoc sizes.
+   Eyebrows are gold; display text is uppercase Montserrat weight 300.
+   --------------------------------------------------------------------------- */
+.rtfct-eyebrow {
+  color: #C9A227;
+  font-family: var(--rtfct-font);
+  font-size: var(--rtfct-eyebrow-size);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rtfct-header-xl,
+.rtfct-header-lg,
+.rtfct-header-md {
+  color: #FFFFFF;
+  font-family: var(--rtfct-font);
+  font-weight: 300;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.rtfct-header-xl {
+  font-size: var(--rtfct-header-xl-size);
+  letter-spacing: 0.04em;
+}
+
+.rtfct-header-lg {
+  font-size: var(--rtfct-header-lg-size);
+  letter-spacing: 0.05em;
+}
+
+.rtfct-header-md {
+  font-size: var(--rtfct-header-md-size);
+  letter-spacing: 0.06em;
+}
+
+.rtfct-body-lg,
+.rtfct-body-md,
+.rtfct-body-sm {
+  color: #F0F0F0;
+  font-family: var(--rtfct-font);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.rtfct-body-lg {
+  font-size: var(--rtfct-body-lg-size);
+}
+
+.rtfct-body-md {
+  font-size: var(--rtfct-body-md-size);
+}
+
+.rtfct-body-sm {
+  font-size: var(--rtfct-body-sm-size);
+}
+
+/* Brand marks always render uppercase. */
+.rtfct-brand {
+  text-transform: uppercase !important;
+}
+
 button,
 input,
 textarea,
@@ -123,8 +211,10 @@ nav button {
    the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
    gold. At rest the outline is a zero-size transparent box; `.anima` is added
    by components/CtaReveal.tsx once the button scrolls into range and the
-   rectangle draws itself in corner by corner, the two 18px cross lines last.
-   Hover fills solid and inverts the text, as in the theme.
+   rectangle draws itself in corner by corner starting at the upper-left, the
+   two 18px cross lines complete last.
+   Canon: the box is always white; the copy is white at rest; hover changes the
+   text to blood orange ONLY — the box stays white and the cross-rails hold.
    --------------------------------------------------------------------------- */
 .prague-btn,
 .prague-btn-bone,
@@ -133,23 +223,21 @@ nav button {
   background-color: transparent;
   border: none;
   box-sizing: border-box;
-  color: rgb(var(--prague-gold));
+  color: #FFFFFF;
   display: inline-flex;
-  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-family: var(--rtfct-font);
   font-size: 11px;
   font-weight: 400;
+  height: 42px;
   justify-content: center;
   letter-spacing: 2px;
   line-height: 18px;
-  padding: 15px 46px;
+  min-width: 180px;
+  padding: 0 24px;
   position: relative;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color .3s ease-in, background-color .3s ease-in;
-}
-
-.prague-btn-light {
-  color: #050505;
+  transition: color .3s ease-in;
 }
 
 .prague-btn::after,
@@ -200,7 +288,7 @@ nav button {
 .prague-btn-bone .a-btn-line::before,
 .prague-btn-light .a-btn-line::after,
 .prague-btn-light .a-btn-line::before {
-  background-color: rgb(var(--prague-gold));
+  background-color: #FFFFFF;
   box-sizing: border-box;
   content: '';
   display: block;
@@ -236,15 +324,15 @@ nav button {
 
 .prague-btn::after,
 .prague-btn-light::after {
-  border-right-color: rgb(var(--prague-gold));
-  border-top-color: rgb(var(--prague-gold));
+  border-right-color: #FFFFFF;
+  border-top-color: #FFFFFF;
   transition: width .3s ease-out, height .3s ease-out .3s;
 }
 
 .prague-btn::before,
 .prague-btn-light::before {
-  border-bottom-color: rgb(var(--prague-gold));
-  border-left-color: rgb(var(--prague-gold));
+  border-bottom-color: #FFFFFF;
+  border-left-color: #FFFFFF;
   transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
 }
 
@@ -258,28 +346,13 @@ nav button {
   width: 18px;
 }
 
+/* Hover: blood-orange copy ONLY. The white box and cross-rails hold. */
 .prague-btn:hover,
+.prague-btn-bone:hover,
 .prague-btn-light:hover {
-  background-color: rgb(var(--prague-gold));
-  color: #050505;
+  background-color: transparent;
+  color: #CC5500;
   text-decoration: none;
-}
-
-.prague-btn:hover .a-btn-line::after,
-.prague-btn:hover .a-btn-line::before,
-.prague-btn-light:hover .a-btn-line::after,
-.prague-btn-light:hover .a-btn-line::before {
-  background-color: #050505;
-}
-
-/* Bone/white variant for dark backgrounds. */
-.prague-btn-bone {
-  color: #fff;
-}
-
-.prague-btn-bone .a-btn-line::after,
-.prague-btn-bone .a-btn-line::before {
-  background-color: #fff;
 }
 
 .prague-btn-bone::after {
@@ -294,21 +367,8 @@ nav button {
   transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
 }
 
-.prague-btn-bone:hover {
-  background-color: #fff;
-  color: #050505;
-  text-decoration: none;
-}
-
-.prague-btn-bone:hover .a-btn-line::after,
-.prague-btn-bone:hover .a-btn-line::before {
-  background-color: #050505;
-}
-
-/* Minimum 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
-.prague-btn+.prague-btn,
-.prague-btn-bone+.prague-btn-bone,
-.prague-btn-light+.prague-btn-light {
+/* Standard 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
+[class^='prague-btn']+[class^='prague-btn'] {
   margin-left: 20px;
 }
 
