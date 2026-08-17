@@ -50,14 +50,17 @@ CSP can break the site if too restrictive. Check:
 
 ## Testing Site Rendering
 
-### Homepage (`/`)
-- Full-screen split slider with 9 slides
-- Dark background (#090909)
-- Navigation dots on right side
-- Slide counter (e.g., "01/09") in bottom-left
-- Enforcement timeline panel on right side of slide 1
-- Arrow keys (Up/Down) navigate between slides
-- SVG lattice panel on VLT slide (slide 3)
+### Homepage (`/`) — DECK vs EXECUTIVE views (PR #101 recovery)
+The homepage has two views controlled by `HomeViewContext` (`components/HomeViewContext.tsx`):
+- **First visit** (no `rtfct-visited` key in localStorage) lands on the **DECK** view: full-screen side-by-side 11-slide split slider (`components/SplitSlider.tsx`), right-side dot rail with counter "01 / 11", ArrowUp/Down + wheel navigation. Loading the page sets `rtfct-visited=1`.
+- **Every reload after that** lands on the **EXECUTIVE** view: a 12-card grid (3 primary cards spanning 4 grid cols labeled WAVE 1/2/3 + 9 secondary spanning 3 cols, glassmorphic `backdrop-filter: blur(12px)`). Hover flips text/image layers; cards with ids 4, 5, 8, 9 (`TEXT_HEAVY_IDS`) show image at rest and text on hover, all others the inverse. Card 11 → `/jurisdictions`, card 12 → `/resources/whitepapers`.
+- To re-test the first-visit path run `localStorage.removeItem('rtfct-visited')` and reload.
+- The SubBar (below the top frame) has RTFCT wordmark + MENU on the left, ^/v arrows + 12 dots in the center (deck view on `/` only; the 12th dot opens the console), and DECK / EXECUTIVE / PLANS on the right — active view button gets a gold `#C9A227` background with dark text.
+- The MENU button opens the **Systems Console** (`components/SystemConsole.tsx`): fixed left panel `min(800px,100vw)` wide with 6 horizontal tabs (PRODUCT / JURISDICTIONS / RESOURCES / HOW TO / PLANS / LEGAL); Escape and outside-click close it.
+- Caution: right after a browser Back navigation to `/`, the first click on a SubBar view button may not register while React re-hydrates — wait ~1-2s or click again before concluding the toggle is broken.
+
+### Prague buttons
+CTA buttons use `.prague-btn` (and `-bone`/`-light` variants) from `app/globals.css`: 180px min-width x 42px height, white box border + white text at rest, hover changes text only to blood orange `#CC5500` while the box stays white. The legacy `rtfct-btn` classes must not appear anywhere.
 
 ### Interior Pages (`/product`, `/architecture`, `/roadmap`, etc.)
 - GlobalFrame layout: RTFCT logo top bar + left sidebar navigation
