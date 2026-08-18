@@ -72,32 +72,51 @@ function CommitFlow() {
     jurisdiction: "",
   })
 
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
   function onChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!plan) return
-    // Same-origin checkout API (CSP `connect-src 'self'`). Forwards to the n8n
-    // provisioning workflow server-side and, when Lago is configured, registers
-    // the subscription. Best-effort: the processing page shows progress either way.
+    if (!plan || submitting) return
+    setSubmitting(true)
+    setSubmitError(null)
+
+    // Same-origin checkout API (CSP `connect-src 'self'`). It opens the
+    // onboarding record and sends the agreements for signature; the returned
+    // deal id is what the status page tracks. A failure here is a real failure —
+    // the customer is not told onboarding started when it did not.
+    let dealId: string | null = null
     try {
-      await fetch("/api/commit", {
+      const res = await fetch("/api/commit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan_code: plan.code, ...form }),
       })
+      const payload = (await res.json().catch(() => null)) as { dealId?: string } | null
+      if (res.ok && payload?.dealId) dealId = payload.dealId
     } catch {
-      /* provisioning signal is best-effort; processing page also polls */
+      /* handled below via the null dealId */
     }
+
+    if (!dealId) {
+      setSubmitting(false)
+      setSubmitError(
+        "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@rtfct.net."
+      )
+      return
+    }
+
     try {
       localStorage.removeItem(LS_SELECTED_PLAN)
       localStorage.removeItem(LS_BILLING_INTERVAL)
     } catch {
       /* ignore */
     }
-    router.push("/commit/processing")
+    router.push(`/commit/processing?deal=${encodeURIComponent(dealId)}`)
   }
 
   if (!ready || !plan) return <CommitSkeleton />
@@ -171,11 +190,22 @@ function CommitFlow() {
           <div>
             <button
               type="submit"
+              disabled={submitting}
               className="prague-btn w-full md:max-w-[320px]"
+              style={submitting ? { opacity: 0.6, cursor: "wait" } : undefined}
             >
               <span className="a-btn-line" />
-              Commit
+              {submitting ? "Preparing your agreements\u2026" : "Commit"}
             </button>
+            {submitError ? (
+              <p role="alert" className="text-[12px] mt-4" style={{ color: "#CC5500" }}>
+                {submitError}
+              </p>
+            ) : null}
+            <p className="text-[12px] text-[#F0F0F0] mt-4">
+              You will receive the Master Services Agreement and your Order Form by email for
+              signature. Nothing is invoiced until they are signed.
+            </p>
             <p className="text-[12px] text-[#F0F0F0] mt-4">
               By committing, you agree to our{" "}
               <Link href="/legal/terms" className="underline" style={{ color: GOLD }}>Terms</Link> and{" "}
