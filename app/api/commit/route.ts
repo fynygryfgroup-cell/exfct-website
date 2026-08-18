@@ -1,8 +1,13 @@
-import { forwardToN8n, hasRequiredLeadFields, type LeadBody } from "@/lib/provisioning"
-import { createLagoSubscription } from "@/lib/lago"
+import { hasRequiredLeadFields, type LeadBody } from "@/lib/provisioning"
+import { resolvePlan } from "@/lib/plans"
+import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 
-// Same-origin checkout endpoint for the /commit funnel (RFT-159).
-// Runs as a Cloudflare Pages Function (edge runtime, next-on-pages).
+// Same-origin checkout endpoint for the /commit funnel.
+//
+// Contract-first: this only opens an onboarding record and sends the customer
+// the MSA + Order Form to sign. Billing (Lago) and tenant provisioning happen
+// in Connect, and only after the signature is verified complete — nothing is
+// invoiced here.
 export const runtime = "edge"
 
 export async function POST(request: Request) {
@@ -14,31 +19,44 @@ export async function POST(request: Request) {
   }
 
   const planCode = typeof body.plan_code === "string" ? body.plan_code : ""
-  if (!planCode || !hasRequiredLeadFields(body)) {
+  const plan = resolvePlan(planCode)
+  if (!plan || !hasRequiredLeadFields(body)) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 })
   }
 
-  const externalId = crypto.randomUUID()
-  const timestamp = new Date().toISOString()
+  const cfg = onboardingConfig()
+  if (!cfg) {
+    return Response.json({ ok: false, error: "onboarding_not_configured" }, { status: 501 })
+  }
 
-  // Trigger the n8n provisioning workflow (tenant + invoice + email).
-  const relay = await forwardToN8n("rtfct-commit", {
-    ...body,
-    external_id: externalId,
-    timestamp,
-  })
+  const contactName = `${body.firstName as string} ${body.lastName as string}`.trim()
+  let res: Response
+  try {
+    res = await connectFetch(cfg, "/api/onboarding/initiate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        planCode: plan.code,
+        planName: plan.name,
+        amountCents: Math.round(plan.amount * 100),
+        interval: plan.interval,
+        company: body.company,
+        contactName,
+        contactEmail: body.email,
+        lead: body,
+      }),
+    })
+  } catch {
+    return Response.json({ ok: false, error: "onboarding_unreachable" }, { status: 502 })
+  }
 
-  // Optionally register the subscription directly in Lago when configured.
-  const lago = await createLagoSubscription(planCode, {
-    externalId,
-    name: `${body.firstName as string} ${body.lastName as string}`.trim(),
-    email: body.email as string,
-  })
+  const payload = (await res.json().catch(() => null)) as { dealId?: string; error?: string } | null
+  if (!res.ok || !payload?.dealId) {
+    return Response.json(
+      { ok: false, error: payload?.error ?? "onboarding_failed" },
+      { status: 502 }
+    )
+  }
 
-  return Response.json({
-    ok: true,
-    externalId,
-    provisioning: relay.ok,
-    lago,
-  })
+  return Response.json({ ok: true, dealId: payload.dealId, state: "signature_pending" })
 }
