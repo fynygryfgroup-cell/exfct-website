@@ -6,10 +6,26 @@ import SovereignNav from './SovereignNav'
 import AccessRail from './AccessRail'
 import SubBar from './SubBar'
 import SystemConsole from './SystemConsole'
-import { HomeViewProvider } from './HomeViewContext'
+import { HomeViewProvider, useHomeView } from './HomeViewContext'
 import { FRAME } from '@/lib/frame'
 
 const CONTENT_TOP = FRAME.top + FRAME.subBar
+
+/**
+ * The left/right frame rails, hidden while the split-screen slider is showing
+ * so it can run edge to edge. Every other surface — static pages and the home
+ * Executive view — keeps them.
+ */
+function SideRails({ activePath, isHome }: { activePath: string; isHome: boolean }) {
+  const { view } = useHomeView()
+  if (isHome && view === 'deck') return null
+  return (
+    <>
+      <SovereignNav activePath={activePath} />
+      <AccessRail />
+    </>
+  )
+}
 
 export default function GlobalFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -21,8 +37,7 @@ export default function GlobalFrame({ children }: { children: React.ReactNode })
       <div className="relative min-h-screen" style={{ background: '#050505' }}>
         <ChromeBars />
 
-        <SovereignNav activePath={pathname} />
-        <AccessRail />
+        <SideRails activePath={pathname} isHome={isHome} />
         <SubBar onConsoleOpen={() => setConsoleOpen(true)} />
         {consoleOpen && <SystemConsole onClose={() => setConsoleOpen(false)} />}
 
