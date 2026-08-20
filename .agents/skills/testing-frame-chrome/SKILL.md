@@ -208,14 +208,60 @@ The homepage `/` (immersive SplitSlider) is `isHome` in `GlobalFrame.tsx`: it re
 - The ONLY frameless surface is the **intro animation** (`Preloader.tsx`), which toggles the `rft-hero-intro` body class (hides both bars via opacity in `ChromeBars.tsx`) while the letters play, then removes it on exit so the rails fade in for the slider and all subsequent pages. `SplitSlider` must NOT set `rft-hero-intro` (that was the RFT-158 bug that left the whole slider frameless).
 - **Capturing the frameless intro reliably:** a hard browser reload of `/` holds the previous page's paint until first paint, so it's hard to land on the Preloader letters. Instead, from an interior page (e.g. `/product`) click the top-bar RTFCT wordmark — this client-side nav remounts `Home` → `Preloader` and the letters appear instantly; screenshot ~0.3s after the click. Then wait ~2s and the rails fade back in with the slider visible.
 
+#### Side rails are conditional on the home *view*, not just the path
+`GlobalFrame.tsx` has a `SideRails` consumer that returns `null` only when `pathname === '/' && view === 'deck'`
+(`view` from `HomeViewContext`); every other surface renders both `SovereignNav` (`.rft-leftrail`) and
+`AccessRail` (`.rft-rightrail`). Consequences when testing:
+- On home **DECK** the rails are **absent from the DOM** (`querySelectorAll('.rft-leftrail').length === 0`) — do
+  NOT assert on `display:none` here, that check silently passes for the wrong reason. On home **EXECUTIVE** and
+  all static pages the rails exist with computed `display:block` at >=1024px.
+- Toggle views via the sub-bar `DECK`/`EXECUTIVE` buttons in `SubBar.tsx` (they expose `data-active="true"`).
+  On home these are `<button>`s; on interior pages the same labels render as `<a href="/">`.
+- **Forcing a fresh first visit:** `HomeViewProvider` defaults to `deck` for SSR and switches to `executive` in a
+  post-mount `useEffect` if `localStorage['rtfct-visited']` exists (writing the key when it does not). So the key
+  gets set *during* the very first load while the view stays `deck`. To re-test the deck landing you must
+  `localStorage.removeItem('rtfct-visited')` and *then* reload — otherwise home comes up in Executive.
+- Rail geometry at desktop: 54px wide (`lib/frame.ts` `left`/`right`), left at `left:0`, right flush to
+  `document.documentElement.clientWidth`. On a page **with a vertical scrollbar** the right rail sits at
+  e.g. `1531..1585` while `innerWidth` is 1600 — compare against `clientWidth`, not `innerWidth`, or you will
+  report a false 15px offset. Static-page inset is `.rft-content` `margin-left/right: 54px` (collapses to 0 below 1024px).
+
+
 ### Top-bar logo
 Wrapped in `<Link href="/">` — clicking the RTFCT wordmark navigates to `/`.
 
 ### Right-rail hover (desktop)
 Access/provenance links use pure CSS `hover:text-[#e6ce7e]`. Hovered link computes `rgb(230,206,126)` (#e6ce7e gold); resting provenance links are Bone White at 60% `rgba(245,240,232,0.6)`; color self-resets on mouse-out (no stuck JS hover).
 
+## Clicking small targets: convert CSS px to tool coordinates correctly
+The computer-use tool's coordinate space (1024x768) maps to the **whole screen**, not the page viewport, so a
+CSS-pixel rect must be offset by the browser chrome height before scaling. Getting this wrong is a silent
+off-by-one-element error on tight controls like the SplitSlider's ~11px-spaced dot column (clicking "slide 5"
+lands on slide 4). Compute it in-page:
+```js
+const off = window.outerHeight - window.innerHeight;      // browser chrome above the viewport (~87px here)
+const sx = 1024/window.screen.width, sy = 768/window.screen.height;
+const r = el.getBoundingClientRect();
+console.log([Math.round((r.left+r.width/2)*sx), Math.round(((r.top+r.height/2)+off)*sy)]);
+```
+Always verify the click landed on the intended element (e.g. read back the slider counter / `aria-label`)
+rather than assuming.
+
+## Navigation: prefer in-page links over the Chrome omnibox
+Typing a URL into the omnibox can silently fail to commit on this box — the text and suggestion row appear, but
+Enter (and even clicking the suggestion) leaves the page on the previous URL. Confirm the routes serve first
+(`curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/<path>`), then navigate through the UI, which is
+better evidence for recordings anyway:
+- `/plans` → sub-bar `PLANS` link; `/commit` → a plan card's `SELECT` button (lands on `/commit?plan=...`).
+- `/product/interceptor`, `/jurisdictions`, `/resources/whitepapers` → the `☰ MENU` System Console overlay
+  (tabs PRODUCT / JURISDICTIONS / RESOURCES → "Interceptor US" / "All Jurisdictions" / "White Papers").
+- Home → the sub-bar `RTFCT` link.
+
 ## Key Files
 - `components/GlobalFrame.tsx` — main frame layout component
+- `components/HomeViewContext.tsx` — home `deck`/`executive` view state + `rtfct-visited` first-visit logic
+- `components/SubBar.tsx` — DECK / EXECUTIVE view toggle buttons
+- `components/SovereignNav.tsx` / `components/AccessRail.tsx` — `.rft-leftrail` / `.rft-rightrail`
 - Responsive breakpoint: `lg:` (1024px) via Tailwind
 - Mobile classes: `lg:hidden` for control bar, `hidden lg:block` for left nav, `hidden lg:flex` for right rail
 
