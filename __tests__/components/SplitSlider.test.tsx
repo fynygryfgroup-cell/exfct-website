@@ -161,17 +161,55 @@ describe('SplitSlider executive view', () => {
     const { container } = renderHome({ view: 'executive' })
     const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
     expect(container.querySelector('.rfth-brief')).toBeInTheDocument()
-    expect(css).toContain('.rfth-brief{position:relative;width:100%;height:100%')
+    // Pinned between the 96+36px top chrome and the bottom rail, under the bars.
+    expect(css).toContain('.rfth-brief{position:fixed;top:132px;bottom:64px;left:0;right:0')
+    expect(css).toContain('.rfth-brief{bottom:120px;}')
+    expect(css).toContain('z-index:100;')
     expect(css).toContain('overflow:hidden')
     // Four columns by three rows on desktop covers all twelve tiles in one screen.
-    expect(css).toContain('grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)')
+    expect(css).toContain(
+      'grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))',
+    )
   })
 
-  it('holds the detail copy and CTA in the hover reveal layer', () => {
+  it('holds the detail copy and CTA in the inset glassmorphic panel', () => {
     const { container } = renderHome({ view: 'executive' })
     const firstTile = container.querySelector('a.rfth-exec-card')
-    const reveal = firstTile?.querySelector('.rfth-exec-reveal')
-    expect(reveal?.textContent).toContain('Organizations think they have time.')
-    expect(reveal?.querySelector('.rfth-exec-go')?.textContent).toBe('REVIEW MATRIX')
+    const glass = firstTile?.querySelector('.rfth-exec-glass')
+    expect(glass?.textContent).toContain('Organizations think they have time.')
+    expect(glass?.querySelector('.rfth-exec-go')?.textContent).toBe('REVIEW MATRIX')
+    const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
+    // Panel is inset from the card edge and blurs the imagery behind it.
+    expect(css).toContain('.rfth-exec-glass{position:absolute;inset:10px')
+    expect(css).toContain('backdrop-filter:blur(12px)')
+  })
+
+  it('mixes text-first and image-first cards, every tile carrying imagery', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const tiles = Array.from(container.querySelectorAll('a.rfth-exec-card'))
+    const textFirst = tiles.filter((t) => t.classList.contains('rfth-exec-text-first'))
+    const imageFirst = tiles.filter((t) => t.classList.contains('rfth-exec-image-first'))
+    expect(textFirst.length).toBeGreaterThan(0)
+    expect(imageFirst.length).toBeGreaterThan(0)
+    expect(textFirst.length + imageFirst.length).toBe(12)
+    tiles.forEach((tile) => {
+      expect(tile.querySelector('.rfth-exec-art img')).toBeInTheDocument()
+    })
+  })
+
+  it('renders the copy up front on text-first cards only', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const textFirst = container.querySelector('a.rfth-exec-text-first')
+    const imageFirst = container.querySelector('a.rfth-exec-image-first')
+    expect(textFirst?.querySelector('.rfth-exec-face .rfth-exec-body')).toBeInTheDocument()
+    expect(imageFirst?.querySelector('.rfth-exec-face .rfth-exec-body')).toBeNull()
+    const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
+    // Text-first art stays hidden until hover; image-first art is there at rest.
+    expect(css).toContain(
+      '.rfth-exec-text-first .rfth-exec-art img,.rfth-exec-text-first .rfth-exec-art-fallback{opacity:0;}',
+    )
+    expect(css).toContain(
+      '.rfth-exec-image-first .rfth-exec-art img,.rfth-exec-image-first .rfth-exec-art-fallback{opacity:1;}',
+    )
   })
 })
