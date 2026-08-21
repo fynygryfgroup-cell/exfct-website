@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { FRAME } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
 import JurisdictionsHandoff from './JurisdictionsHandoff'
 import JurisdictionsHero from './JurisdictionsHero'
@@ -158,109 +159,8 @@ const SLIDER_CSS = `
 .rfth-dot:hover .rfth-dot-mark{background-color:#8AFF00;}
 .rfth-dot[aria-current="true"] .rfth-dot-mark{width:8px;height:8px;background-color:#8AFF00;box-shadow:0 0 10px rgba(138,255,0,0.6);}
 
-/* Glassmorphic Executive View Enhancement */
-.exec-glass-overlay { 
-  position: absolute; 
-  inset: 0; 
-  opacity: 0; 
-  transition: opacity 0.3s ease-in-out; 
-  pointer-events: none; 
-}
-.rfth-exec-card:hover .exec-glass-overlay { 
-  opacity: 1; 
-  pointer-events: auto; 
-}
-.glassmorphic { 
-  background: rgba(5, 5, 5, 0.85); 
-  backdrop-filter: blur(12px); 
-  -webkit-backdrop-filter: blur(12px); 
-  width: 100%; 
-  height: 100%; 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: flex-end; 
-  padding: 28px; 
-  box-sizing: border-box; 
-}
-.glassmorphic:hover { 
-  border-color: rgba(204, 85, 0, 0.5); 
-}
-.exec-text-overlay { 
-  width: 100%; 
-  height: 100%; 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: flex-end; 
-  padding: 28px; 
-  box-sizing: border-box; 
-}
-.exec-image-overlay { 
-  width: 100%; 
-  height: 100%; 
-  position: relative; 
-}
-.exec-image-overlay .rfth-visual { 
-  position: absolute; 
-  inset: 0; 
-}
-
 @media (max-width:767px){
   .rfth-divider{display:none;}
-}
-.rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 20px 120px;}
-.rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;}
-.rfth-exec-card{position:relative;overflow:hidden;background:rgba(5,5,5,0.35);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);min-height:260px;transition:border-color 400ms ease;cursor:pointer;}
-.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
-.rfth-exec-primary{grid-column:span 4;min-height:360px;}
-.rfth-exec-secondary{grid-column:span 3;}
-.rfth-exec-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 500ms ease-in-out;}
-.rfth-exec-layer .rfth-visual{position:absolute;inset:0;width:100%;height:100%;}
-.rfth-exec-layer-a{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
-.rfth-exec-layer-b{opacity:0;filter:blur(10px);transform:scale(1.04);pointer-events:none;}
-.rfth-exec-card:hover .rfth-exec-layer-a{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none;}
-.rfth-exec-card:hover .rfth-exec-layer-b{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
-.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
-.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
-.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
-.rfth-exec-metric{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.2;font-size:clamp(1.1rem,1.8vw,1.35rem);margin-bottom:12px;}
-.rfth-exec-tease{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.64;line-height:1.5;font-size:clamp(0.8rem,1vw,0.9rem);}
-@media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;min-height:300px;}}
-@media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
-
-/* Executive View - 12 Card Grid Layout */
-.rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;padding:48px 20px 120px;}
-.rfth-exec-card{position:relative;overflow:hidden;background:rgba(5,5,5,0.2);border:1px solid rgba(255,255,255,0.08);min-height:260px;transition:all 400ms ease;cursor:pointer;text-decoration:none;color:inherit;}
-.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
-
-/* Base content - always visible */
-.exec-base{position:relative;width:100%;height:100%;}
-.exec-text-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
-.exec-image-content{position:absolute;inset:0;}
-.exec-card-image{width:100%;height:100%;object-fit:cover;}
-
-/* Glassmorphic overlay - shown on hover */
-.exec-glass-overlay{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 400ms ease,visibility 400ms ease;pointer-events:none;}
-.rfth-exec-card:hover .exec-glass-overlay{opacity:1;visibility:visible;pointer-events:auto;}
-.glassmorphic{background:rgba(5,5,5,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);}
-
-/* Glassmorphic overlays */
-.glassmorphic.exec-image-overlay{position:absolute;inset:0;}
-.glassmorphic.exec-image-overlay img{width:100%;height:100%;object-fit:cover;}
-.glassmorphic.exec-text-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
-
-/* Text styling for cards */
-.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
-.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
-.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
-
-/* Responsive */
-@media (max-width:1023px){
-  .rfth-exec-grid{gap:12px;}
-  .rfth-exec-card[style*="grid-column: span 4"],.rfth-exec-card[style*="grid-column: span 3"]{grid-column:span 6;min-height:300px;}
-}
-@media (max-width:767px){
-  .rfth-exec-grid{gap:12px;padding-left:16px;padding-right:16px;}
-  .rfth-exec-card[style*="grid-column: span 4"],.rfth-exec-card[style*="grid-column: span 3"]{grid-column:1 / -1;min-height:240px;}
 }
 `
 
@@ -299,188 +199,98 @@ function Visual({ s }: { s: Slide }) {
   )
 }
 
-function ExecCopy({ s, i }: { s: Slide; i: number }) {
-  return (
-    <div className="rfth-exec-copy">
-      <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {'12'}</p>
-      <h2 className="rfth-exec-title">{s.headline}</h2>
-      <p className="rfth-exec-body">{s.subhead}</p>
-      <a className="prague-btn" href={s.cta.href}>
-        <span className="a-btn-line" />
-        {s.cta.label}
-      </a>
-    </div>
-  )
+const EXEC_CSS = `
+.rfth-brief{position:relative;width:100%;height:100%;background:#050505;overflow:hidden;}
+.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(150px,1fr);overflow-y:auto;}
+@media (min-width:768px){
+  .rfth-exec-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);grid-auto-rows:auto;overflow:hidden;}
+}
+@media (min-width:1024px){
+  .rfth-exec-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);padding:12px ${FRAME.left + 12}px 12px ${FRAME.right + 12}px;}
+}
+.rfth-exec-card{position:relative;display:block;overflow:hidden;background:#0A0A1A;border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:inherit;transition:border-color 300ms ease-in-out;}
+.rfth-exec-card:hover,.rfth-exec-card:focus-visible{border-color:#C9A227;outline:none;}
+.rfth-exec-art{position:absolute;inset:0;}
+.rfth-exec-art-fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(26,26,26,0.9) 0%,rgba(9,9,9,1) 62%),radial-gradient(80% 70% at 82% 88%,rgba(204,85,0,0.35) 0%,rgba(9,9,9,0) 55%);}
+.rfth-exec-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.3;filter:grayscale(1);transform:scale(1);transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 700ms ease-in-out;}
+.rfth-exec-card:hover .rfth-exec-art img,.rfth-exec-card:focus-visible .rfth-exec-art img{opacity:0.85;filter:grayscale(0);transform:scale(1.06);}
+.rfth-exec-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,0.92) 0%,rgba(5,5,5,0.45) 55%,rgba(5,5,5,0.15) 100%);}
+.rfth-exec-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;}
+.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:8px;}
+.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.16;letter-spacing:0.01em;font-size:clamp(0.9rem,1.25vw,1.2rem);margin:0;}
+.rfth-exec-reveal{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:rgba(5,5,5,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);transition:opacity 350ms ease-in-out,transform 350ms ease-in-out;pointer-events:none;}
+.rfth-exec-card:hover .rfth-exec-reveal,.rfth-exec-card:focus-visible .rfth-exec-reveal{opacity:1;transform:translateY(0);}
+.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.78;line-height:1.5;font-size:clamp(0.72rem,0.85vw,0.85rem);margin:10px 0 14px;}
+.rfth-exec-go{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#C9A227;}
+.rfth-exec-go::after{content:" \\2192";}
+@media (prefers-reduced-motion:reduce){
+  .rfth-exec-art img,.rfth-exec-reveal{transition:none;}
+}
+`
+
+interface ExecCard {
+  id: number
+  headline: string
+  subhead: string
+  image: string
+  imageAlt: string
+  cta: { label: string; href: string }
 }
 
-function ExecTease({ s }: { s: Slide }) {
-  return (
-    <div className="rfth-exec-tease">
-      <p className="rfth-exec-metric">{s.headline}</p>
-      <p className="rfth-exec-body">{s.subhead}</p>
-      <a className="prague-btn" href={s.cta.href}>
-        <span className="a-btn-line" />
-        {s.cta.label}
-      </a>
-    </div>
-  )
-}
+const EXEC_CARDS: ExecCard[] = [
+  ...SLIDES.map(({ id, headline, subhead, image, imageAlt, cta }) => ({
+    id,
+    headline,
+    subhead,
+    image,
+    imageAlt,
+    cta,
+  })),
+  {
+    id: 12,
+    headline: 'WHITEPAPERS',
+    subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
+    image: '',
+    imageAlt: '',
+    cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
+  },
+]
 
-function ExecCard({ s, i }: { s: Slide; i: number }) {
-  const primary = i < 3
-  const isImageFirst = s.contentType === 'image-first'
-  
-  // For primary cards (first 3), use the original layer-based approach
-  if (primary) {
-    const a = <Visual s={s} />
-    const b = <ExecCopy s={s} i={i} />
-    return (
-      <article className="rfth-exec-card rfth-exec-primary">
-        <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
-        <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
-      </article>
-    )
-  }
-  
-  // For secondary cards (4-11), use glassmorphic hover
-  // Image-first: show image by default, text on hover
-  // Text-first: show text by default, image on hover
+function ExecTile({ card, index, total }: { card: ExecCard; index: number; total: number }) {
+  const [failed, setFailed] = useState(false)
   return (
-    <article className="rfth-exec-card rfth-exec-secondary">
-      {/* Base content - always visible */}
-      <div className="exec-base-content">
-        {isImageFirst ? (
-          <Visual s={s} />
-        ) : (
-          <div className="exec-text-overlay">
-            <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / 12</p>
-            <h3 className="rfth-exec-title">{s.headline}</h3>
-            <p className="rfth-exec-body">{s.subhead}</p>
-          </div>
+    <a className="rfth-exec-card" href={card.cta.href}>
+      <div className="rfth-exec-art" aria-hidden="true">
+        <div className="rfth-exec-art-fallback" />
+        {card.image && !failed && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={card.image} alt="" loading="lazy" onError={() => setFailed(true)} />
         )}
+        <div className="rfth-exec-scrim" />
       </div>
-      
-      {/* Glassmorphic overlay - shown on hover */}
-      <div className="exec-glass-overlay">
-        {isImageFirst ? (
-          <div className="glassmorphic exec-text-overlay">
-            <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / 12</p>
-            <h3 className="rfth-exec-title">{s.headline}</h3>
-            <p className="rfth-exec-body">{s.subhead}</p>
-            <a className="rtfct-btn" href={s.cta.href}>
-              {s.cta.label}
-            </a>
-          </div>
-        ) : (
-          <div className="glassmorphic exec-image-overlay">
-            <Visual s={s} />
-          </div>
-        )}
+      <div className="rfth-exec-face">
+        <p className="rfth-exec-number">
+          {String(index + 1).padStart(2, '0')} / {total}
+        </p>
+        <h3 className="rfth-exec-title">{card.headline}</h3>
       </div>
-    </article>
+      <div className="rfth-exec-reveal">
+        <h3 className="rfth-exec-title">{card.headline}</h3>
+        <p className="rfth-exec-body">{card.subhead}</p>
+        <span className="rfth-exec-go">{card.cta.label}</span>
+      </div>
+    </a>
   )
 }
 
 function ExecutiveBrief() {
-  // 12 cards: 11 slides + 1 whitepaper
-  const cards = [
-    // Card 1-11: Regular slides with proper text-light/text-heavy classification
-    ...SLIDES.map(s => ({
-      ...s,
-      // Text-light slides: short subhead (< 100 chars) - show text by default, image on hover
-      // Text-heavy slides: long subhead (>= 100 chars) - show image by default, text on glassmorphic hover
-      type: s.subhead.length < 100 ? 'text-light' : 'text-heavy'
-    })),
-    // Card 12: Whitepapers
-    {
-      id: 12,
-      headline: 'WHITEPAPERS',
-      subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
-      image: '',
-      imageAlt: '',
-      cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
-      contentType: 'text-first',
-      type: 'text-light'
-    }
-  ]
-
   return (
     <section className="rfth-brief" aria-label="Executive brief">
+      <style dangerouslySetInnerHTML={{ __html: EXEC_CSS }} />
       <div className="rfth-exec-grid">
-        {cards.map((card, index) => {
-          // Special handling for card 11 (Jurisdictions) and 12 (Whitepapers)
-          const isJurisdictions = index === 10  // 11th card (0-indexed)
-          const isWhitepapers = index === 11  // 12th card
-          
-          // Link to respective pages
-          const href = isJurisdictions ? '/jurisdictions' : isWhitepapers ? '/resources/whitepapers' : card.cta.href
-          
-          // For text-light: show text by default, image on glassmorphic hover
-          // For text-heavy: show image by default, text on glassmorphic hover
-          const isTextLight = card.type === 'text-light'
-          
-          return (
-            <a
-              key={card.id}
-              href={href}
-              className="rfth-exec-card"
-              style={{
-                gridColumn: index < 3 ? 'span 4' : 'span 3',
-                minHeight: index < 3 ? '360px' : '260px'
-              }}
-            >
-              {/* Base content - always visible */}
-              <div className="exec-base">
-                {isTextLight ? (
-                  // Text-light: show text by default
-                  <div className="exec-text-content">
-                    <p className="rfth-exec-number">{String(index + 1).padStart(2, '0')} / 12</p>
-                    <h3 className="rfth-exec-title">{card.headline}</h3>
-                    <p className="rfth-exec-body">{card.subhead}</p>
-                  </div>
-                ) : (
-                  // Text-heavy: show image by default
-                  card.image && (
-                    <div className="exec-image-content">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={card.image}
-                        alt={card.imageAlt || card.headline}
-                        className="exec-card-image"
-                        loading="lazy"
-                      />
-                    </div>
-                  )
-                )}
-              </div>
-
-              {/* Glassmorphic overlay - shown on hover */}
-              <div className="exec-glass-overlay">
-                {isTextLight ? (
-                  // Text-light: show image on glassmorphic hover
-                  card.image && (
-                    <div className="glassmorphic exec-image-overlay">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={card.image}
-                        alt={card.imageAlt || card.headline}
-                        className="exec-hover-image"
-                        loading="lazy"
-                      />
-                    </div>
-                  )
-                ) : (
-                  // Text-heavy: show text on glassmorphic hover
-                  <div className="glassmorphic exec-text-overlay">
-                    <p className="rfth-exec-number">{String(index + 1).padStart(2, '0')} / 12</p>
-                    <h3 className="rfth-exec-title">{card.headline}</h3>
-                    <p className="rfth-exec-body">{card.subhead}</p>
-                  </div>
-                )}
-              </div>
-            </a>
-          )
-        })}
+        {EXEC_CARDS.map((card, index) => (
+          <ExecTile key={card.id} card={card} index={index} total={EXEC_CARDS.length} />
+        ))}
       </div>
     </section>
   )
