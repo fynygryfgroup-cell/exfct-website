@@ -1,16 +1,29 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import Preloader from '@/components/Preloader';
+import { HomeViewProvider } from '@/components/HomeViewContext';
+import { VISIT_COOKIE } from '@/lib/visit';
 
 jest.useFakeTimers();
+
+// The Preloader takes its timing from the visit marker held on the home view
+// context, so every render goes through the provider.
+const renderPreloader = (props: { onComplete?: () => void } = {}) =>
+  render(
+    <HomeViewProvider>
+      <Preloader {...props} />
+    </HomeViewProvider>,
+  );
 
 describe('Preloader', () => {
   afterEach(() => {
     jest.clearAllTimers();
+    document.cookie = `${VISIT_COOKIE}=; path=/; max-age=0`;
+    window.localStorage.clear();
   });
 
   it('renders all five RTFCT letters', () => {
-    render(<Preloader />);
+    renderPreloader();
     expect(screen.getByText('R')).toBeInTheDocument();
     // T appears twice in RTFCT
     const tLetters = screen.getAllByText('T');
@@ -20,7 +33,7 @@ describe('Preloader', () => {
   });
 
   it('initially renders letters then lights first letter immediately', () => {
-    render(<Preloader />);
+    renderPreloader();
     // First letter (R) lights up at 0ms via setTimeout(..., 0)
     act(() => { jest.advanceTimersByTime(0); });
     const r = screen.getByText('R');
@@ -29,7 +42,7 @@ describe('Preloader', () => {
   });
 
   it('progressively lights up letters over time', () => {
-    render(<Preloader />);
+    renderPreloader();
 
     // Fire the 0ms timeout first
     act(() => { jest.advanceTimersByTime(0); });
@@ -47,7 +60,7 @@ describe('Preloader', () => {
 
   it('calls onComplete after animation finishes', () => {
     const onComplete = jest.fn();
-    render(<Preloader onComplete={onComplete} />);
+    renderPreloader({ onComplete });
 
     // One pass (5 * 340ms) + 700ms hold + 900ms exit = 3300ms
     act(() => { jest.advanceTimersByTime(3400); });
@@ -56,7 +69,7 @@ describe('Preloader', () => {
 
   it('does not call onComplete before animation completes', () => {
     const onComplete = jest.fn();
-    render(<Preloader onComplete={onComplete} />);
+    renderPreloader({ onComplete });
 
     // Only advance through the single letter pass, not the hold+exit
     act(() => { jest.advanceTimersByTime(1700); });
@@ -64,7 +77,7 @@ describe('Preloader', () => {
   });
 
   it('applies exit transform after hold period', () => {
-    const { container } = render(<Preloader />);
+    const { container } = renderPreloader();
     const wrapper = container.firstChild as HTMLElement;
 
     // Initially no exit transform
@@ -76,13 +89,13 @@ describe('Preloader', () => {
   });
 
   it('works without onComplete callback', () => {
-    render(<Preloader />);
+    renderPreloader();
     // Should not throw
     act(() => { jest.advanceTimersByTime(3400); });
   });
 
   it('writes RTFCT once, slowly, without re-sweeping', () => {
-    render(<Preloader />);
+    renderPreloader();
     const r = screen.getByText('R');
     // The single pass completes with every letter lit...
     act(() => { jest.advanceTimersByTime(1700); });
@@ -94,7 +107,7 @@ describe('Preloader', () => {
   });
 
   it('hides the Prague frame bars during the intro, then releases them on exit', () => {
-    render(<Preloader />);
+    renderPreloader();
     // Intro holds the screen: bars are hidden via the body class.
     expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
     // After the pass + hold, the intro lifts and the frame is released.
@@ -103,7 +116,7 @@ describe('Preloader', () => {
   });
 
   it('removes the intro body class on unmount', () => {
-    const { unmount } = render(<Preloader />);
+    const { unmount } = renderPreloader();
     expect(document.body.classList.contains('rft-hero-intro')).toBe(true);
     unmount();
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
@@ -111,9 +124,24 @@ describe('Preloader', () => {
 
   it('cleans up timers on unmount', () => {
     const onComplete = jest.fn();
-    const { unmount } = render(<Preloader onComplete={onComplete} />);
+    const { unmount } = renderPreloader({ onComplete });
     unmount();
     act(() => { jest.advanceTimersByTime(5000); });
     expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it('runs a short single pass for a returning visitor', () => {
+    document.cookie = `${VISIT_COOKIE}=1; path=/`;
+    const onComplete = jest.fn();
+    const { container } = renderPreloader({ onComplete });
+    const wrapper = container.firstChild as HTMLElement;
+
+    // 5 * 100ms pass + 180ms hold lifts the curtain...
+    act(() => { jest.advanceTimersByTime(700); });
+    expect(wrapper.style.transform).toBe('translateY(-100%)');
+    // ...and the whole intro is done inside the first-visit letter pass alone.
+    act(() => { jest.advanceTimersByTime(430); });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(wrapper.style.transition).toContain('420ms');
   });
 });

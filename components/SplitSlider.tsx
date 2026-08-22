@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { FRAME } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
@@ -162,6 +162,27 @@ const SLIDER_CSS = `
 @media (max-width:767px){
   .rfth-divider{display:none;}
 }
+
+/* Escape hatch. From the second slide on, a glass bar sits centred above the
+   lower Prague rail — never touching it — offering the three ways out of the
+   deck. It is permanent, not a timed pop-up, and cannot be dismissed: the whole
+   point is that the narrative is never a gate. */
+.rfth-hatch{position:fixed;left:50%;transform:translateX(-50%);bottom:${FRAME.bottomMobile + 14}px;z-index:115;display:flex;align-items:center;gap:6px;padding:8px;background:rgba(5,5,5,0.55);border:1px solid rgba(201,162,39,0.30);box-shadow:0 18px 44px rgba(0,0,0,0.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:1;transition:opacity 420ms ease-in-out,transform 420ms ease-in-out;max-width:calc(100vw - 32px);}
+@media (min-width:${FRAME.desktopMin}px){
+  .rfth-hatch{bottom:${FRAME.bottom + 18}px;}
+}
+.rfth-hatch[data-enter="false"]{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none;}
+/* Recede while the visitor is actively moving through the deck. */
+.rfth-hatch[data-busy="true"]{opacity:0.28;}
+.rfth-hatch-btn{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.72);background:transparent;border:1px solid rgba(255,255,255,0.14);padding:10px 16px;cursor:pointer;white-space:nowrap;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rfth-hatch-btn:hover,.rfth-hatch-btn:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-hatch-btn[data-primary="true"]{color:#C9A227;border-color:#C9A227;}
+@media (prefers-reduced-motion:reduce){
+  .rfth-hatch{transition:none;}
+}
+@media (max-width:479px){
+  .rfth-hatch-btn{font-size:9px;letter-spacing:0.12em;padding:9px 10px;}
+}
 `
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
@@ -322,9 +343,24 @@ export default function SplitSlider() {
   const N = SLIDES.length
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
-  const { view, activeSlide, nextSlide, prevSlide, goToSlide } = useHomeView()
+  const { view, setView, activeSlide, nextSlide, prevSlide, goToSlide } = useHomeView()
   const [transitioning, setTransitioning] = useState(false)
+  const [navBusy, setNavBusy] = useState(false)
   const lockedRef = useRef(false)
+  const busyRef = useRef<number>()
+
+  // Slide 2 onward, and gone once the Jurisdictions hand-off takes the screen.
+  const hatchVisible = activeSlide >= 1 && activeSlide < N - 1
+
+  const markBusy = useCallback(() => {
+    setNavBusy(true)
+    if (busyRef.current) window.clearTimeout(busyRef.current)
+    busyRef.current = window.setTimeout(() => setNavBusy(false), 700)
+  }, [])
+
+  useEffect(() => () => {
+    if (busyRef.current) window.clearTimeout(busyRef.current)
+  }, [])
 
   useEffect(() => {
     if (activeSlide === N - 1) setTransitioning(true)
@@ -347,6 +383,7 @@ export default function SplitSlider() {
     }
 
     const advance = (dir: 1 | -1) => {
+      markBusy()
       if (dir === 1) nextSlide()
       else prevSlide()
     }
@@ -396,7 +433,7 @@ export default function SplitSlider() {
       root.removeEventListener('touchstart', onTouchStart)
       root.removeEventListener('touchend', onTouchEnd)
     }
-  }, [N, view, nextSlide, prevSlide])
+  }, [N, view, nextSlide, prevSlide, markBusy])
 
   if (view === 'executive') {
     return <ExecutiveBrief />
@@ -440,7 +477,40 @@ export default function SplitSlider() {
 
       <div className="rfth-divider" />
 
-      
+      <div
+        className="rfth-hatch"
+        data-enter={hatchVisible}
+        data-busy={navBusy}
+        role="group"
+        aria-label="Skip the deck"
+        aria-hidden={hatchVisible ? undefined : true}
+      >
+        <button
+          type="button"
+          className="rfth-hatch-btn"
+          data-primary="true"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={nextSlide}
+        >
+          CONTINUE
+        </button>
+        <button
+          type="button"
+          className="rfth-hatch-btn"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={() => setView('executive')}
+        >
+          OVERVIEW
+        </button>
+        <button
+          type="button"
+          className="rfth-hatch-btn"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={() => goToSlide(N - 1)}
+        >
+          JURISDICTIONS
+        </button>
+      </div>
 
       {transitioning && (
         <JurisdictionsHandoff onComplete={() => router.push('/jurisdictions')} />
