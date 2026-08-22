@@ -200,31 +200,52 @@ function Visual({ s }: { s: Slide }) {
 }
 
 const EXEC_CSS = `
-.rfth-brief{position:relative;width:100%;height:100%;background:#050505;overflow:hidden;}
-.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(150px,1fr);overflow-y:auto;}
+/* Pinned between the Prague rails so the twelve tiles always divide exactly the
+   space the frame leaves them, whatever the surrounding layout box does. */
+.rfth-brief{position:fixed;top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottomMobile}px;left:0;right:0;background:#050505;overflow:hidden;z-index:100;}
+@media (min-width:${FRAME.desktopMin}px){
+  .rfth-brief{bottom:${FRAME.bottom}px;}
+}
+.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);overflow-y:auto;}
 @media (min-width:768px){
-  .rfth-exec-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);grid-auto-rows:auto;overflow:hidden;}
+  .rfth-exec-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:auto;overflow:hidden;}
 }
 @media (min-width:1024px){
-  .rfth-exec-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);padding:12px ${FRAME.left + 12}px 12px ${FRAME.right + 12}px;}
+  .rfth-exec-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:12px ${FRAME.left + 12}px 12px ${FRAME.right + 12}px;}
 }
-.rfth-exec-card{position:relative;display:block;overflow:hidden;background:#0A0A1A;border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:inherit;transition:border-color 300ms ease-in-out;}
+.rfth-exec-card{position:relative;display:block;min-height:0;min-width:0;overflow:hidden;background:#0A0A1A;border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:inherit;transition:border-color 400ms ease-in-out;}
 .rfth-exec-card:hover,.rfth-exec-card:focus-visible{border-color:#C9A227;outline:none;}
-.rfth-exec-art{position:absolute;inset:0;}
-.rfth-exec-art-fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(26,26,26,0.9) 0%,rgba(9,9,9,1) 62%),radial-gradient(80% 70% at 82% 88%,rgba(204,85,0,0.35) 0%,rgba(9,9,9,0) 55%);}
-.rfth-exec-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.3;filter:grayscale(1);transform:scale(1);transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 700ms ease-in-out;}
-.rfth-exec-card:hover .rfth-exec-art img,.rfth-exec-card:focus-visible .rfth-exec-art img{opacity:0.85;filter:grayscale(0);transform:scale(1.06);}
-.rfth-exec-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,0.92) 0%,rgba(5,5,5,0.45) 55%,rgba(5,5,5,0.15) 100%);}
-.rfth-exec-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;}
+
+/* Imagery layer. Image-first cards carry it at rest; text-first cards reveal it. */
+.rfth-exec-art{position:absolute;inset:0;overflow:hidden;}
+.rfth-exec-art-fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(26,26,26,0.9) 0%,rgba(9,9,9,1) 62%),radial-gradient(80% 70% at 82% 88%,rgba(204,85,0,0.35) 0%,rgba(9,9,9,0) 55%);opacity:0;transition:opacity 600ms ease-in-out;}
+.rfth-exec-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:opacity 600ms ease-in-out,transform 900ms ease-in-out;}
+.rfth-exec-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,0.88) 0%,rgba(5,5,5,0.35) 52%,rgba(5,5,5,0.06) 100%);transition:opacity 500ms ease-in-out;}
+.rfth-exec-image-first .rfth-exec-art img,.rfth-exec-image-first .rfth-exec-art-fallback{opacity:1;}
+.rfth-exec-text-first .rfth-exec-art img,.rfth-exec-text-first .rfth-exec-art-fallback{opacity:0;}
+.rfth-exec-text-first .rfth-exec-scrim{opacity:0;}
+/* At rest a text-first card is a lit slab, not a dead panel. */
+.rfth-exec-text-first{background:linear-gradient(155deg,#0A0A1A 0%,#050505 68%);}
+.rfth-exec-text-first .rfth-exec-face{background:radial-gradient(90% 70% at 12% 100%,rgba(201,162,39,0.10) 0%,rgba(5,5,5,0) 62%);}
+.rfth-exec-card:hover .rfth-exec-art img,.rfth-exec-card:focus-visible .rfth-exec-art img{opacity:1;transform:scale(1.06);}
+.rfth-exec-card:hover .rfth-exec-art-fallback,.rfth-exec-card:focus-visible .rfth-exec-art-fallback{opacity:1;}
+.rfth-exec-card:hover .rfth-exec-scrim,.rfth-exec-card:focus-visible .rfth-exec-scrim{opacity:1;}
+
+/* Resting face: headline over the art, or the full text block on text-first cards. */
+.rfth-exec-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;opacity:1;transition:opacity 350ms ease-in-out;}
+.rfth-exec-card:hover .rfth-exec-face,.rfth-exec-card:focus-visible .rfth-exec-face{opacity:0;}
 .rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:8px;}
-.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.16;letter-spacing:0.01em;font-size:clamp(0.9rem,1.25vw,1.2rem);margin:0;}
-.rfth-exec-reveal{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:rgba(5,5,5,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);transition:opacity 350ms ease-in-out,transform 350ms ease-in-out;pointer-events:none;}
-.rfth-exec-card:hover .rfth-exec-reveal,.rfth-exec-card:focus-visible .rfth-exec-reveal{opacity:1;transform:translateY(0);}
-.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.78;line-height:1.5;font-size:clamp(0.72rem,0.85vw,0.85rem);margin:10px 0 14px;}
+.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.16;letter-spacing:0.01em;font-size:clamp(0.9rem,1.2vw,1.15rem);margin:0;}
+.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.5;font-size:clamp(0.7rem,0.82vw,0.84rem);margin:10px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;}
+
+/* Glassmorphic panel: emerges inset from the card edge, over the imagery. */
+.rfth-exec-glass{position:absolute;inset:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:rgba(5,5,5,0.48);border:1px solid rgba(201,162,39,0.28);box-shadow:0 18px 40px rgba(0,0,0,0.45);backdrop-filter:blur(12px) saturate(130%);-webkit-backdrop-filter:blur(12px) saturate(130%);opacity:0;transform:scale(0.955);transition:opacity 400ms ease-in-out,transform 500ms ease-in-out;pointer-events:none;}
+.rfth-exec-card:hover .rfth-exec-glass,.rfth-exec-card:focus-visible .rfth-exec-glass{opacity:1;transform:scale(1);}
+.rfth-exec-glass .rfth-exec-body{-webkit-line-clamp:5;margin-bottom:14px;}
 .rfth-exec-go{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#C9A227;}
 .rfth-exec-go::after{content:" \\2192";}
 @media (prefers-reduced-motion:reduce){
-  .rfth-exec-art img,.rfth-exec-reveal{transition:none;}
+  .rfth-exec-art img,.rfth-exec-art-fallback,.rfth-exec-scrim,.rfth-exec-face,.rfth-exec-glass{transition:none;}
 }
 `
 
@@ -235,31 +256,31 @@ interface ExecCard {
   image: string
   imageAlt: string
   cta: { label: string; href: string }
+  contentType: Slide['contentType']
 }
 
 const EXEC_CARDS: ExecCard[] = [
-  ...SLIDES.map(({ id, headline, subhead, image, imageAlt, cta }) => ({
-    id,
-    headline,
-    subhead,
-    image,
-    imageAlt,
-    cta,
-  })),
+  ...SLIDES,
   {
     id: 12,
     headline: 'WHITEPAPERS',
     subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
-    image: '',
-    imageAlt: '',
+    image: '/assets/slides/slide-12.webp',
+    imageAlt: 'Light breaking through a dark corridor of foliage.',
     cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
+    contentType: 'text-first',
   },
 ]
 
 function ExecTile({ card, index, total }: { card: ExecCard; index: number; total: number }) {
   const [failed, setFailed] = useState(false)
+  const number = `${String(index + 1).padStart(2, '0')} / ${total}`
+  const textFirst = card.contentType === 'text-first'
   return (
-    <a className="rfth-exec-card" href={card.cta.href}>
+    <a
+      className={`rfth-exec-card ${textFirst ? 'rfth-exec-text-first' : 'rfth-exec-image-first'}`}
+      href={card.cta.href}
+    >
       <div className="rfth-exec-art" aria-hidden="true">
         <div className="rfth-exec-art-fallback" />
         {card.image && !failed && (
@@ -268,13 +289,15 @@ function ExecTile({ card, index, total }: { card: ExecCard; index: number; total
         )}
         <div className="rfth-exec-scrim" />
       </div>
+
       <div className="rfth-exec-face">
-        <p className="rfth-exec-number">
-          {String(index + 1).padStart(2, '0')} / {total}
-        </p>
+        <p className="rfth-exec-number">{number}</p>
         <h3 className="rfth-exec-title">{card.headline}</h3>
+        {textFirst && <p className="rfth-exec-body">{card.subhead}</p>}
       </div>
-      <div className="rfth-exec-reveal">
+
+      <div className="rfth-exec-glass">
+        <p className="rfth-exec-number">{number}</p>
         <h3 className="rfth-exec-title">{card.headline}</h3>
         <p className="rfth-exec-body">{card.subhead}</p>
         <span className="rfth-exec-go">{card.cta.label}</span>
