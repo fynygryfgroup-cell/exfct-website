@@ -2,6 +2,7 @@ import React from 'react'
 import { HomeViewProvider, useHomeView, HomeView } from '@/components/HomeViewContext'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import SplitSlider from '@/components/SplitSlider'
+import { VISIT_COOKIE } from '@/lib/visit'
 
 // The slider uses the App Router for the silent /jurisdictions hand-off.
 const push = jest.fn()
@@ -60,6 +61,10 @@ describe('SplitSlider (Global Patchwork hero)', () => {
   beforeEach(() => {
     push.mockClear()
     document.body.className = ''
+    // The provider marks the visit, so clear it between tests or every render
+    // after the first would land on the executive view.
+    document.cookie = `${VISIT_COOKIE}=; path=/; max-age=0`
+    window.localStorage.clear()
     jest.useFakeTimers()
   })
   afterEach(() => {
@@ -124,6 +129,8 @@ describe('SplitSlider (Global Patchwork hero)', () => {
 describe('SplitSlider executive view', () => {
   beforeEach(() => {
     push.mockClear()
+    document.cookie = `${VISIT_COOKIE}=; path=/; max-age=0`
+    window.localStorage.clear()
     jest.useFakeTimers()
   })
   afterEach(() => {
@@ -211,5 +218,82 @@ describe('SplitSlider executive view', () => {
     expect(css).toContain(
       '.rfth-exec-image-first .rfth-exec-art img,.rfth-exec-image-first .rfth-exec-art-fallback{opacity:1;}',
     )
+  })
+
+})
+
+describe('SplitSlider escape hatch banner', () => {
+  beforeEach(() => {
+    push.mockClear()
+    document.cookie = `${VISIT_COOKIE}=; path=/; max-age=0`
+    window.localStorage.clear()
+    jest.useFakeTimers()
+  })
+  afterEach(() => {
+    jest.runOnlyPendingTimers()
+    jest.useRealTimers()
+  })
+
+  it('stays hidden on slide 1 and appears from slide 2 onward', () => {
+    const { container } = renderHome({ slide: 1 })
+    const hatch = container.querySelector('.rfth-hatch')
+    expect(hatch).toBeInTheDocument()
+    expect(hatch).toHaveAttribute('data-enter', 'false')
+
+    fireEvent.click(screen.getByText('go to slide'))
+    expect(container.querySelector('.rfth-hatch')).toHaveAttribute('data-enter', 'true')
+  })
+
+  it('offers continue, overview and jurisdictions', () => {
+    renderHome({ slide: 1 })
+    fireEvent.click(screen.getByText('go to slide'))
+    expect(screen.getByText('CONTINUE')).toBeInTheDocument()
+    expect(screen.getByText('OVERVIEW')).toBeInTheDocument()
+    expect(screen.getByText('JURISDICTIONS')).toBeInTheDocument()
+  })
+
+  it('CONTINUE advances the deck', () => {
+    const { container } = renderHome({ slide: 1 })
+    fireEvent.click(screen.getByText('go to slide'))
+    fireEvent.click(screen.getByText('CONTINUE'))
+    expect(container.querySelectorAll('.rfth-slide')[2].classList.contains('is-active')).toBe(true)
+  })
+
+  it('OVERVIEW swaps the deck for the executive grid', () => {
+    const { container } = renderHome({ slide: 1 })
+    fireEvent.click(screen.getByText('go to slide'))
+    fireEvent.click(screen.getByText('OVERVIEW'))
+    expect(container.querySelector('.rfth')).not.toBeInTheDocument()
+    expect(container.querySelectorAll('a.rfth-exec-card')).toHaveLength(12)
+  })
+
+  it('JURISDICTIONS plays the hand-off instead of a hard navigation', () => {
+    const { container } = renderHome({ slide: 1 })
+    fireEvent.click(screen.getByText('go to slide'))
+    fireEvent.click(screen.getByText('JURISDICTIONS'))
+    expect(container.querySelectorAll('.rfth-slide')[10].classList.contains('is-active')).toBe(true)
+    expect(container.querySelector('.rft-ho')).toBeInTheDocument()
+    expect(push).not.toHaveBeenCalled()
+    act(() => {
+      jest.advanceTimersByTime(2000)
+    })
+    expect(push).toHaveBeenCalledWith('/jurisdictions')
+  })
+
+  it('is gone once the hand-off slide takes the screen', () => {
+    const { container } = renderHome({ slide: 10 })
+    fireEvent.click(screen.getByText('go to slide'))
+    expect(container.querySelector('.rfth-hatch')).toHaveAttribute('data-enter', 'false')
+  })
+
+  it('sits above the lower rail, under the chrome, on glass', () => {
+    const { container } = renderHome()
+    const css = container.querySelector('.rfth style')?.innerHTML ?? ''
+    // Clears the 64px mobile rail and the 120px desktop rail without touching either.
+    expect(css).toContain('.rfth-hatch{position:fixed;left:50%;transform:translateX(-50%);bottom:78px')
+    expect(css).toContain('.rfth-hatch{bottom:138px;}')
+    // Below the z-index:120 Prague chrome.
+    expect(css).toContain('z-index:115')
+    expect(css).toContain('backdrop-filter:blur(14px)')
   })
 })
