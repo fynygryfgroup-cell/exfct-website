@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from 'react'
+import { useHomeView } from './HomeViewContext'
 
 const LETTERS = [
   { char: 'R', weight: 100 },
@@ -10,15 +11,18 @@ const LETTERS = [
 ]
 // One slow, deliberate pass — the letters write themselves once rather than
 // flickering through three fast sweeps.
-const LETTER_MS = 340
-const HOLD_MS = 700
-const EXIT_MS = 900
+const FIRST_VISIT = { letter: 340, hold: 700, exit: 900 } as const
+// Returning visitors have seen the wordmark. The sweep stays as the load cover
+// but runs at a third of the length, so it reads as a curtain, not a title card.
+const RETURNING = { letter: 100, hold: 180, exit: 420 } as const
 
 interface Props { onComplete?: () => void }
 
 export default function Preloader({ onComplete }: Props) {
   const [lit, setLit] = useState(-1)
   const [out, setOut] = useState(false)
+  const [exitMs, setExitMs] = useState<number>(FIRST_VISIT.exit)
+  const { returning } = useHomeView()
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
@@ -26,29 +30,36 @@ export default function Preloader({ onComplete }: Props) {
   // Prague top/bottom bars while it holds the screen, then release them as the
   // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {
+    // Hold the void until the visit marker is read, so the timing is chosen once.
+    if (returning === null) {
+      document.body.classList.add('rft-hero-intro')
+      return
+    }
+    const timing = returning ? RETURNING : FIRST_VISIT
+    setExitMs(timing.exit)
     document.body.classList.add('rft-hero-intro')
     const ids: ReturnType<typeof setTimeout>[] = []
     LETTERS.forEach((_, i) => {
-      ids.push(setTimeout(() => setLit(i), i * LETTER_MS))
+      ids.push(setTimeout(() => setLit(i), i * timing.letter))
     })
     ids.push(setTimeout(() => {
       setOut(true)
       // Reveal the frame as the intro slides up, so the bars fade in beneath it.
       document.body.classList.remove('rft-hero-intro')
-      setTimeout(() => cb.current?.(), EXIT_MS)
-    }, LETTERS.length * LETTER_MS + HOLD_MS))
+      setTimeout(() => cb.current?.(), timing.exit)
+    }, LETTERS.length * timing.letter + timing.hold))
     return () => {
       ids.forEach(clearTimeout)
       document.body.classList.remove('rft-hero-intro')
     }
-  }, [])
+  }, [returning])
 
   return (
     <div
       className="fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center"
       style={{
         transform: out ? 'translateY(-100%)' : 'translateY(0)',
-        transition: out ? `transform ${EXIT_MS}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
+        transition: out ? `transform ${exitMs}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
       }}
     >
       <div className="flex items-center gap-4 md:gap-8">
