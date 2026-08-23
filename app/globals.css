@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Prague Button Styles */
 .prague-btn, .prague-btn-bone, .prague-btn-light {
   align-items: center;
