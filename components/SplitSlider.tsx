@@ -1,6 +1,7 @@
 "use client"
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { FRAME } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
 import JurisdictionsHandoff from './JurisdictionsHandoff'
 import JurisdictionsHero from './JurisdictionsHero'
@@ -12,39 +13,40 @@ interface Slide {
   image: string
   imageAlt: string
   cta: { label: string; href: string }
-  wave?: string
+  contentType: 'image-first' | 'text-first'
 }
 
 const SLIDES: Slide[] = [
   {
     id: 1,
+    contentType: 'image-first',
     headline: 'THE FALSE SUMMER',
     subhead: 'Organizations think they have time. Regulators are not waiting.',
     image: '/assets/slides/slide-01.webp',
     imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
     cta: { label: 'REVIEW MATRIX', href: '/exposure' },
-    wave: 'WAVE 1',
   },
   {
     id: 2,
+    contentType: 'image-first',
     headline: 'THE COMPLIANCE STORM',
     subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
     image: '/assets/slides/slide-02.webp',
     imageAlt: 'A storm breaking over a city skyline lit by lightning.',
     cta: { label: 'CALCULATE RISK', href: '/exposure' },
-    wave: 'WAVE 2',
   },
   {
     id: 3,
+    contentType: 'image-first',
     headline: '1,095 DAYS',
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
     imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
-    cta: { label: 'EXPLORE', href: '/interceptor' },
-    wave: 'WAVE 3',
+    cta: { label: 'SEE ARCHITECTURE', href: '/interceptor' },
   },
   {
     id: 4,
+    contentType: 'text-first',
     headline: '$20,000 PER VIOLATION',
     subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
     image: '/assets/slides/slide-04.webp',
@@ -53,6 +55,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 5,
+    contentType: 'text-first',
     headline: 'A POLICY IS NOT A CONTROL',
     subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
     image: '/assets/slides/slide-05.webp',
@@ -61,6 +64,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 6,
+    contentType: 'image-first',
     headline: 'THE STATE PATCHWORK',
     subhead: '50 jurisdictions. Incompatible definitions. No preemption.',
     image: '/assets/slides/slide-06.webp',
@@ -69,6 +73,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 7,
+    contentType: 'image-first',
     headline: 'THE GLOBAL PATCHWORK',
     subhead: 'EU AI Act. US Federal Rules. 50 State Laws. No two are the same.',
     image: '/assets/slides/slide-07.webp',
@@ -77,24 +82,25 @@ const SLIDES: Slide[] = [
   },
   {
     id: 8,
+    contentType: 'text-first',
     headline: 'TRUMP EO 14409: JUNE 2, 2026',
     subhead: '"Voluntary" 30-day federal review. Your models are now in the permanent record.',
     image: '/assets/slides/slide-08.webp',
     imageAlt: 'The US Capitol building with a clock overlay marking a countdown.',
     cta: { label: 'CALCULATE RISK', href: '/exposure' },
-    wave: 'WAVE 2',
   },
   {
     id: 9,
+    contentType: 'text-first',
     headline: 'EU VOTE: JUNE 16, 2026',
     subhead: 'Parliament delays high-risk enforcement to December 2027. Not a reprieve. A trap.',
     image: '/assets/slides/slide-09.webp',
     imageAlt: 'The EU flag with a countdown timer over its ring of stars.',
     cta: { label: 'GET DOCKET', href: '/resources' },
-    wave: 'WAVE 3',
   },
   {
     id: 10,
+    contentType: 'image-first',
     headline: 'THE RTFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
@@ -103,6 +109,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 11,
+    contentType: 'image-first',
     headline: 'EXPLORE THE JURISDICTIONS',
     subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
     image: '/assets/slides/slide-11.webp',
@@ -110,24 +117,6 @@ const SLIDES: Slide[] = [
     cta: { label: 'EXPLORE', href: '/jurisdictions' },
   },
 ]
-
-// The Executive View is a 12-card grid: cards 1-11 mirror the deck slides,
-// card 12 opens the whitepaper library.
-const EXEC_CARDS: Slide[] = [
-  ...SLIDES,
-  {
-    id: 12,
-    headline: 'THE WHITEPAPER LIBRARY',
-    subhead: 'Frameworks, evidence dockets, and regulatory analysis. The complete RTFCT archive.',
-    image: '/assets/slides/slide-07.webp',
-    imageAlt: 'A world map overlaid with intersecting jurisdiction circles.',
-    cta: { label: 'EXPLORE', href: '/resources/whitepapers' },
-  },
-]
-
-// Text-heavy cards show their image by default and reveal copy on hover;
-// text-light cards show copy by default and reveal their image on hover.
-const TEXT_HEAVY_IDS = new Set([4, 5, 8, 9])
 
 const SLIDER_CSS = `
 .rfth{position:relative;width:100%;height:100%;overflow:hidden;background:#050505;}
@@ -158,51 +147,48 @@ const SLIDER_CSS = `
 .rfth-visual-fallback::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 68% 30%,rgba(201,162,39,0.28) 0%,rgba(9,9,9,0) 70%);}
 .rfth-visual-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .rfth-divider{position:absolute;inset-block:0;left:50%;width:1px;background:rgba(201,162,39,0.18);z-index:10;pointer-events:none;}
-.rfth-rail{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:16px;}
 .rfth-arrow{display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:transparent;border:1px solid rgba(201,162,39,0.4);color:#C9A227;cursor:pointer;transition:background-color 300ms ease-in-out,border-color 300ms ease-in-out,color 300ms ease-in-out;padding:0;}
 .rfth-arrow:hover:not(:disabled),.rfth-arrow:focus-visible:not(:disabled){background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
 .rfth-arrow:disabled{opacity:0.3;cursor:default;}
 .rfth-arrow svg{width:22px;height:22px;}
 .rfth-counter{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);user-select:none;}
 .rfth-counter span.rfth-counter-active{font-weight:400;color:#C9A227;}
-.rfth-dots{display:flex;flex-direction:column;align-items:center;gap:2px;}
+
 .rfth-dot{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:7px;margin:-2px 0;background:transparent;border:0;}
 .rfth-dot-mark{display:block;width:5px;height:5px;border-radius:9999px;background-color:rgba(255,255,255,0.3);transition:all 400ms ease-in-out;}
 .rfth-dot:hover .rfth-dot-mark{background-color:#8AFF00;}
 .rfth-dot[aria-current="true"] .rfth-dot-mark{width:8px;height:8px;background-color:#8AFF00;box-shadow:0 0 10px rgba(138,255,0,0.6);}
+
 @media (max-width:767px){
   .rfth-divider{display:none;}
-  .rfth-rail{right:14px;gap:12px;}
 }
-.rfth-brief{width:100%;height:100%;overflow-y:auto;background:#050505;padding:48px 20px 120px;}
-.rfth-exec-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;max-width:1400px;margin:0 auto;}
-.rfth-exec-link{display:block;text-decoration:none;color:inherit;}
-.rfth-exec-primary{grid-column:span 4;}
-.rfth-exec-secondary{grid-column:span 3;}
-.rfth-exec-card{position:relative;overflow:hidden;height:100%;background:rgba(5,5,5,0.35);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-height:260px;transition:border-color 400ms ease;cursor:pointer;}
-.rfth-exec-card:hover{border-color:rgba(201,162,39,0.55);}
-.rfth-exec-primary .rfth-exec-card{min-height:360px;}
-.rfth-exec-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:opacity 500ms ease-in-out,filter 500ms ease-in-out,transform 500ms ease-in-out;}
-.rfth-exec-layer .rfth-visual{position:absolute;inset:0;width:100%;height:100%;}
-.rfth-exec-layer-a{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
-.rfth-exec-layer-b{opacity:0;filter:blur(10px);transform:scale(1.04);pointer-events:none;}
-.rfth-exec-card:hover .rfth-exec-layer-a{opacity:0;filter:blur(8px);transform:scale(1.04);pointer-events:none;}
-.rfth-exec-card:hover .rfth-exec-layer-b{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto;}
-.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:14px;}
-.rfth-exec-wave{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:11px;font-weight:400;letter-spacing:0.3em;text-transform:uppercase;color:#C9A227;margin-bottom:10px;}
-.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.15;font-size:clamp(1.25rem,2.2vw,1.65rem);margin-bottom:12px;}
-.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.55;font-size:clamp(0.85rem,1.1vw,0.95rem);margin-bottom:20px;}
-.rfth-exec-metric{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.2;font-size:clamp(1.1rem,1.8vw,1.35rem);margin-bottom:12px;}
-.rfth-exec-tease{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.64;line-height:1.5;font-size:clamp(0.8rem,1vw,0.9rem);}
-@media (max-width:1023px){.rfth-exec-primary,.rfth-exec-secondary{grid-column:span 6;}.rfth-exec-card{min-height:300px;}}
-@media (max-width:767px){.rfth-exec-grid{gap:12px;}.rfth-exec-primary,.rfth-exec-secondary{grid-column:1 / -1;}.rfth-exec-card{min-height:240px;}.rfth-brief{padding-left:16px;padding-right:16px;}}
+
+/* Escape hatch. From the second slide on, a glass bar sits centred above the
+   lower Prague rail — never touching it — offering the three ways out of the
+   deck. It is permanent, not a timed pop-up, and cannot be dismissed: the whole
+   point is that the narrative is never a gate. */
+.rfth-hatch{position:fixed;left:50%;transform:translateX(-50%);bottom:${FRAME.bottomMobile + 14}px;z-index:115;display:flex;align-items:center;gap:6px;padding:8px;background:rgba(5,5,5,0.55);border:1px solid rgba(201,162,39,0.30);box-shadow:0 18px 44px rgba(0,0,0,0.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:1;transition:opacity 420ms ease-in-out,transform 420ms ease-in-out;max-width:calc(100vw - 32px);}
+@media (min-width:${FRAME.desktopMin}px){
+  .rfth-hatch{bottom:${FRAME.bottom + 18}px;}
+}
+.rfth-hatch[data-enter="false"]{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none;}
+/* Recede while the visitor is actively moving through the deck. */
+.rfth-hatch[data-busy="true"]{opacity:0.28;}
+.rfth-hatch-btn{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.72);background:transparent;border:1px solid rgba(255,255,255,0.14);padding:10px 16px;cursor:pointer;white-space:nowrap;transition:background-color 300ms ease-in-out,color 300ms ease-in-out,border-color 300ms ease-in-out;}
+.rfth-hatch-btn:hover,.rfth-hatch-btn:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-hatch-btn[data-primary="true"]{color:#C9A227;border-color:#C9A227;}
+@media (prefers-reduced-motion:reduce){
+  .rfth-hatch{transition:none;}
+}
+@media (max-width:479px){
+  .rfth-hatch-btn{font-size:9px;letter-spacing:0.12em;padding:9px 10px;}
+}
 `
 
 function Copy({ s, onCtaClick }: { s: Slide; onCtaClick?: (e: React.MouseEvent) => void }) {
   return (
     <div className="rfth-copy">
       <div className="rfth-copy-inner">
-        {s.wave && <p className="rfth-exec-wave">{s.wave}</p>}
         <h2 className="rfth-headline">{s.headline}</h2>
         <p className="rfth-subhead">{s.subhead}</p>
         <a className="prague-btn" href={s.cta.href} onClick={onCtaClick}>
@@ -234,80 +220,242 @@ function Visual({ s }: { s: Slide }) {
   )
 }
 
-function ExecCopy({ s, i }: { s: Slide; i: number }) {
-  return (
-    <div className="rfth-exec-copy">
-      {s.wave && i < 3 ? (
-        <p className="rfth-exec-wave">{s.wave}</p>
-      ) : (
-        <p className="rfth-exec-number">{String(i + 1).padStart(2, '0')} / {String(EXEC_CARDS.length).padStart(2, '0')}</p>
-      )}
-      <h2 className="rfth-exec-title">{s.headline}</h2>
-      <p className="rfth-exec-body">{s.subhead}</p>
-      <span className="prague-btn">
-        <span className="a-btn-line" />
-        {s.cta.label}
-      </span>
-    </div>
-  )
+const EXEC_CSS = `
+/* Pinned between the Prague rails so the twelve tiles always divide exactly the
+   space the frame leaves them, whatever the surrounding layout box does. */
+.rfth-brief{position:fixed;top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottomMobile}px;left:0;right:0;background:#050505;overflow:hidden;z-index:100;}
+@media (min-width:${FRAME.desktopMin}px){
+  .rfth-brief{bottom:${FRAME.bottom}px;}
+}
+/* No scrollbars anywhere on the home view: the brief owns the space between the
+   rails and the page itself is locked while it is mounted. */
+html.rfth-exec-lock,body.rfth-exec-lock{overflow:hidden;}
+.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;}
+.rfth-exec-grid::-webkit-scrollbar{display:none;width:0;height:0;}
+@media (min-width:768px){
+  .rfth-exec-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:auto;overflow:hidden;}
+}
+@media (min-width:1024px){
+  .rfth-exec-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:12px ${FRAME.left + 12}px 12px ${FRAME.right + 12}px;}
+}
+.rfth-exec-card{position:relative;display:block;min-height:0;min-width:0;overflow:hidden;background:#0A0A1A;border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:inherit;transition:border-color 400ms ease-in-out;}
+.rfth-exec-card:hover,.rfth-exec-card:focus-visible{border-color:#C9A227;outline:none;}
+
+/* Imagery layer. Image-first cards carry it at rest; text-first cards reveal it. */
+.rfth-exec-art{position:absolute;inset:0;overflow:hidden;}
+.rfth-exec-art-fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 25%,rgba(26,26,26,0.9) 0%,rgba(9,9,9,1) 62%),radial-gradient(80% 70% at 82% 88%,rgba(204,85,0,0.35) 0%,rgba(9,9,9,0) 55%);opacity:0;transition:opacity 600ms ease-in-out;}
+.rfth-exec-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:opacity 600ms ease-in-out,transform 900ms ease-in-out;}
+.rfth-exec-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,0.88) 0%,rgba(5,5,5,0.35) 52%,rgba(5,5,5,0.06) 100%);transition:opacity 500ms ease-in-out;}
+.rfth-exec-image-first .rfth-exec-art img,.rfth-exec-image-first .rfth-exec-art-fallback{opacity:1;}
+.rfth-exec-text-first .rfth-exec-art img,.rfth-exec-text-first .rfth-exec-art-fallback{opacity:0;}
+.rfth-exec-text-first .rfth-exec-scrim{opacity:0;}
+/* At rest a text-first card is a lit slab, not a dead panel. */
+.rfth-exec-text-first{background:linear-gradient(155deg,#0A0A1A 0%,#050505 68%);}
+.rfth-exec-text-first .rfth-exec-face{background:radial-gradient(90% 70% at 12% 100%,rgba(201,162,39,0.10) 0%,rgba(5,5,5,0) 62%);}
+.rfth-exec-card:hover .rfth-exec-art img,.rfth-exec-card:focus-visible .rfth-exec-art img{opacity:1;transform:scale(1.06);}
+.rfth-exec-card:hover .rfth-exec-art-fallback,.rfth-exec-card:focus-visible .rfth-exec-art-fallback{opacity:1;}
+.rfth-exec-card:hover .rfth-exec-scrim,.rfth-exec-card:focus-visible .rfth-exec-scrim{opacity:1;}
+
+/* Resting face: headline over the art, or the full text block on text-first cards. */
+.rfth-exec-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;opacity:1;transition:opacity 350ms ease-in-out;}
+.rfth-exec-card:hover .rfth-exec-face,.rfth-exec-card:focus-visible .rfth-exec-face{opacity:0;}
+.rfth-exec-number{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.16em;color:#C9A227;margin-bottom:8px;}
+.rfth-exec-title{font-family:var(--font-montserrat),Montserrat,sans-serif;text-transform:uppercase;font-weight:300;color:#FFFFFF;line-height:1.16;letter-spacing:0.01em;font-size:clamp(0.9rem,1.2vw,1.15rem);margin:0;}
+.rfth-exec-body{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:400;color:#FFFFFF;opacity:0.76;line-height:1.5;font-size:clamp(0.7rem,0.82vw,0.84rem);margin:10px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;}
+
+/* Glassmorphic panel: emerges inset from the card edge, over the imagery. */
+.rfth-exec-glass{position:absolute;inset:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:rgba(5,5,5,0.48);border:1px solid rgba(201,162,39,0.28);box-shadow:0 18px 40px rgba(0,0,0,0.45);backdrop-filter:blur(12px) saturate(130%);-webkit-backdrop-filter:blur(12px) saturate(130%);opacity:0;transform:scale(0.955);transition:opacity 400ms ease-in-out,transform 500ms ease-in-out;pointer-events:none;}
+.rfth-exec-card:hover .rfth-exec-glass,.rfth-exec-card:focus-visible .rfth-exec-glass{opacity:1;transform:scale(1);}
+.rfth-exec-glass .rfth-exec-body{-webkit-line-clamp:5;margin-bottom:14px;}
+.rfth-exec-go{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#C9A227;}
+.rfth-exec-go::after{content:" \\2192";}
+@media (prefers-reduced-motion:reduce){
+  .rfth-exec-art img,.rfth-exec-art-fallback,.rfth-exec-scrim,.rfth-exec-face,.rfth-exec-glass{transition:none;}
+  .rfth-exec-grid{scroll-behavior:auto;}
 }
 
-function ExecTease({ s }: { s: Slide }) {
-  return (
-    <div className="rfth-exec-tease">
-      {s.wave && <p className="rfth-exec-wave">{s.wave}</p>}
-      <p className="rfth-exec-metric">{s.headline}</p>
-      <p className="rfth-exec-body">{s.subhead}</p>
-      <span className="prague-btn">
-        <span className="a-btn-line" />
-        {s.cta.label}
-      </span>
-    </div>
-  )
+/* Scrollbar replacement: one arrow at the top edge, one at the bottom, nothing
+   in between. Each only exists while there is grid left to travel in that
+   direction, and glows gold when it does. */
+.rfth-exec-step{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;justify-content:center;width:46px;height:26px;padding:0;background:rgba(5,5,5,0.55);border:1px solid rgba(201,162,39,0.30);color:#C9A227;cursor:pointer;backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);opacity:0;pointer-events:none;transition:opacity 320ms ease-in-out,box-shadow 320ms ease-in-out,background-color 320ms ease-in-out;}
+.rfth-exec-step-up{top:6px;}
+.rfth-exec-step-down{bottom:6px;}
+.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;box-shadow:0 0 18px rgba(201,162,39,0.45),inset 0 0 12px rgba(201,162,39,0.12);}
+.rfth-exec-step:hover,.rfth-exec-step:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-exec-step svg{width:16px;height:16px;}
+@media (prefers-reduced-motion:reduce){
+  .rfth-exec-step{transition:none;}
+}
+`
+
+interface ExecCard {
+  id: number
+  headline: string
+  subhead: string
+  image: string
+  imageAlt: string
+  cta: { label: string; href: string }
+  contentType: Slide['contentType']
 }
 
-function ExecCard({ s, i }: { s: Slide; i: number }) {
-  const primary = i < 3
-  // Text-heavy cards lead with their image and reveal copy on hover;
-  // text-light cards lead with copy and reveal their image on hover.
-  const textHeavy = TEXT_HEAVY_IDS.has(s.id)
-  const copy = primary ? <ExecCopy s={s} i={i} /> : <ExecTease s={s} />
-  const a = textHeavy ? <Visual s={s} /> : copy
-  const b = textHeavy ? copy : <Visual s={s} />
+const EXEC_CARDS: ExecCard[] = [
+  ...SLIDES,
+  {
+    id: 12,
+    headline: 'WHITEPAPERS',
+    subhead: 'Deep dive into structural compliance, regulatory theatre, and the cost of inaction.',
+    image: '/assets/slides/slide-12.webp',
+    imageAlt: 'Light breaking through a dark corridor of foliage.',
+    cta: { label: 'READ WHITEPAPERS', href: '/resources/whitepapers' },
+    contentType: 'text-first',
+  },
+]
+
+function ExecTile({ card, index, total }: { card: ExecCard; index: number; total: number }) {
+  const [failed, setFailed] = useState(false)
+  const number = `${String(index + 1).padStart(2, '0')} / ${total}`
+  const textFirst = card.contentType === 'text-first'
   return (
     <a
-      className={`rfth-exec-link ${primary ? 'rfth-exec-primary' : 'rfth-exec-secondary'}`}
-      href={s.cta.href}
-      aria-label={`${s.headline} — ${s.cta.label}`}
+      className={`rfth-exec-card ${textFirst ? 'rfth-exec-text-first' : 'rfth-exec-image-first'}`}
+      href={card.cta.href}
     >
-      <article className="rfth-exec-card">
-        <div className="rfth-exec-layer rfth-exec-layer-a">{a}</div>
-        <div className="rfth-exec-layer rfth-exec-layer-b">{b}</div>
-      </article>
+      <div className="rfth-exec-art" aria-hidden="true">
+        <div className="rfth-exec-art-fallback" />
+        {card.image && !failed && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={card.image} alt="" loading="lazy" onError={() => setFailed(true)} />
+        )}
+        <div className="rfth-exec-scrim" />
+      </div>
+
+      <div className="rfth-exec-face">
+        <p className="rfth-exec-number">{number}</p>
+        <h3 className="rfth-exec-title">{card.headline}</h3>
+        {textFirst && <p className="rfth-exec-body">{card.subhead}</p>}
+      </div>
+
+      <div className="rfth-exec-glass">
+        <p className="rfth-exec-number">{number}</p>
+        <h3 className="rfth-exec-title">{card.headline}</h3>
+        <p className="rfth-exec-body">{card.subhead}</p>
+        <span className="rfth-exec-go">{card.cta.label}</span>
+      </div>
     </a>
   )
 }
 
-function ExecutiveBrief() {
+function Chevron({ up }: { up?: boolean }) {
   return (
-    <section className="rfth-brief" aria-label="Executive brief">
-      <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />
-      <div className="rfth-exec-grid">
-        {EXEC_CARDS.map((s, i) => (
-          <ExecCard key={s.id} s={s} i={i} />
-        ))}
-      </div>
-    </section>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d={up ? 'M5 15l7-7 7 7' : 'M5 9l7 7 7-7'} strokeLinecap="square" />
+    </svg>
   )
 }
 
+function ExecutiveBrief() {
+  const gridRef = useRef<HTMLDivElement>(null)
+  const [travel, setTravel] = useState({ up: false, down: false })
+
+  // The grid never shows a scrollbar. Where it can still move — narrow
+  // viewports, where twelve tiles cannot divide the space — a single arrow
+  // appears at whichever edge has grid left behind it.
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const measure = () => {
+      const slack = grid.scrollHeight - grid.clientHeight
+      setTravel({
+        up: grid.scrollTop > 4,
+        down: slack > 4 && grid.scrollTop < slack - 4,
+      })
+    }
+
+    measure()
+    grid.addEventListener('scroll', measure, { passive: true })
+    const observer =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(grid)
+    window.addEventListener('resize', measure)
+    return () => {
+      grid.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+      observer?.disconnect()
+    }
+  }, [])
+
+  // Nothing on the home view scrolls the document itself, so no page scrollbar.
+  useEffect(() => {
+    document.documentElement.classList.add('rfth-exec-lock')
+    document.body.classList.add('rfth-exec-lock')
+    return () => {
+      document.documentElement.classList.remove('rfth-exec-lock')
+      document.body.classList.remove('rfth-exec-lock')
+    }
+  }, [])
+
+  const step = (dir: 1 | -1) => {
+    const grid = gridRef.current
+    if (!grid) return
+    grid.scrollBy({ top: dir * grid.clientHeight * 0.86, behavior: 'smooth' })
+  }
+
+  return (
+    <section className="rfth-brief" aria-label="Executive brief">
+      <style dangerouslySetInnerHTML={{ __html: EXEC_CSS }} />
+      <button
+        type="button"
+        className="rfth-exec-step rfth-exec-step-up"
+        data-live={travel.up}
+        aria-label="Earlier tiles"
+        aria-hidden={travel.up ? undefined : true}
+        tabIndex={travel.up ? undefined : -1}
+        onClick={() => step(-1)}
+      >
+        <Chevron up />
+      </button>
+      <div className="rfth-exec-grid" ref={gridRef}>
+        {EXEC_CARDS.map((card, index) => (
+          <ExecTile key={card.id} card={card} index={index} total={EXEC_CARDS.length} />
+        ))}
+      </div>
+      <button
+        type="button"
+        className="rfth-exec-step rfth-exec-step-down"
+        data-live={travel.down}
+        aria-label="Later tiles"
+        aria-hidden={travel.down ? undefined : true}
+        tabIndex={travel.down ? undefined : -1}
+        onClick={() => step(1)}
+      >
+        <Chevron />
+      </button>
+    </section>
+  )
+}
 export default function SplitSlider() {
   const N = SLIDES.length
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
-  const { view, activeSlide, nextSlide, prevSlide, goToSlide } = useHomeView()
+  const { view, setView, activeSlide, nextSlide, prevSlide, goToSlide } = useHomeView()
   const [transitioning, setTransitioning] = useState(false)
+  const [navBusy, setNavBusy] = useState(false)
   const lockedRef = useRef(false)
+  const busyRef = useRef<number>()
+
+  // Slide 2 onward, and gone once the Jurisdictions hand-off takes the screen.
+  const hatchVisible = activeSlide >= 1 && activeSlide < N - 1
+
+  const markBusy = useCallback(() => {
+    setNavBusy(true)
+    if (busyRef.current) window.clearTimeout(busyRef.current)
+    busyRef.current = window.setTimeout(() => setNavBusy(false), 700)
+  }, [])
+
+  useEffect(() => () => {
+    if (busyRef.current) window.clearTimeout(busyRef.current)
+  }, [])
 
   useEffect(() => {
     if (activeSlide === N - 1) setTransitioning(true)
@@ -330,6 +478,7 @@ export default function SplitSlider() {
     }
 
     const advance = (dir: 1 | -1) => {
+      markBusy()
       if (dir === 1) nextSlide()
       else prevSlide()
     }
@@ -379,7 +528,7 @@ export default function SplitSlider() {
       root.removeEventListener('touchstart', onTouchStart)
       root.removeEventListener('touchend', onTouchEnd)
     }
-  }, [N, view, nextSlide, prevSlide])
+  }, [N, view, nextSlide, prevSlide, markBusy])
 
   if (view === 'executive') {
     return <ExecutiveBrief />
@@ -423,49 +572,38 @@ export default function SplitSlider() {
 
       <div className="rfth-divider" />
 
-      <div className="rfth-rail">
+      <div
+        className="rfth-hatch"
+        data-enter={hatchVisible}
+        data-busy={navBusy}
+        role="group"
+        aria-label="Skip the deck"
+        aria-hidden={hatchVisible ? undefined : true}
+      >
         <button
           type="button"
-          className="rfth-arrow"
-          aria-label="Previous slide"
-          onClick={() => goToSlide(activeSlide - 1)}
-          disabled={activeSlide === 0}
+          className="rfth-hatch-btn"
+          data-primary="true"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={nextSlide}
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          CONTINUE
         </button>
-
-        <div className="rfth-counter" aria-hidden="true">
-          <span className="rfth-counter-active">{String(activeSlide + 1).padStart(2, '0')}</span> / {String(N).padStart(2, '0')}
-        </div>
-
-        <div className="rfth-dots" role="tablist" aria-label="Slide navigation">
-          {SLIDES.map((s, i) => (
-            <button
-              type="button"
-              key={s.id}
-              className="rfth-dot"
-              role="tab"
-              aria-current={i === activeSlide ? 'true' : undefined}
-              aria-label={`Go to slide ${s.id}: ${s.headline}`}
-              onClick={() => goToSlide(i)}
-            >
-              <span className="rfth-dot-mark" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-
         <button
           type="button"
-          className="rfth-arrow"
-          aria-label="Next slide"
-          onClick={() => goToSlide(activeSlide + 1)}
-          disabled={activeSlide === N - 1}
+          className="rfth-hatch-btn"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={() => setView('executive')}
         >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          OVERVIEW
+        </button>
+        <button
+          type="button"
+          className="rfth-hatch-btn"
+          tabIndex={hatchVisible ? undefined : -1}
+          onClick={() => goToSlide(N - 1)}
+        >
+          JURISDICTIONS
         </button>
       </div>
 
