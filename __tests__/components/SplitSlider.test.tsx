@@ -222,6 +222,101 @@ describe('SplitSlider executive view', () => {
 
 })
 
+describe('SplitSlider executive scroll arrows', () => {
+  beforeEach(() => {
+    push.mockClear()
+    document.cookie = `${VISIT_COOKIE}=; path=/; max-age=0`
+    window.localStorage.clear()
+  })
+
+  // Sizes the grid so it either fits exactly or has slack left to travel.
+  function sizeGrid(grid: HTMLElement, { scrollHeight, clientHeight, scrollTop }: {
+    scrollHeight: number
+    clientHeight: number
+    scrollTop: number
+  }) {
+    Object.defineProperty(grid, 'scrollHeight', { value: scrollHeight, configurable: true })
+    Object.defineProperty(grid, 'clientHeight', { value: clientHeight, configurable: true })
+    Object.defineProperty(grid, 'scrollTop', { value: scrollTop, writable: true, configurable: true })
+  }
+
+  it('hides the native scrollbar and locks the page instead of scrolling it', () => {
+    const { container, unmount } = renderHome({ view: 'executive' })
+    const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
+
+    expect(css).toContain('scrollbar-width:none')
+    expect(css).toContain('.rfth-exec-grid::-webkit-scrollbar{display:none')
+    expect(css).toContain('html.rfth-exec-lock,body.rfth-exec-lock{overflow:hidden;}')
+    // The lock is live while the brief is mounted, and released with it.
+    expect(document.body.classList.contains('rfth-exec-lock')).toBe(true)
+    expect(document.documentElement.classList.contains('rfth-exec-lock')).toBe(true)
+    unmount()
+    expect(document.body.classList.contains('rfth-exec-lock')).toBe(false)
+    expect(document.documentElement.classList.contains('rfth-exec-lock')).toBe(false)
+  })
+
+  it('keeps both arrows dark when the twelve tiles fit exactly', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const grid = container.querySelector('.rfth-exec-grid') as HTMLElement
+    sizeGrid(grid, { scrollHeight: 800, clientHeight: 800, scrollTop: 0 })
+    fireEvent.scroll(grid)
+
+    expect(container.querySelector('.rfth-exec-step-up')).toHaveAttribute('data-live', 'false')
+    expect(container.querySelector('.rfth-exec-step-down')).toHaveAttribute('data-live', 'false')
+  })
+
+  it('lights only the down arrow at the top of a grid with slack', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const grid = container.querySelector('.rfth-exec-grid') as HTMLElement
+    sizeGrid(grid, { scrollHeight: 1600, clientHeight: 800, scrollTop: 0 })
+    fireEvent.scroll(grid)
+
+    expect(container.querySelector('.rfth-exec-step-up')).toHaveAttribute('data-live', 'false')
+    expect(container.querySelector('.rfth-exec-step-down')).toHaveAttribute('data-live', 'true')
+  })
+
+  it('lights only the up arrow at the bottom, and both in between', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const grid = container.querySelector('.rfth-exec-grid') as HTMLElement
+
+    sizeGrid(grid, { scrollHeight: 1600, clientHeight: 800, scrollTop: 800 })
+    fireEvent.scroll(grid)
+    expect(container.querySelector('.rfth-exec-step-up')).toHaveAttribute('data-live', 'true')
+    expect(container.querySelector('.rfth-exec-step-down')).toHaveAttribute('data-live', 'false')
+
+    grid.scrollTop = 400
+    fireEvent.scroll(grid)
+    expect(container.querySelector('.rfth-exec-step-up')).toHaveAttribute('data-live', 'true')
+    expect(container.querySelector('.rfth-exec-step-down')).toHaveAttribute('data-live', 'true')
+  })
+
+  it('steps just under a screenful in the arrow direction', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const grid = container.querySelector('.rfth-exec-grid') as HTMLElement
+    sizeGrid(grid, { scrollHeight: 1600, clientHeight: 800, scrollTop: 0 })
+    const scrollBy = jest.fn()
+    grid.scrollBy = scrollBy
+    fireEvent.scroll(grid)
+
+    fireEvent.click(container.querySelector('.rfth-exec-step-down') as HTMLElement)
+    expect(scrollBy).toHaveBeenLastCalledWith({ top: 688, behavior: 'smooth' })
+
+    grid.scrollTop = 688
+    fireEvent.scroll(grid)
+    fireEvent.click(container.querySelector('.rfth-exec-step-up') as HTMLElement)
+    expect(scrollBy).toHaveBeenLastCalledWith({ top: -688, behavior: 'smooth' })
+  })
+
+  it('glows gold only when live, and sits at the top and bottom edges', () => {
+    const { container } = renderHome({ view: 'executive' })
+    const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
+
+    expect(css).toContain('.rfth-exec-step-up{top:6px;}')
+    expect(css).toContain('.rfth-exec-step-down{bottom:6px;}')
+    expect(css).toContain('.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;box-shadow:0 0 18px rgba(201,162,39,0.45)')
+  })
+})
+
 describe('SplitSlider escape hatch banner', () => {
   beforeEach(() => {
     push.mockClear()

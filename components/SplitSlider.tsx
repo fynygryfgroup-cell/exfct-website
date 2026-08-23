@@ -227,7 +227,11 @@ const EXEC_CSS = `
 @media (min-width:${FRAME.desktopMin}px){
   .rfth-brief{bottom:${FRAME.bottom}px;}
 }
-.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);overflow-y:auto;}
+/* No scrollbars anywhere on the home view: the brief owns the space between the
+   rails and the page itself is locked while it is mounted. */
+html.rfth-exec-lock,body.rfth-exec-lock{overflow:hidden;}
+.rfth-exec-grid{display:grid;width:100%;height:100%;gap:8px;padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;}
+.rfth-exec-grid::-webkit-scrollbar{display:none;width:0;height:0;}
 @media (min-width:768px){
   .rfth-exec-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:auto;overflow:hidden;}
 }
@@ -267,6 +271,20 @@ const EXEC_CSS = `
 .rfth-exec-go::after{content:" \\2192";}
 @media (prefers-reduced-motion:reduce){
   .rfth-exec-art img,.rfth-exec-art-fallback,.rfth-exec-scrim,.rfth-exec-face,.rfth-exec-glass{transition:none;}
+  .rfth-exec-grid{scroll-behavior:auto;}
+}
+
+/* Scrollbar replacement: one arrow at the top edge, one at the bottom, nothing
+   in between. Each only exists while there is grid left to travel in that
+   direction, and glows gold when it does. */
+.rfth-exec-step{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;justify-content:center;width:46px;height:26px;padding:0;background:rgba(5,5,5,0.55);border:1px solid rgba(201,162,39,0.30);color:#C9A227;cursor:pointer;backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);opacity:0;pointer-events:none;transition:opacity 320ms ease-in-out,box-shadow 320ms ease-in-out,background-color 320ms ease-in-out;}
+.rfth-exec-step-up{top:6px;}
+.rfth-exec-step-down{bottom:6px;}
+.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;box-shadow:0 0 18px rgba(201,162,39,0.45),inset 0 0 12px rgba(201,162,39,0.12);}
+.rfth-exec-step:hover,.rfth-exec-step:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
+.rfth-exec-step svg{width:16px;height:16px;}
+@media (prefers-reduced-motion:reduce){
+  .rfth-exec-step{transition:none;}
 }
 `
 
@@ -327,15 +345,92 @@ function ExecTile({ card, index, total }: { card: ExecCard; index: number; total
   )
 }
 
+function Chevron({ up }: { up?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d={up ? 'M5 15l7-7 7 7' : 'M5 9l7 7 7-7'} strokeLinecap="square" />
+    </svg>
+  )
+}
+
 function ExecutiveBrief() {
+  const gridRef = useRef<HTMLDivElement>(null)
+  const [travel, setTravel] = useState({ up: false, down: false })
+
+  // The grid never shows a scrollbar. Where it can still move — narrow
+  // viewports, where twelve tiles cannot divide the space — a single arrow
+  // appears at whichever edge has grid left behind it.
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const measure = () => {
+      const slack = grid.scrollHeight - grid.clientHeight
+      setTravel({
+        up: grid.scrollTop > 4,
+        down: slack > 4 && grid.scrollTop < slack - 4,
+      })
+    }
+
+    measure()
+    grid.addEventListener('scroll', measure, { passive: true })
+    const observer =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(grid)
+    window.addEventListener('resize', measure)
+    return () => {
+      grid.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+      observer?.disconnect()
+    }
+  }, [])
+
+  // Nothing on the home view scrolls the document itself, so no page scrollbar.
+  useEffect(() => {
+    document.documentElement.classList.add('rfth-exec-lock')
+    document.body.classList.add('rfth-exec-lock')
+    return () => {
+      document.documentElement.classList.remove('rfth-exec-lock')
+      document.body.classList.remove('rfth-exec-lock')
+    }
+  }, [])
+
+  const step = (dir: 1 | -1) => {
+    const grid = gridRef.current
+    if (!grid) return
+    grid.scrollBy({ top: dir * grid.clientHeight * 0.86, behavior: 'smooth' })
+  }
+
   return (
     <section className="rfth-brief" aria-label="Executive brief">
       <style dangerouslySetInnerHTML={{ __html: EXEC_CSS }} />
-      <div className="rfth-exec-grid">
+      <button
+        type="button"
+        className="rfth-exec-step rfth-exec-step-up"
+        data-live={travel.up}
+        aria-label="Earlier tiles"
+        aria-hidden={travel.up ? undefined : true}
+        tabIndex={travel.up ? undefined : -1}
+        onClick={() => step(-1)}
+      >
+        <Chevron up />
+      </button>
+      <div className="rfth-exec-grid" ref={gridRef}>
         {EXEC_CARDS.map((card, index) => (
           <ExecTile key={card.id} card={card} index={index} total={EXEC_CARDS.length} />
         ))}
       </div>
+      <button
+        type="button"
+        className="rfth-exec-step rfth-exec-step-down"
+        data-live={travel.down}
+        aria-label="Later tiles"
+        aria-hidden={travel.down ? undefined : true}
+        tabIndex={travel.down ? undefined : -1}
+        onClick={() => step(1)}
+      >
+        <Chevron />
+      </button>
     </section>
   )
 }
