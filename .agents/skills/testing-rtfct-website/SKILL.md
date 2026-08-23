@@ -82,6 +82,33 @@ done
 
 Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every deep route**, while `rtfct-website.pages.dev` served them all 200. Diagnostic tell: the current Pages deployment emits `x-nextjs-prerender: 1` on prerendered routes; if the apex responses lack that header, the apex is pointing at a different origin. This is a Cloudflare custom-domain/binding issue (fix in the Cloudflare dashboard: re-point the custom domain to the current Pages project's production deployment, or remove a stale Worker/route), NOT a code bug in the PR. Flag it to the user rather than editing code.
 
+## Serving the app locally for browser testing
+
+Cloudflare previews are not always available (the PR page may 404 for the fetcher). To test locally:
+
+```bash
+pkill -f 'next-server|next start' ; npm run build && npx next start -p 3000
+```
+
+- Never run `npm run build` while a dev/prod server is live — you get "Application error: a client-side exception" from a stale server serving old chunks. Kill first, rebuild, then start.
+- Chrome CDP is normally on `http://localhost:29229`; useful for objective geometry/opacity/timing probes (`Runtime.evaluate`) and `Page.startScreencast` frame capture when you need to prove "no flash of X before Y".
+- For mobile-width passes resize the real window (`wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz; wmctrl -r :ACTIVE: -e 0,50,30,600,1100`) rather than browser zoom.
+- Chrome's omnibox autocompletes to previously visited query URLs. After typing a URL press `Delete` before `Return`, otherwise `localhost:3000/` silently becomes `localhost:3000/?deck`.
+
+## Tailwind utility classes DO NOT WORK (pre-existing, verify before blaming a PR)
+
+`app/globals.css` contains **no `@tailwind base/components/utilities` directives** even though `tailwindcss` is a dependency with a `tailwind.config.js`. Consequence: any component styled with Tailwind utilities renders completely unstyled at runtime.
+
+Confirmed symptoms:
+- `components/Preloader.tsx` uses `fixed inset-0 z-[100] bg-[#050505] flex ...`; at runtime the element computes to `position: static`, `z-index: auto`, transparent background — i.e. the RTFCT intro overlay never covers the screen, so intro timing/frameless behaviour cannot be visually verified.
+- `/jurisdictions` renders with default browser styling (blue underlined links, dark-on-dark headings).
+
+Before reporting this against a PR, check it on `main`:
+```bash
+git show main:app/globals.css | grep -c '@tailwind'   # 0 == pre-existing
+```
+Workaround for verifying intro/overlay logic despite this: instrument via CDP (`getComputedStyle`, `document.body.classList.contains('rft-hero-intro')`, timestamped screencast frames) and report the visual gap separately. The real fix would be adding the `@tailwind` directives to `app/globals.css`, but that risks a global visual reflow — raise it with the user, don't do it inside an unrelated PR.
+
 ## Known Issues
 
 - `[VANGUARD_INTAKE_URL]` and `[APPOINTMENTS_URL]` are placeholder hrefs that will 404 — these are intentional placeholders, not bugs
