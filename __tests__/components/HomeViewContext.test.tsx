@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react'
 import { HomeViewProvider, useHomeView } from '@/components/HomeViewContext'
 import { VISIT_COOKIE } from '@/lib/visit'
 
-// First visit gets the narrative — intro, then the split slider. Every visit
-// after that lands on the executive grid, unless /?deck asks for the opener.
+// Every arrival lands on the split slider. The visit marker only shortens the
+// RTFCT intro on return visits; the executive grid is reached from the sub-bar.
 
 function Probe() {
   const { view, returning } = useHomeView()
@@ -40,23 +40,15 @@ describe('HomeViewProvider first-visit gating', () => {
     expect(window.localStorage.getItem(VISIT_COOKIE)).toBe('1')
   })
 
-  it('lands a returning visitor straight on the executive grid', () => {
+  it('opens a returning visitor on the deck too, flagged for the short intro', () => {
     document.cookie = `${VISIT_COOKIE}=1; path=/`
     renderProvider()
-    expect(screen.getByText('executive:true')).toBeInTheDocument()
+    expect(screen.getByText('deck:true')).toBeInTheDocument()
   })
 
   it('treats a localStorage marker as a prior visit when cookies are gone', () => {
     window.localStorage.setItem(VISIT_COOKIE, '1')
     renderProvider()
-    expect(screen.getByText('executive:true')).toBeInTheDocument()
-  })
-
-  it('lets /?deck force the opener for a returning visitor', () => {
-    document.cookie = `${VISIT_COOKIE}=1; path=/`
-    setSearch('?deck')
-    renderProvider()
-    // Still flagged as returning, so the intro stays short — but the deck plays.
     expect(screen.getByText('deck:true')).toBeInTheDocument()
   })
 })
