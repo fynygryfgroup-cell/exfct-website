@@ -115,6 +115,14 @@ describe('Preloader', () => {
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
   });
 
+  it('paints above the Prague chrome so the frame never flashes first', () => {
+    const { container } = renderPreloader();
+    const wrapper = container.firstChild as HTMLElement;
+    // The bars sit at z-index 120 and the body class that hides them only lands
+    // after hydration, so the curtain itself has to be the topmost layer.
+    expect(Number(wrapper.style.zIndex)).toBeGreaterThan(120);
+  });
+
   it('removes the intro body class on unmount', () => {
     const { unmount } = renderPreloader();
     expect(document.body.classList.contains('rft-hero-intro')).toBe(true);

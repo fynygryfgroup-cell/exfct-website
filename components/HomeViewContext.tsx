@@ -7,7 +7,7 @@ import {
   useLayoutEffect,
   ReactNode,
 } from 'react'
-import { deckForced, hasVisited, markVisited } from '@/lib/visit'
+import { hasVisited, markVisited } from '@/lib/visit'
 
 export type HomeView = 'deck' | 'executive'
 
@@ -16,8 +16,7 @@ interface HomeViewContextValue {
   setView: (v: HomeView) => void
   /**
    * null until the visit marker has been read on the client. true means the
-   * visitor has already seen the opener, so the intro runs short and the
-   * executive grid is the landing state.
+   * visitor has already seen the opener, so the intro runs short.
    */
   returning: boolean | null
   activeSlide: number
@@ -39,14 +38,13 @@ export function HomeViewProvider({ children }: { children: ReactNode }) {
   const [returning, setReturning] = useState<boolean | null>(null)
   const [activeSlide, setActiveSlide] = useState(0)
 
-  // Resolved in a layout effect, not during render: the page is prerendered as
-  // the deck, so reading the cookie during render would be a hydration
-  // mismatch. A layout effect commits before the browser paints, so a returning
-  // visitor never sees a frame of the slider.
+  // Every arrival lands on the split slider. The visit marker only decides how
+  // long the RTFCT intro runs: full theatre once, a short curtain thereafter.
+  // Resolved in a layout effect because reading the cookie during render of a
+  // prerendered page would be a hydration mismatch.
   useLayoutEffect(() => {
     const seen = hasVisited()
     setReturning(seen)
-    if (seen && !deckForced()) setView('executive')
     if (!seen) markVisited()
   }, [])
 

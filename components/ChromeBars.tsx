@@ -23,13 +23,11 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
         </Link>
       </header>
 
-      {/* BOTTOM BAR — CIVITAS wordmark + strict copyright footer. */}
+      {/* BOTTOM BAR — CIVITAS wordmark. The copyright now sits in the lower
+          sub-nav bar directly above it. */}
       <footer className="rft-bottombar" style={{ background: '#050505' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
-        <span className="rft-copyright" aria-label="Copyright">
-          © 2026 Anthony Leavitt & FYNYGRYF GROUP, LLC. All Rights Reserved.
-        </span>
       </footer>
 
       <style dangerouslySetInnerHTML={{ __html: BARS_CSS }} />
@@ -40,16 +38,14 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
 const BARS_CSS = `
 .rft-topbar{position:fixed;top:0;left:0;right:0;height:${FRAME.top}px;z-index:120;display:flex;align-items:center;justify-content:flex-start;padding:0 16px 0 12px;border-bottom:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
 .rft-bottombar{position:fixed;bottom:0;left:0;right:0;height:${FRAME.bottom}px;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 12px;border-top:1px solid ${HAIRLINE};transition:opacity 500ms ease-in-out;}
-.rft-subbar-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
-body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
+.rft-subbar-wrap,.rft-subbar-bottom-wrap,.rft-leftrail,.rft-rightrail{transition:opacity 500ms ease-in-out;}
+body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero-intro .rft-subbar-wrap,body.rft-hero-intro .rft-subbar-bottom-wrap,body.rft-hero-intro .rft-leftrail,body.rft-hero-intro .rft-rightrail{opacity:0;pointer-events:none;}
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:0.65in;width:auto;display:block;}
 .rft-civitas-svg{height:0.85in;max-height:100%;width:auto;max-width:60vw;object-fit:contain;display:block;align-self:flex-end;}
-.rft-copyright{font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:9px;font-weight:400;letter-spacing:0.08em;color:rgba(255,255,255,0.5);align-self:flex-end;margin-bottom:18px;}
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}
   .rft-rtfct-svg{height:48px;}
   .rft-civitas-svg{height:48px;max-width:50vw;}
-  .rft-copyright{font-size:7px;margin-bottom:8px;}
 }
 `

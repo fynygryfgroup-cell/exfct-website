@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from 'react'
 import JurisdictionsHero from './JurisdictionsHero'
+import { FRAME } from '@/lib/frame'
 
 // §3 — the seamless "torn photograph" hand-off from the slider's final slide to
 // the Jurisdictions page.
@@ -13,7 +14,7 @@ import JurisdictionsHero from './JurisdictionsHero'
 //   2. Clip release / merge (0.5s, 0.2s delay) — the center divider fades out.
 // On completion the parent navigates to the real /jurisdictions page (where the
 // left/right frames then emerge). The overlay is inset to the reserved Prague
-// rails (96px top, 64/120px bottom) and sits below the bars' z-index, so the
+// rails and both sub-nav bars (132px top, 100/156px bottom) and sits below the bars' z-index, so the
 // universal chrome stays visible and unmoved throughout the hand-off — the
 // panels animate within the same viewport the slider occupied, with no jump.
 // Mobile stacks the panels vertically instead.
@@ -56,8 +57,8 @@ export default function JurisdictionsHandoff({ onComplete }: { onComplete: () =>
 }
 
 const HANDOFF_CSS = `
-.rft-ho{position:fixed;top:96px;bottom:64px;left:0;right:0;z-index:110;background:#050505;overflow:hidden;}
-@media (min-width:1024px){.rft-ho{bottom:120px;}}
+.rft-ho{position:fixed;top:${FRAME.top + FRAME.subBar}px;bottom:${FRAME.bottomMobile + FRAME.subBar}px;left:0;right:0;z-index:110;background:#050505;overflow:hidden;}
+@media (min-width:${FRAME.desktopMin}px){.rft-ho{bottom:${FRAME.bottom + FRAME.subBar}px;}}
 .rft-ho-panel{position:absolute;top:0;bottom:0;overflow:hidden;opacity:1;}
 .rft-ho-left{left:0;width:50vw;}
 .rft-ho-right{right:0;width:50vw;}
