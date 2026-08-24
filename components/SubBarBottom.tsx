@@ -74,7 +74,12 @@ const BOTTOM_CSS = `
   .rft-subbar-bottom-copy{font-size:7px;padding:0 10px;}
   .rft-deck-exit-btn{padding:0 10px;font-size:8px;letter-spacing:0.08em;}
 }
+/* A phone has no room to center the exits against the copyright, so the row
+   simply divides instead. The copyright shows at every width — it is the only
+   place it lives now. */
 @media (max-width:479px){
-  .rft-subbar-bottom-copy{display:none;}
+  .rft-subbar-bottom-copy{font-size:6px;letter-spacing:0.02em;padding:0 6px;}
+  .rft-deck-exit{position:static;transform:none;}
+  .rft-deck-exit-btn{padding:0 7px;font-size:7px;letter-spacing:0.04em;}
 }
 `
