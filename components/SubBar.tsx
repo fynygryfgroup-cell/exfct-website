@@ -132,4 +132,12 @@ const SUBBAR_CSS = `
   .rft-console-hamburger{font-size:15px;}
   .rft-subbar-count{min-width:56px;letter-spacing:0.12em;}
 }
+/* Below 480px a centered slide control runs into the view buttons, so the three
+   groups divide the row instead of overlapping. */
+@media (max-width:479px){
+  .rft-subbar-nav{position:static;transform:none;gap:0;}
+  .rft-subbar-step{width:22px;}
+  .rft-subbar-count{min-width:44px;font-size:9px;letter-spacing:0.06em;}
+  .rft-view-button{padding:0 7px;font-size:7px;}
+}
 `

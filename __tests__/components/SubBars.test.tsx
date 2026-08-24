@@ -64,6 +64,12 @@ describe('upper sub-nav bar', () => {
     expect(screen.getByLabelText('Previous slide')).toBeDisabled()
   })
 
+  it('divides the row below 480px instead of centering the slide control', () => {
+    const { container } = renderBars()
+    const css = container.querySelector('.rft-subbar-wrap style')?.innerHTML ?? ''
+    expect(css).toContain('.rft-subbar-nav{position:static;transform:none;gap:0;}')
+  })
+
   it('drops the slide control when the deck is not showing', () => {
     renderBars()
     fireEvent.click(screen.getByText('EXECUTIVE'))
@@ -79,11 +85,15 @@ describe('lower sub-nav bar', () => {
     expect(css).toContain('.rft-subbar-bottom{bottom:120px;left:54px;right:54px;}')
   })
 
-  it('carries the copyright', () => {
-    renderBars()
+  it('carries the copyright at every width — it lives nowhere else now', () => {
+    const { container } = renderBars()
     expect(
       screen.getByText('©2026. FYNYGRYF GROUP LLC. All Rights Reserved.'),
     ).toBeInTheDocument()
+    const css = container.querySelector('.rft-subbar-bottom-wrap style')?.innerHTML ?? ''
+    expect(css).not.toContain('.rft-subbar-bottom-copy{display:none;}')
+    // On a phone the exits stop being centered rather than the copyright hiding.
+    expect(css).toContain('.rft-deck-exit{position:static;transform:none;}')
   })
 
   it('holds the three deck exits from slide 2 until the hand-off', () => {
