@@ -95,7 +95,6 @@ const AREAS: ConsoleArea[] = [
         links: [
           { label: 'Licensing', href: '/licensing' },
           { label: 'White Label', href: '/product/white-label' },
-          { label: 'Partner Program', href: '/partner' },
         ],
       },
       {
