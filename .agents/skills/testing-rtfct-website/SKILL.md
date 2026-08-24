@@ -87,17 +87,21 @@ Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every d
 Cloudflare previews are not always available (the PR page may 404 for the fetcher). To test locally:
 
 ```bash
-pkill -f 'next-server|next start' ; npm run build && npx next start -p 3000
+pkill -f 'next-server|next start' ; rm -rf .next node_modules/.cache ; npm run build && npx next start -p 3000
 ```
 
+- **Always wipe `.next` before verifying a removal.** A stale build silently serves deleted strings: a run once reported a removed mega-menu link as still present when the source was clean.
 - Never run `npm run build` while a dev/prod server is live — you get "Application error: a client-side exception" from a stale server serving old chunks. Kill first, rebuild, then start.
 - Chrome CDP is normally on `http://localhost:29229`; useful for objective geometry/opacity/timing probes (`Runtime.evaluate`) and `Page.startScreencast` frame capture when you need to prove "no flash of X before Y".
 - For mobile-width passes resize the real window (`wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz; wmctrl -r :ACTIVE: -e 0,50,30,600,1100`) rather than browser zoom.
+- If pointer input goes phantom (pointer moves on its own, clicks land where you did not click, `xdotool getmouselocation` disagrees with your last move), stop using `xdotool` and drive everything through CDP `Input.dispatchMouseEvent` / `Input.dispatchKeyEvent` — it is immune to display-level interference and costs only a little native fidelity.
 - Chrome's omnibox autocompletes to previously visited query URLs. After typing a URL press `Delete` before `Return`, otherwise `localhost:3000/` silently becomes `localhost:3000/?deck`.
 
-## Tailwind utility classes DO NOT WORK (pre-existing, verify before blaming a PR)
+## Tailwind utility classes (check the branch before blaming a PR)
 
-`app/globals.css` contains **no `@tailwind base/components/utilities` directives** even though `tailwindcss` is a dependency with a `tailwind.config.js`. Consequence: any component styled with Tailwind utilities renders completely unstyled at runtime.
+`production` HAS the `@tailwind` directives (restored in #111); `main` does not, and `main` is a dead-end lineage. If Tailwind-classed components render unstyled, check which base the branch came from before reporting it.
+
+Historical detail, for a branch off `main`: `app/globals.css` contains **no `@tailwind base/components/utilities` directives** even though `tailwindcss` is a dependency with a `tailwind.config.js`. Consequence: any component styled with Tailwind utilities renders completely unstyled at runtime.
 
 Confirmed symptoms:
 - `components/Preloader.tsx` uses `fixed inset-0 z-[100] bg-[#050505] flex ...`; at runtime the element computes to `position: static`, `z-index: auto`, transparent background — i.e. the RTFCT intro overlay never covers the screen, so intro timing/frameless behaviour cannot be visually verified.
@@ -120,7 +124,8 @@ Workaround for verifying intro/overlay logic despite this: instrument via CDP (`
 ```bash
 npm install
 npm run build    # Next.js production build
-npm test         # Jest test suite (97 tests)
+npm test         # Jest test suite (6 GlobalFrame failures are pre-existing on production)
+# npm run lint   # DOES NOT WORK: no eslint config or dependency, drops into Next's interactive setup prompt
 npm run dev      # Local dev server (port 3000)
 ```
 
