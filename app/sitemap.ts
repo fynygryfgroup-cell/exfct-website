@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { getBlogPageCount, getBlogPosts, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
+import { getBlogPageCount, getBlogPosts, getDocketEntries, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").replace(/\/$/, "")
 
@@ -39,6 +39,7 @@ const ROUTES = [
   "/how-to/civitas-gaas-vs-saas",
   "/how-to/provisioning",
   "/evidence-docket",
+  "/docket",
   "/changelog",
   "/supermenu",
   "/login",
@@ -56,6 +57,7 @@ function resourceRoutes(): string[] {
   routes.push(...getWebinars().map((webinar) => `/resources/webinars/${webinar.slug}`))
   routes.push(...getBlogPosts().map((post) => `/resources/blog/${post.slug}`))
   for (let page = 2; page <= getBlogPageCount(); page += 1) routes.push(`/resources/blog/page/${page}`)
+  routes.push(...getDocketEntries().map((entry) => `/docket/${entry.slug}`))
   return routes
 }
 

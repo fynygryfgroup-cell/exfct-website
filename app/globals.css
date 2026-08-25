@@ -591,3 +591,719 @@ nav button {
     transition: none;
   }
 }
+/* ---------------------------------------------------------------------------
+   PAGE BRIEF SYSTEM (RTFCT Page Component Style Guide, Aug 2026).
+
+   The vertical intelligence pages, the Docket, and the Cost of Inaction brief
+   share one set of primitives: hero, regulatory terrain tables, state matrices
+   with status pills, numbered architectural cards, three-column use cases, the
+   verified penalty exposure table, product mapping, and the closing CTA.
+   Tokens are declared once on .rft-brief so a new brief page inherits them.
+--------------------------------------------------------------------------- */
+.rft-brief {
+  --brief-void: #050505;
+  --brief-void-light: #0A0A0A;
+  --brief-void-lift: #111111;
+  --brief-gold: #C9A227;
+  --brief-gold-light: #E6CE7E;
+  --brief-gold-muted: #8A7020;
+  --brief-blue: #355663;
+  --brief-blue-light: #4A7A8A;
+  --brief-text: #E6E6E6;
+  --brief-muted: #999999;
+  --brief-dim: #666666;
+  --brief-red: #C94A4A;
+  --brief-green: #4A9A6A;
+  --brief-hairline: #1A1A1A;
+  --brief-measure: 1200px;
+  --brief-narrow: 800px;
+  background: var(--brief-void);
+  color: var(--brief-text);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.rft-brief-skip {
+  left: -9999px;
+  position: absolute;
+  top: 0;
+}
+
+.rft-brief-skip:focus {
+  background: var(--brief-gold);
+  color: var(--brief-void);
+  left: 1rem;
+  padding: 0.75rem 1.25rem;
+  top: 1rem;
+  z-index: 130;
+}
+
+.rft-brief :is(a, button):focus-visible {
+  outline: 2px solid var(--brief-gold-light);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- layout */
+.rft-brief-section {
+  padding: 7.5rem 2rem;
+}
+
+.rft-brief-section--lift {
+  background: var(--brief-void-light);
+}
+
+.rft-brief-inner {
+  margin-inline: auto;
+  max-width: var(--brief-measure);
+}
+
+.rft-brief-inner--narrow {
+  max-width: var(--brief-narrow);
+}
+
+@media (max-width: 767px) {
+  .rft-brief-section {
+    padding: 4rem 1.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------- hero */
+.rft-brief-hero {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(138, 112, 32, 0.14), transparent 62%),
+    var(--brief-void);
+  display: flex;
+  min-height: 70vh;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.rft-brief-hero-inner {
+  margin-inline: auto;
+  max-width: 900px;
+}
+
+.rft-brief-label {
+  color: var(--brief-gold);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.rft-brief-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.rft-brief-subtitle {
+  color: var(--brief-muted);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 300;
+  margin-top: 1rem;
+}
+
+.rft-brief-divider {
+  background: var(--brief-gold);
+  height: 2px;
+  margin: 2.5rem auto;
+  width: 80px;
+}
+
+.rft-brief-hero-body {
+  margin: 0 auto 1.25rem;
+  max-width: 700px;
+}
+
+/* ---------------------------------------------------------------- headings */
+.rft-brief h2 {
+  color: #FFFFFF;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.rft-brief h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rft-brief-h2--centered {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.rft-brief-intro {
+  margin: 0 auto 2rem;
+  max-width: var(--brief-narrow);
+}
+
+.rft-brief-intro--centered {
+  text-align: center;
+}
+
+.rft-brief-lede {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+/* ------------------------------------------------------------------- tables */
+.rft-brief-table-wrap {
+  margin-top: 2rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rft-brief-table {
+  border-collapse: collapse;
+  min-width: 900px;
+  width: 100%;
+}
+
+.rft-brief-table caption {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  padding-bottom: 0.75rem;
+  text-align: left;
+}
+
+.rft-brief-table th,
+.rft-brief-table td {
+  border-bottom: 1px solid var(--brief-hairline);
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rft-brief-table thead th {
+  background: var(--brief-void-lift);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.rft-brief-table tbody th,
+.rft-brief-table tbody td {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.rft-brief-table tbody tr:nth-child(odd) {
+  background: var(--brief-void-light);
+}
+
+.rft-brief-table tbody tr {
+  border-left: 2px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .rft-brief-table tbody tr:hover {
+    background: var(--brief-void-lift);
+    border-left-color: var(--brief-gold-muted);
+  }
+}
+
+.rft-brief-source {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  margin-top: 1rem;
+}
+
+.rft-brief-source a,
+.rft-brief-table a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-brief-source a:hover,
+.rft-brief-table a:hover {
+  text-decoration: underline;
+}
+
+/* Status pills on the state matrix. */
+.rft-brief-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+}
+
+.rft-brief-pill--active {
+  background: rgba(74, 154, 106, 0.15);
+  color: var(--brief-green);
+}
+
+.rft-brief-pill--delayed {
+  background: rgba(138, 112, 32, 0.15);
+  color: var(--brief-gold-light);
+}
+
+.rft-brief-pill--dated {
+  background: rgba(53, 86, 99, 0.28);
+  color: var(--brief-blue-light);
+}
+
+.rft-brief-penalty {
+  color: var(--brief-red);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------- architectural argument */
+.rft-brief-card {
+  background: var(--brief-void-lift);
+  border-left: 3px solid var(--brief-gold);
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 3rem;
+}
+
+.rft-brief-card-num {
+  color: rgba(138, 112, 32, 0.35);
+  flex: 0 0 auto;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rft-brief-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.rft-brief-card p {
+  margin-bottom: 1rem;
+}
+
+.rft-brief-card p:last-child,
+.rft-brief-card ul:last-child {
+  margin-bottom: 0;
+}
+
+.rft-brief-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-brief-card li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-card li::before {
+  background: var(--brief-gold);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+@media (max-width: 767px) {
+  .rft-brief-card {
+    display: block;
+    padding: 1.75rem;
+  }
+
+  .rft-brief-card-num {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ----------------------------------------------------------------- use case */
+.rft-brief-usecase {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+.rft-brief-usecase-col {
+  background: var(--brief-void-light);
+  border-top: 3px solid var(--brief-dim);
+  padding: 2rem;
+}
+
+.rft-brief-usecase-col--problem {
+  border-top-color: var(--brief-red);
+}
+
+.rft-brief-usecase-col--with {
+  border-top-color: var(--brief-green);
+  box-shadow: inset 3px 0 0 var(--brief-gold);
+}
+
+.rft-brief-usecase-head {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.rft-brief-usecase-col--problem .rft-brief-usecase-head {
+  color: var(--brief-red);
+}
+
+.rft-brief-usecase-col--without .rft-brief-usecase-head {
+  color: var(--brief-dim);
+}
+
+.rft-brief-usecase-col--with .rft-brief-usecase-head {
+  color: var(--brief-green);
+}
+
+.rft-brief-usecase-col p,
+.rft-brief-usecase-col li {
+  font-size: 0.9375rem;
+}
+
+.rft-brief-usecase-col ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-brief-usecase-col li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-usecase-col li::before {
+  background: var(--brief-green);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+@media (max-width: 1023px) {
+  .rft-brief-usecase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------- penalty exposure columns */
+.rft-brief-table td.rft-col-contaminated {
+  background: #1A0A0A;
+  color: rgba(201, 74, 74, 0.7);
+  text-decoration: line-through;
+}
+
+.rft-brief-table td.rft-col-verified {
+  background: #0A1A0A;
+}
+
+.rft-brief-table td.rft-col-mitigation {
+  background: #0A1A15;
+  color: rgba(74, 154, 106, 0.9);
+}
+
+/* Stacked cards replace the exposure table on phones. */
+@media (max-width: 767px) {
+  .rft-brief-table--stack {
+    min-width: 0;
+  }
+
+  .rft-brief-table--stack thead {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .rft-brief-table--stack tr {
+    border: 1px solid var(--brief-hairline);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .rft-brief-table--stack td {
+    display: block;
+    padding: 1rem 1.25rem;
+  }
+
+  .rft-brief-table--stack td::before {
+    color: var(--brief-muted);
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+}
+
+/* ---------------------------------------------------------- product mapping */
+.rft-brief-table--mapping thead th {
+  background: rgba(53, 86, 99, 0.3);
+}
+
+.rft-brief-table--mapping td.rft-col-component {
+  color: var(--brief-gold-light);
+  font-weight: 600;
+}
+
+.rft-brief-table--mapping td.rft-col-output {
+  color: var(--brief-green);
+  font-weight: 500;
+}
+
+.rft-brief-table--qa thead th {
+  background: rgba(53, 86, 99, 0.3);
+}
+
+.rft-brief-table--qa td.rft-col-question {
+  color: var(--brief-blue-light);
+}
+
+.rft-brief-table--qa td.rft-col-answer {
+  color: rgba(74, 154, 106, 0.9);
+}
+
+.rft-brief-table tr.rft-row-total {
+  background: rgba(138, 112, 32, 0.1);
+  border-top: 2px solid var(--brief-gold);
+}
+
+.rft-brief-table td.rft-col-expected {
+  color: var(--brief-gold);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------- cta */
+.rft-brief-cta {
+  background: linear-gradient(180deg, #0A0A0A 0%, #050505 100%);
+  text-align: center;
+}
+
+.rft-brief-cta p {
+  margin: 0 auto 3rem;
+  max-width: 600px;
+}
+
+.rft-brief-cta h2 {
+  margin-bottom: 1.5rem;
+}
+
+.rft-brief-cta-btn {
+  background: var(--brief-gold);
+  border-radius: 0;
+  color: var(--brief-void);
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rft-brief-cta-btn:hover {
+  background: var(--brief-gold-light);
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.2);
+  transform: translateY(-2px);
+}
+
+.rft-brief-cta-btn:active {
+  background: var(--brief-gold-muted);
+}
+
+.rft-brief-classification {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+  padding: 0 2rem 4rem;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------- docket post */
+.rft-docket {
+  margin-inline: auto;
+  max-width: var(--brief-narrow);
+  padding: 5rem 1.5rem 6rem;
+}
+
+.rft-docket-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.rft-docket-number {
+  color: var(--brief-muted);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+.rft-docket-date {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+}
+
+.rft-docket h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.rft-docket-enforcement {
+  border: 1px solid rgba(53, 86, 99, 0.3);
+  color: var(--brief-blue-light);
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.rft-docket-body {
+  margin-top: 3rem;
+}
+
+.rft-docket-body blockquote {
+  border-left: 3px solid var(--brief-gold);
+  color: var(--brief-gold-light);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 2.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.rft-docket-evidence {
+  background: var(--brief-void-light);
+  border: 1px solid var(--brief-hairline);
+  margin: 2.5rem 0;
+  padding: 2rem;
+}
+
+.rft-docket-footer {
+  border-top: 1px solid var(--brief-hairline);
+  margin-top: 5rem;
+  padding-top: 3rem;
+}
+
+.rft-docket-footer a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-docket-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------- body prose */
+.rft-brief-body p {
+  margin-bottom: 1.25rem;
+}
+
+.rft-brief-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rft-brief-body h2 {
+  margin: 3rem 0 1.5rem;
+}
+
+.rft-brief-body h3 {
+  margin: 2.5rem 0 1rem;
+}
+
+.rft-brief-body strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.rft-brief-body a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-brief-body a:hover {
+  text-decoration: underline;
+}
+
+.rft-brief-body :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rft-brief-body ul {
+  list-style: none;
+  margin-bottom: 1.25rem;
+  padding-left: 0;
+}
+
+.rft-brief-body li {
+  margin-bottom: 0.65rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-body li::before {
+  background: var(--brief-gold);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+.rft-brief-body hr {
+  border: 0;
+  border-top: 1px solid var(--brief-hairline);
+  margin: 2.5rem 0;
+}
+
+/* -------------------------------------------------------- scroll-in reveals */
+.rft-brief-reveal {
+  animation: rft-brief-rise 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes rft-brief-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rft-brief-reveal {
+    animation: none;
+  }
+
+  .rft-brief-cta-btn {
+    transition: none;
+  }
+}
