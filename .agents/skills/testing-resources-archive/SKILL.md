@@ -1,6 +1,6 @@
 ---
 name: testing-resources-archive
-description: Test the RTFCT /resources "intelligence archive" (whitepapers, industry verticals, webinars, blog) that is rendered from markdown under /content via lib/content.ts. Use when verifying resource pages, region toggles, TOC/accordions, generated PDFs, blog pagination, or resource redirects.
+description: Test the RTFCT /resources "intelligence archive" (whitepapers, industry verticals, webinars, blog) plus the shared briefing-page system behind /verticals/* and /docket, all rendered from markdown under /content via lib/content.ts. Use when verifying resource pages, region toggles, TOC/accordions, generated PDFs, blog pagination, resource redirects, brief/vertical pages, reveal-on-scroll animation, or mobile table stacking.
 ---
 
 # Testing the RESOURCES intelligence archive
@@ -110,6 +110,69 @@ ls -d content/industry/*/ | wc -l     # landing "N VERTICALS"
 ls content/blog/*.md | wc -l          # landing "N POSTS" and pagination total (10/page)
 ```
 
+## The shared briefing-page system (`components/brief/*`)
+
+`/verticals/{legal,finance,healthcare}` and `/docket[/<slug>]` render through
+`components/brief/{VerticalBriefPage,BriefPrimitives,Reveal}.tsx` against a large `.rft-brief` CSS
+block in `app/globals.css`. Vertical page data is hardcoded per route file; docket entries are
+markdown under `content/docket/`.
+
+Expected shape of a vertical brief: 6 `.rft-brief-section`, 4 `.rft-brief-table`,
+3 numbered `.rft-brief-card`, 3 `.rft-brief-usecase-col`, a gold CTA to `/contact`, and a
+`.rft-brief-classification` footer. Pin these rather than eyeballing:
+
+```js
+document.querySelectorAll('.rft-brief-section').length   // 6
+document.querySelectorAll('.rft-brief-table').length     // 4
+document.querySelectorAll('.rft-brief-table--stack').length // 2 (exposure + mapping only)
+```
+
+### Only SOME tables stack on mobile — this trips people up
+
+Only the **exposure** and **mapping** tables set `stackOnMobile: true`. The two
+**terrain/matrix** tables deliberately keep `min-width: 900px` and scroll *inside*
+`.rft-brief-table-wrap` (`overflow-x: auto`). So at ~390px do NOT assert "all wide tables become
+cards" — assert the split, plus the hard page-level gate:
+
+```js
+document.documentElement.scrollWidth === document.documentElement.clientWidth  // must hold
+```
+
+Stacked cards are proven by `thead` height ≤1px, `tr`/`td` computing `display: block`, and
+`getComputedStyle(td,'::before').content` equalling the column name (from `data-label`).
+Exposure colours survive stacking: contaminated `rgb(26,10,10)` + `line-through`,
+verified `rgb(10,26,10)`, mitigation `rgb(10,26,21)`.
+
+### `Reveal.tsx` fails safe — verify both halves separately
+
+The observer only ever *adds* `rft-brief-reveal`; there is no pre-applied hidden state, and it
+returns early when `IntersectionObserver` is missing or `prefers-reduced-motion: reduce` matches.
+So "content invisible" and "animation dead" are different failures:
+
+- content safety: every `.rft-brief-section` must compute `opacity: 1` (before *and* after scrolling)
+- animation live: after scrolling, sections carry `rft-brief-reveal` with `animation-name: rft-brief-rise`
+
+Under reduced motion expect `revealClassCount === 0` **and** all sections still at opacity 1.
+Set the emulation and navigate **in one CDP session** — `Emulation.setEmulatedMedia` is per-session,
+so a helper that opens/closes its own WebSocket per invocation silently loses it and
+`matchMedia(...).matches` comes back `false`. Same trap applies to
+`Emulation.setDeviceMetricsOverride`: clear it explicitly or a later "desktop" screenshot is still
+390px wide.
+
+### Keyboard
+
+`.rft-brief-skip` lives at `left:-9999px` until focused, then jumps to `left:1rem`; it targets
+`#brief-terrain`. Roughly 5 `Tab` presses from a fresh load reach it. Focus rings on brief
+links/CTAs compute `outline: 2px solid rgb(230, 206, 126)`.
+
+### Docket "next" pointer is a deliberate fallback
+
+`app/docket/[slug]/page.tsx` renders a `<Link>` only when `getDocketEntry(nextSlug)` resolves,
+else plain `<p>{nextTitle} — forthcoming.</p>`. Frontmatter currently points at
+`clearview-ai-dutch-dpa`, which has no markdown file (route 404s), so the plain-text branch is the
+correct behaviour. Assert it positively — the paragraph must contain **zero** anchors and the page
+must contain no href matching that slug — otherwise a regression would ship a broken link.
+
 ## Known / expected
 
 - The webinar video is intentionally a placeholder ("VIDEO IN PRODUCTION"); only the header
@@ -120,6 +183,16 @@ ls content/blog/*.md | wc -l          # landing "N POSTS" and pagination total (
   against `main` before blaming a PR.
 - TOC anchor jumps land the target heading at y≈0, which the fixed top chrome can overlap. Cosmetic;
   if it matters, `scroll-margin-top` on the headings would be the fix.
+- The whitepaper TOC lists **`##` and `###`** headings, so entry count is usually greater than the
+  `##` count (`cost-of-inaction`: 8 `##` + 4 `###` = 12). Derive the expectation with
+  `grep -c '^## ' content/whitepapers/<slug>.md` **plus** `'^### '` before calling a count wrong.
+- Prose markdown tables put `overflow-x: auto` on the **`<table>` element itself**, not a wrapper.
+  An ancestor-chain walk shows every parent as `overflow: visible` and the table's own
+  `getBoundingClientRect().width` stays at the container width while rows overflow far beyond the
+  viewport — that looks like unreachable clipped content but is not. Find the real scroller with
+  `while (n.scrollWidth <= n.clientWidth) n = n.parentElement` and confirm it scrolls to the end.
+- 6 GlobalFrame jest tests fail identically on pristine `production`; `npm run lint` cannot run at
+  all (no ESLint config). Neither is a PR regression.
 
 ## Devin Secrets Needed
 
