@@ -9,7 +9,7 @@ Enterprises **can’t afford** compliance failures. But most are **one AI misste
 
 Here’s the problem: **You’re not just subject to one law.** If you’re in **finance**, you’ve got **GLBA and SOX**. If you’re in **healthcare**, it’s **HIPAA**. If you’re in **retail**, it’s **CCPA**. And if you’re in **multiple industries**? You’re **juggling all of them at once**.
 
-And it’s not just **industry-specific laws**. There are **state laws** (like Colorado’s SB 24-205), **federal laws** (like the **FTC’s AI guidelines**), and **sectoral laws** (like **FINRA for fintech**). And if you can’t **prove compliance** with all of them, **you’re exposed**.
+And it’s not just **industry-specific laws**. There are **state laws** (like Colorado’s SB 26-189), **federal laws** (like the **FTC’s AI guidelines**), and **sectoral laws** (like **FINRA for fintech**). And if you can’t **prove compliance** with all of them, **you’re exposed**.
 
 ## Why This Matters Now
 

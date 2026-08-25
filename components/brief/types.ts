@@ -72,6 +72,8 @@ export interface BriefCta {
   heading: string
   body: string[]
   action: BriefLink
+  /** Legal notices rendered beneath the action, in muted small print. */
+  disclaimer?: string[]
 }
 
 export interface BriefTableSection {

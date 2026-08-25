@@ -8,7 +8,7 @@ excerpt: "2026 was a pivotal year for AI compliance, with regulators ramping up 
 
 2026 was a pivotal year for AI compliance, with regulators ramping up enforcement and organizations facing higher stakes. Key developments included:
 
-- Colorado SB 24-205: Effective July 1, 2026, with $20K per violation for AI governance failures.
+- Colorado SB 26-189 (ADMT): Effective January 1, 2027, with up to $20K per violation under the Colorado Consumer Protection Act. It replaced SB 24-205, which was repealed on May 14, 2026.
 - EU AI Act Enforcement: Began for high-risk AI systems, with €35M fines for non-compliance.
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare, with $1.5M fines for HIPAA violations.
@@ -44,7 +44,7 @@ RTFCT helped organizations navigate 2026’s compliance challenges through:
 
 2026 Highlights:
 
-- Colorado SB 24-205: First US state law to explicitly regulate AI.
+- Colorado SB 26-189 (ADMT): The replacement for SB 24-205, the first US state law to explicitly regulate AI.
 - EU AI Act: First €35M fines issued for high-risk AI systems.
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.

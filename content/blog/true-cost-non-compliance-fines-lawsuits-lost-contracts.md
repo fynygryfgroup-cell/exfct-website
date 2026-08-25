@@ -11,7 +11,7 @@ Non-compliance with AI regulations carries direct and indirect costs that extend
 - HIPAA: $1.5M maximum annual criminal penalty per violation category.
 - GDPR: €20M or 4% of global annual turnover.
 - EU AI Act: €35M or 7% of global annual turnover for high-risk AI systems.
-- Colorado SB 24-205: $20,000 per violation, uncapped.
+- Colorado SB 26-189 (ADMT): Up to $20,000 per violation under the Colorado Consumer Protection Act, uncapped, with a 60-day cure period.
 
 In addition to fines, organizations risk lawsuits, lost contracts, and reputational damage. For example, a single HIPAA violation can trigger class-action lawsuits from affected patients, with settlements often exceeding the fine itself.
 

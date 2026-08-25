@@ -159,6 +159,13 @@ export function BriefCtaSection({ cta }: { cta: BriefCta }): JSX.Element {
       <Link href={cta.action.href} className="rft-brief-cta-btn">
         {cta.action.label}
       </Link>
+      {cta.disclaimer ? (
+        <div className="rft-brief-disclaimer">
+          {cta.disclaimer.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }

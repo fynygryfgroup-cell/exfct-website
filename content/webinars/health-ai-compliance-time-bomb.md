@@ -42,7 +42,7 @@ Narration:
 
 - **US**:
   - **HIPAA**: $1.5M/year fines for willful neglect.
-  - **State Laws**: Colorado SB 24-205 ($20K/violation), California CCPA ($10K/incident).
+  - **State Laws**: Colorado SB 26-189 (ADMT, up to $20K/violation), California CCPA ($10K/incident).
   - **FTC**: Cracking down on AI bias and unfair practices.
 - **EU**:
   - **GDPR**: €20M or 4% global revenue fines.

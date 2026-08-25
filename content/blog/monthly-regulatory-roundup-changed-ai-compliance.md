@@ -10,7 +10,7 @@ Recent developments include:"
 AI compliance regulations are evolving rapidly, with new laws, enforcement actions, and guidance issued monthly. Organizations that fail to stay updated risk fines, lawsuits, and reputational damage.
 Recent developments include:
 
-- Colorado SB 24-205: Effective July 1, 2026, with $20K per violation for AI governance failures.
+- Colorado SB 26-189 (ADMT): Effective January 1, 2027, with up to $20K per violation under the Colorado Consumer Protection Act.
 - EU AI Act: Enforcement begins for high-risk AI systems, with €35M fines for non-compliance.
 - FTC Guidance: New AI-specific rules for unfair or deceptive practices.
 - HHS Audits: Expanded HIPAA audits for AI systems in healthcare.
@@ -44,7 +44,7 @@ RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 
 July 2026 Updates:
 
-- Colorado SB 24-205: Effective July 1, 2026.
+- Colorado SB 26-189 (ADMT): Effective January 1, 2027.
 - EU AI Act: Enforcement begins for high-risk AI systems.
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.

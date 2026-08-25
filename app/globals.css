@@ -1130,6 +1130,20 @@ nav button {
   background: var(--brief-gold-muted);
 }
 
+.rft-brief-disclaimer {
+  border-top: 1px solid rgba(153, 153, 153, 0.2);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+.rft-brief-disclaimer p {
+  color: var(--brief-dim);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
 .rft-brief-classification {
   color: var(--brief-muted);
   font-size: 0.8125rem;

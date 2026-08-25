@@ -7,7 +7,7 @@ vertical: ai
 
 AI is **transforming every industry**—but **compliance is lagging behind**. And regulators are **taking notice**.
 
-The **FTC** is already **suing companies** for AI-related unfair practices. The **SEC** is **demanding explainability** for AI-driven financial decisions. And **state laws** (like Colorado’s SB 24-205) are **piling on** with their own **AI-specific rules**.
+The **FTC** is already **suing companies** for AI-related unfair practices. The **SEC** is **demanding explainability** for AI-driven financial decisions. And **state laws** (like Colorado’s SB 26-189) are **piling on** with their own **AI-specific rules**.
 
 But here’s the **real problem**: **Most AI systems are black boxes.** You can’t **explain** how they make decisions. You can’t **audit** their training data. And you can’t **prove** they’re bias-free. And without that proof, **you’re liable**.
 
