@@ -70,6 +70,14 @@ export default function EvidenceDocketPage() {
             .
           </p>
           <p className="text-sm text-white/70 mt-6">
+            Enforcement analysis lives in{' '}
+            <Link href="/docket" className="underline" style={{ color: GOLD }}>
+              the Docket
+            </Link>
+            : Statutory Autopsies of actual AI enforcement actions, with the log structure that
+            would have answered the examiner.
+          </p>
+          <p className="text-sm text-white/70 mt-6">
             Vault specifications are documented on the{' '}
             <Link href="/product/vlt" className="underline" style={{ color: GOLD }}>
               VLT product page

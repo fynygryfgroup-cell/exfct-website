@@ -53,6 +53,7 @@ const AREAS: ConsoleArea[] = [
           { label: 'Blog', href: '/resources/blog' },
           { label: 'Webinars', href: '/resources/webinars' },
           { label: 'Evidence Docket', href: '/evidence-docket' },
+          { label: 'The Docket', href: '/docket' },
         ],
       },
       {
