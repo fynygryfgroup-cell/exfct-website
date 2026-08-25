@@ -91,10 +91,13 @@ const brief: VerticalBriefData = {
           rows: [
             [
               "Colorado",
-              "SB 24-205",
-              { pill: "Delayed; anticipated 2026/2027", tone: "delayed" },
-              { penalty: "Up to $20,000 per violation via Colo. Rev. Stat. 6-1-112" },
-              'Pre-configured policy for "consequential decisions" in lending, insurance, underwriting',
+              "SB 26-189 (ADMT Act)",
+              { pill: "Effective January 1, 2027", tone: "dated" },
+              {
+                penalty:
+                  "Up to $20,000 per violation via Colo. Rev. Stat. 6-1-112; 60-day cure period; no private right of action",
+              },
+              "Pre-configured ADMT disclosure/explanation policies for lending, insurance, underwriting decisions",
             ],
             [
               "Texas",

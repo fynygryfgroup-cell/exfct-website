@@ -44,7 +44,7 @@ const JURISDICTIONS: Jurisdiction[] = [
     status: 'EFFECTIVE JAN 1, 2027',
     penalty: 'NOTICE · DISCLOSURE · OPT-OUT',
     detail:
-      'Colorado SB 26-189 (ADMT) — effective January 1, 2027. Notice and opt-out for automated decision-making in consequential domains. The successor to the blocked SB 24-205.',
+      'Colorado SB 26-189 (ADMT) — effective January 1, 2027. Notice and opt-out for automated decision-making in consequential domains. The replacement for SB 24-205, repealed on May 14, 2026.',
     href: '/jurisdictions/united-states',
     accent: true,
   },

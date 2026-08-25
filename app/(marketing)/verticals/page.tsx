@@ -7,7 +7,7 @@ const verticals = [
     name: "Legal",
     href: "/verticals/legal",
     description: "Governance for law firms, legal departments, and discovery teams, with privilege-safe evidence and matter isolation.",
-    regulations: ["ABA Model Rules", "Texas RAIGA", "eDiscovery", "State bar ethics"],
+    regulations: ["ABA Model Rules", "Texas TRAIGA", "eDiscovery", "State bar ethics"],
   },
   {
     name: "Healthcare",

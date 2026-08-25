@@ -75,10 +75,13 @@ const brief: VerticalBriefData = {
           rows: [
             [
               "Colorado",
-              "SB 24-205 (Colorado AI Act)",
-              { pill: "Delayed; anticipated 2026/2027", tone: "delayed" },
-              { penalty: "Up to $20,000 per violation under Colo. Rev. Stat. 6-1-112" },
-              'Policy packs for "consequential decisions" definition; pre-configuration for compliance',
+              "SB 26-189 (ADMT Act)",
+              { pill: "Effective January 1, 2027", tone: "dated" },
+              {
+                penalty:
+                  "Up to $20,000 per violation under Colo. Rev. Stat. 6-1-112; 60-day cure period; no private right of action",
+              },
+              "Pre-configured ADMT disclosure and human-review policy packs; documentation for AG review",
             ],
             [
               "Texas",
@@ -211,10 +214,10 @@ const brief: VerticalBriefData = {
           "Interceptor prevents willful-neglect findings by enforcing controls at inference time.",
         ],
         [
-          "Colorado SB 24-205 (consequential decision)",
-          '"$20K per violation"',
-          "Not yet enforceable. When active, references Colorado Consumer Protection Act ($20K/violation).",
-          "Pre-configured policy packs; readiness before enforcement date.",
+          "Colorado SB 26-189 (ADMT, consequential decision)",
+          '"$20K per violation under SB 24-205"',
+          "SB 24-205 was repealed May 2026. SB 26-189 (ADMT) takes effect January 1, 2027. Penalty structure unchanged: up to $20K per violation under the CCPA, no private right of action, 60-day cure.",
+          "Pre-configured ADMT policy packs; disclosure and human-review automation before enforcement date.",
         ],
         [
           "Illinois BIPA (biometric data from imaging AI)",

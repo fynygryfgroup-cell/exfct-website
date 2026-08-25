@@ -59,7 +59,7 @@ const dossier: EnforcementDossier = {
       requirement:
         "State agencies must comply with state AI procurement standards, ADMT laws, and transparency requirements.",
       solution:
-        "Jurisdiction-specific enforcement for Colorado SB 26-189, California AB 2013, Texas RAIGA, and Illinois AI Video Interview Act. Every AI-generated constituent communication, permit decision, and administrative action is logged with state-specific evidentiary requirements.",
+        "Jurisdiction-specific enforcement for Colorado SB 26-189, California AB 2013, Texas TRAIGA, and Illinois AI Video Interview Act. Every AI-generated constituent communication, permit decision, and administrative action is logged with state-specific evidentiary requirements.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {

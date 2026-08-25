@@ -120,7 +120,7 @@ export default function CoveragePage() {
               ["AI transparency to clients", "State Uniform Securities Act", "Automated: Art. 50-equivalent disclosure at system layer"],
               ["Automated decision-making disclosure", "Colorado SB 26-189", "Automated: Policy enforcement with mandatory disclosure appending"],
               ["AI governance documentation", "California AB 2013", "Automated: Complete evidentiary chain of all AI interactions"],
-              ["AI risk assessment", "Texas RAIGA", "Automated: Real-time risk evaluation at inference time"],
+              ["AI risk assessment", "Texas TRAIGA", "Automated: Real-time risk evaluation at inference time"],
               ["Multi-state coverage", "Various state AI laws", "Automated: Jurisdiction detection and state-specific policy enforcement"],
             ]}
           />

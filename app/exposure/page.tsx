@@ -157,7 +157,7 @@ export default function ExposurePage() {
               {
                 wave: 'WAVE 3',
                 date: 'JANUARY 1, 2027',
-                desc: 'Colorado SB 26-189 (ADMT) takes effect. Notice, disclosure, and opt-out for automated decision-making in consequential domains — the successor to SB 24-205, blocked by federal injunction on April 27, 2026.',
+                desc: 'Colorado SB 26-189 (ADMT) takes effect. Notice, disclosure, and opt-out for automated decision-making in consequential domains — the replacement for SB 24-205, repealed on May 14, 2026.',
                 affected: 'Organizations operating in Colorado using AI for automated decisions',
                 urgency: 'HIGH',
                 urgencyColor: '#C9A227'

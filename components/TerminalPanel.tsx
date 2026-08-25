@@ -15,7 +15,7 @@ export default function TerminalPanel() {
     { t:'dim', s:'           hash: a8f2c1d4e9b37f\u2026' },
     { t:'blank', s:'' },
     { t:'warn', s:'[14:23:09] INTERCEPT \u2192 claude-3-opus  \u2192 HELD' },
-    { t:'warn', s:'           rule: RAIGA \u00a77.2 \u2014 disclosure required' },
+    { t:'warn', s:'           rule: TRAIGA \u00a77.2 \u2014 disclosure required' },
     { t:'warn', s:'           logged \u2192 VLT · artifact: EVD-20260624-001' },
     { t:'blank', s:'' },
     { t:'dim', s:'[14:23:12] INTERCEPT \u2192 mistral-large  \u2192 ALLOWED' },

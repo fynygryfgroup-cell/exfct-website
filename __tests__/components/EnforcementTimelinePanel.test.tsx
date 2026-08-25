@@ -16,7 +16,7 @@ describe('EnforcementTimelinePanel', () => {
     // Each event card has a title; count unique event titles
     const expectedTitles = [
       'EU AI Act Article 50',
-      'Texas RAIGA 2.0',
+      'Texas TRAIGA 2.0',
       'California AI Laws',
       'Illinois AI Video Interview Act',
       'EU AI Act GPAI',

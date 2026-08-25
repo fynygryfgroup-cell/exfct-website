@@ -106,6 +106,16 @@ const brief: VerticalBriefData = {
               "High-risk AI threshold for automated legal decision tools",
             ],
             [
+              "Colorado",
+              "SB 26-189 (ADMT Act)",
+              { pill: "Effective January 1, 2027", tone: "dated" },
+              {
+                penalty:
+                  "Up to $20,000 per violation under the Colorado Consumer Protection Act; 60-day cure period; no private right of action",
+              },
+              "ADMT disclosure and human-review policy enforcement for legal services decisions",
+            ],
+            [
               "EU",
               "GDPR",
               { pill: "Active", tone: "active" },
