@@ -48,7 +48,7 @@ export default function TestPage() {
             Last updated: 2026-06-30T00:00:00Z
           </MetaText>
           <MetaText as="p">
-            Retention period: 1,095 days | Coverage: SB 24-205
+            Retention period: 1,095 days | Coverage: SB 26-189
           </MetaText>
         </section>
 
@@ -106,7 +106,7 @@ export default function TestPage() {
                 ["Latency", "Zero (Asynchronous Sidecar)"],
                 ["Retention", "1,095 days (3 years)"],
                 ["Integration", "OpenAI, Anthropic, Mistral, Custom Models"],
-                ["Coverage", "SB 24-205, TRAIGA, AB 2013, SB 942, HIPAA, GLBA"],
+                ["Coverage", "SB 26-189, RAIGA, AB 2013, SB 942, HIPAA, GLBA"],
               ]}
             />
           </div>
@@ -191,7 +191,7 @@ export default function TestPage() {
             <div className="text-center max-w-2xl">
               <SectionHeader
                 headline="The era of aspirational governance is over"
-                subhead="Colorado SB 24-205, Texas TRAIGA, and California's AB 2013 have closed the window for reasonable effort."
+                subhead="Colorado SB 26-189, Texas RAIGA, and California's AB 2013 have closed the window for reasonable effort."
                 accentRule
               />
               <div className="mt-8">
@@ -215,7 +215,7 @@ export default function TestPage() {
             <div className="text-center max-w-2xl">
               <SectionHeader
                 headline="The coverage window is closing"
-                subhead="Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready?"
+                subhead="Colorado's SB 26-189 lands January 1, 2027. Texas and California are already here. Are you ready?"
                 accentRule
               />
               <div className="mt-8">

@@ -32,7 +32,7 @@ export default function HowToPortalPage() {
             },
             {
               term: 'Policy Configuration Matrix',
-              body: 'Assign, update, or swap active rule sets across your infrastructure in real time. Deploy pre-configured statutory packages (e.g., EU AI Act, Colorado SB 24-205) or custom corporate guardrails.',
+              body: 'Assign, update, or swap active rule sets across your infrastructure in real time. Deploy pre-configured statutory packages (e.g., EU AI Act, Colorado SB 26-189) or custom corporate guardrails.',
             },
             {
               term: 'Attestation Export Engine',

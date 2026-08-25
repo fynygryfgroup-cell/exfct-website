@@ -33,7 +33,7 @@ describe('TerminalPanel', () => {
 
   it('renders held rule detail', () => {
     render(<TerminalPanel />);
-    expect(screen.getByText(/TRAIGA.*disclosure required/)).toBeInTheDocument();
+    expect(screen.getByText(/RAIGA.*disclosure required/)).toBeInTheDocument();
   });
 
   it('renders the interaction count', () => {

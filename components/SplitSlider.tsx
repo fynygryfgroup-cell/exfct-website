@@ -30,7 +30,7 @@ const SLIDES: Slide[] = [
     id: 2,
     contentType: 'image-first',
     headline: 'THE COMPLIANCE STORM',
-    subhead: '2027 will bring federal AI laws, EU AI Act fines, and state-level crackdowns.',
+    subhead: 'Wave 1 is already in force. Wave 2 lands August 2. Most organizations are already non-compliant and do not know it.',
     image: '/assets/slides/slide-02.webp',
     imageAlt: 'A storm breaking over a city skyline lit by lightning.',
     cta: { label: 'CALCULATE RISK', href: '/exposure' },
@@ -47,10 +47,10 @@ const SLIDES: Slide[] = [
   {
     id: 4,
     contentType: 'text-first',
-    headline: '$20,000 PER VIOLATION',
-    subhead: 'Colorado SB 24-205. Uncapped. One violation costs nearly as much as one year of RTFCT.',
+    headline: 'COLORADO SB 26-189 — JANUARY 1, 2027',
+    subhead: 'Automated Decision-Making Technology. Notice, disclosure, and opt-out for consequential decisions. The replacement law that survived federal preemption.',
     image: '/assets/slides/slide-04.webp',
-    imageAlt: 'A bar chart contrasting the annual RTFCT cost against uncapped violation fines.',
+    imageAlt: 'The Colorado State Capitol under a gathering sky, a statute date overlaid.',
     cta: { label: 'GET FRAMEWORK', href: '/resources' },
   },
   {

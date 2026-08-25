@@ -18,14 +18,19 @@ const IMPLEMENTATION_TIMELINE = [
     description: "General-Purpose AI (GPAI) systems must comply with transparency and risk management obligations.",
   },
   {
-    phase: "Phase 3: High-Risk Systems (3rd Wave)",
+    phase: "Phase 3: Article 50 Transparency (3rd Wave)",
     date: "AUGUST 2, 2026",
-    description: "High-risk AI systems (Annex III) must undergo conformity assessments, CE marking, and logging.",
+    description: "Article 50 applies to general-purpose AI systems (transparency, systemic risk evaluation) and chatbot/biometric disclosure obligations. It does not apply to high-risk systems.",
   },
   {
-    phase: "Phase 4: Full Enforcement",
-    date: "2027",
-    description: "All provisions, including obligations for deployers and national authorities, are fully enforced.",
+    phase: "Phase 4: Annex III High-Risk Enforcement",
+    date: "DECEMBER 2, 2027",
+    description: "Annex III high-risk systems enter full enforcement — conformity assessments, CE marking, human oversight (Article 14), and post-market monitoring (Article 72) become mandatory. Delayed from August 2026 by the Omnibus agreement (May 2026).",
+  },
+  {
+    phase: "Phase 5: Annex I Safety-Critical",
+    date: "AUGUST 2, 2028",
+    description: "Annex I safety-embedded AI systems enter full enforcement.",
   },
 ];
 

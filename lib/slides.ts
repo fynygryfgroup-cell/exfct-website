@@ -19,7 +19,7 @@ export const slides: Slide[] = [
     id: 1,
     label: "THE COMPLIANCE DIVIDE",
     headline: "The Era of Aspirational Governance is Over.",
-    body: `Colorado SB 24-205, Texas TRAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance isn't architectural, it's insufficient.`,
+    body: `Colorado SB 26-189, Texas RAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance isn't architectural, it's insufficient.`,
     cta: {
       text: "Calculate Your Risk",
       href: "/risk",
@@ -117,7 +117,7 @@ export const slides: Slide[] = [
     id: 8,
     label: "THE WINDOW IS CLOSING",
     headline: "The Compliance Window is Closing.",
-    body: `Colorado's SB 24-205 is already in effect. Texas and California are next. Are you ready?`,
+    body: `Colorado's SB 26-189 lands January 1, 2027. Texas and California are already here. Are you ready?`,
     cta: {
       text: "Get a Compliance Audit",
       href: "/contact",
