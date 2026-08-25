@@ -208,10 +208,10 @@ export default function RoadmapPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-[#C9A227] mb-12" />
           <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
-            WAVE 1 APPROACHES
+            WAVE 2 APPROACHES
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Wave 1 enforcement begins August 2, 2026.
+            Wave 2 enforcement begins August 2, 2026.
           </h2>
           <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />

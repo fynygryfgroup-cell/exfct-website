@@ -40,11 +40,11 @@ const JURISDICTIONS: Jurisdiction[] = [
   },
   {
     region: 'COLORADO',
-    law: 'SB 24-205',
-    status: 'IN EFFECT',
-    penalty: '$20,000 PER VIOLATION · UNCAPPED',
+    law: 'SB 26-189 (ADMT)',
+    status: 'EFFECTIVE JAN 1, 2027',
+    penalty: 'NOTICE · DISCLOSURE · OPT-OUT',
     detail:
-      'The first comprehensive US state AI law. Per-violation, uncapped exposure — a single high-risk decision can eclipse a full year of structural coverage.',
+      'Colorado SB 26-189 (ADMT) — effective January 1, 2027. Notice and opt-out for automated decision-making in consequential domains. The successor to the blocked SB 24-205.',
     href: '/jurisdictions/united-states',
     accent: true,
   },

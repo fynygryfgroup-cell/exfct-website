@@ -267,7 +267,7 @@ export default function VanguardPage() {
                 Current as of July 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
               <p className="text-prague-gold font-montserrat text-xl font-light tracking-wider uppercase">
-                WAVE 1 CLOSES AUGUST 2, 2026
+                WAVE 2 CLOSES AUGUST 2, 2026
               </p>
             </div>
             <div>
@@ -536,7 +536,7 @@ export default function VanguardPage() {
             Shape the future of AI coverage.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
+            Five seats remain. Wave 2 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
           </p>
           <a href="/contact" className="prague-btn">
             <span className="a-btn-line" />

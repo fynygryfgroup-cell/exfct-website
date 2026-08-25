@@ -54,7 +54,7 @@ export default function ProductRtfctPage() {
           },
           {
             term: 'Statutory Regulatory Audit',
-            body: 'Prove continuous, active compliance under the EU AI Act, Colorado SB 24-205, California AB 2013, and FTC enforcement mandates.',
+            body: 'Prove continuous, active compliance under the EU AI Act, Colorado SB 26-189, California AB 2013, and FTC enforcement mandates.',
           },
           {
             term: 'Board & Institutional Governance',

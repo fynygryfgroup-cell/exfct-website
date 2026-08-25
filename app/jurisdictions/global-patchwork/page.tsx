@@ -33,12 +33,12 @@ const REGULATION_LEVELS = [
     description: "States are the primary sandbox for AI regulation, focusing on high-risk governance, training data disclosures, and consumer transparency.",
     examples: [
       {
-        name: "Colorado SB 24-205",
-        description: "Duty of care for developers/deployers to prevent algorithmic discrimination in consequential decisions.",
-        penalty: "Up to $20,000 per violation (uncapped)",
+        name: "Colorado SB 26-189 (ADMT)",
+        description: "Effective January 1, 2027. Notice, disclosure, and opt-out for automated decision-making in consequential domains. The successor to SB 24-205, blocked by federal injunction on April 27, 2026.",
+        penalty: "Notice, disclosure, and opt-out obligations",
       },
       {
-        name: "California SB 53 / AB 2013 / SB 942",
+        name: "California AB 2013 / SB 942",
         description: "Mandates training dataset disclosures, safety frameworks, and watermarking for AI media.",
         penalty: "Up to $2,500 per violation",
       },

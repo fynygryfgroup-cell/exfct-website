@@ -109,30 +109,37 @@ export default function WhyRtfctPage() {
             {[
               {
                 wave: "WAVE 1",
-                date: "August 2, 2026",
-                title: "EU AI Act - Prohibited Practices & GPAI Transparency",
-                desc: "Banned AI practices take effect. General-purpose AI providers must meet transparency and copyright obligations. Organizations deploying high-risk AI systems must begin coverage documentation.",
-                status: "ACTIVE DEADLINE",
+                date: "January 1, 2026",
+                title: "US State Transparency Laws",
+                desc: "California AB 2013 training-data disclosure, Illinois HB 3773, and the CCPA updates become enforceable for any organization whose AI touches California or Illinois residents.",
+                status: "IN FORCE",
               },
               {
                 wave: "WAVE 2",
-                date: "December 2, 2027",
-                title: "EU AI Act - High-Risk Systems & Full Enforcement",
-                desc: "Full conformity requirements for high-risk AI systems. Mandatory risk management, data governance, technical documentation, human oversight, and post-market monitoring obligations.",
-                status: "17 MONTHS",
+                date: "August 2, 2026",
+                title: "EU Article 50 Transparency & California SB 942",
+                desc: "Article 50 applies to general-purpose AI systems: transparency, systemic-risk evaluation, chatbot identification, and biometric disclosure. California SB 942 content provenance lands alongside it. High-risk obligations are not yet in scope.",
+                status: "ACTIVE DEADLINE",
               },
               {
                 wave: "WAVE 3",
-                date: "2026-2028",
+                date: "January 1, 2027",
                 title: "US State ADMT Laws - Colorado, California, Texas",
-                desc: "Colorado SB 24-205 (effective), California AB 2013 provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
+                desc: "Colorado SB 26-189 (effective January 1, 2027), California AB 2013 provisions, Texas RAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
                 status: "ROLLING ENFORCEMENT",
               },
               {
                 wave: "WAVE 4",
-                date: "2027-2029",
-                title: "Sector-Specific AI Regulations",
-                desc: "HIPAA AI guidance, SEC/FINRA AI supervisory requirements, FedRAMP AI controls, and state-level AI procurement standards. Industry-specific enforcement accelerates.",
+                date: "December 2, 2027",
+                title: "EU AI Act - Annex III High-Risk Enforcement",
+                desc: "Full conformity requirements for Annex III high-risk AI systems: conformity assessments, CE marking, human oversight (Article 14), and post-market monitoring (Article 72) become mandatory.",
+                status: "UPCOMING",
+              },
+              {
+                wave: "WAVE 5",
+                date: "August 2, 2028",
+                title: "EU AI Act - Annex I Safety-Critical Systems",
+                desc: "Annex I safety-embedded AI systems enter full enforcement, alongside accelerating sector-specific regimes (HIPAA AI guidance, SEC/FINRA supervision, FedRAMP AI controls).",
                 status: "EMERGING",
               },
             ].map((item, i) => (
@@ -165,7 +172,7 @@ export default function WhyRtfctPage() {
             Structural coverage before enforcement begins.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before Wave 1 arrives.
+            The era of aspirational governance is over. The era of structural coverage has begun. Choose your infrastructure commitment and be enforcement-ready before the next wave arrives.
           </p>
           <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />

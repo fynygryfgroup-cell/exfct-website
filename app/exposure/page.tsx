@@ -140,22 +140,30 @@ export default function ExposurePage() {
             {[
               {
                 wave: 'WAVE 1',
+                date: 'JANUARY 1, 2026',
+                desc: 'US state transparency laws take effect. California AB 2013 training-data disclosure, Illinois HB 3773, and the CCPA updates become enforceable.',
+                affected: 'Organizations deploying AI that touches California or Illinois residents',
+                urgency: 'IN FORCE',
+                urgencyColor: '#C9A227'
+              },
+              {
+                wave: 'WAVE 2',
                 date: 'AUGUST 2, 2026',
-                desc: 'EU AI Act Article 50 transparency enforcement begins. Chatbot identification and AI-generated content disclosure become mandatory.',
+                desc: 'EU AI Act Article 50 transparency enforcement begins for general-purpose AI, alongside California SB 942 content provenance. Chatbot identification and AI-generated content disclosure become mandatory.',
                 affected: 'All organizations using AI systems accessible to EU users',
                 urgency: 'IMMEDIATE',
                 urgencyColor: '#C9A227'
               },
               {
-                wave: 'WAVE 2',
+                wave: 'WAVE 3',
                 date: 'JANUARY 1, 2027',
-                desc: 'US State AI Laws coverage. Colorado SB 24-205 and California CCPA Automated Decision-Making rules become enforceable.',
-                affected: 'Organizations operating in Colorado and California using AI for automated decisions',
+                desc: 'Colorado SB 26-189 (ADMT) takes effect. Notice, disclosure, and opt-out for automated decision-making in consequential domains — the successor to SB 24-205, blocked by federal injunction on April 27, 2026.',
+                affected: 'Organizations operating in Colorado using AI for automated decisions',
                 urgency: 'HIGH',
                 urgencyColor: '#C9A227'
               },
               {
-                wave: 'WAVE 3',
+                wave: 'WAVE 4',
                 date: 'DECEMBER 2, 2027',
                 desc: 'EU AI Act Annex III enforcement. Full high-risk operator obligations for AI systems in education, employment, essential services, and certain other categories.',
                 affected: 'Operators of high-risk AI systems in EU and organizations serving EU users',
@@ -163,7 +171,7 @@ export default function ExposurePage() {
                 urgencyColor: '#C9A227'
               },
               {
-                wave: 'WAVE 4',
+                wave: 'WAVE 5',
                 date: 'AUGUST 2, 2028',
                 desc: 'EU AI Act Annex I enforcement. Full enforcement for safety-critical AI systems (medical devices, transportation, etc.).',
                 affected: 'Operators of safety-critical AI systems in EU and organizations serving EU users',

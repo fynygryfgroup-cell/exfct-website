@@ -281,7 +281,7 @@ export default function InterceptorPage() {
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Interceptor is future state and carries no pricing until general availability. Join the waitlist to reserve enforcement against your record tier before Wave 1 arrives.
+            Interceptor is future state and carries no pricing until general availability. Join the waitlist to reserve enforcement against your record tier before the next wave arrives.
           </p>
           <a href="/plans#interceptor" className="prague-btn">
             <span className="a-btn-line" />

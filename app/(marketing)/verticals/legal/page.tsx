@@ -20,7 +20,7 @@ const dossier: EnforcementDossier = {
   dates: [
     "NOW: ABA Model Rules 1.6 and 1.7 apply to all AI-assisted legal work",
     "NOW: State bar AI ethics opinions are active in California, New York, Texas, and Florida",
-    "NOW: Texas TRAIGA requires disclosure of AI use in legal proceedings",
+    "NOW: Texas RAIGA (Responsible AI Governance Act) requires disclosure of AI use in legal proceedings",
     "CONTINUOUS: FRCP 34 and eDiscovery standards apply to all AI-generated documents",
     "AUGUST 2, 2026: EU AI Act Article 50 applies to legal AI chatbots and client-facing tools",
     "Q4 2026: First malpractice carriers requiring AI evidentiary records",
@@ -48,7 +48,7 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "TEXAS TRAIGA (SB 1971) AND STATE DISCLOSURE RULES",
+      title: "TEXAS RAIGA (RESPONSIBLE AI GOVERNANCE ACT) AND STATE DISCLOSURE RULES",
       requirement:
         "Disclosure of AI use in legal proceedings. AI-generated content must be identified and authenticated.",
       solution:
@@ -113,7 +113,7 @@ const dossier: EnforcementDossier = {
   },
   included: [
     "Full ABA Model Rules coverage (1.6, 1.7, 1.1, 5.3)",
-    "Texas TRAIGA compliance and disclosure automation",
+    "Texas RAIGA compliance and disclosure automation",
     "State bar ethics opinion alignment",
     "Client matter isolation and sub-vault architecture",
     "Conflict detection at inference time",

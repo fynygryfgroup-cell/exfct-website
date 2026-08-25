@@ -19,12 +19,12 @@ const dossier: EnforcementDossier = {
     "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to 35 million EUR or 7% of global turnover, plus market withdrawal, plus criminal liability for individuals.",
   dates: [
     "NOW: GDPR applies to all AI systems processing personal data of EU residents",
-    "AUGUST 2, 2026: EU AI Act Article 50 applies to all general-purpose AI and high-risk systems",
+    "AUGUST 2, 2026: EU AI Act Article 50 applies to general-purpose AI systems (transparency, systemic risk evaluation) and chatbot/biometric disclosure obligations",
     "AUGUST 2, 2026: EU AI Act transparency obligations (Article 52) apply to chatbots and biometric systems",
-    "AUGUST 2, 2026: EU AI Act human oversight requirements (Article 14) become enforceable for high-risk systems",
     "Q4 2026: First market surveillance authority enforcement actions with evidentiary requirements",
-    "2027: EU AI Act Annex III expansion to additional high-risk categories",
-    "2027: Full conformity assessment body accreditation requirements",
+    "DECEMBER 2, 2027: EU AI Act Annex III high-risk systems enter full enforcement. Article 14 human oversight becomes mandatory",
+    "AUGUST 2, 2028: EU AI Act Annex I safety-critical systems enter full enforcement",
+    "Conformity assessment body accreditation is ongoing. Notable bodies: TUV SUD, BSI, DEKRA. Accreditation timelines vary by member state",
   ],
   scope:
     "Applies to all organizations placing AI systems on the EU market, putting AI into service in the EU, or using AI outputs that affect EU residents. Includes EU-based entities, non-EU providers serving EU users, and global enterprises with EU data subjects.",

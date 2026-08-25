@@ -345,7 +345,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
         <DocP>
           <em>Note:</em> For Enterprise clients utilizing the RTFCT Substrate, evidentiary logs secured in The VLT are
           retained under strict, mathematically immutable 1,095-day schedules as dictated by the MSA and emerging statutory
-          requirements (e.g., SB 24-205).
+          requirements (e.g., SB 26-189).
         </DocP>
       </section>
 
