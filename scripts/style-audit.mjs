@@ -39,12 +39,12 @@ const ALLOWED_HEX = new Set([
 const HERO_ALLOWED_HEX = new Set()
 const HERO_PATHS = ['components/SplitSlider']
 
-// Files/dirs that are off-limits (portal, composer tooling, generated, tests).
+// Files/dirs that are off-limits (generated, tests, tooling).
 const SKIP_DIRS = new Set([
   'node_modules', '.next', '.git', 'workers', 'migrations', 'schema',
   'schemas', 'seed', 'templates', 'docs', '__tests__', 'scripts',
 ])
-const SKIP_PATH_SUBSTR = ['/composer', 'components/composer']
+const SKIP_PATH_SUBSTR = []
 
 const TARGET_DIRS = ['app', 'components']
 

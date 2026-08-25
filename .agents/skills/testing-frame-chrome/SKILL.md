@@ -200,7 +200,7 @@ For the SplitSlider, the bottom-right counter (`NN/MM`) reveals the total frame 
 - **Click-outside closes it**: a `mousedown` listener + `identityRef` closes the dropdown when clicking anywhere outside. Verify by opening ⋮ then clicking the page body — the LOGIN link should disappear from the DOM.
 
 ## Route reconciliation (single global template)
-SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` wraps every route. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome). There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources`, `/interceptor`, and `/test-page` render inside GlobalFrame like every other interior page.
+SINCE the sovereign-template consolidation there is ONE template: `GlobalFrame` wraps every route. `app/(marketing)/layout.tsx` is a pass-through (adds no chrome). There is no per-route exclusion list anymore (`lib/routes.ts` was deleted). `/resources` and `/interceptor` render inside GlobalFrame like every other interior page.
 - Verify: on `/product`, click DEPLOY (`/plans` — `/pricing` is retired and 308-redirects to `/plans`; there should be zero `/pricing` hrefs anywhere) / COMPLIANCE / WHY RTFCT / RESOURCES — the SAME GlobalFrame chrome (top RTFCT bar, left nav with item highlighted, right Access Rail) must persist.
 
 ### Homepage `/` frame + frameless intro (RFT-155 / NVC-001)
