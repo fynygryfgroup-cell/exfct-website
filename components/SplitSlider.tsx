@@ -254,15 +254,15 @@ html.rfth-exec-lock,body.rfth-exec-lock{overflow:hidden;}
   .rfth-exec-grid{scroll-behavior:auto;}
 }
 
-/* Scrollbar replacement: one arrow at the top edge, one at the bottom, nothing
-   in between. Each only exists while there is grid left to travel in that
-   direction, and glows gold when it does. */
-.rfth-exec-step{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;justify-content:center;width:46px;height:26px;padding:0;background:rgba(5,5,5,0.55);border:1px solid rgba(201,162,39,0.30);color:#C9A227;cursor:pointer;backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);opacity:0;pointer-events:none;transition:opacity 320ms ease-in-out,box-shadow 320ms ease-in-out,background-color 320ms ease-in-out;}
+/* Scrollbar replacement: one arrow at the top right, one at the bottom right,
+   nothing in between. Each only exists while there is grid left to travel in
+   that direction. White at rest, gold on hover. */
+.rfth-exec-step{position:absolute;right:6px;z-index:4;display:flex;align-items:center;justify-content:center;width:44px;height:30px;padding:0;background:rgba(5,5,5,0.55);border:1px solid rgba(255,255,255,0.35);color:#FFFFFF;cursor:pointer;backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);opacity:0;pointer-events:none;transition:opacity 320ms ease-in-out,box-shadow 260ms ease-in-out,border-color 260ms ease-in-out,color 260ms ease-in-out;}
 .rfth-exec-step-up{top:6px;}
 .rfth-exec-step-down{bottom:6px;}
-.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;box-shadow:0 0 18px rgba(201,162,39,0.45),inset 0 0 12px rgba(201,162,39,0.12);}
-.rfth-exec-step:hover,.rfth-exec-step:focus-visible{background-color:#cc5500;border-color:#cc5500;color:#FFFFFF;outline:none;}
-.rfth-exec-step svg{width:16px;height:16px;}
+.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;}
+.rfth-exec-step:hover,.rfth-exec-step:focus-visible{color:#C9A227;border-color:#C9A227;box-shadow:0 0 18px rgba(201,162,39,0.45);outline:none;}
+.rfth-exec-step svg{width:18px;height:18px;}
 @media (prefers-reduced-motion:reduce){
   .rfth-exec-step{transition:none;}
 }

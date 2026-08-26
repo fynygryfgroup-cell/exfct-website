@@ -308,13 +308,18 @@ describe('SplitSlider executive scroll arrows', () => {
     expect(scrollBy).toHaveBeenLastCalledWith({ top: -688, behavior: 'smooth' })
   })
 
-  it('glows gold only when live, and sits at the top and bottom edges', () => {
+  it('sits at the top and bottom right, white at rest and gold on hover', () => {
     const { container } = renderHome({ view: 'executive' })
     const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
 
     expect(css).toContain('.rfth-exec-step-up{top:6px;}')
     expect(css).toContain('.rfth-exec-step-down{bottom:6px;}')
-    expect(css).toContain('.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;box-shadow:0 0 18px rgba(201,162,39,0.45)')
+    expect(css).toContain('.rfth-exec-step{position:absolute;right:6px;')
+    expect(css).toContain('border:1px solid rgba(255,255,255,0.35);color:#FFFFFF')
+    expect(css).toContain(
+      '.rfth-exec-step:hover,.rfth-exec-step:focus-visible{color:#C9A227;border-color:#C9A227;box-shadow:0 0 18px rgba(201,162,39,0.45);outline:none;}',
+    )
+    expect(css).toContain('.rfth-exec-step[data-live="true"]{opacity:1;pointer-events:auto;}')
   })
 })
 

@@ -216,7 +216,8 @@ const CONSOLE_CSS = `
 .rft-console-tab:hover,.rft-console-tab:focus-visible{color:#CC5500;outline:none;}
 .rft-console-tab[data-active]{color:#050505;background:#C9A227;}
 /* Three columns, two rows for ABOUT. Narrower areas simply fill fewer cells. */
-.rft-console-body{flex:1 1 auto;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;align-content:flex-start;padding:24px;}
+.rft-console-body{flex:1 1 auto;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;align-content:flex-start;padding:24px;}
+.rft-console-body::-webkit-scrollbar{width:0;height:0;}
 .rft-console-section{min-width:0;}
 .rft-console-section-label{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:0.14em;color:#C9A227;margin-bottom:8px;}
 .rft-console-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
