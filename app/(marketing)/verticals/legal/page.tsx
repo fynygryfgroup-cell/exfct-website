@@ -4,7 +4,7 @@ import { VerticalBriefPage, type VerticalBriefData } from "@/components/brief"
 const brief: VerticalBriefData = {
   metaTitle: "Legal & Law Firm AI Compliance — RTFCT Verticals",
   metaDescription:
-    "ABA ethics rules, state bar AI opinions, privilege preservation, and the data-protection matrix for law firms deploying AI.",
+    "ABA Model Rules 1.1, 1.6, and 5.3, state bar AI ethics opinions, privilege preservation, and court-ready cryptographic attestation for law firms deploying AI.",
   hero: {
     label: "VERTICAL PAGE",
     title: "Legal & Law Firm AI Compliance",
@@ -104,6 +104,16 @@ const brief: VerticalBriefData = {
               { pill: "Effective January 1, 2026", tone: "dated" },
               { penalty: "$10K-$200K per violation" },
               "High-risk AI threshold for automated legal decision tools",
+            ],
+            [
+              "Colorado",
+              "SB 26-189 (ADMT Act)",
+              { pill: "Effective January 1, 2027", tone: "dated" },
+              {
+                penalty:
+                  "Up to $20,000 per violation under the Colorado Consumer Protection Act; 60-day cure period; no private right of action",
+              },
+              "ADMT disclosure and human-review policy enforcement for legal services decisions",
             ],
             [
               "EU",
@@ -286,9 +296,13 @@ const brief: VerticalBriefData = {
   cta: {
     heading: "Next Step",
     body: [
-      "Request the Law Firm AI Compliance Diagnostic. We map your AI deployment against ABA ethics rules, state bar AI opinions, malpractice carrier requirements, and the verified data protection matrix — and deliver a gap analysis with remediation priorities in 72 hours.",
+      "In 72 hours, our Sovereign Vault probe generates court-ready cryptographic proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
+      "We map your AI deployment against ABA Model Rules 1.1 (technology competence), 1.6 (confidentiality), and 5.3 (supervision), as interpreted by AI ethics opinions from your firm's admission jurisdictions (e.g., California Bar Op. 11-2024, Florida Op. 24-1, New York State Bar Op. 1240), and deliver court-ready cryptographic attestation under FRE 902(13) and 902(14).",
     ],
     action: { label: "Request Diagnostic", href: "/contact" },
+    disclaimer: [
+      "Civitas LLC is a technology compliance advisory, not a law firm. The Executive Risk Memorandum is an advisory opinion based on technical telemetry, not legal advice. Client must independently verify all findings with its own counsel. No attorney-client relationship is created. Civitas liability is limited to fees paid or insurance limits, whichever is lower.",
+    ],
   },
   classification:
     "Document Classification: RTFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",

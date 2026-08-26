@@ -19,7 +19,7 @@ export const slides: Slide[] = [
     id: 1,
     label: "THE COMPLIANCE DIVIDE",
     headline: "The Era of Aspirational Governance is Over.",
-    body: `Colorado SB 26-189, Texas RAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance isn't architectural, it's insufficient.`,
+    body: `Colorado SB 26-189, Texas TRAIGA, and California's AB 2013 have closed the window for "reasonable effort." If your AI governance isn't architectural, it's insufficient.`,
     cta: {
       text: "Calculate Your Risk",
       href: "/risk",

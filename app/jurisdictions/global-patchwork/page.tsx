@@ -34,7 +34,7 @@ const REGULATION_LEVELS = [
     examples: [
       {
         name: "Colorado SB 26-189 (ADMT)",
-        description: "Effective January 1, 2027. Notice, disclosure, and opt-out for automated decision-making in consequential domains. The successor to SB 24-205, blocked by federal injunction on April 27, 2026.",
+        description: "Effective January 1, 2027. Notice, disclosure, and opt-out for automated decision-making in consequential domains. The replacement for SB 24-205, repealed on May 14, 2026.",
         penalty: "Notice, disclosure, and opt-out obligations",
       },
       {
@@ -43,7 +43,7 @@ const REGULATION_LEVELS = [
         penalty: "Up to $2,500 per violation",
       },
       {
-        name: "Texas RAIGA",
+        name: "Texas TRAIGA",
         description: "Prohibits AI models designed to induce self-harm, deceive voters, or systematically discriminate.",
         penalty: "Up to $10,000 per infraction",
       },

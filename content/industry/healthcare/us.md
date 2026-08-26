@@ -7,7 +7,7 @@ vertical: healthcare
 
 Healthcare AI is **saving lives**—but it’s also **creating liabilities**.
 
-Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **$1.5M per year**. And that’s just the **federal fine**. Layer on **Colorado’s SB 24-205** ($20K per violation) or **California’s CCPA** ($10K per incident), and you’re staring down a **financial black hole**.
+Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **$1.5M per year**. And that’s just the **federal fine**. Layer on **Colorado’s SB 26-189 (ADMT)** (up to $20K per violation) or **California’s CCPA** ($10K per incident), and you’re staring down a **financial black hole**.
 
 But here’s what most organizations miss: **It’s not just about the fines.** It’s the **class-action lawsuits** from patients whose data was mishandled. It’s the **lost contracts** because you can’t prove compliance to enterprise clients. It’s the **reputational damage** that takes years to repair.
 
@@ -15,7 +15,7 @@ And the worst part? **You probably don’t even know it’s happening.** Most he
 
 ## Why This Matters Now
 
-The HHS is **doubling down**. In 2024, they **expanded HIPAA audits** to include AI systems. In 2025, **Colorado’s SB 24-205** will start enforcing **$20K fines per violation**. And the **FTC**? They’re **cracking down** on AI bias in healthcare diagnostics.
+The HHS is **doubling down**. In 2024, they **expanded HIPAA audits** to include AI systems. From January 1, 2027, **Colorado’s SB 26-189 (ADMT)** starts enforcing **up to $20K per violation**. And the **FTC**? They’re **cracking down** on AI bias in healthcare diagnostics.
 
 If you think you can **wait for clarity**, think again. By 2027, the **patchwork of state and federal laws** will be **even more complex**—and the penalties **even steeper**.
 

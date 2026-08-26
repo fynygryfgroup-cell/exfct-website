@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 }
 
 const verticals = [
-  "Legal: ABA Model Rules, Texas RAIGA, eDiscovery, state bar ethics",
+  "Legal: ABA Model Rules, Texas TRAIGA, eDiscovery, state bar ethics",
   "Healthcare: HIPAA, HITECH, PHI protection, clinical audit trails",
   "Finance: SEC, FINRA, DORA, MiFID II, market abuse detection",
   "Government: EO 14110, FedRAMP path, FISMA, FOIA, state procurement",

@@ -125,7 +125,7 @@ export default function WhyRtfctPage() {
                 wave: "WAVE 3",
                 date: "January 1, 2027",
                 title: "US State ADMT Laws - Colorado, California, Texas",
-                desc: "Colorado SB 26-189 (effective January 1, 2027), California AB 2013 provisions, Texas RAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
+                desc: "Colorado SB 26-189 (effective January 1, 2027), California AB 2013 provisions, Texas TRAIGA, and Connecticut SB 1103. Multi-jurisdictional coverage requirements for automated decision-making.",
                 status: "ROLLING ENFORCEMENT",
               },
               {

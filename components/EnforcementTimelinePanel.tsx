@@ -12,7 +12,7 @@ interface EnforcementEvent {
 
 const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 1, date: 'AUG 2, 2026', title: 'EU AI Act Article 50', jurisdiction: 'EU', description: 'Chatbot identification and AI-generated content disclosure', status: 'imminent' },
-  { id: 2, date: 'JAN 1, 2026', title: 'Texas RAIGA 2.0', jurisdiction: 'US-TX', description: 'Categorical AI bans for government and private sector', status: 'active' },
+  { id: 2, date: 'JAN 1, 2026', title: 'Texas TRAIGA 2.0', jurisdiction: 'US-TX', description: 'Categorical AI bans for government and private sector', status: 'active' },
   { id: 3, date: 'JAN 1, 2026', title: 'California AI Laws', jurisdiction: 'US-CA', description: 'AB 2013 and SB 942 - training-data disclosure and content provenance', status: 'active' },
   { id: 4, date: 'FEB 2026', title: 'Illinois AI Video Interview Act', jurisdiction: 'US-IL', description: 'Employer consent for AI interview analysis', status: 'active' },
   { id: 5, date: 'AUG 2025', title: 'EU AI Act GPAI', jurisdiction: 'EU', description: 'General Purpose AI systemic risk obligations', status: 'active' },

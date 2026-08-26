@@ -11,7 +11,7 @@ abstract: |
   **Key findings:**
   - HIPAA's annual cap for identical provisions is **$2,190,294**, not the $1.5M figure that circulates in vendor material.
   - The SEC's 2024 AI washing actions were **two firms** — Delphia ($225,000) and Global Predictions ($175,000) — not a wave of a dozen.
-  - Colorado's AI Act (SB 24-205) is **delayed, not active**; its penalty route runs through the Colorado Consumer Protection Act.
+  - Colorado's SB 24-205 was **repealed in May 2026** and replaced by **SB 26-189 (ADMT)**, effective January 1, 2027; its penalty route runs through the Colorado Consumer Protection Act.
   - What separates a manageable settlement from a catastrophic judgment is not the size of the statutory maximum. It is the quality of the compliance evidence an organization can produce on demand.
 ---
 
@@ -78,10 +78,10 @@ abstract: |
 | Texas | HB 149 (TRAIGA) | Effective January 1, 2026 | $10,000-$200,000 per violation; up to $40,000/day continuing | AI systems used in credit, insurance, or employment decisions that pose "serious risk of harm" |
 | Illinois | BIPA (740 ILCS 14) | Active | $1,000 (negligent) / $5,000 (intentional) per violation + attorney fees | Biometric data in e-discovery, document authentication, or physical access control |
 | New York City | Local Law 144 | Active | $500 first violation; $1,500 per subsequent violation/day | Automated employment decision tools (AEDT) used in hiring within NYC |
-| Colorado | SB 24-205 | Delayed; anticipated late 2026/early 2027 | Up to $20,000 per violation (via Colorado Consumer Protection Act) | "Consequential decisions" in employment, lending, insurance, healthcare, and legal |
+| Colorado | SB 26-189 (ADMT Act) | Effective January 1, 2027 | Up to $20,000 per violation (via Colorado Consumer Protection Act); 60-day cure period | "Consequential decisions" in employment, lending, insurance, healthcare, and legal |
 | California | CCPA/CPRA | Active | $2,663 per violation; $7,988 for intentional or minor-related | AI processing of consumer personal information without adequate controls |
 
-**Sources:** [Texas Legislature HB 149](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB149); [Illinois BIPA 740 ILCS 14](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004&ChapterID=57); [NYC Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page); [Colorado SB 24-205](https://leg.colorado.gov/bills/sb24-205); [CPPA Civil Penalties](https://cppa.ca.gov/regulations/cpi_adjustment.html)
+**Sources:** [Texas Legislature HB 149](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB149); [Illinois BIPA 740 ILCS 14](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004&ChapterID=57); [NYC Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page); [Colorado SB 26-189](https://leg.colorado.gov/bills/sb26-189); [CPPA Civil Penalties](https://cppa.ca.gov/regulations/cpi_adjustment.html)
 
 ## THE VERIFIED GLOBAL EXPOSURE MODEL
 

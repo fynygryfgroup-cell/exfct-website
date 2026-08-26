@@ -114,7 +114,7 @@ With federal legislation stalled, US states have taken the lead in regulating AI
 
 #### 3.1.1 Colorado: The First Mover
 
-Colorado was the first state to pass a comprehensive AI law. The Colorado AI Act (SB 24-205), signed into law by Governor Jared Polis in May 2024, focuses on:
+Colorado was the first state to pass a comprehensive AI law. The Colorado AI Act (SB 24-205), signed into law by Governor Jared Polis in May 2024, was repealed on May 14, 2026 and replaced by SB 26-189 (ADMT), effective January 1, 2027. The successor statute retains the same structural obligations:
 
 - High-risk AI systems: Defined as AI that makes or substantially influences "consequential decisions" (e.g., employment, housing, credit, healthcare).
 - Impact assessments: Companies must conduct annual impact assessments for high-risk systems, including testing for bias and discrimination.

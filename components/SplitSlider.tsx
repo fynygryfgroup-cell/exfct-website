@@ -48,7 +48,7 @@ const SLIDES: Slide[] = [
     id: 4,
     contentType: 'text-first',
     headline: 'COLORADO SB 26-189 — JANUARY 1, 2027',
-    subhead: 'Automated Decision-Making Technology. Notice, disclosure, and opt-out for consequential decisions. The replacement law that survived federal preemption.',
+    subhead: 'Automated Decision-Making Technology. Notice, disclosure, and opt-out for consequential decisions. The replacement for SB 24-205, repealed on May 14, 2026.',
     image: '/assets/slides/slide-04.webp',
     imageAlt: 'The Colorado State Capitol under a gathering sky, a statute date overlaid.',
     cta: { label: 'GET FRAMEWORK', href: '/resources' },

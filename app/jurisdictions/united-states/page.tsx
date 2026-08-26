@@ -11,7 +11,7 @@ const STATE_LAWS = [
     name: "Colorado SB 26-189 (ADMT)",
     status: "EFFECTIVE JANUARY 1, 2027",
     penalty: "NOTICE • DISCLOSURE • OPT-OUT",
-    description: "Automated Decision-Making Technology. Notice, disclosure, and opt-out for consequential decisions. The successor to SB 24-205, which was blocked by federal injunction on April 27, 2026.",
+    description: "Automated Decision-Making Technology. Notice, disclosure, and opt-out for consequential decisions. The replacement for SB 24-205, which was repealed on May 14, 2026.",
     impact: "Duty of care for developers and deployers to prevent algorithmic discrimination in consequential decisions (housing, lending, healthcare, employment).",
   },
   {
@@ -22,7 +22,7 @@ const STATE_LAWS = [
     impact: "Affects developers, platforms, and employers deploying Generative AI or frontier models in CA.",
   },
   {
-    name: "Texas RAIGA",
+    name: "Texas TRAIGA",
     status: "IN EFFECT",
     penalty: "UP TO $10,000 PER INFRACTION",
     description: "Prohibits AI models designed to induce self-harm, deceive voters, or systematically discriminate.",
