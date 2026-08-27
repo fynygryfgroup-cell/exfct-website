@@ -20,6 +20,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/checkout',
+        destination: '/plans',
+        permanent: true,
+      },
+      {
         source: '/demo',
         destination: '/contact',
         permanent: false,
