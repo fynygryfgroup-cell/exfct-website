@@ -8,10 +8,10 @@ excerpt: "Enterprises using AI across multiple industries and jurisdictions face
 
 Enterprises using AI across multiple industries and jurisdictions face a patchwork of compliance requirements. Non-compliance can result in:
 
-- HIPAA: $1.5M maximum annual criminal penalty per violation category (healthcare).
+- HIPAA: criminal penalties under 42 U.S.C. § 1320d-6 range from $50,000/1 year (knowing violation) to $250,000/10 years (offenses for personal gain or malicious harm). Civil penalties (2026 inflation-adjusted) range from $145 to $73,011 per violation, with annual category caps up to $2,190,294.
 - GLBA: $100K per violation, $10M aggregate (finance).
 - GDPR: €20M or 4% of global annual turnover (EU data).
-- EU AI Act: €35M or 7% of global annual turnover (high-risk AI systems).
+- EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 
 Without a unified compliance framework, enterprises risk fines, lawsuits, and lost contracts.
 

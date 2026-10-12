@@ -145,8 +145,8 @@ export default function CoveragePage() {
             rows={[
               ["Public records retention for AI decisions", "State public records laws", "Automated: 1,095-day immutable storage with FOIA-ready artifact generation"],
               ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
-              ["Procurement AI coverage", "FedRAMP / StateRAMP", "Path: FedRAMP-ready infrastructure in development"],
-              ["Bias and equity auditing", "EO 14110 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
+              ["Procurement AI coverage", "FedRAMP / StateRAMP", "Path: FedRAMP authorization path in progress"],
+              ["Bias and equity auditing", "EO 14409 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
               ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
             ]}
           />

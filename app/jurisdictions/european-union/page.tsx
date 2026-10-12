@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export const metadata: Metadata = {
   title: "European Union — The EU AI Act: Global Standard-Setter | RTFCT",
@@ -15,22 +16,22 @@ const IMPLEMENTATION_TIMELINE = [
   {
     phase: "Phase 2: GPAI Rules (2nd Wave)",
     date: "AUGUST 2, 2025",
-    description: "General-Purpose AI (GPAI) systems must comply with transparency and risk management obligations.",
+    description: "GPAI model rules (Articles 53–55) take effect. Transparency obligations under Article 50 are separate and take effect August 2, 2026 (see Phase 3).",
   },
   {
     phase: "Phase 3: Article 50 Transparency (3rd Wave)",
     date: "AUGUST 2, 2026",
-    description: "Article 50 applies to general-purpose AI systems (transparency, systemic risk evaluation) and chatbot/biometric disclosure obligations. It does not apply to high-risk systems.",
+    description: "Article 50 transparency obligations take effect: chatbot identification, deepfake disclosure, and labeling of AI-generated content. (GPAI model rules under Articles 53–55 have applied since August 2, 2025.) California SB 942 content provenance lands alongside it. High-risk obligations are not yet in scope.",
   },
   {
     phase: "Phase 4: Annex III High-Risk Enforcement",
     date: "DECEMBER 2, 2027",
-    description: "Annex III high-risk systems enter full enforcement — conformity assessments, CE marking, human oversight (Article 14), and post-market monitoring (Article 72) become mandatory. Delayed from August 2026 by the Omnibus agreement (May 2026).",
+    description: "Annex III high-risk systems enter full enforcement — conformity assessments, CE marking, human oversight (Article 14), and post-market monitoring (Article 72) become mandatory. Deferred from August 2, 2026 by the Digital Omnibus on AI, Regulation (EU) 2026/1744.",
   },
   {
     phase: "Phase 5: Annex I Safety-Critical",
     date: "AUGUST 2, 2028",
-    description: "Annex I safety-embedded AI systems enter full enforcement.",
+    description: "Annex I safety-embedded AI systems enter full enforcement, alongside accelerating sector-specific regimes.",
   },
 ];
 
@@ -80,7 +81,7 @@ const COMPLIANCE_REQUIREMENTS = [
   },
   {
     requirement: "Logging & Record-Keeping",
-    description: "Log all AI system operations for traceability and retain records for at least 10 years.",
+    description: "Log all AI system operations for traceability (Article 12) and retain automatically generated logs for a minimum of 6 months (Articles 19 and 26(6)). RTFCT retains for 1,095 days — exceeding the regulatory floor by over 2 years to cover civil litigation and product liability windows.",
   },
   {
     requirement: "Transparency Obligations",
@@ -107,7 +108,8 @@ export default function JurisdictionsEuropeanUnionPage() {
           The EU AI Act is the most advanced and comprehensive AI regulation globally. Even with a reduced
           implementation schedule, it sets the standard for compliance worldwide. Its risk-based approach
           and extraterritorial reach mean that any business operating in the EU market must comply—or face
-          penalties of up to €35M or 7% of global turnover.
+          penalties of up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)),
+          and up to €35M or 7% for prohibited practices (Article 99(3)).
         </p>
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <Link href="/plans" className="prague-btn">
@@ -138,6 +140,7 @@ export default function JurisdictionsEuropeanUnionPage() {
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {phase.description}
                 </p>
+                {isOmnibusDate(phase.date) && <OmnibusSource />}
               </article>
             ))}
           </div>

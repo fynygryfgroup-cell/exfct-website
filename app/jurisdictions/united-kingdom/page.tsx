@@ -29,7 +29,7 @@ const UK_REGULATORS = [
     name: "Ofcom",
     domain: "Communications & Media",
     enforcement: "Oversees AI use in broadcasting, telecommunications, and online content (e.g., deepfakes, misinformation).",
-    penalty: "Fines up to £250,000 or 5% of relevant revenue.",
+    penalty: "Fines up to £18M or 10% of qualifying worldwide revenue (Online Safety Act 2023).",
   },
   {
     name: "MHRA (Medicines and Healthcare Products Regulatory Agency)",
@@ -75,11 +75,11 @@ const KEY_LEGISLATION = [
   },
   {
     name: "Equality Act 2010",
-    description: "Prohibits discrimination in AI-driven decisions (e.g., hiring, lending) and requires bias audits for high-risk systems.",
+    description: "Prohibits discrimination in AI-driven decisions (e.g., hiring, lending). The Equality and Human Rights Commission may investigate systemic AI-related discrimination.",
   },
   {
     name: "Consumer Rights Act 2015",
-    description: "Holds businesses liable for AI-generated outputs that cause harm or mislead consumers (e.g., chatbots, recommendation systems).",
+    description: "Governs consumer rights for goods and services, including those delivered by AI. Misleading AI-generated outputs may constitute unfair commercial practices.",
   },
   {
     name: "Automated and Electric Vehicles Act 2018",

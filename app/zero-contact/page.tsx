@@ -23,7 +23,7 @@ export default function ZeroContactPage() {
         </p>
         <p>
           For CIVITAS and RTFCT, that model is fundamentally incompatible with statutory compliance.
-          When regulatory deadlines carry uncapped fines ($20,000 per violation under state laws),
+          When regulatory deadlines carry fines enforced by state attorneys general (e.g., up to $20,000 per violation under the Colorado Consumer Protection Act for SB 26-189 violations; 60-day cure period applies through 2029),
           organizations do not have 90 days to negotiate a statement of work. Compliance
           infrastructure must deploy at the speed of software.
         </p>

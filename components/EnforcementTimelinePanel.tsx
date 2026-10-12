@@ -1,5 +1,6 @@
 "use client"
 import React, { useEffect, useRef } from 'react';
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 interface EnforcementEvent {
   id: number;
@@ -20,7 +21,7 @@ const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 8, date: 'JAN 1, 2027', title: 'Colorado Chatbot Safety Law', jurisdiction: 'US-CO', description: 'SB 26-1263 - Chatbot transparency and safety requirements', status: 'imminent' },
   { id: 9, date: 'DEC 2, 2027', title: 'EU AI Act Annex III', jurisdiction: 'EU', description: 'Full high-risk AI operator obligations', status: 'upcoming' },
   { id: 10, date: 'AUG 2, 2028', title: 'EU AI Act Annex I', jurisdiction: 'EU', description: 'Safety-embedded AI systems full enforcement', status: 'upcoming' },
-  { id: 11, date: '2027', title: 'FedRAMP / EO 14110', jurisdiction: 'US-FED', description: 'Federal AI governance and risk management requirements', status: 'upcoming' },
+  { id: 11, date: '2027', title: 'FedRAMP / EO 14409', jurisdiction: 'US-FED', description: 'Federal AI governance and risk management requirements', status: 'upcoming' },
   { id: 12, date: 'Q1 2027', title: 'SEC / FINRA / DORA', jurisdiction: 'US-EU', description: 'Financial sector AI coverage and operational resilience', status: 'upcoming' },
   { id: 13, date: '2027', title: 'HIPAA AI Requirements', jurisdiction: 'US-FED', description: 'Healthcare AI privacy and security obligations', status: 'upcoming' },
   { id: 14, date: '2027', title: 'State AI Acts', jurisdiction: 'US-STATE', description: 'Multiple state-level AI governance laws coming online', status: 'upcoming' },
@@ -99,7 +100,7 @@ export default function EnforcementTimelinePanel() {
               <div style={getDateStyle(event.status)}>{event.date}</div>
               <div style={titleStyle}>{event.title}</div>
               <div style={getJurisdictionStyle(event.status)}>{event.jurisdiction}</div>
-              <div style={descriptionStyle}>{event.description}</div>
+              <div style={descriptionStyle}>{event.description}{isOmnibusDate(event.date) && <OmnibusSource />}</div>
               <div style={getStatusLabelStyle(event.status)}>{style.label}</div>
             </div>
           );

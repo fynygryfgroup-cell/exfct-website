@@ -12,7 +12,7 @@ Failure to comply with eDiscovery requests can result in:
 Sanctions (e.g., adverse inference rulings, case dismissals).
 Monetary penalties (e.g., fines for spoliation of evidence).
 Reputational damage (e.g., loss of client trust).
-In In re Adobe Inc. Privacy Litigation (2021), the court sanctioned Adobe for failing to produce AI-generated logs, demonstrating the legal risks of black-box systems.
+In December 2021, J.P. Morgan Securities admitted to widespread recordkeeping failures and paid $200 million ($125M to the SEC, $75M to the CFTC). From at least January 2018 through November 2020, employees at every level — including managing directors — discussed securities business on personal devices and messaging apps, and none of those records were preserved. The firm had policies prohibiting off-channel communications; what it lacked was system-enforced capture. The penalty was for the missing records themselves.
 
 ## STRUCTURAL REQUIREMENTS
 

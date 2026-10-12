@@ -24,7 +24,7 @@ describe('EnforcementTimelinePanel', () => {
       'Colorado Chatbot Safety Law',
       'EU AI Act Annex III',
       'EU AI Act Annex I',
-      'FedRAMP / EO 14110',
+      'FedRAMP / EO 14409',
       'SEC / FINRA / DORA',
       'HIPAA AI Requirements',
       'State AI Acts',

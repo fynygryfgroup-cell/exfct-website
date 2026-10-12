@@ -6,8 +6,8 @@ excerpt: "Aspirational governance frameworks rely on manual processes, self-repo
 ---
 ## THE REGULATORY EXPOSURE
 
-Aspirational governance frameworks rely on manual processes, self-reporting, and post-hoc audits to demonstrate compliance. This approach fails under modern regulatory scrutiny, where fines for non-compliance can reach $1.5M per violation category under HIPAA or €35M under the EU AI Act.
-Courts and regulators have repeatedly rejected arguments that "reasonable effort" or "good faith" compliance is sufficient. In In re Adobe Inc. Privacy Litigation (2021), the court ruled that manual logs and self-reported compliance do not meet the standard of proof required to avoid penalties.
+Aspirational governance frameworks rely on manual processes, self-reporting, and post-hoc audits to demonstrate compliance. This approach fails under modern regulatory scrutiny, where civil penalties can reach $2.19M annually per identical provision under HIPAA (Tier 4, 2026 inflation-adjusted) or up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)) under the EU AI Act.
+Courts and regulators have repeatedly rejected arguments that "reasonable effort" or "good faith" compliance is sufficient. In December 2021, J.P. Morgan Securities admitted to widespread recordkeeping failures and paid $200 million ($125M to the SEC, $75M to the CFTC). From at least January 2018 through November 2020, employees at every level — including managing directors — discussed securities business on personal devices and messaging apps, and none of those records were preserved. The firm had policies prohibiting off-channel communications; what it lacked was system-enforced capture. The penalty was for the missing records themselves.
 
 ## STRUCTURAL REQUIREMENTS
 

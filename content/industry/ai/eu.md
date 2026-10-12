@@ -7,7 +7,7 @@ vertical: ai
 
 EU AI Act: €35M Fines Are Just the Start
 
-The EU AI Act classifies **most AI systems as high-risk**. Fines can hit **€35M or 7% of global revenue**. And if you can’t prove compliance, **you’re out of the EU market**.
+The EU AI Act classifies AI systems by risk, with strict obligations for **high-risk** uses. Fines can hit **€15M or 3% of global revenue** for high-risk non-compliance, and **€35M or 7%** for prohibited practices. And if you can’t prove compliance, **you’re out of the EU market**.
 
 ## Why This Matters Now
 
@@ -19,7 +19,7 @@ Here’s what you need to **prove compliance**:
 - **Human oversight** for high-risk decisions.
 - **Immutable logs** for audits and inspections.
 
-Fail on **any** of these, and you’re looking at **€35M fines—or being banned from the EU market entirely**.
+Fail on **any** of these, and you’re looking at **fines up to €15M or 3%—or being banned from the EU market entirely**.
 
 ## How RTFCT Fixes This
 
@@ -33,7 +33,7 @@ No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
 
 | **Without RTFCT** | **With RTFCT** |
 |-------------------|----------------|
-| No risk assessments → **€35M fines** | Automated compliance → **Full coverage** |
+| No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual logs → **Human error risk** | Immutable audit trails → **Zero gaps** |
 | Cross-border data → **Regulatory violations** | EU data residency → **Full compliance** |
 

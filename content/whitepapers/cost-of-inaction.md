@@ -87,7 +87,7 @@ abstract: |
 
 | Jurisdiction | Law | Status | Maximum Penalty |
 |--------------|-----|--------|-----------------|
-| European Union | EU AI Act (Regulation 2024/1689) | Prohibited practices active Feb 2025; high-risk obligations Aug 2026 | EUR 35M or 7% global turnover (prohibited practices); EUR 15M or 3% (other violations) |
+| European Union | EU AI Act (Regulation 2024/1689) | Prohibited practices active Feb 2025; Annex III high-risk obligations Dec 2, 2027 ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)) | EUR 35M or 7% global turnover (prohibited practices); EUR 15M or 3% (other violations) |
 | European Union | GDPR (Regulation 2016/679) | Active since May 2018 | EUR 20M or 4% global turnover (serious); EUR 10M or 2% (less serious) |
 | European Union | DORA (Regulation 2022/2554) | Fully applicable January 17, 2025 | EUR 10M or 10% of annual turnover |
 | United Kingdom | UK GDPR | Active | GBP 17.5M or 4% global turnover |

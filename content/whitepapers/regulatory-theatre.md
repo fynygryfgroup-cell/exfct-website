@@ -22,7 +22,7 @@ The European Parliament’s original proposal for the AI Act was ambitious. Led 
 
 - Strict risk categories: A tiered system with clear definitions for "unacceptable risk," "high-risk," and "limited-risk" AI systems. Unacceptable risk systems—such as social scoring and certain biometric surveillance tools—would be outright banned.
 - Broad prohibited practices: The Parliament sought to prohibit not only harmful applications but also those that could lead to discrimination, manipulation, or exploitation of vulnerable groups.
-- Strong enforcement: Proposals included hefty fines (up to 6% of global turnover) and a new European AI Board to oversee compliance.
+- Strong enforcement: Proposals included hefty fines (up to 6% of global turnover) (The final Act set maximum penalties at 7% for prohibited practices under Article 5, and 3% for high-risk non-compliance under Article 99(4).) and a new European AI Board to oversee compliance.
 
 The Parliament’s version reflected a precautionary approach, prioritizing fundamental rights and ethical considerations over industry flexibility.
 
@@ -114,36 +114,17 @@ With federal legislation stalled, US states have taken the lead in regulating AI
 
 #### 3.1.1 Colorado: The First Mover
 
-Colorado was the first state to pass a comprehensive AI law. The Colorado AI Act (SB 24-205), signed into law by Governor Jared Polis in May 2024, was repealed on May 14, 2026 and replaced by SB 26-189 (ADMT), effective January 1, 2027. The successor statute retains the same structural obligations:
+Colorado was the first state to pass a comprehensive AI law. The Colorado AI Act (SB 24-205), signed into law by Governor Jared Polis in May 2024 — which included impact assessments and a duty of care — was repealed.
 
-- High-risk AI systems: Defined as AI that makes or substantially influences "consequential decisions" (e.g., employment, housing, credit, healthcare).
-- Impact assessments: Companies must conduct annual impact assessments for high-risk systems, including testing for bias and discrimination.
-- Transparency: Requires disclosures for AI-generated content and automated decision-making.
-- Right to opt-out: Consumers can opt out of automated profiling for consequential decisions.
+Colorado SB 26-189 (signed May 14, 2026; effective January 1, 2027) requires pre-use notice, post-adverse outcome disclosure within 30 days, consumer rights to access and correct data and request meaningful human review, and 3-year record retention. Enforcement by the AG under the Colorado Consumer Protection Act. 60-day cure period (sunsets January 1, 2030). No private right of action.
 
-Key definition: "High-risk AI" in Colorado includes systems that "materially affect" a consumer’s access to essential services or opportunities.
+#### 3.1.2 California: Fragmented by Design
 
-#### 3.1.2 California: The Gold Standard (For Now)
-
-California’s AI Transparency and Accountability Act (AB 2930), signed by Governor Gavin Newsom in October 2024, is the most ambitious state-level AI law to date. It includes:
-
-- Broad definition of AI: Covers any system that uses machine learning, neural networks, or statistical methods to perform tasks that would otherwise require human intelligence.
-- High-risk categories: Includes AI used in employment, education, housing, credit, healthcare, and law enforcement.
-- Bias audits: Requires annual bias audits for high-risk systems, conducted by independent third parties.
-- Algorithmic transparency: Companies must provide consumers with explanations of how AI systems make decisions that affect them.
-- Private right of action: Allows individuals to sue companies for violations, creating a powerful enforcement mechanism.
-
-Key definition: "Automated decision-making" in California is defined as "any process that uses AI to make or substantially influence decisions that have legal or similarly significant effects on consumers."
+California AB 2013 (training data transparency, signed September 2024) requires generative AI developers to disclose training data summaries. AB 2930, the proposed automated decision tools bill, did not pass the Legislature in 2024. California AI legislation remains fragmented — with SB 942 (content provenance) and AB 2013 enacted, but no comprehensive horizontal AI statute.
 
 #### 3.1.3 Texas: Business-Friendly Regulation
 
-Texas’s approach to AI regulation is more industry-friendly. The Texas AI Innovation Act (HB 30), signed by Governor Greg Abbott in June 2025, focuses on:
-
-- Narrow definition of high-risk AI: Limited to systems that pose a "serious risk of harm" to consumers, excluding many business-to-business (B2B) applications.
-- Voluntary guidelines: Encourages companies to adopt the NIST AI RMF but does not mandate it.
-- Sandbox for innovation: Creates a regulatory sandbox for AI startups to test new technologies without full compliance requirements.
-
-Key definition: "High-risk AI" in Texas is defined as systems that "pose a foreseeable risk of substantial injury or death."
+Texas’s approach to AI regulation is more industry-friendly. The Texas Responsible Artificial Intelligence Governance Act (TRAIGA, HB 149), signed by Governor Greg Abbott in June 2025 and effective January 1, 2026, establishes a tiered penalty approach with fines from $10,000 to $200,000 per violation, with higher penalties for uncurable violations.
 
 #### 3.1.4 Illinois: Sector-Specific Rules
 
@@ -348,7 +329,7 @@ The traditional approach to compliance is checklist-based: companies identify th
 
 ### 6.3 The Solution: Structural Compliance
 
-The only defensible posture in the face of the compliance gap is structural compliance: a framework that anticipates all regulatory variants and builds for the strictest possible interpretation. Structural compliance has three pillars:
+The most defensible posture in the face of the compliance gap is structural compliance: a framework that anticipates all regulatory variants and builds for the strictest possible interpretation. Structural compliance has three pillars:
 
 #### 6.3.1 Anticipatory Compliance
 

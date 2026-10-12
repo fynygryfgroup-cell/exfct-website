@@ -6,7 +6,7 @@ excerpt: "A global finance firm (anonymized as 'Firm Y') used black-box AI syste
 ---
 ## THE REGULATORY EXPOSURE
 
-A global finance firm (anonymized as "Firm Y") used black-box AI systems for credit scoring, fraud detection, and trading. Under GLBA (15 U.S. Code § 6801) and EU AI Act (Article 6), the firm risked $10M in aggregate fines and €35M or 7% of global turnover for non-compliant AI systems.
+A global finance firm (anonymized as "Firm Y") used black-box AI systems for credit scoring, fraud detection, and trading. Under GLBA (15 U.S. Code § 6801) and EU AI Act (Article 6), the firm risked GLBA penalties of up to $100,000 per violation (16 USC 6805) and EU AI Act fines of up to €15M or 3% of global turnover for high-risk non-compliance (Article 99(4)).
 The Consumer Financial Protection Bureau (CFPB) and European Data Protection Board (EDPB) had both issued guidance warning against black-box AI in financial services, signaling imminent enforcement actions.
 
 ## STRUCTURAL REQUIREMENTS

@@ -7,7 +7,7 @@ vertical: government
 
 EU Government: GDPR + AI Act + Public Sector Rules = A €50M+ Problem
 
-GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds **€35M** for high-risk AI. And **public sector rules** (e.g., **NIS2**) pile on **another €10M+**. If you’re a government agency or contractor, you’re **juggling all three**.
+GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds up to **€15M or 3%** for high-risk AI non-compliance (Article 99(4)). And **public sector rules** (e.g., **NIS2**) pile on **another €10M+**. If you’re a government agency or contractor, you’re **juggling all three**.
 
 ## Why This Matters Now
 
@@ -27,7 +27,7 @@ No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
 
 | **Without RTFCT** | **With RTFCT** |
 |-------------------|----------------|
-| No risk assessments → **€35M fines** | Automated compliance → **Full coverage** |
+| No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual incident reporting → **Human error risk** | Real-time monitoring → **Zero gaps** |
 | Cross-border data → **Regulatory violations** | EU data residency → **Full compliance** |
 

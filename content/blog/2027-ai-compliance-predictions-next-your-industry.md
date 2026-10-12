@@ -9,7 +9,7 @@ excerpt: "2027 will bring even greater compliance challenges, with regulators ex
 2027 will bring even greater compliance challenges, with regulators expanding enforcement and organizations facing higher stakes. Key predictions include:
 
 - US Federal AI Law: Expected to pass in 2026, with fines and criminal penalties for non-compliance.
-- EU AI Act Full Enforcement: €35M fines for high-risk AI systems.
+- EU AI Act Full Enforcement (December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng))): up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 - Expanded State Laws: More US states will adopt AI-specific regulations (e.g., New York, Texas).
 - Cross-Border Crackdowns: Increased cooperation between US and EU regulators to enforce compliance.
 
@@ -44,9 +44,9 @@ RTFCT helps organizations prepare for 2027 through:
 
 2027 Predictions:
 
-- US Federal AI Law: Fines of $1M–$10M for non-compliance.
-- EU AI Act: €35M fines for high-risk AI systems.
-- State Laws: $20K–$100K per violation for AI governance failures.
+- US Federal AI Law (PROJECTED, NOT ENACTED): Fines of $1M–$10M for non-compliance. These US federal figures are projections based on legislative proposals, not enacted law.
+- EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
+- State Laws: $20K–$100K per violation for AI governance failures (projection based on pending state legislative proposals).
 - Cross-Border Enforcement: Increased cooperation between US and EU regulators.
 
 [ACCESS THE REGULATORY FEED](/resources/whitepapers)

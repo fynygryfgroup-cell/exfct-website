@@ -10,9 +10,9 @@ For example:"
 Regulations such as HIPAA, GDPR, and the EU AI Act require real-time policy enforcement to prevent non-compliant AI interactions. Without this, organizations face fines, lawsuits, and reputational damage.
 For example:
 
-- HIPAA: $1.5M maximum annual criminal penalty per violation category for unauthorized PHI access.
+- HIPAA: criminal penalties under 42 U.S.C. § 1320d-6 range from $50,000/1 year (knowing violation) to $250,000/10 years (offenses for personal gain or malicious harm). Civil penalties (2026 inflation-adjusted) range from $145 to $73,011 per violation, with annual category caps up to $2,190,294.
 - GDPR: €20M or 4% of global annual turnover for non-compliant data processing.
-- EU AI Act: €35M or 7% of global annual turnover for high-risk AI systems lacking real-time controls.
+- EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 
 ## STRUCTURAL REQUIREMENTS
 

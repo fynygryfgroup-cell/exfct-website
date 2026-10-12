@@ -16,14 +16,13 @@ const dossier: EnforcementDossier = {
   subtitle:
     "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
   context:
-    "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to 35 million EUR or 7% of global turnover, plus market withdrawal, plus criminal liability for individuals.",
+    "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)), plus market withdrawal.",
   dates: [
     "NOW: GDPR applies to all AI systems processing personal data of EU residents",
-    "AUGUST 2, 2026: EU AI Act Article 50 applies to general-purpose AI systems (transparency, systemic risk evaluation) and chatbot/biometric disclosure obligations",
-    "AUGUST 2, 2026: EU AI Act transparency obligations (Article 52) apply to chatbots and biometric systems",
+    "AUGUST 2, 2026: EU AI Act Article 50 transparency obligations take effect: chatbot identification, deepfake disclosure, and labeling of AI-generated content. (GPAI model obligations under Articles 53–55 have applied since August 2, 2025.) It does not apply to high-risk systems",
     "Q4 2026: First market surveillance authority enforcement actions with evidentiary requirements",
-    "DECEMBER 2, 2027: EU AI Act Annex III high-risk systems enter full enforcement. Article 14 human oversight becomes mandatory",
-    "AUGUST 2, 2028: EU AI Act Annex I safety-critical systems enter full enforcement",
+    "DECEMBER 2, 2027: EU AI Act Annex III high-risk systems enter full enforcement. Article 14 human oversight becomes mandatory. Deferred from August 2, 2026 by the Digital Omnibus on AI, Regulation (EU) 2026/1744",
+    "AUGUST 2, 2028: EU AI Act Annex I safety legislation — product-embedded high-risk AI systems enter full enforcement",
     "Conformity assessment body accreditation is ongoing. Notable bodies: TUV SUD, BSI, DEKRA. Accreditation timelines vary by member state",
   ],
   scope:
@@ -99,7 +98,7 @@ const dossier: EnforcementDossier = {
     {
       title: "ARTICLE 85 (REMEDIES AND PENALTIES)",
       requirement:
-        "Non-compliant AI systems are subject to market withdrawal, fines, and criminal liability. Evidence of compliance must be defensible.",
+        "Non-compliant AI systems are subject to market withdrawal and fines of up to €15M or 3% of global turnover (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)). Evidence of compliance must be defensible.",
       solution:
         "The complete evidentiary chain in the VLT provides defensible proof of compliance. Every system change, every training update, every inference, and every human oversight record is cryptographically sealed. The compliance record is court- and regulator-ready.",
       coverage: "FULL STRUCTURAL COVERAGE",
@@ -127,7 +126,7 @@ const dossier: EnforcementDossier = {
     {
       title: "Multi-Lingual Transparency Disclosure",
       description:
-        "Automatic generation of Article 52 disclosures in all 24 EU languages.",
+        "Automated generation of Article 50 disclosures that are clear and accessible to the people interacting with AI systems. Multi-language disclosure is a product capability, not a statutory requirement.",
     },
     {
       title: "Market Surveillance Evidence",
@@ -151,16 +150,17 @@ const dossier: EnforcementDossier = {
     "Article 13 technical documentation auto-generation",
     "Article 14 human oversight enforcement and logging",
     "Article 15 accuracy, robustness, and cybersecurity monitoring",
-    "Article 50 general-purpose AI model systemic risk logging",
-    "Article 52 transparency disclosure automation",
+    "Article 12 automatic logging for high-risk systems (6-month minimum retention under Articles 19 and 26(6))",
+    "Article 50 transparency disclosure automation (interactive systems and AI-generated content)",
+    "Articles 53–55 general-purpose AI model obligations logging",
     "Article 71 post-market monitoring and reporting",
     "Article 85 defensible compliance evidence",
     "GDPR Articles 5, 13, 14, 15, 22, 35 alignment",
-    "Multi-lingual transparency disclosure (24 EU languages)",
+    "Multi-lingual transparency disclosure",
     "Market surveillance evidence package generation",
     "Cross-border EU and US coverage",
     "Priority EU regulatory update notifications",
-    "1,095-day immutable VLT retention",
+    "1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6))",
   ],
   compliance: {
     heading: "EU COMPLIANCE",

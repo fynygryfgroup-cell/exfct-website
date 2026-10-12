@@ -10,7 +10,7 @@ const brief: VerticalBriefData = {
     title: "Healthcare AI Compliance",
     subtitle: "When Patient Outcomes and Legal Exposure Converge",
     body: [
-      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention mandate, FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. RTFCT addresses the architectural layer beneath it.",
+      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention mandate for compliance documentation (medical record retention varies by state), FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. RTFCT addresses the architectural layer beneath it.",
     ],
   },
   terrain: {
@@ -31,13 +31,13 @@ const brief: VerticalBriefData = {
             [
               "PHI access controls",
               "45 CFR 164.312(a)",
-              "HHS OCR investigations average 18-24 months; penalties capped at $2.19M annually per identical provision",
+              "HHS OCR investigations average 18-24 months; civil penalties up to $2.19M annually per identical provision (Tier 4, 2026 inflation-adjusted)",
               "Interceptor enforces role-based PHI access at inference time; Sovereign Vault isolates PHI in single-tenant, region-specific environments",
             ],
             [
               "Audit trail retention",
               "45 CFR 164.316(b)(2)(i)",
-              "Six-year minimum; OCR expects contemporaneous logs during investigation",
+              "Six-year minimum for compliance documentation (45 CFR 164.316(b)(2)(i)); OCR expects contemporaneous logs during investigation. Medical record retention varies by state (typically 6–10 years).",
               "Forge delivers 1,095-day immutable logs with SHA3-256 cryptographic signing; exportable to OCR in under 4 hours",
             ],
             [
@@ -139,6 +139,7 @@ const brief: VerticalBriefData = {
         blocks: [
           "Interceptor sits at the API layer between your AI system and your data. It evaluates every inference request against policy — not after the fact, but before the data leaves the vault. If a role-based access control rule, a data residency constraint, or a minimum necessary standard would be violated, the request is blocked. The event is logged in Forge. The SOC receives the alert through your existing SIEM.",
           "This is the difference between detecting a breach and preventing one. OCR's breach portal shows over 5,000 reported incidents since 2009. Most began with access controls that were configured but not enforced at the point of execution.",
+          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. RTFCT's Interceptor enforces compliance at the point of action — every access is logged, every anomaly is flagged, every override requires human review.",
         ],
       },
       {
@@ -210,13 +211,13 @@ const brief: VerticalBriefData = {
         [
           "HIPAA Tier 4 violation (willful neglect, uncorrected)",
           '"$1.5M per incident"',
-          "Maximum: $2.19M annually per identical provision. Single incident rarely triggers maximum.",
+          "Historical error: '$1.5M' conflated the annual civil cap with a per-incident figure. Civil maximum: $2.19M annually per identical provision. Criminal maximum: $250,000 per violation (42 U.S.C. § 1320d-6(c)).",
           "Interceptor prevents willful-neglect findings by enforcing controls at inference time.",
         ],
         [
           "Colorado SB 26-189 (ADMT, consequential decision)",
           '"$20K per violation under SB 24-205"',
-          "SB 24-205 was repealed May 2026. SB 26-189 (ADMT) takes effect January 1, 2027. Penalty structure unchanged: up to $20K per violation under the CCPA, no private right of action, 60-day cure.",
+          "SB 24-205 was repealed May 2026. SB 26-189 (ADMT) takes effect January 1, 2027. AG enforcement under the Colorado Consumer Protection Act (up to $20K per violation); 60-day cure period; no private right of action. 3-year record retention required.",
           "Pre-configured ADMT policy packs; disclosure and human-review automation before enforcement date.",
         ],
         [
