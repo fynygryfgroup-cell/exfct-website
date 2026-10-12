@@ -57,7 +57,7 @@ const SLIDES: Slide[] = [
     id: 5,
     contentType: 'text-first',
     headline: 'A POLICY IS NOT A CONTROL',
-    subhead: 'Courts have already ruled. Adobe. SolarWinds. Capital One.',
+    subhead: 'Breach cases turn on the controls you can prove. Adobe. SolarWinds. Capital One.',
     image: '/assets/slides/slide-05.webp',
     imageAlt: 'A gavel coming down on a stack of papers labelled Policy.',
     cta: { label: 'REGULATORY FEED', href: '/coverage' },

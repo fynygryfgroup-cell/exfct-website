@@ -13,7 +13,7 @@ For example:
 - GDPR: €20M or 4% of global annual turnover for non-compliant data processing.
 - EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 
-In In re Adobe Inc. Privacy Litigation (2021), the court's analysis of data transmission practices underscored the limitations of manual record-keeping in proving or disproving compliance — a finding that supports the case for immutable, system-generated audit trails.
+Following Adobe's 2013 data breach, plaintiffs in In re Adobe Systems, Inc. Privacy Litigation, No. 13-CV-05226-LHK (N.D. Cal. 2014), alleged that Adobe's security practices fell short of what it represented. The court let core claims proceed, and the 2015 settlement required Adobe to strengthen intrusion detection and encryption. Breach litigation turns on which controls were actually in place — the evidentiary case for system-generated, tamper-evident audit trails over post-hoc manual documentation.
 
 ## STRUCTURAL REQUIREMENTS
 

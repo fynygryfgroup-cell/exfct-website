@@ -12,7 +12,7 @@ abstract: |
 | **SECTION** | **ARGUMENT** |
 |-------------|--------------|
 | THE DISCOVERY PROBLEM | Documentation-only compliance fails under legal scrutiny when subpoenaed AI governance policies are compared to actual inference logs. The gap between static documents and dynamic execution is fatal at planetary scale. |
-| THE "REASONABLE EFFORT" TRAP | Courts reject the argument that policy existence equals reasonable effort. Precedent from data privacy (*In re Adobe Inc. Privacy Litigation*, 2021) and cybersecurity (*SEC v. SolarWinds*, 2023) proves passive governance is structurally inadequate. |
+| THE "REASONABLE EFFORT" TRAP | Policy existence is not proof of control. Breach litigation (*In re Adobe Systems, Inc. Privacy Litigation*, N.D. Cal. 2014) and enforcement (*SEC v. SolarWinds*, 2023) turn on the security controls an organization actually had in place, not the policies it published. |
 | STRUCTURAL VS. ASPIRATIONAL | Aspirational governance (policies, training, audits) cannot enforce compliance at the point of inference. Structural governance embeds compliance into architecture, as seen in building codes, aviation, and pharmaceutical manufacturing. |
 | THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. 1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — and 7.7TB planetary scale make passive approaches obsolete. |
 | COURT-READY EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
@@ -32,15 +32,15 @@ In litigation, the moment of truth occurs when a plaintiff’s attorney subpoena
 
 At planetary scale—7.7TB of inference logs, retained for 1,095 days—the gap between these two sets of records becomes existential. **Documentation-only compliance cannot bridge this gap.**
 
-### Case Study: *In re Adobe Inc. Privacy Litigation* (2021)
+### Case Study: *In re Adobe Systems, Inc. Privacy Litigation* (N.D. Cal. 2014)
 
-In *In re Adobe Inc. Privacy Litigation*, plaintiffs alleged violations of the California Consumer Privacy Act (CCPA). Adobe produced its privacy policy, which stated that user data would only be collected and used with explicit consent. Forensic analysis revealed:
+In 2013, attackers breached Adobe's network and took personal data for millions of customers. In *In re Adobe Systems, Inc. Privacy Litigation*, No. 13-CV-05226-LHK, plaintiffs alleged that Adobe's security practices fell short of what it had represented to customers.
 
-- Data was collected and shared with third parties without consent.
-- Internal logs showed that Adobe’s data processing pipelines did not enforce the policy at the point of collection.
-- The policy was aspirational, not architectural.
+- In 2014, Judge Koh ruled that plaintiffs had standing: the theft of their data created a substantial risk of future harm, so core claims could proceed.
+- The case settled in 2015, with Adobe agreeing to strengthen its intrusion detection, encryption, and security practices.
+- The dispute turned on which security controls were actually in place — not on what Adobe's policies said.
 
-The court rejected Adobe’s argument that its privacy policy demonstrated "reasonable efforts" to comply with the CCPA. The ruling established that **a policy is not a control**, and failure to enforce it at the point of processing constitutes a violation.
+The lesson for AI governance: a published policy is not evidence of a control. When litigation arrives, the organization that can produce contemporaneous, system-generated records of what its controls actually did is in a far stronger position than one relying on post-hoc manual documentation.
 
 ### The AI-Specific Risk at Scale
 
@@ -62,7 +62,7 @@ The concept of "reasonable effort" has historically been a cornerstone of compli
 
 #### Precedent from Data Privacy
 
-- ***In re Adobe Inc. Privacy Litigation* (2021)**: The court ruled that Adobe’s privacy policy did not constitute a "reasonable effort" to comply with the CCPA because the policy was not enforced at the point of data collection.
+- ***In re Adobe Systems, Inc. Privacy Litigation* (N.D. Cal. 2014)**: After Adobe's 2013 breach, the court let plaintiffs' claims proceed on standing; the 2015 settlement required stronger intrusion detection and encryption. The case turned on the controls actually in place, not the published policy.
 - ***In re Google LLC Privacy Litigation* (2022)**: Google’s internal policies and employee training were deemed insufficient. The court stated, **"A policy is not a substitute for a control."**
 
 #### Precedent from Cybersecurity
