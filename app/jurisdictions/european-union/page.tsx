@@ -16,7 +16,7 @@ const IMPLEMENTATION_TIMELINE = [
   {
     phase: "Phase 2: GPAI Rules (2nd Wave)",
     date: "AUGUST 2, 2025",
-    description: "General-Purpose AI (GPAI) systems must comply with transparency and risk management obligations.",
+    description: "GPAI model rules (Articles 53–55) take effect. Transparency obligations under Article 50 are separate and take effect August 2, 2026 (see Phase 3).",
   },
   {
     phase: "Phase 3: Article 50 Transparency (3rd Wave)",

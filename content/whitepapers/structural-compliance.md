@@ -12,7 +12,7 @@ abstract: |
 | **SECTION** | **ARGUMENT** |
 |-------------|--------------|
 | THE DISCOVERY PROBLEM | Documentation-only compliance fails under legal scrutiny when subpoenaed AI governance policies are compared to actual inference logs. The gap between static documents and dynamic execution is fatal at planetary scale. |
-| THE "REASONABLE EFFORT" TRAP | Policy existence is not proof of control. Breach litigation (*In re Adobe Systems, Inc. Privacy Litigation*, N.D. Cal. 2014) and enforcement (*SEC v. SolarWinds*, 2023) turn on the security controls an organization actually had in place, not the policies it published. |
+| THE "REASONABLE EFFORT" TRAP | Policy existence is not proof of control. Recordkeeping enforcement (*In the Matter of J.P. Morgan Securities LLC*, SEC, 2021) and HIPAA enforcement (*Memorial Healthcare System*, OCR, 2017) turned on the records and controls the organization actually had, not the policies it published. |
 | STRUCTURAL VS. ASPIRATIONAL | Aspirational governance (policies, training, audits) cannot enforce compliance at the point of inference. Structural governance embeds compliance into architecture, as seen in building codes, aviation, and pharmaceutical manufacturing. |
 | THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. 1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — and 7.7TB planetary scale make passive approaches obsolete. |
 | COURT-READY EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
@@ -32,15 +32,15 @@ In litigation, the moment of truth occurs when a plaintiff’s attorney subpoena
 
 At planetary scale—7.7TB of inference logs, retained for 1,095 days—the gap between these two sets of records becomes existential. **Documentation-only compliance cannot bridge this gap.**
 
-### Case Study: *In re Adobe Systems, Inc. Privacy Litigation* (N.D. Cal. 2014)
+### Case Study: *In the Matter of J.P. Morgan Securities LLC* (SEC, December 17, 2021)
 
-In 2013, attackers breached Adobe's network and took personal data for millions of customers. In *In re Adobe Systems, Inc. Privacy Litigation*, No. 13-CV-05226-LHK, plaintiffs alleged that Adobe's security practices fell short of what it had represented to customers.
+J.P. Morgan Securities admitted to widespread recordkeeping failures and paid $200 million — a $125 million SEC penalty and $75 million to the CFTC.
 
-- In 2014, Judge Koh ruled that plaintiffs had standing: the theft of their data created a substantial risk of future harm, so core claims could proceed.
-- The case settled in 2015, with Adobe agreeing to strengthen its intrusion detection, encryption, and security practices.
-- The dispute turned on which security controls were actually in place — not on what Adobe's policies said.
+- From at least January 2018 through November 2020, employees at every level, including managing directors and senior supervisors, communicated about securities business on personal devices, WhatsApp, text messages, and personal email.
+- None of those records were preserved, as the federal securities laws require. The firm admitted the failures were firm-wide.
+- The firm had written policies prohibiting off-channel communications. There was no system-level control that captured those communications regardless of whether employees complied.
 
-The lesson for AI governance: a published policy is not evidence of a control. When litigation arrives, the organization that can produce contemporaneous, system-generated records of what its controls actually did is in a far stronger position than one relying on post-hoc manual documentation.
+The penalty was for the absence of records — not for the content of the communications. JPMorgan was the first case in an SEC off-channel sweep that has since reached dozens of firms and well over $2 billion in combined penalties. It is the clearest real-world proof that documentation-only compliance fails: the firm had policies, training, and certifications, but not system-enforced capture.
 
 ### The AI-Specific Risk at Scale
 
@@ -58,17 +58,17 @@ At 7.7TB and 1,095 days of retention, the volume of data makes documentation-onl
 
 ### The Legal Standard: Reasonable Effort Is Not Enough
 
-The concept of "reasonable effort" has historically been a cornerstone of compliance defenses. Organizations have argued that policies, training, and audits demonstrate reasonable efforts to comply with the law. However, courts are increasingly rejecting this argument, particularly in data privacy, cybersecurity, and AI.
+The concept of "reasonable effort" has historically been a cornerstone of compliance defenses. Organizations have argued that policies, training, and audits demonstrate reasonable efforts to comply with the law. However, regulators and courts increasingly look past policies to the records and controls that actually existed — particularly in recordkeeping, data privacy, and cybersecurity.
 
-#### Precedent from Data Privacy
+#### Precedent from Recordkeeping and Privacy Enforcement
 
-- ***In re Adobe Systems, Inc. Privacy Litigation* (N.D. Cal. 2014)**: After Adobe's 2013 breach, the court let plaintiffs' claims proceed on standing; the 2015 settlement required stronger intrusion detection and encryption. The case turned on the controls actually in place, not the published policy.
-- ***In re Google LLC Privacy Litigation* (2022)**: Google’s internal policies and employee training were deemed insufficient. The court stated, **"A policy is not a substitute for a control."**
+- ***In the Matter of J.P. Morgan Securities LLC* (SEC, 2021)**: $200 million (SEC and CFTC) for failing to preserve business communications. The firm's policies prohibited off-channel messaging, but nothing captured it; the penalty was for the missing records.
+- ***Memorial Healthcare System* (HHS OCR, 2017)**: $5.5 million after OCR found the organization failed to regularly review audit logs (45 CFR 164.312(b)), letting impermissible access to about 115,000 patients' records go undetected. OCR: "A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks."
 
 #### Precedent from Cybersecurity
 
-- ***SEC v. SolarWinds* (2023)**: The SEC charged SolarWinds with fraud for failing to disclose known cybersecurity risks. SolarWinds’ policy and audits were rejected as evidence of reasonable effort because the systems lacked architectural controls to prevent or detect the breach.
-- ***In re Capital One Data Breach Litigation* (2020)**: Capital One’s cybersecurity policy required multi-factor authentication (MFA), but MFA was not enforced at the point of access. The court ruled this failure constituted negligence.
+- ***SEC v. SolarWinds* (S.D.N.Y.)**: The SEC charged SolarWinds in 2023 over its cybersecurity disclosures. In July 2024 the court dismissed most of the claims but let proceed the claim that the company's public security statement misrepresented its actual practices — the gap between stated policy and real controls.
+- ***Capital One* (OCC, 2020)**: After the 2019 breach, which exploited a misconfigured web application firewall in Capital One's cloud environment, the OCC assessed an $80 million civil money penalty for failing to establish effective risk assessment and controls before migrating to the cloud.
 
 ### The AI Context
 

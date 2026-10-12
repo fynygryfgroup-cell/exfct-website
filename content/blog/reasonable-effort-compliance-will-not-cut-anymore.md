@@ -13,7 +13,7 @@ For example:
 - GDPR: €20M or 4% of global annual turnover for non-compliant data processing.
 - EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 
-Following Adobe's 2013 data breach, plaintiffs in In re Adobe Systems, Inc. Privacy Litigation, No. 13-CV-05226-LHK (N.D. Cal. 2014), alleged that Adobe's security practices fell short of what it represented. The court let core claims proceed, and the 2015 settlement required Adobe to strengthen intrusion detection and encryption. Breach litigation turns on which controls were actually in place — the evidentiary case for system-generated, tamper-evident audit trails over post-hoc manual documentation.
+In December 2021, J.P. Morgan Securities admitted to widespread recordkeeping failures and paid $200 million ($125M to the SEC, $75M to the CFTC). From at least January 2018 through November 2020, employees at every level — including managing directors — discussed securities business on personal devices and messaging apps, and none of those records were preserved. The firm had policies prohibiting off-channel communications; what it lacked was system-enforced capture. The penalty was for the missing records themselves.
 
 ## STRUCTURAL REQUIREMENTS
 

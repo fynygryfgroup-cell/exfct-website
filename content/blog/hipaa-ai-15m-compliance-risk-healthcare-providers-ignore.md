@@ -22,7 +22,7 @@ HIPAA mandates the following for AI systems handling PHI:
 
 Healthcare providers relying on traditional methods encounter the following gaps:
 
-- Manual Logging: Human-maintained records are alterable and unreliable in legal proceedings. Following Adobe's 2013 data breach, plaintiffs in In re Adobe Systems, Inc. Privacy Litigation, No. 13-CV-05226-LHK (N.D. Cal. 2014), alleged that Adobe's security practices fell short of what it represented. The court let core claims proceed, and the 2015 settlement required Adobe to strengthen intrusion detection and encryption. Breach litigation turns on which controls were actually in place — the evidentiary case for system-generated, tamper-evident audit trails over post-hoc manual documentation.
+- Manual Logging: Human-maintained records are alterable and unreliable in legal proceedings. In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to regularly review audit logs, allowing impermissible access to the records of about 115,000 patients to go undetected. OCR stated: “A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.”
 - Black-Box AI: AI systems lacking explainability or audit trails cannot prove compliance to regulators or auditors.
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption create compliance gaps.
 - Post-Hoc Audits: Retrospective reviews cannot prevent violations or provide real-time enforcement.

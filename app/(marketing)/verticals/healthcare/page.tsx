@@ -139,6 +139,7 @@ const brief: VerticalBriefData = {
         blocks: [
           "Interceptor sits at the API layer between your AI system and your data. It evaluates every inference request against policy — not after the fact, but before the data leaves the vault. If a role-based access control rule, a data residency constraint, or a minimum necessary standard would be violated, the request is blocked. The event is logged in Forge. The SOC receives the alert through your existing SIEM.",
           "This is the difference between detecting a breach and preventing one. OCR's breach portal shows over 5,000 reported incidents since 2009. Most began with access controls that were configured but not enforced at the point of execution.",
+          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. RTFCT's Interceptor enforces compliance at the point of action — every access is logged, every anomaly is flagged, every override requires human review.",
         ],
       },
       {
