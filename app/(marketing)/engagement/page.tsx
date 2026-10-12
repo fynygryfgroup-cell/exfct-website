@@ -11,7 +11,7 @@ const verticals = [
   "Legal: ABA Model Rules, Texas TRAIGA, eDiscovery, state bar ethics",
   "Healthcare: HIPAA, HITECH, PHI protection, clinical audit trails",
   "Finance: SEC, FINRA, DORA, MiFID II, market abuse detection",
-  "Government: EO 14110, FedRAMP path, FISMA, FOIA, state procurement",
+  "Government: EO 14409, FedRAMP path, FISMA, FOIA, state procurement",
   "HR: Illinois, NYC, Colorado, EEOC, California ADM, candidate consent",
   "EU Standard: Article-by-Article EU AI Act coverage, GDPR alignment, multi-lingual transparency",
 ]

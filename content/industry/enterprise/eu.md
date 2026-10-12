@@ -7,7 +7,7 @@ vertical: enterprise
 
 EU Enterprise: GDPR + AI Act + Sectoral Laws = A €50M+ Problem
 
-GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds **€35M** for high-risk AI. And **sectoral laws** (e.g., **ePrivacy, NIS2**) pile on **another layer of risk**. If you’re an enterprise in the EU, you’re **juggling all three**.
+GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds up to **€15M or 3%** for high-risk AI non-compliance (Article 99(4)). And **sectoral laws** (e.g., **ePrivacy, NIS2**) pile on **another layer of risk**. If you’re an enterprise in the EU, you’re **juggling all three**.
 
 ## Why This Matters Now
 
@@ -27,7 +27,7 @@ No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
 
 | **Without RTFCT** | **With RTFCT** |
 |-------------------|----------------|
-| No risk assessments → **€35M fines** | Automated compliance → **Full coverage** |
+| No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual monitoring → **Human error risk** | Real-time enforcement → **Zero gaps** |
 | Cross-sector conflicts → **Regulatory violations** | Dynamic compliance → **Future-proof** |
 

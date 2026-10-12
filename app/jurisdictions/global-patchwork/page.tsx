@@ -55,7 +55,7 @@ const REGULATION_LEVELS = [
     examples: [
       {
         name: "Executive Order 14409",
-        description: "Establishes a unified federal framework for AI, focusing on procurement, defense, and national security.",
+        description: "Establishes a federal framework for AI safety, security, and trustworthiness, including a voluntary 30-day pre-release review for covered frontier models.",
         penalty: "Loss of federal contracts + debarment",
       },
       {
@@ -77,7 +77,7 @@ const REGULATION_LEVELS = [
       {
         name: "EU AI Act",
         description: "Risk-based framework with prohibitions on unacceptable risk systems and strict obligations for high-risk AI.",
-        penalty: "Up to €35M or 7% global turnover",
+        penalty: "Up to €15M or 3% global turnover (high-risk, Article 99(4)); up to €35M or 7% (prohibited practices, Article 99(3))",
       },
       {
         name: "UK AI Regulatory Framework",
@@ -86,7 +86,7 @@ const REGULATION_LEVELS = [
       },
       {
         name: "China Generative AI Measures",
-        description: "Mandates adherence to 'Core Socialist Values,' security assessments, and real-name registration for public-facing AI.",
+        description: "China Generative AI Measures (2023): Requires security assessments, real-name registration, and alignment with state ideological requirements for public-facing AI.",
         penalty: "Service suspension + criminal liability for executives",
       },
     ],
@@ -108,7 +108,7 @@ const REGULATION_LEVELS = [
       {
         name: "OECD AI Principles",
         description: "Standards for responsible AI (fairness, transparency, robustness, security, accountability).",
-        penalty: "Used as benchmark in domestic courts for negligence",
+        penalty: "Influential international standard for responsible AI, referenced by regulators and courts as guidance.",
       },
     ],
   },

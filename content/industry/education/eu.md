@@ -7,7 +7,7 @@ vertical: education
 
 EU Education: GDPR Fines + AI Act Penalties = A €20M+ Problem
 
-GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds **€35M** for high-risk AI systems. And **education-specific rules** (e.g., **member state laws**) pile on **another layer of risk**. If you’re using AI in EU education, you’re **juggling all three**.
+GDPR fines can hit **€20M or 4% of global revenue**. The **EU AI Act** adds up to **€15M or 3%** for high-risk AI non-compliance (Article 99(4)). And **education-specific rules** (e.g., **member state laws**) pile on **another layer of risk**. If you’re using AI in EU education, you’re **juggling all three**.
 
 ## Why This Matters Now
 
@@ -27,7 +27,7 @@ No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
 
 | **Without RTFCT** | **With RTFCT** |
 |-------------------|----------------|
-| No risk assessments → **€35M fines** | Automated compliance → **Full coverage** |
+| No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual consent tracking → **Human error risk** | Real-time enforcement → **Zero gaps** |
 | Cross-border data → **Regulatory violations** | EU data residency → **Full compliance** |
 

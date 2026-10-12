@@ -11,7 +11,7 @@ AI compliance regulations are evolving rapidly, with new laws, enforcement actio
 Recent developments include:
 
 - Colorado SB 26-189 (ADMT): Effective January 1, 2027, with up to $20K per violation under the Colorado Consumer Protection Act.
-- EU AI Act: Enforcement begins for high-risk AI systems, with €35M fines for non-compliance.
+- EU AI Act: High-risk enforcement moves to December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)), with penalties up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 - FTC Guidance: New AI-specific rules for unfair or deceptive practices.
 - HHS Audits: Expanded HIPAA audits for AI systems in healthcare.
 

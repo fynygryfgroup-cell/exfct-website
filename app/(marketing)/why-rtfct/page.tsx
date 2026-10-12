@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export default function WhyRtfctPage() {
   return (
@@ -154,6 +155,7 @@ export default function WhyRtfctPage() {
                 <div className="flex-1">
                   <h2 className="font-montserrat text-xl font-light mb-2">{item.title}</h2>
                   <p className="text-prague-bone/60 text-sm">{item.desc}</p>
+                  {isOmnibusDate(item.date) && <OmnibusSource />}
                 </div>
               </div>
             ))}

@@ -9,11 +9,11 @@ excerpt: "Regulators are rejecting 'reasonable effort' compliance as insufficien
 Regulators are rejecting "reasonable effort" compliance as insufficient for AI systems. Under frameworks such as HIPAA, GDPR, and the EU AI Act, organizations must prove structural compliance or face fines, lawsuits, and reputational damage.
 For example:
 
-- HIPAA: $1.5M maximum annual criminal penalty per violation category for lack of immutable audit trails.
+- HIPAA: criminal penalties under 42 U.S.C. § 1320d-6 range from $50,000/1 year (knowing violation) to $250,000/10 years (offenses for personal gain or malicious harm). Civil penalties (2026 inflation-adjusted) range from $145 to $73,011 per violation, with annual category caps up to $2,190,294.
 - GDPR: €20M or 4% of global annual turnover for non-compliant data processing.
-- EU AI Act: €35M or 7% of global annual turnover for high-risk AI systems lacking structural controls.
+- EU AI Act: up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 
-In In re Adobe Inc. Privacy Litigation (2021), the court ruled that manual logs and self-reported compliance do not meet the standard of proof required to avoid penalties.
+In In re Adobe Inc. Privacy Litigation (2021), the court's analysis of data transmission practices underscored the limitations of manual record-keeping in proving or disproving compliance — a finding that supports the case for immutable, system-generated audit trails.
 
 ## STRUCTURAL REQUIREMENTS
 

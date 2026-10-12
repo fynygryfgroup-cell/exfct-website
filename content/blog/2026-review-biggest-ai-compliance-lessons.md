@@ -9,9 +9,9 @@ excerpt: "2026 was a pivotal year for AI compliance, with regulators ramping up 
 2026 was a pivotal year for AI compliance, with regulators ramping up enforcement and organizations facing higher stakes. Key developments included:
 
 - Colorado SB 26-189 (ADMT): Effective January 1, 2027, with up to $20K per violation under the Colorado Consumer Protection Act. It replaced SB 24-205, which was repealed on May 14, 2026.
-- EU AI Act Enforcement: Began for high-risk AI systems, with €35M fines for non-compliance.
+- EU AI Act Enforcement: Expanded for high-risk AI systems, with penalties up to €15M or 3% of global turnover for non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)). Annex III high-risk obligations apply from December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)).
 - FTC Guidance: New rules for AI transparency and bias mitigation.
-- HHS Audits: Expanded to include AI systems in healthcare, with $1.5M fines for HIPAA violations.
+- HHS Audits: Expanded to include AI-driven healthcare tools, with civil penalties up to $2.19M annually per identical provision (Tier 4, 2026 inflation-adjusted) and criminal penalties up to $250,000 per violation.
 
 Organizations that failed to adapt faced fines, lawsuits, and reputational damage.
 
@@ -45,7 +45,7 @@ RTFCT helped organizations navigate 2026’s compliance challenges through:
 2026 Highlights:
 
 - Colorado SB 26-189 (ADMT): The replacement for SB 24-205, the first US state law to explicitly regulate AI.
-- EU AI Act: First €35M fines issued for high-risk AI systems.
+- EU AI Act: High-risk penalties of up to €15M or 3% (Article 99(4)) apply from December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)).
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.
 

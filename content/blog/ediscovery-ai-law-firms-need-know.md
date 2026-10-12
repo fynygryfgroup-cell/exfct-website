@@ -12,7 +12,7 @@ Failure to comply with eDiscovery requests can result in:
 Sanctions (e.g., adverse inference rulings, case dismissals).
 Monetary penalties (e.g., fines for spoliation of evidence).
 Reputational damage (e.g., loss of client trust).
-In In re Adobe Inc. Privacy Litigation (2021), the court sanctioned Adobe for failing to produce AI-generated logs, demonstrating the legal risks of black-box systems.
+In In re Adobe Inc. Privacy Litigation (2021), the court's analysis of data transmission practices underscored the limitations of manual record-keeping in proving or disproving compliance — a finding that supports the case for immutable, system-generated audit trails.
 
 ## STRUCTURAL REQUIREMENTS
 

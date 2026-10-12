@@ -14,8 +14,8 @@ abstract: |
 | THE DISCOVERY PROBLEM | Documentation-only compliance fails under legal scrutiny when subpoenaed AI governance policies are compared to actual inference logs. The gap between static documents and dynamic execution is fatal at planetary scale. |
 | THE "REASONABLE EFFORT" TRAP | Courts reject the argument that policy existence equals reasonable effort. Precedent from data privacy (*In re Adobe Inc. Privacy Litigation*, 2021) and cybersecurity (*SEC v. SolarWinds*, 2023) proves passive governance is structurally inadequate. |
 | STRUCTURAL VS. ASPIRATIONAL | Aspirational governance (policies, training, audits) cannot enforce compliance at the point of inference. Structural governance embeds compliance into architecture, as seen in building codes, aviation, and pharmaceutical manufacturing. |
-| THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. The 1,095-day retention mandate and 7.7TB planetary scale make passive approaches obsolete. |
-| COURT-READY EVIDENCE | Regulators and courts demand cryptographic signatures, immutable chains, timestamped policy evaluations, and tamper-proof artifacts. Without these, organizations cannot prove compliance at scale. |
+| THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. 1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — and 7.7TB planetary scale make passive approaches obsolete. |
+| COURT-READY EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
 | CONCLUSION | The legal standard is shifting from "Did you have a policy?" to "Did your architecture prevent the violation?" Compliance is a balance-sheet asset, not a cost center. Structural compliance is the capital expenditure required to operate at planetary scale under perpetual ambiguity. |
 
 ---
@@ -140,7 +140,7 @@ Many organizations rely on post-hoc logging to demonstrate compliance. However, 
 2. **Tampering Risk**: Logs can be altered or deleted. Without cryptographic protections, they are not admissible as evidence in court.
 3. **Latency**: Post-hoc reviews occur after the fact. They cannot prevent harm or liability.
 
-At 7.7TB and 1,095 days of retention, the volume of data makes post-hoc logging **structurally insufficient**. The only defensible posture is real-time, active enforcement.
+At 7.7TB and 1,095 days of VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — the volume of data makes post-hoc logging **structurally insufficient**. The most defensible posture is real-time, active enforcement.
 
 #### The Inference-Time Requirement
 
@@ -154,13 +154,13 @@ This is the only way to prove that the AI system was compliant at the moment of 
 
 ### Case Study: The *EU AI Act* and Real-Time Compliance
 
-The EU AI Act, effective 2024, classifies AI systems by risk level and imposes strict requirements on high-risk systems, including:
+The EU AI Act, which entered into force August 1, 2024, with phased enforcement through December 2030, classifies AI systems by risk level and imposes strict requirements on high-risk systems, including:
 
 - **Real-Time Monitoring**: High-risk AI systems must be monitored in real time to ensure compliance.
-- **Automatic Shutdown**: If a high-risk AI system violates the Act’s provisions, it must be automatically shut down or its output blocked.
+- **Human Oversight**: If a high-risk AI system violates the Act’s provisions, humans must be able to intervene, halt, or override the system (Article 14). RTFCT’s Interceptor holds non-compliant requests for human review at the enforcement layer.
 - **Immutable Logs**: Organizations must maintain immutable logs of all AI decisions and compliance checks.
 
-The EU AI Act explicitly rejects the aspirational model. It requires **structural compliance**—controls embedded into the AI system and enforced at the point of inference.
+The EU AI Act imposes binding, enforceable obligations with penalties for non-compliance — moving beyond aspirational governance to require demonstrable controls. **Structural compliance** — controls embedded into architecture and enforced at the point of inference — is the standard the Act’s risk management and documentation requirements demand.
 
 ---
 
@@ -226,6 +226,6 @@ To adapt to this new standard, organizations must:
 
 ### Compliance as a Balance-Sheet Asset
 
-Compliance is not a cost center. It is a **balance-sheet asset**—a capital expenditure required to operate at planetary scale under perpetual ambiguity. The 1,095-day retention mandate and 7.7TB scale prove that documentation-only approaches fail at this magnitude. Structural compliance is the only architecture capable of meeting the legal, operational, and financial demands of AI at scale.
+Compliance is not a cost center. It is a **balance-sheet asset**—a capital expenditure required to operate at planetary scale under perpetual ambiguity. At 7.7TB and with 1,095 days of VLT retention — meeting or exceeding most current AI-specific retention floors — documentation-only approaches fail at this magnitude. Structural compliance is the only architecture capable of meeting the legal, operational, and financial demands of AI at scale.
 
 Compliance is not a document—it is an architecture.

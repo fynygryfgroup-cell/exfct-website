@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { RECORD_TIERS, formatUSD } from "@/lib/plans"
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export interface CoverageItem {
   title: string
@@ -118,6 +119,7 @@ export default function EnforcementDossierPage({
                         {detail}
                       </p>
                     )}
+                    {isOmnibusDate(timing) && <OmnibusSource />}
                   </div>
                 )
               })}

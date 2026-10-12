@@ -24,8 +24,8 @@ const verticals = [
   {
     name: "Government",
     href: "/verticals/government",
-    description: "FedRAMP path, EO 14110, and public-sector AI governance for federal, state, and municipal systems.",
-    regulations: ["EO 14110", "FedRAMP path", "FISMA", "FOIA"],
+    description: "FedRAMP path, EO 14409, and public-sector AI governance for federal, state, and municipal systems.",
+    regulations: ["EO 14409", "FedRAMP path", "FISMA", "FOIA"],
   },
   {
     name: "HR",

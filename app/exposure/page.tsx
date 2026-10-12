@@ -1,4 +1,5 @@
 "use client"
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export default function ExposurePage() {
   return (
@@ -62,7 +63,7 @@ export default function ExposurePage() {
                   'HIPAA and other healthcare regulations add additional AI coverage requirements',
                   'ABA Rules and legal ethics requirements add additional AI coverage requirements',
                   'SEC, FINRA, DORA, and other financial regulations add additional AI coverage requirements',
-                  'FedRAMP, EO 14110, and other government requirements add additional AI coverage requirements'
+                  'FedRAMP, EO 14409, and other government requirements add additional AI coverage requirements'
                 ]
               },
               {
@@ -187,6 +188,7 @@ export default function ExposurePage() {
                   </div>
                   <div className="flex-1">
                     <p className="text-[#FFFFFF]/60 mb-4">{item.desc}</p>
+                    {isOmnibusDate(item.date) && <OmnibusSource className="mb-4" />}
                     <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
                       AFFECTED ORGANIZATIONS
                     </p>
@@ -238,10 +240,10 @@ export default function ExposurePage() {
               </thead>
               <tbody>
                 {[
-                  { industry: 'Healthcare', eu: 'HIGH (EU AI Act + HIPAA-equivalent)', us: 'HIGH (HIPAA + State AI laws)', global: 'CRITICAL' },
+                  { industry: 'Healthcare', eu: 'HIGH (EU AI Act + GDPR/EHDS)', us: 'HIGH (HIPAA + State AI laws)', global: 'CRITICAL' },
                   { industry: 'Legal', eu: 'HIGH (EU AI Act + ABA-equivalent)', us: 'HIGH (ABA Rules + State AI laws)', global: 'CRITICAL' },
                   { industry: 'Finance', eu: 'HIGH (EU AI Act + DORA)', us: 'HIGH (SEC/FINRA + State AI laws)', global: 'CRITICAL' },
-                  { industry: 'Government', eu: 'HIGH (EU AI Act + Public sector rules)', us: 'HIGH (FedRAMP + EO 14110)', global: 'CRITICAL' },
+                  { industry: 'Government', eu: 'HIGH (EU AI Act + Public sector rules)', us: 'HIGH (FedRAMP + EO 14409)', global: 'CRITICAL' },
                   { industry: 'Enterprise (General)', eu: 'MEDIUM (EU AI Act transparency)', us: 'MEDIUM (State AI laws)', global: 'HIGH' },
                   { industry: 'Education', eu: 'MEDIUM (EU AI Act)', us: 'LOW-MEDIUM (State AI laws)', global: 'MEDIUM' },
                   { industry: 'Retail/E-commerce', eu: 'LOW-MEDIUM (EU AI Act transparency)', us: 'LOW (State AI laws)', global: 'MEDIUM' },

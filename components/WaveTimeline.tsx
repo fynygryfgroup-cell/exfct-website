@@ -1,5 +1,6 @@
 "use client"
 import React from 'react';
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 type WaveStatus = 'imminent' | 'upcoming' | 'future';
 
@@ -178,6 +179,7 @@ export default function WaveTimeline() {
                 }}
               >
                 {w.subtitle}
+                {isOmnibusDate(w.date) && <OmnibusSource />}
               </div>
               <div
                 style={{

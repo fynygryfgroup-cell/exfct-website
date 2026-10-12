@@ -7,7 +7,7 @@ vertical: healthcare
 
 Healthcare AI is **saving lives**—but it's also **creating liabilities**.
 
-Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **$1.5M per year**. And that's just the **federal fine**. Layer on **Colorado's SB 26-189 (ADMT)** (up to $20K per violation) or **California's CCPA** ($10K per incident), and you're staring down a **financial black hole**.
+Start with **HIPAA**. A single violation—**one** improperly logged PHI interaction—can cost you **up to $2.19M per year**. And that's just the **federal fine**. Layer on **Colorado's SB 26-189 (ADMT)** (up to $20K per violation) or **California's CCPA** ($10K per incident), and you're staring down a **financial black hole**.
 
 But here's what most organizations miss: **It's not just about the fines.** It's the **class-action lawsuits** from patients whose data was mishandled. It's the **lost contracts** because you can't prove compliance to enterprise clients. It's the **reputational damage** that takes years to repair.
 

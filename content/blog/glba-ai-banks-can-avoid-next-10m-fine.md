@@ -1,12 +1,12 @@
 ---
-title: "GLBA AND AI: HOW BANKS CAN AVOID THE NEXT $10M FINE"
+title: "GLBA AND AI: HOW BANKS CAN AVOID PER-VIOLATION FINES THAT ADD UP FAST"
 date: 2026-04-01
 category: "Technical"
-excerpt: "The Gramm-Leach-Bliley Act (GLBA) imposes $100,000 per violation, with an aggregate cap of $10M for financial institutions that fail to protect customer data."
+excerpt: "The Gramm-Leach-Bliley Act (GLBA) imposes up to $100,000 per violation for financial institutions and up to $10,000 per violation for individual officers (16 USC 6805)."
 ---
 ## THE REGULATORY EXPOSURE
 
-The Gramm-Leach-Bliley Act (GLBA) imposes $100,000 per violation, with an aggregate cap of $10M for financial institutions that fail to protect customer data. With the rise of AI in banking, regulators are increasingly scrutinizing systems that process or analyze financial data without proper controls.
+The Gramm-Leach-Bliley Act (GLBA) imposes up to $100,000 per violation for financial institutions and up to $10,000 per violation for individual officers (16 USC 6805). The statute sets no aggregate cap. With the rise of AI in banking, regulators are increasingly scrutinizing systems that process or analyze financial data without proper controls.
 In 2024, the Consumer Financial Protection Bureau (CFPB) issued its first AI-specific guidance, warning banks that black-box AI systems could violate GLBA’s Safeguards Rule (15 U.S. Code § 6801).
 
 ## STRUCTURAL REQUIREMENTS

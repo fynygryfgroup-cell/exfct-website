@@ -41,12 +41,12 @@ Narration:
 ## SLIDE 04 — The Regulatory Patchwork (2026)
 
 - **US**:
-  - **HIPAA**: $1.5M/year fines for willful neglect.
+  - **HIPAA**: up to $2.19M/year per identical provision for willful neglect (Tier 4, 2026 inflation-adjusted).
   - **State Laws**: Colorado SB 26-189 (ADMT, up to $20K/violation), California CCPA ($10K/incident).
   - **FTC**: Cracking down on AI bias and unfair practices.
 - **EU**:
   - **GDPR**: €20M or 4% global revenue fines.
-  - **EU AI Act (2026)**: €35M or 7% global revenue for high-risk AI (Annex I = healthcare).
+  - **EU AI Act (Dec 2027 / Aug 2028)**: up to €15M or 3% global revenue for high-risk AI non-compliance (Article 99(4)); medical-device AI falls under Annex I from August 2, 2028.
 - **Global**: UK, Canada, and APAC following suit with similar frameworks.
 
 Narration:
@@ -68,7 +68,7 @@ Narration:
   - **Expanded HIPAA**: Stricter rules for AI/ML in healthcare.
   - **State Laws**: More states adopting **AI-specific regulations** (e.g., New York, Texas).
 - **EU**:
-  - **EU AI Act Enforcement**: Full implementation + first **€35M fines**.
+  - **EU AI Act Enforcement**: Annex III high-risk obligations apply from December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)).
   - **GDPR Updates**: New rules for **AI and biometric data**.
 - **Global**:
   - **UN AI Resolution**: Potential global framework.

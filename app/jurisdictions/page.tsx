@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import JurisdictionsHero from '@/components/JurisdictionsHero'
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export const metadata: Metadata = {
   title: 'Jurisdictions — RTFCT',
@@ -23,7 +24,7 @@ const JURISDICTIONS: Jurisdiction[] = [
     region: 'EUROPEAN UNION',
     law: 'EU AI Act',
     status: 'HIGH-RISK ENFORCEMENT: DEC 2027',
-    penalty: '€35M OR 7% OF GLOBAL TURNOVER',
+    penalty: 'UP TO €15M OR 3% OF GLOBAL TURNOVER (ARTICLE 99(4))',
     detail:
       'Tier-1 prohibitions already in force. Revenue-based penalties apply to any operator whose AI systems touch EU residents, regardless of where the operator sits.',
     href: '/jurisdictions/european-union',
@@ -84,7 +85,7 @@ const UNIFIERS = [
   },
   {
     title: '1,095-DAY EVIDENCE LEDGER',
-    body: 'Court-ready, cryptographically-signed records of every AI interaction — the retention floor that survives EU, federal, and state discovery alike.',
+    body: 'Court-ready, cryptographically-signed records of every AI interaction — covers EU AI Act (6-month minimum, Articles 19 and 26(6)) and Colorado retention floors; extends to 1,460 days where California\'s 4-year AI hiring retention applies. Supplement for HIPAA (6 years), DORA (5 years), and SOX (7 years) where applicable.',
   },
   {
     title: 'JURISDICTION-AWARE POLICY',
@@ -125,6 +126,7 @@ export default function JurisdictionsPage() {
               </div>
               <p className="text-sm font-normal text-white/70 leading-relaxed mt-auto">
                 {j.detail}
+                {isOmnibusDate(j.status) && <OmnibusSource />}
               </p>
             </Link>
           ))}

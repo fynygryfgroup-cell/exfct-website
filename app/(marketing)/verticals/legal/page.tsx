@@ -243,7 +243,7 @@ const brief: VerticalBriefData = {
         [
           "GDPR (EU client data)",
           '"EUR 10M or 3% revenue" (UK claim)',
-          "Actual: up to EUR 20M or 4% global turnover",
+          "Actual: up to EUR 20M or 4% global turnover (EU GDPR); up to £17.5M or 4% global annual turnover (UK GDPR, enforced by the ICO)",
           "Sovereign Vault EU residency; Forge provides Article 32 evidence",
         ],
         [

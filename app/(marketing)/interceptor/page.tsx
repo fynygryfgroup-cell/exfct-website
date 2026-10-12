@@ -1,4 +1,5 @@
 "use client"
+import OmnibusSource from '@/components/OmnibusSource';
 
 export default function InterceptorPage() {
   return (
@@ -46,6 +47,7 @@ export default function InterceptorPage() {
             <p>
               <span className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">December 2, 2027:</span>{" "}
               Annex III High-Risk. The reckoning is structural.
+              <OmnibusSource />
             </p>
           </div>
           <div className="border-l-2 border-prague-gold pl-6 mt-10">
