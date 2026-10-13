@@ -1,5 +1,6 @@
 "use client"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import ExposureAssessment from '@/components/exposure/ExposureAssessment';
 
 export default function ExposurePage() {
   return (
@@ -19,110 +20,8 @@ export default function ExposurePage() {
         </div>
       </section>
 
-      {/* SECTION 2: EXPOSURE ASSESSMENT */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
-            EXPOSURE ASSESSMENT
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Which regulations apply to you?
-          </h2>
-          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
-            AI coverage is not one-size-fits-all. Your exposure depends on your jurisdiction, industry, AI use cases, and system classifications. Use this assessment to understand your specific obligations.
-          </p>
-
-          <div className="space-y-8">
-            {[
-              {
-                category: 'JURISDICTION',
-                desc: 'Where your organization operates and where your users are located determines which AI laws apply.',
-                questions: [
-                  'Do you operate in the European Union?',
-                  'Do you have users or customers in the EU?',
-                  'Do you operate in any US state with AI laws?',
-                  'Do you have users or customers in any US state with AI laws?'
-                ],
-                implications: [
-                  'EU AI Act applies to all AI system operators in the EU',
-                  'EU AI Act applies to AI systems used by EU residents, regardless of operator location',
-                  'State AI laws apply to organizations operating in those states',
-                  'State AI laws may apply based on user location, not just operator location'
-                ]
-              },
-              {
-                category: 'INDUSTRY',
-                desc: 'Certain industries have additional AI coverage requirements beyond general regulations.',
-                questions: [
-                  'Are you in healthcare?',
-                  'Are you in legal services?',
-                  'Are you in financial services?',
-                  'Are you a government contractor?'
-                ],
-                implications: [
-                  'HIPAA and other healthcare regulations add additional AI coverage requirements',
-                  'ABA Rules and legal ethics requirements add additional AI coverage requirements',
-                  'SEC, FINRA, DORA, and other financial regulations add additional AI coverage requirements',
-                  'FedRAMP, EO 14409, and other government requirements add additional AI coverage requirements'
-                ]
-              },
-              {
-                category: 'AI USE CASES',
-                desc: 'Certain AI use cases are classified as high-risk and face stricter coverage requirements.',
-                questions: [
-                  'Do you use AI for credit scoring or lending decisions?',
-                  'Do you use AI for medical diagnosis or treatment recommendations?',
-                  'Do you use AI for legal analysis or case strategy?',
-                  'Do you use AI for hiring or employment decisions?'
-                ],
-                implications: [
-                  'Credit scoring and lending AI may be classified as high-risk under EU AI Act and US regulations',
-                  'Medical AI is classified as high-risk under EU AI Act Annex III',
-                  'Legal AI may have special coverage requirements under ABA Rules',
-                  'Employment AI may be classified as high-risk under EU AI Act and US regulations'
-                ]
-              },
-              {
-                category: 'AI SYSTEM CLASSIFICATION',
-                desc: 'How your AI systems are classified determines your coverage obligations.',
-                questions: [
-                  'Do you develop or deploy high-risk AI systems?',
-                  'Do you use third-party AI systems?',
-                  'Do you modify or fine-tune AI systems?',
-                  'Do you use general-purpose AI systems?'
-                ],
-                implications: [
-                  'High-risk AI system operators have the most stringent coverage obligations',
-                  'Users of high-risk AI systems have coverage obligations',
-                  'Modifying AI systems may make you an operator with full coverage obligations',
-                  'General-purpose AI systems may still be subject to transparency and disclosure requirements'
-                ]
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-[#1A1A1A] p-6">
-                <p className="text-[#C9A227] text-xl font-light mb-4">{item.category}</p>
-                <p className="text-[#FFFFFF]/60 mb-4">{item.desc}</p>
-                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
-                  KEY QUESTIONS
-                </p>
-                <ul className="space-y-1 text-sm text-[#FFFFFF]/60 list-disc list-inside mb-4">
-                  {item.questions.map((q, j) => (
-                    <li key={j}>{q}</li>
-                  ))}
-                </ul>
-                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-2">
-                  COVERAGE IMPLICATIONS
-                </p>
-                <ul className="space-y-1 text-sm text-[#C9A227] list-disc list-inside">
-                  {item.implications.map((imp, j) => (
-                    <li key={j}>{imp}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 2: INTERACTIVE EXPOSURE ASSESSMENT */}
+      <ExposureAssessment />
 
       {/* SECTION 3: REGULATORY TIMELINE */}
       <section className="py-20 px-8 lg:px-20 bg-[#050505]">
