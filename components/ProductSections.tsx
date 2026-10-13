@@ -21,7 +21,7 @@ const PRODUCTS: ProductEntry[] = [
   {
     name: 'VLT',
     subtitle: 'The Vault',
-    body: 'Hash-chained, time-locked, and geographically distributed. Jurisdiction-aware retention. 1,095 days is the floor, not the ceiling.',
+    body: 'Hash-chained, time-locked, and geographically distributed. Jurisdiction-aware retention. 1,095 days meets or exceeds most current AI-specific retention floors, and extends to 1,460 days where California’s 4-year AI hiring retention applies. Scales to HIPAA, SOX, and DORA windows where applicable.',
     href: '/product/vlt',
   },
   {

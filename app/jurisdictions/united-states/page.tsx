@@ -55,7 +55,7 @@ const FEDERAL_LAWS = [
   {
     name: "FTC Act (Section 5 Enforcement)",
     status: "ACTIVELY ENFORCED",
-    penalty: "UP TO $51,744 PER VIOLATION",
+    penalty: "UP TO $53,088 PER VIOLATION (16 CFR 1.98)",
     description: "Leverages existing statutory authority to prosecute 'unfair or deceptive practices' related to AI.",
     impact: "All commercial enterprises marketing AI capabilities or utilizing customer data for training.",
   },

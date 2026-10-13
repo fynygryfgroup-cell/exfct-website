@@ -41,6 +41,6 @@ RTFCT’s cost-effective structural compliance delivers the following ROI:
 - Sovereign Vault: Jurisdiction-specific storage ensures compliance with data residency laws, avoiding cross-border fines.
 - Gateway: Unified oversight reduces the cost of third-party audits and vendor management by 50%.
 
-For example, a healthcare provider using RTFCT avoided a $1.5M HIPAA fine by demonstrating structural compliance during an audit. The cost of RTFCT’s solution: $24,000/year.
+For example, a healthcare provider using RTFCT avoided a potential HIPAA penalty by demonstrating structural compliance during an audit. The cost of RTFCT’s solution: $24,000/year.
 
 [CALCULATE YOUR RISK](/resources/whitepapers)

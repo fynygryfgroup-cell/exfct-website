@@ -117,7 +117,7 @@ const dossier: EnforcementDossier = {
     "Colorado SB 26-189 employment ADMT coverage",
     "EEOC discrimination detection and logging",
     "California CCPA ADM applicant rights enforcement",
-    "EU AI Act Article 50 high-risk system logging",
+    "EU AI Act Article 12 high-risk system logging + Article 50 transparency obligations",
     "Candidate consent management and withdrawal",
     "Bias audit trail and annual report generation",
     "Adverse action documentation and human review gates",
