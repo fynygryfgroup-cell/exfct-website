@@ -211,7 +211,7 @@ const brief: VerticalBriefData = {
         [
           "HIPAA Tier 4 violation (willful neglect, uncorrected)",
           '"$1.5M per incident"',
-          "Historical error: '$1.5M' conflated the annual civil cap with a per-incident figure. Civil maximum: $2.19M annually per identical provision. Criminal maximum: $250,000 per violation (42 U.S.C. § 1320d-6(c)).",
+          "Historical error: '$1.5M' conflated the annual civil cap with a per-incident figure. Civil maximum: $2.19M annually per identical provision. Criminal maximum: $250,000 per violation (42 U.S.C. § 1320d-6(b)(3)).",
           "Interceptor prevents willful-neglect findings by enforcing controls at inference time.",
         ],
         [

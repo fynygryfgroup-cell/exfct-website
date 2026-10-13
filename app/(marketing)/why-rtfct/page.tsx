@@ -119,7 +119,7 @@ export default function WhyRtfctPage() {
                 wave: "WAVE 2",
                 date: "August 2, 2026",
                 title: "EU Article 50 Transparency & California SB 942",
-                desc: "Article 50 applies to general-purpose AI systems: transparency, systemic-risk evaluation, chatbot identification, and biometric disclosure. California SB 942 content provenance lands alongside it. High-risk obligations are not yet in scope.",
+                desc: "Article 50 transparency obligations take effect: chatbot identification, deepfake disclosure, and labeling of AI-generated content. (GPAI model rules under Articles 53–55 have applied since August 2, 2025.) California SB 942 content provenance lands alongside it. High-risk obligations are not yet in scope.",
                 status: "ACTIVE DEADLINE",
               },
               {

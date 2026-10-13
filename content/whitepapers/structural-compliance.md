@@ -67,7 +67,8 @@ The concept of "reasonable effort" has historically been a cornerstone of compli
 
 #### Precedent from Cybersecurity
 
-- ***SEC v. SolarWinds* (S.D.N.Y.)**: The SEC charged SolarWinds in 2023 over its cybersecurity disclosures. In July 2024 the court dismissed most of the claims but let proceed the claim that the company's public security statement misrepresented its actual practices — the gap between stated policy and real controls.
+- ***In the Matter of Avaya Holdings Corp.* (SEC, Oct. 22, 2024)**: The SEC found that Avaya negligently minimized a cloud intrusion in its public disclosures, describing access to a "limited number of [the] Company's email messages" when it knew the threat actor had also accessed at least 145 files in its cloud file-sharing environment. Avaya paid a $1 million civil penalty (SEC Press Release 2024-174). The gap between what the security team knew and what the filing said was the violation.
+- ***J.P. Morgan Securities* (SEC, Dec. 17, 2021)**: The firm admitted widespread failures to preserve employees' business communications on personal devices and messaging apps and paid $125 million to the SEC plus $75 million to the CFTC (SEC Press Release 2021-262). It had a recordkeeping policy; it lacked system-enforced capture.
 - ***Capital One* (OCC, 2020)**: After the 2019 breach, which exploited a misconfigured web application firewall in Capital One's cloud environment, the OCC assessed an $80 million civil money penalty for failing to establish effective risk assessment and controls before migrating to the cloud.
 
 ### The AI Context

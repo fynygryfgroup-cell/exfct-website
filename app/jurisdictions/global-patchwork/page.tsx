@@ -61,7 +61,7 @@ const REGULATION_LEVELS = [
       {
         name: "FTC Act (Section 5)",
         description: "Prosecutes 'unfair or deceptive practices' related to AI, including bias, unauthorized data scraping, and deepfakes.",
-        penalty: "Up to $51,744 per violation + algorithmic disgorgement",
+        penalty: "Up to $53,088 per violation (16 CFR 1.98) + algorithmic disgorgement",
       },
       {
         name: "EEOC Algorithmic Accountability",
@@ -87,7 +87,7 @@ const REGULATION_LEVELS = [
       {
         name: "China Generative AI Measures",
         description: "China Generative AI Measures (2023): Requires security assessments, real-name registration, and alignment with state ideological requirements for public-facing AI.",
-        penalty: "Service suspension + criminal liability for executives",
+        penalty: "Service suspension; criminal liability where conduct constitutes a crime",
       },
     ],
   },

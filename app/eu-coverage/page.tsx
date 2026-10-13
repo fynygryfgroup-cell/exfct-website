@@ -72,7 +72,7 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "ARTICLE 50 (GENERAL-PURPOSE AI MODELS)",
+      title: "ARTICLES 53–55 (GENERAL-PURPOSE AI MODELS)",
       requirement:
         "General-purpose AI models with systemic risk must maintain systemic risk documentation, security testing records, and incident reporting.",
       solution:
@@ -80,11 +80,11 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "ARTICLE 52 (TRANSPARENCY OBLIGATIONS)",
+      title: "ARTICLE 50 (TRANSPARENCY FOR INTERACTIVE SYSTEMS AND AI-GENERATED CONTENT)",
       requirement:
         "AI systems interacting with humans must disclose that they are AI. Users must be informed of AI-generated content.",
       solution:
-        "Automated transparency disclosure logging. Every AI-generated interaction is logged with the disclosure timestamp, user acknowledgment, and content classification. The transparency record proves compliance with Article 52.",
+        "Automated transparency disclosure logging. Every AI-generated interaction is logged with the disclosure timestamp, user acknowledgment, and content classification. The transparency record demonstrates compliance with Article 50, which governs chatbot identification, deepfake disclosure, and labeling of AI-generated content.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
@@ -165,7 +165,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "EU COMPLIANCE",
     body:
-      "The EU AI Act is not a future problem. It is an August 2026 enforcement reality. The RTFCT EU Standard provides structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The conformity assessment package is ready before the auditor arrives.",
+      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The RTFCT EU Standard provides structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The conformity assessment package is ready before the auditor arrives.",
   },
   vanguard: {
     heading: "THE EU VANGUARD COHORT",

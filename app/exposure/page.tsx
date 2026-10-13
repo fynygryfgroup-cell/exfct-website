@@ -49,7 +49,7 @@ export default function ExposurePage() {
               {
                 wave: 'WAVE 2',
                 date: 'AUGUST 2, 2026',
-                desc: 'EU AI Act Article 50 transparency enforcement begins for general-purpose AI, alongside California SB 942 content provenance. Chatbot identification and AI-generated content disclosure become mandatory.',
+                desc: 'EU AI Act Article 50 transparency obligations take effect, alongside California SB 942 content provenance. Chatbot identification and AI-generated content disclosure become mandatory.',
                 affected: 'All organizations using AI systems accessible to EU users',
                 urgency: 'IMMEDIATE',
                 urgencyColor: '#C9A227'
