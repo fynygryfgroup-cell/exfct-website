@@ -18,6 +18,7 @@ const BUILDERS = [
   '@/components/SubPage',
   '@/components/brief',
   '@/components/legal/LegalDoc',
+  '@/components/marketing/EnforcementDossierPage',
 ]
 // Pages that are not content pages: the home deck and pure redirects.
 const EXEMPT = new Set(['/'])
@@ -25,14 +26,11 @@ const LEGACY = new Set([
   // Migrated in the follow-up PRs; remove each entry as its page moves to a template.
   '/providence',
   '/resources',
-  '/verticals/government',
-  '/verticals/hr',
   '/commit',
   '/commit/processing',
   '/commit/success',
   '/docket/[slug]',
   '/docket',
-  '/eu-coverage',
   '/evidence-docket',
   '/exposure',
   '/founder-pass',
