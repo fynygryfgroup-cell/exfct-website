@@ -17,9 +17,9 @@ export default function InterceptorPage() {
             From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/plans#interceptor" className="prague-btn">
+            <a href="/contact" className="prague-btn">
               <span className="a-btn-line" />
-              JOIN THE WAITLIST →
+              GET STARTED →
             </a>
             <a href="#gateway-architecture" className="prague-btn-bone">
               <span className="a-btn-line" />
@@ -85,7 +85,7 @@ export default function InterceptorPage() {
               {[
                 {
                   label: "REAL-TIME EVALUATION",
-                  desc: "Every inference request evaluated against your policy matrix before reaching the AI system. Sub-millisecond latency overhead.",
+                  desc: "Every inference request evaluated against your policy matrix before reaching the AI system.",
                 },
                 {
                   label: "CRYPTOGRAPHIC SIGNING",
@@ -170,7 +170,7 @@ export default function InterceptorPage() {
               {
                 num: "02",
                 title: "EVALUATE",
-                desc: "The request is evaluated against your active coverage policy matrix at inference time. Jurisdiction-specific rules resolve in sub-millisecond latency.",
+                desc: "The request is evaluated against your active coverage policy matrix at inference time. Jurisdiction-specific rules resolve before the request is forwarded.",
               },
               {
                 num: "03",
@@ -249,15 +249,15 @@ export default function InterceptorPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-            WAITLIST · DEPLOYS Q4 2026
+            AVAILABLE · STARTS IN WATCH MODE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Interceptor availability
           </h2>
           <p className="text-prague-bone/60 max-w-3xl mx-auto">
-            The Interceptor is an enforcement overlay, not a standalone tier, and it is not yet
-            generally available. Pricing is published at general availability. Until then the
-            waitlist is the only commitment, and it costs nothing.
+            The Interceptor is an enforcement overlay on a Record tier, not a standalone tier. It is
+            available now: every deployment starts in watch mode, then moves rules to review or
+            blocking when you are ready. Interceptor pricing is set with you during onboarding.
           </p>
           <p className="text-prague-bone/60 max-w-3xl mx-auto mt-6">
             Record coverage is available today across seven tiers, each carrying rtfct, the VLT,
@@ -283,11 +283,11 @@ export default function InterceptorPage() {
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Interceptor is future state and carries no pricing until general availability. Join the waitlist to reserve enforcement against your record tier before the next wave arrives.
+            Add enforcement to your Record tier: start in watch mode, see what it would catch, then switch on review or blocking per rule.
           </p>
-          <a href="/plans#interceptor" className="prague-btn">
+          <a href="/contact" className="prague-btn">
             <span className="a-btn-line" />
-            JOIN THE WAITLIST →
+            GET STARTED →
           </a>
         </div>
       </section>

@@ -19,6 +19,8 @@ const BANNED = [
   [/zero (added )?(network )?latency|no latency|0\.00\s?ms/i, 'the gateway adds measurable latency'],
   [/(zero|no) proxy routing/i, 'requests route through the RTFCT gateway'],
   [/never crosses our perimeter/i, 'requests pass through the RTFCT gateway'],
+  [/sub-millisecond/i, 'unmeasured latency figure'],
+  [/not yet generally available|deploys q4 2026/i, 'Interceptor is available'],
   [/no request bypasses/i, 'absolute guarantee before GA; use design-intent wording'],
   [/court[- ]ready|court[- ]admissible/i, 'admissibility is decided by courts, not RTFCT'],
   [/mathematically immutable/i, 'use tamper-evident / cryptographically sealed'],
