@@ -33,7 +33,7 @@ export default function WhyRtfctPage() {
                 1,095-day evidentiary chain
               </h2>
               <p className="text-prague-bone/60 mb-6">
-                Every AI interaction is cryptographically signed with SHA3-256 at the moment it occurs. Once sealed, the record cannot be altered, deleted, or disputed. This is not logging. This is court-ready evidence.
+                Every AI interaction is cryptographically signed with SHA3-256 at the moment it occurs. Once sealed, the record cannot be altered, deleted, or disputed. This is not logging. This is tamper-evident evidence, built to support authentication under FRE 902(13) and 902(14).
               </p>
               <p className="text-prague-bone/60">
                 When regulators or litigators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. RTFCT provides mathematical proof of coverage, not aspirational claims.

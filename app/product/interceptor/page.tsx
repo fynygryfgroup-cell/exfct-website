@@ -115,7 +115,7 @@ export default function ProductInterceptorPage() {
               Automatically adjusts to EU mandates.
             </li>
             <li>
-              <strong className="font-normal text-white">Court-Ready Attestations:</strong>{' '}
+              <strong className="font-normal text-white">Signed Attestations:</strong>{' '}
               Exports in EU-compliant formats (PDF/JSON with embedded hashes).
             </li>
             <li>

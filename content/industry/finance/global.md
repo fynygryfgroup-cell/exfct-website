@@ -33,7 +33,7 @@ No more juggling multiple compliance stacks. No more hoping your architecture wo
 |-------------------|----------------|
 | CLOUD Act / Schrems II trap → **Illegal data residency** | Jurisdiction-specific VLT nodes → **Lawful everywhere** |
 | Manual framework mapping → **Missed obligations** | Automated policy enforcement → **Zero gaps** |
-| Unauditable AI decisions → **Enforcement exposure** | Immutable global logs → **Court-ready evidence** |
+| Unauditable AI decisions → **Enforcement exposure** | Immutable global logs → **Tamper-evident evidence** |
 
 ## Next Steps
 

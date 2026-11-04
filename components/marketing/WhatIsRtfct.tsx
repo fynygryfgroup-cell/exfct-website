@@ -31,7 +31,7 @@ const INCLUDED = [
   'rtfct — the machine-readable artifact',
   'VLT — jurisdiction-aware vault and retention',
   'Policy Packs for all jurisdictions',
-  'Court-ready attestations',
+  'Tamper-evident attestations',
 ]
 
 // "What RTFCT is today" — the four pillars, the tier ladder, and what every

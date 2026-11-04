@@ -139,7 +139,7 @@ const brief: VerticalBriefData = {
         blocks: [
           "Interceptor sits at the API layer between your AI system and your data. It evaluates every inference request against policy — not after the fact, but before the data leaves the vault. If a role-based access control rule, a data residency constraint, or a minimum necessary standard would be violated, the request is blocked. The event is logged in Forge. The SOC receives the alert through your existing SIEM.",
           "This is the difference between detecting a breach and preventing one. OCR's breach portal shows over 5,000 reported incidents since 2009. Most began with access controls that were configured but not enforced at the point of execution.",
-          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. RTFCT's Interceptor enforces compliance at the point of action — every access is logged, every anomaly is flagged, every override requires human review.",
+          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. RTFCT's Interceptor enforces compliance at the point of action — every AI action is checked against policy and sealed, and every action that fails is held for human review.",
         ],
       },
       {
@@ -197,38 +197,33 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "Contaminated claims from earlier content, the verified statutory reality, and RTFCT's mitigation.",
+        "The verified statutory reality and RTFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
-        "Contaminated Claim (Old Content)",
         "Verified Reality",
         "RTFCT Mitigation",
       ],
-      columnClasses: [null, "contaminated", "verified", "mitigation"],
+      columnClasses: [null, "verified", "mitigation"],
       rows: [
         [
           "HIPAA Tier 4 violation (willful neglect, uncorrected)",
-          '"$1.5M per incident"',
           "Historical error: '$1.5M' conflated the annual civil cap with a per-incident figure. Civil maximum: $2.19M annually per identical provision. Criminal maximum: $250,000 per violation (42 U.S.C. § 1320d-6(b)(3)).",
           "Interceptor prevents willful-neglect findings by enforcing controls at inference time.",
         ],
         [
           "Colorado SB 26-189 (ADMT, consequential decision)",
-          '"$20K per violation under SB 24-205"',
           "SB 24-205 was repealed May 2026. SB 26-189 (ADMT) takes effect January 1, 2027. AG enforcement under the Colorado Consumer Protection Act (up to $20K per violation); 60-day cure period; no private right of action. 3-year record retention required.",
           "Pre-configured ADMT policy packs; disclosure and human-review automation before enforcement date.",
         ],
         [
           "Illinois BIPA (biometric data from imaging AI)",
-          "Omitted in old content",
           "$1,000-$5,000 per violation + attorney fees",
           "Sovereign Vault encrypts biometric templates; Forge provides consent audit trail.",
         ],
         [
           "Texas TRAIGA (high-risk clinical AI)",
-          "Omitted in old content",
           "$10K-$200K per violation",
           "Configurable high-risk threshold enforcement; TRAIGA-ready documentation.",
         ],

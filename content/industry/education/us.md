@@ -21,7 +21,7 @@ If you think you can **fly under the radar**, think again. By 2027, **every educ
 
 RTFCT is the **only platform** built for **education AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores **student data in FERPA/COPPA-compliant infrastructure**, so you’re never at risk of **violation fines**. **Interceptor** enforces **FERPA, COPPA, and state law policies in real time**, ensuring every AI interaction is **logged, consented, and compliant**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every education requirement**—from **parental consent to data deletion requests**.
+**Sovereign Vault** stores **student data in single-tenant, encrypted infrastructure**, so you reduce your exposure to **violation fines**. **Interceptor** enforces **FERPA, COPPA, and state law policies in real time**, ensuring every AI interaction is **logged, consented, and compliant**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every education requirement**—from **parental consent to data deletion requests**.
 
 No more **hoping** your AI is compliant. With RTFCT, you **know**.
 

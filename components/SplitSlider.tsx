@@ -30,7 +30,7 @@ const SLIDES: Slide[] = [
     id: 2,
     contentType: 'image-first',
     headline: 'THE COMPLIANCE STORM',
-    subhead: 'Wave 1 is already in force. Wave 2 landed August 2, 2025. Many organizations have obligations they haven’t mapped yet.',
+    subhead: 'Wave 1 is already in force. Wave 2 landed August 2, 2026. Many organizations have obligations they haven’t mapped yet.',
     image: '/assets/slides/slide-02.webp',
     imageAlt: 'A storm breaking over a city skyline lit by lightning.',
     cta: { label: 'CALCULATE RISK', href: '/exposure' },

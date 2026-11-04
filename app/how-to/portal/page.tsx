@@ -19,7 +19,7 @@ export default function HowToPortalPage() {
           The RTFCT Portal is not a marketing dashboard or a vanity analytics suite. It is a
           high-density, forensic management console engineered for General Counsel, CISOs, and
           system auditors. It provides complete visibility into system telemetry, policy
-          evaluations, and court-ready evidence exports.
+          evaluations, and tamper-evident evidence exports.
         </p>
       </HowToSection>
 
@@ -36,7 +36,7 @@ export default function HowToPortalPage() {
             },
             {
               term: 'Attestation Export Engine',
-              body: 'Single-click generation of The Attestation — a court-ready PDF, JSON, or CSV artifact complete with SHA3-256 verification chains and chain-of-custody seals.',
+              body: 'Single-click generation of The Attestation — a tamper-evident PDF, JSON, or CSV artifact complete with SHA3-256 verification chains and chain-of-custody seals.',
             },
           ]}
         />

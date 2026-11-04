@@ -180,7 +180,7 @@ export default function ResourcesPageBody() {
               {
                 category: "CRYPTOGRAPHY",
                 title: "Evidentiary chain specification",
-                desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for court-ready artifacts.",
+                desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for tamper-evident artifacts.",
                 type: "SPECIFICATION",
                 href: null,
               },
@@ -321,7 +321,7 @@ export default function ResourcesPageBody() {
                 vertical: "LEGAL",
                 title: "AM Law 100 firm: client confidentiality at scale",
                 outcome: "Deployed inference-time enforcement for AI legal research tools. Complete client matter isolation with cryptographic proof.",
-                metrics: ["4,200+ matters isolated", "98% faster coverage audit", "Court-ready artifacts"],
+                metrics: ["4,200+ matters isolated", "98% faster coverage audit", "Tamper-evident artifacts"],
               },
               {
                 vertical: "FINANCIAL SERVICES",

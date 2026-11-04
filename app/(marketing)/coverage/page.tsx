@@ -39,7 +39,7 @@ export default function CoveragePage() {
               ['"Trust us."', '"Prove it."'],
               ["Reactive", "Proactive"],
               ["Vulnerable to fines", "Audit-ready"],
-              ["Dashboard exports", "Court-ready evidentiary packages"],
+              ["Dashboard exports", "Tamper-evident evidentiary packages"],
             ]}
           />
 
@@ -145,7 +145,7 @@ export default function CoveragePage() {
             rows={[
               ["Public records retention for AI decisions", "State public records laws", "Automated: 1,095-day immutable storage with FOIA-ready artifact generation"],
               ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
-              ["Procurement AI coverage", "FedRAMP / StateRAMP", "Path: FedRAMP authorization path in progress"],
+              ["Procurement AI coverage", "FedRAMP / StateRAMP", "Roadmap: FedRAMP authorization (not yet authorized)"],
               ["Bias and equity auditing", "EO 14409 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
               ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
             ]}

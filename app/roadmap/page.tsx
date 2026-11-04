@@ -184,7 +184,7 @@ export default function RoadmapPage() {
               },
               {
                 num: '03',
-                title: 'COURT-READY BY DEFAULT',
+                title: 'TAMPER-EVIDENT BY DEFAULT',
                 desc: 'Every artifact, every log, every record is generated with the assumption that it will be used in litigation. No exceptions.'
               },
               {

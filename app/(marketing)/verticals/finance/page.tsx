@@ -214,44 +214,38 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "Contaminated claims from earlier content, the verified statutory reality, and RTFCT's mitigation.",
+        "The verified statutory reality and RTFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
-        "Contaminated Claim (Old Content)",
         "Verified Reality",
         "RTFCT Mitigation",
       ],
-      columnClasses: [null, "contaminated", "verified", "mitigation"],
+      columnClasses: [null, "verified", "mitigation"],
       rows: [
         [
           "SEC AI washing (marketing claims)",
-          '"12 firms fined in 2024"',
           "2 firms: Delphia ($225K), Global Predictions ($175K)",
           "Interceptor enforces disclosure tagging; Forge documents marketing-claim vs. model-capability gaps",
         ],
         [
           "SOX ICFR (AI in financial reporting)",
-          '"Real-time audit trails for all AI financial decisions"',
           "SOX requires adequate ICFR, not inference-time logging. But AI within ICFR scope must be auditable.",
           "Forge provides immutable AI decision logs for ICFR audit trails",
         ],
         [
           "GLBA Safeguards (NPI protection)",
-          '"$100K per violation"',
           "Up to $100K per violation for financial institutions; individual officers up to $10K + 5 years criminal",
           "Interceptor enforces NPI access controls at inference time",
         ],
         [
           "FTC Section 5 (deceptive data practices)",
-          '"FTC vs. Drizly: $1.2M"',
           "BetterHelp: $7.8M consumer redress; Drizly: $0 monetary penalty (consent order only)",
           "Interceptor prevents data-sharing violations; Forge provides compliance evidence",
         ],
         [
           "DORA (EU financial entities)",
-          '"EUR 10M-50M"',
           "Maximum: EUR 10M or 10% of annual turnover",
           "Forge provides ICT incident logs; Sovereign Vault ensures EU data residency",
         ],

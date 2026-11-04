@@ -15,7 +15,7 @@ const DOCKET = [
   },
   {
     heading: 'Ledger Specification',
-    body: 'SHA3-256 signing and chaining over every captured inference event, producing court-ready artifacts whose integrity is verifiable without RTFCT.',
+    body: 'SHA3-256 signing and chaining over every captured inference event, producing tamper-evident artifacts whose integrity is verifiable without RTFCT.',
   },
   {
     heading: 'Retention Anchor',

@@ -73,7 +73,7 @@ export default function InterceptorPage() {
                 Interceptor sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Interceptor, where it is evaluated against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Every inference request is logged to the VLT with a cryptographic signature and forwarded, whether it is allowed or held for review. Every interaction generates a court-ready evidentiary artifact, regardless of the enforcement outcome.
+                Every inference request is logged to the VLT with a cryptographic signature and forwarded, whether it is allowed or held for review. Every interaction generates a tamper-evident evidentiary artifact, regardless of the enforcement outcome.
               </p>
               <div className="border-l-2 border-prague-gold pl-6">
                 <p className="text-prague-bone/80 italic">
@@ -151,7 +151,7 @@ export default function InterceptorPage() {
               <div className="border border-prague-slate/40 p-4 w-64 text-center">
                 <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">VLT VAULT</p>
                 <p className="font-montserrat text-[9px] text-prague-bone/40">1,095-Day Immutable Storage</p>
-                <p className="font-montserrat text-[9px] text-prague-bone/40">Court-Ready Artifacts</p>
+                <p className="font-montserrat text-[9px] text-prague-bone/40">Signed Artifacts</p>
               </div>
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function InterceptorPage() {
           </p>
           <p className="text-prague-bone/60 max-w-3xl mx-auto mt-6">
             Record coverage is available today across seven tiers, each carrying rtfct, the VLT,
-            policy packs for all jurisdictions, and court-ready attestations.
+            policy packs for all jurisdictions, and tamper-evident attestations.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <a href="/plans" className="prague-btn">

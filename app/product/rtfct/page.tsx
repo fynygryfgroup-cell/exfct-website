@@ -20,7 +20,7 @@ export default function ProductRtfctPage() {
           integrity. It cannot be altered, retrofitted, or deleted without invalidating the entire
           hash chain. It is the native language of AI accountability. When an enterprise must
           present its operational state to a court, regulator, or internal audit committee, rtfct
-          exports as The Attestation — the court-ready presentation layer.
+          exports as The Attestation — the tamper-evident presentation layer.
         </p>
       }
       features={[
@@ -42,7 +42,7 @@ export default function ProductRtfctPage() {
         },
         {
           term: 'The Attestation Export',
-          body: 'Single-click compilation into a court-ready, human-readable presentation package featuring embedded cryptographic verification seals.',
+          body: 'Single-click compilation into a tamper-evident, human-readable presentation package featuring embedded cryptographic verification seals.',
         },
       ]}
       useCases={{
