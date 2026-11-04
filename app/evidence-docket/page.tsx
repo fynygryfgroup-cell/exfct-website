@@ -19,7 +19,7 @@ const DOCKET = [
   },
   {
     heading: 'Retention Anchor',
-    body: 'A mandatory 1,095-day (three-year) immutable retention window on every record, matching the longest common discovery horizon across covered jurisdictions.',
+    body: 'A 1,095-day (three-year) retention window on every record by design. It meets Colorado SB 26-189’s three-year requirement and exceeds the EU AI Act’s six-month minimum; HIPAA, DORA and SOX windows are longer and are supplemented.',
   },
   {
     heading: 'Jurisdiction Mapping',

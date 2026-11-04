@@ -46,7 +46,7 @@ export default function WhyRtfctPage() {
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">IMMUTABLE STORAGE</p>
-                <p className="text-prague-bone/60 text-sm">1,095-day (3-year) retention in append-only R2 vault. Exceeds EU AI Act maximum requirements by 12 months.</p>
+                <p className="text-prague-bone/60 text-sm">1,095-day (3-year) retention in append-only R2 vault. Exceeds the EU AI Act six-month minimum and meets Colorado SB 26-189's three-year requirement.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CHAIN OF CUSTODY</p>

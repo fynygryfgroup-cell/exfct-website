@@ -180,7 +180,7 @@ The Interceptor posture is required for:
 Organizations can start with a Sidecar posture for non-critical use cases and upgrade to an Interceptor posture as compliance requirements evolve:
 1. **Phase 1**: Deploy Sidecar for logging and analytics.
 2. **Phase 2**: Integrate Interceptor for high-risk queries or regulated data.
-3. **Phase 3**: Replace Sidecar with Interceptor for all queries, using the Sidecar only for debugging.
+3. **Phase 3**: Keep passive Sidecar logging only for debugging and route all queries through the Interceptor.
 
 ---
 
@@ -196,13 +196,13 @@ The Interceptor is designed to be non-intrusive, requiring minimal changes to ex
 - **Best For**: AI-native startups, custom applications.
 
 #### 2. Edge Deployment
-- **Description**: The Interceptor is deployed as a sidecar container or service mesh (e.g., Istio, Linkerd) alongside the application. Queries are automatically routed through the Interceptor.
+- **Description**: In this pattern, the enforcement layer is deployed alongside the application in a container or service mesh (e.g., Istio, Linkerd) alongside the application. Queries are automatically routed through the Interceptor.
 - **Pros**: No code changes; transparent to the application.
 - **Cons**: Requires infrastructure support (e.g., Kubernetes, service mesh).
 - **Best For**: Cloud-native enterprises, microservices architectures.
 
 #### 3. Zero-Code Configuration
-- **Description**: The Interceptor is deployed as a reverse proxy or API gateway. Applications send queries to the Interceptor's endpoint, which forwards compliant queries to the AI model.
+- **Description**: The Interceptor is deployed as a reverse proxy or API gateway. Applications send queries to the Interceptor's endpoint, which forwards compliant queries to the AI model. This is the pattern RTFCT ships today; the SDK and edge-mesh patterns are not currently offered.
 - **Pros**: No code or infrastructure changes.
 - **Cons**: All queries must route through the Interceptor; may introduce a single point of failure.
 - **Best For**: Legacy enterprises, quick start deployments.

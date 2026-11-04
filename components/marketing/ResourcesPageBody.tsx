@@ -243,7 +243,7 @@ export default function ResourcesPageBody() {
               },
               {
                 title: "SDK documentation",
-                desc: "Official SDKs for Python, Node.js, and Go. Type-safe interfaces for Interceptor gateway integration.",
+                desc: "Use the standard OpenAI SDKs (Python, Node.js, Go) with the Interceptor base URL.",
                 label: "SDK",
                 href: null,
               },

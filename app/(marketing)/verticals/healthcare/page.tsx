@@ -10,7 +10,7 @@ const brief: VerticalBriefData = {
     title: "Healthcare AI Compliance",
     subtitle: "When Patient Outcomes and Legal Exposure Converge",
     body: [
-      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention mandate for compliance documentation (medical record retention varies by state), FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. RTFCT addresses the architectural layer beneath it.",
+      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention requirement for compliance documentation (medical record retention varies by state), FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. RTFCT addresses the architectural layer beneath it.",
     ],
   },
   terrain: {
@@ -129,7 +129,7 @@ const brief: VerticalBriefData = {
     heading: "The Architectural Argument",
     intro: [
       "HIPAA compliance is not achieved by checking boxes. It is achieved by embedding control into infrastructure.",
-      "Most AI governance tools operate as sidecars: they observe, they alert, they generate reports. They do not stop unauthorized PHI access at the moment of inference. They do not cryptographically bind audit logs to prevent tampering. They do not enforce data residency by architectural design rather than policy configuration.",
+      "Most AI governance tools sit off to the side: they observe, they alert, they generate reports. They do not stop unauthorized PHI access at the moment of inference. They do not cryptographically bind audit logs to prevent tampering. They do not enforce data residency by architectural design rather than policy configuration.",
       "RTFCT's stack is built on three architectural principles that map directly to HIPAA's Security Rule:",
     ],
     cards: [

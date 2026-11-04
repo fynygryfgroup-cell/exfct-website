@@ -20,35 +20,35 @@ const stages: Stage[] = [
     label: "01 // INGRESS SPECIFICATION",
     stageNumber: "01 // INGRESS",
     stageName: "App Ingress",
-    stageLatency: "Client Memory",
+    stageLatency: "Your Application",
     description:
-      "Prompt and context payloads initiate inside your cluster container. The Interceptor SDK wraps the native LLM client locally in memory before network socket dispatch.",
-    m1Title: "Data Boundary",
-    m1Value: "Zero-Payload Storage",
-    m2Title: "Proxy Status",
-    m2Value: "Bypassed (Local)",
+      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the RTFCT Interceptor gateway.",
+    m1Title: "Integration",
+    m1Value: "Base-URL Change",
+    m2Title: "Mode",
+    m2Value: "Watch-Only (New Tenant)",
     json: {
-      interceptor_version: "2.4.0-sidecar",
+      gateway: "rtfct-interceptor",
       client_environment: "production-us-east-1",
-      data_boundary_mode: "ZERO_PAYLOAD_STORAGE",
-      proxy_routed: false,
+      mode: "AUDIT",
+      tenant: "example-tenant",
     },
   },
   {
-    label: "02 // SIDECAR EVALUATION",
-    stageNumber: "02 // SIDECAR",
+    label: "02 // GATEWAY EVALUATION",
+    stageNumber: "02 // GATEWAY",
     stageName: "Policy Eval",
-    stageLatency: "< 1.42ms Overhead",
+    stageLatency: "Pre + Post Checks",
     description:
-      "The sidecar evaluates the payload against your active BYOP YAML rule set. SHA3-256 signatures are calculated locally with sub-millisecond execution overhead.",
-    m1Title: "Latency Overhead",
-    m1Value: "< 1.42ms p99",
+      "The gateway evaluates the prompt against your active BYOP rule set before it reaches the model, and the completion before it reaches the user. Each decision is hashed with SHA3-256 and signed with Ed25519.",
+    m1Title: "Risk Bands",
+    m1Value: "Alert 30 / Hold 60 / Block 85",
     m2Title: "Policy Result",
     m2Value: "ALLOWED (Score: 12)",
     json: {
       policy_wave: "rtfct-policy-wave-01",
       rules_evaluated: 42,
-      execution_latency_ms: 1.42,
+      phase: "pre",
       enforcement_outcome: "ALLOWED",
       risk_score: 12,
     },
@@ -57,18 +57,18 @@ const stages: Stage[] = [
     label: "03 // MODEL API DISPATCH",
     stageNumber: "03 // MODEL API",
     stageName: "Direct Inferences",
-    stageLatency: "Zero Proxy Routing",
+    stageLatency: "Forwarded",
     description:
-      "Your application sends the prompt directly to OpenAI, AWS Bedrock, or local Ollama instances. RTFCT never intercepts or re-routes raw socket connections.",
+      "Allowed requests are forwarded by the gateway to your model provider. Held requests wait for a named human reviewer; blocked requests never reach the model.",
     m1Title: "Transport Layer",
-    m1Value: "Direct SSL Socket",
-    m2Title: "Latency Added",
-    m2Value: "0.00ms (No Proxy)",
+    m1Value: "TLS via Gateway",
+    m2Title: "Overhead",
+    m2Value: "Reported per Tenant",
     json: {
       target_provider: "AWS Bedrock",
       model_id: "claude-3-5-sonnet",
-      direct_socket_connection: true,
-      payload_intercepted_in_transit: false,
+      routed_via_gateway: true,
+      outcome: "allow",
     },
   },
   {
@@ -123,7 +123,7 @@ export default function PipelineInspector() {
       <div className="inspector-container">
         <div className="inspector-header">
           <h2 className="inspector-title">INTERCEPTOR PIPELINE INSPECTOR v2.4</h2>
-          <span className="status-badge">● SIDECAR ACTIVE</span>
+          <span className="status-badge">● GATEWAY ACTIVE</span>
         </div>
 
         <div className="pipeline-nav">

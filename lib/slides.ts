@@ -89,7 +89,7 @@ export const slides: Slide[] = [
     id: 6,
     label: "DEPLOY IN HOURS",
     headline: "Deploy in Hours, Not Months.",
-    body: "No proxies. No latency. Just a lightweight Sidecar and SDK Injector for your stack.",
+    body: "No agents to install. An OpenAI-compatible edge gateway: change one base URL.",
     cta: {
       text: "Developer Docs",
       href: "/docs",

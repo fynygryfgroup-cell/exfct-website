@@ -28,7 +28,7 @@ const PRODUCTS: ProductEntry[] = [
     name: 'Interceptor',
     subtitle: 'Inference-Time Enforcement',
     status: 'Pre-Order',
-    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy — custom rules in standard YAML/JSON, no vendor lock-in. Zero latency. No proxy routing.',
+    body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy — custom rules in standard YAML/JSON, no vendor lock-in. Hosted edge gateway; integration is a base-URL change.',
     href: '/product/interceptor',
   },
   {

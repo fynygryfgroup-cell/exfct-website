@@ -71,7 +71,7 @@ export const MSA = {
     },
     {
       heading: "Evidence & Retention",
-      body: "RTFCT records court-ready, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer's dedicated single-tenant vault.",
+      body: "RTFCT records tamper-evident, cryptographically-signed artifacts of AI interactions and retains them for a minimum of 1,095 days, in the Customer's dedicated single-tenant vault.",
     },
     {
       heading: "Data Ownership",

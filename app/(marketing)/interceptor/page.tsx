@@ -165,7 +165,7 @@ export default function InterceptorPage() {
               {
                 num: "01",
                 title: "INTERCEPT",
-                desc: "Every inference request is intercepted in the request path before it reaches the AI system. No request bypasses the gateway.",
+                desc: "Every inference request is intercepted in the request path before it reaches the AI system. The gateway is designed so every request passes through the enforcement layer.",
               },
               {
                 num: "02",
