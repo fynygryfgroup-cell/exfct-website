@@ -51,12 +51,32 @@ export default function ProductInterceptorPage() {
           body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the RTFCT gateway on the way to your model provider.',
         },
       ]}
+      callout={{
+        heading: 'Three Ways To Run It',
+        body: (
+          <dl className="space-y-4">
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Watch</dt>
+              <dd>Every prompt and answer is checked, scored, and sealed as evidence. Nothing is changed or stopped; findings are flagged for your team. Every new deployment starts here so you can see what it would catch.</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Review</dt>
+              <dd>Risky requests or answers are held before delivery. A named reviewer approves, edits, or rejects each one; rules can require two different people. Edits are re-checked before release.</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Block</dt>
+              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on RTFCT’s own AI workforce.</dd>
+            </div>
+            <p className="text-white/50 text-sm">Modes are set per rule, so one deployment can watch some policies, hold others for review, and block the rest. Every decision is sealed as evidence in all three.</p>
+          </dl>
+        ),
+      }}
       useCases={{
         heading: 'Enterprise Use Cases',
         items: [
           {
             term: 'Enterprise Chatbot Governance',
-            body: 'Intercept and block toxic, hallucinated, or non-compliant outputs before they are displayed to internal or external users.',
+            body: 'Hold or block non-compliant or policy-violating outputs before they are displayed to internal or external users.',
           },
           {
             term: 'Automated HR & Hiring Tools',
@@ -64,13 +84,13 @@ export default function ProductInterceptorPage() {
           },
           {
             term: 'Financial Model Protection',
-            body: 'Prevent inadvertent PII/PHI disclosure, insider data leaks, or algorithmic drift in production models.',
+            body: 'Redact or block PII/PHI disclosure and confidential-data leaks in production models.',
           },
         ],
       }}
       actions={
         <ProductDemandAction
-          action={{ kind: 'preorder', label: 'Join the waitlist', code: 'interceptor_preorder_forensic' }}
+          action={{ kind: 'preorder', label: 'Get started', code: 'interceptor_preorder_forensic' }}
         />
       }
     >
