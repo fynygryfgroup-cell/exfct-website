@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -87,14 +88,11 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
 export default function SuperMenuPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif] min-h-full">
+      <PageBanner size="info" eyebrow={"System Index"} title={"SuperMenu"} />
       <section className="px-8 lg:px-20 pt-16 pb-12 max-w-5xl">
-        <p className="text-sm font-light tracking-[0.2em] uppercase mb-6" style={{ color: GOLD }}>
-          System Index
-        </p>
-        <h1 className="uppercase font-light leading-[1.08] mb-6 text-[clamp(2rem,4.5vw,3.5rem)]">
-          SuperMenu
-        </h1>
-        <p className="text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
+        
+        
+        <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
           Every surface on rtfct.net, in one place. No anchors, no hidden routes.
         </p>
       </section>

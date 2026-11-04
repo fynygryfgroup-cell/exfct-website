@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -31,17 +32,15 @@ export default async function DocketPostPage({ params }: PageProps) {
   return (
     <main className="rft-brief">
       <article className="rft-docket">
-        <header>
-          <div className="rft-docket-meta">
-            <span className="rft-brief-label">{entry.category}</span>
-            <span className="rft-docket-number">Docket No. {entry.docketNumber}</span>
-            <span className="rft-docket-date">{formatDate(entry.docketDate)}</span>
-          </div>
-          <h1>{entry.headline}</h1>
-          {entry.enforcementBody ? (
-            <p className="rft-docket-enforcement">{entry.enforcementBody}</p>
-          ) : null}
-        </header>
+        <PageBanner
+          size="info"
+          eyebrow={entry.category}
+          title={entry.headline}
+          tagline={`Docket No. ${entry.docketNumber} · ${formatDate(entry.docketDate)}`}
+        />
+        {entry.enforcementBody ? (
+          <p className="rft-docket-enforcement text-center">{entry.enforcementBody}</p>
+        ) : null}
 
         <div
           className="rft-docket-body rft-brief-body"

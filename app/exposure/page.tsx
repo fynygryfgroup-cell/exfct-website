@@ -1,22 +1,18 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 import ExposureAssessment from '@/components/exposure/ExposureAssessment';
 
 export default function ExposurePage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-6">
-            EXPOSURE
-          </p>
-          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Map your regulatory exposure.
-          </h1>
+      <PageBanner size="sub" eyebrow={"Exposure"} title={"Map your regulatory exposure."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="text-xl lg:text-2xl text-[#FFFFFF]/60 mb-12 max-w-3xl mx-auto">
             Understand which AI regulations apply to your organization and when they take effect.
           </p>
+        
         </div>
       </section>
 

@@ -22,36 +22,12 @@ const BUILDERS = [
 ]
 // Pages that are not content pages: the home deck and pure redirects.
 const EXEMPT = new Set(['/'])
+// Continuations of the homepage opening slider: they keep its split/hero slide
+// by design (the slider clones their markup), so they sit outside the templates.
+const SLIDER = new Set(['/product', '/jurisdictions'])
+
 const LEGACY = new Set([
   // Migrated in the follow-up PRs; remove each entry as its page moves to a template.
-  '/providence',
-  '/resources',
-  '/commit',
-  '/commit/processing',
-  '/commit/success',
-  '/docket/[slug]',
-  '/docket',
-  '/evidence-docket',
-  '/exposure',
-  '/founder-pass',
-  '/jurisdictions',
-  '/legal/partner-agreement',
-  '/login',
-  '/partner/[id]',
-  '/plans',
-  '/product',
-  '/resources/blog/[slug]',
-  '/resources/blog/page/[page]',
-  '/resources/blog',
-  '/resources/industry/[slug]',
-  '/resources/industry',
-  '/resources/webinars/[slug]',
-  '/resources/webinars',
-  '/resources/whitepapers/[slug]',
-  '/resources/whitepapers',
-  '/supermenu',
-  '/vision',
-  '/white-label',
 ])
 
 const pages = []
@@ -75,7 +51,8 @@ for (const file of pages) {
   if (EXEMPT.has(r)) continue
   if (/\bredirect\(/.test(src) && !/<main\b/.test(src)) continue
   if (BUILDERS.some((b) => src.includes(`'${b}'`) || src.includes(`"${b}"`))) continue
-  if (/<(EnforcementDossierPage|VerticalBriefPage)\b/.test(src)) continue
+  if (/<(EnforcementDossierPage|VerticalBriefPage|ResourceHeader|BlogIndex|ComingSoon)\b/.test(src)) continue
+  if (SLIDER.has(r)) continue
   if (LEGACY.has(r)) { legacy++; continue }
   bad.push(r)
 }

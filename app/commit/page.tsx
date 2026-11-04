@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { Suspense, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -123,8 +124,9 @@ function CommitFlow() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow={"Onboarding"} title={"Commit"} />
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] mb-8">Commit</h1>
+        
 
         {/* Plan summary card (locked at top). */}
         <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
@@ -135,7 +137,7 @@ function CommitFlow() {
               <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
             </span>
           </div>
-          <p className="text-sm text-[#F0F0F0]/70">Included volume: {plan.records} records</p>
+          <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">Included volume: {plan.records} records</p>
           <p className="text-xs text-[#F0F0F0]/50 mt-1">Lago plan code: {plan.code}</p>
           <Link href="/plans" className="inline-block mt-4 text-sm underline" style={{ color: GOLD }}>
             Change plan

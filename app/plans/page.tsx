@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -57,12 +58,7 @@ export default function PlansPage() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
-      <section className="px-6 lg:px-20 pt-16 pb-10 max-w-6xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] mb-4">
-          Plans
-        </h1>
-        <p className="text-[#F0F0F0] text-lg">Select your tier. Commit when ready.</p>
-      </section>
+      <PageBanner size="sub" eyebrow={"Pricing"} title={"Plans"} tagline={"Select your tier. Commit when ready."} />
 
       {/* BILLING TOGGLE */}
       <div className="px-6 lg:px-20 max-w-6xl mx-auto mb-12">

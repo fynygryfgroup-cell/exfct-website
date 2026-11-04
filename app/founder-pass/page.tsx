@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { Suspense, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
@@ -73,11 +74,10 @@ function FounderPassForm() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow={"Express"} title={"Founder Pass"} />
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] mb-4">
-          Founder Pass
-        </h1>
-        <p className="text-[#F0F0F0] mb-2">
+        
+        <p className="mx-auto text-center text-[#F0F0F0] mb-2">
           Core (RECORD) free immediately. Interceptor free, deferred until the Sovereign Gate unlocks.
         </p>
         <p className="text-sm text-[#F0F0F0]/60 mb-10">
