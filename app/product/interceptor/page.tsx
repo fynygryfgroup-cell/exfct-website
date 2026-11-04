@@ -18,7 +18,7 @@ export default function ProductInterceptorPage() {
     <ProductDossier
       subtitle="Inference-Time Enforcement"
       title="RTFCT Interceptor"
-      statusLabel="Early Access — Watch-Only Mode"
+      statusLabel="Available"
       whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
       overview={
         <p>
@@ -26,7 +26,7 @@ export default function ProductInterceptorPage() {
           interaction in real time at inference. Bring Your Own Policy (BYOP) engine. Ingest custom
           corporate policies, statutory frameworks, or ethical rules formatted in standard YAML/JSON
           without vendor lock-in. Block, quarantine, or alert. Risk-scored. Automated.
-          Hosted at the edge: point your existing OpenAI-compatible client at the Interceptor URL. New tenants start in watch-only mode.
+          Hosted at the edge: point your existing OpenAI-compatible client at the Interceptor URL. Every new deployment starts in watch-only mode so you can see what it would catch, then switch on blocking when you’re ready.
         </p>
       }
       features={[
