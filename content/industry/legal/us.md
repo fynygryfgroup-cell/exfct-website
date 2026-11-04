@@ -31,7 +31,7 @@ No more **hoping** your AI is eDiscovery-ready. With RTFCT, you **know**.
 |-------------------|----------------|
 | Missing logs → **Sanctions + dismissals** | Immutable records → **Litigation-ready** |
 | Manual tracking → **Human error risk** | Automated logging → **Zero gaps** |
-| No chain of custody → **Inadmissible evidence** | Tamper-proof logs → **Court-ready** |
+| No chain of custody → **Inadmissible evidence** | Tamper-proof logs → **Tamper-evident** |
 
 ## Next Steps
 

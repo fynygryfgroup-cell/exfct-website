@@ -25,7 +25,7 @@ export default function HowToOnboardingPage() {
 
       <HowToSection heading="The 20-Minute Deployment Path">
         <p>
-          While network topologies vary, our sidecar architecture is engineered for a 20-minute
+          While network topologies vary, the hosted gateway is designed for a 20-minute
           target setup timeline:
         </p>
         <HowToTerms
@@ -36,11 +36,11 @@ export default function HowToOnboardingPage() {
             },
             {
               term: 'Minutes 05–12',
-              body: 'Middleware installation via standard package managers (pip, npm, or cargo).',
+              body: 'Point your existing OpenAI-compatible client at the Interceptor base URL with your tenant key.',
             },
             {
               term: 'Minutes 12–20',
-              body: 'Local environment variable configuration, policy assignment, and test intercept execution.',
+              body: 'Policy pack assignment and a test request in watch-only mode.',
             },
           ]}
         />

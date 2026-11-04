@@ -4,7 +4,7 @@ subtitle: "Why policy documents will not survive discovery"
 order: 4
 published: 2026-07-30
 abstract: |
-  Documentation-only compliance fails the moment it is tested. When AI governance policies are subpoenaed and compared with actual inference logs, the gap between the written control and the executed behaviour is the case. This paper sets out why courts reject policy existence as reasonable effort, how structural governance differs from aspirational governance, and what court-ready evidence of inference-time enforcement has to contain.
+  Documentation-only compliance fails the moment it is tested. When AI governance policies are subpoenaed and compared with actual inference logs, the gap between the written control and the executed behaviour is the case. This paper sets out why courts reject policy existence as reasonable effort, how structural governance differs from aspirational governance, and what tamper-evident evidence of inference-time enforcement has to contain.
 ---
 
 ## Executive Summary
@@ -15,7 +15,7 @@ abstract: |
 | THE "REASONABLE EFFORT" TRAP | Policy existence is not proof of control. Recordkeeping enforcement (*In the Matter of J.P. Morgan Securities LLC*, SEC, 2021) and HIPAA enforcement (*Memorial Healthcare System*, OCR, 2017) turned on the records and controls the organization actually had, not the policies it published. |
 | STRUCTURAL VS. ASPIRATIONAL | Aspirational governance (policies, training, audits) cannot enforce compliance at the point of inference. Structural governance embeds compliance into architecture, as seen in building codes, aviation, and pharmaceutical manufacturing. |
 | THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. 1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — and 7.7TB planetary scale make passive approaches obsolete. |
-| COURT-READY EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
+| TAMPER-EVIDENT EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
 | CONCLUSION | The legal standard is shifting from "Did you have a policy?" to "Did your architecture prevent the violation?" Compliance is a balance-sheet asset, not a cost center. Structural compliance is the capital expenditure required to operate at planetary scale under perpetual ambiguity. |
 
 ---
@@ -165,11 +165,11 @@ The EU AI Act imposes binding, enforceable obligations with penalties for non-co
 
 ---
 
-## 5. COURT-READY EVIDENCE
+## 5. TAMPER-EVIDENT EVIDENCE
 
 ### What Regulators and Courts Actually Want to See
 
-In litigation, organizations must prove that their AI systems were compliant at the time of the alleged violation. To meet this burden, they must provide **court-ready evidence**:
+In litigation, organizations must prove that their AI systems were compliant at the time of the alleged violation. To meet this burden, they must provide **tamper-evident evidence**:
 
 #### 1. Cryptographic Signatures
 
@@ -200,7 +200,7 @@ Tamper-proof artifacts (e.g., cryptographic hashes, digital fingerprints) provid
 - Proof that the AI model, input data, and output were not altered after the fact.
 - A way for regulators and courts to verify the authenticity of the evidence.
 
-At 7.7TB and 1,095 days of retention, the absence of court-ready evidence is a **structural liability**.
+At 7.7TB and 1,095 days of retention, the absence of tamper-evident evidence is a **structural liability**.
 
 ---
 
@@ -223,7 +223,7 @@ To adapt to this new standard, organizations must:
 
 1. **Adopt Structural Governance**: Replace aspirational governance with structural controls that enforce compliance at the point of inference.
 2. **Implement Inference-Time Compliance**: Deploy systems that evaluate every AI decision against policy in real time and block non-compliant outputs.
-3. **Generate Court-Ready Evidence**: Ensure all AI decisions and compliance checks are recorded in cryptographically signed, immutable, tamper-proof logs.
+3. **Generate Signed Evidence**: Ensure all AI decisions and compliance checks are recorded in cryptographically signed, immutable, tamper-proof logs.
 
 ### Compliance as a Balance-Sheet Asset
 

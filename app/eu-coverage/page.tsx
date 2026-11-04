@@ -52,7 +52,7 @@ const dossier: EnforcementDossier = {
       requirement:
         "High-risk AI systems must maintain comprehensive technical documentation including system architecture, performance metrics, and risk management.",
       solution:
-        "The VLT automatically generates technical documentation from every inference log, system change, and performance metric. The documentation is cryptographically signed and updated in real time. Conformity assessment packages are generated with one click.",
+        "The VLT automatically generates technical documentation from every inference log, system change, and performance metric. The documentation is cryptographically signed and updated in real time. Conformity assessment evidence packs export with one click.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
@@ -119,7 +119,7 @@ const dossier: EnforcementDossier = {
         "Every EU AI Act Article is mapped to a specific VLT structural feature. No gaps.",
     },
     {
-      title: "Conformity Assessment Package Generation",
+      title: "Conformity Assessment Evidence Export",
       description:
         "One-click generation of technical documentation, risk management files, and post-market monitoring reports for notified bodies.",
     },
@@ -142,7 +142,7 @@ const dossier: EnforcementDossier = {
   pricing: {
     label: "EU STANDARD",
     note:
-      "12-month minimum commitment. Conformity assessment package generation included.",
+      "12-month minimum commitment. Conformity assessment evidence export included.",
   },
   included: [
     "Article 6 automatic classification tagging",
@@ -165,7 +165,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "EU COMPLIANCE",
     body:
-      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The RTFCT EU Standard provides structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The conformity assessment package is ready before the auditor arrives.",
+      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The RTFCT EU Standard supports structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The evidence your conformity assessment needs is ready before the auditor arrives.",
   },
   vanguard: {
     heading: "THE EU VANGUARD COHORT",

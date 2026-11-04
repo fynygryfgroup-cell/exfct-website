@@ -5,7 +5,7 @@ import ProductDemandAction from '@/components/ProductDemandAction'
 
 export const metadata: Metadata = {
   title: "Interceptor — Inference-Time Enforcement — RTFCT",
-  description: "The go/no-go engine. Interceptor evaluates every AI interaction at inference time. Block, quarantine, or alert. Zero added latency.",
+  description: "The go/no-go engine. Interceptor evaluates every AI interaction at inference time. Block, quarantine, or alert.",
 }
 
 const EU_BADGE = {
@@ -18,7 +18,7 @@ export default function ProductInterceptorPage() {
     <ProductDossier
       subtitle="Inference-Time Enforcement"
       title="RTFCT Interceptor"
-      statusLabel="Phase II — Coming Soon"
+      statusLabel="Available"
       whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
       overview={
         <p>
@@ -26,13 +26,13 @@ export default function ProductInterceptorPage() {
           interaction in real time at inference. Bring Your Own Policy (BYOP) engine. Ingest custom
           corporate policies, statutory frameworks, or ethical rules formatted in standard YAML/JSON
           without vendor lock-in. Block, quarantine, or alert. Risk-scored. Automated.
-          Invisible to the end user. Zero added network latency. Zero proxy routing.
+          Hosted at the edge: point your existing OpenAI-compatible client at the Interceptor URL. Every new deployment starts in watch-only mode so you can see what it would catch, then switch on blocking when you’re ready.
         </p>
       }
       features={[
         {
           term: 'Inference-Time Policy Interception',
-          body: 'Evaluates prompts and completions in memory before payload delivery to the client application.',
+          body: 'Evaluates prompts before they reach the model and completions before they reach the user.',
         },
         {
           term: 'Bring Your Own Policy (BYOP) Engine',
@@ -47,16 +47,36 @@ export default function ProductInterceptorPage() {
           body: 'Immediate automated execution — block payload, quarantine for review, or generate alert — without human intervention delays.',
         },
         {
-          term: 'Zero-Latency Sidecar Architecture',
-          body: 'Executes locally inside your cluster as a sidecar process, eliminating third-party proxy routing and network hops.',
+          term: 'Hosted Edge Gateway',
+          body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the RTFCT gateway on the way to your model provider.',
         },
       ]}
+      callout={{
+        heading: 'Three Ways To Run It',
+        body: (
+          <dl className="space-y-4">
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Watch</dt>
+              <dd>Every prompt and answer is checked, scored, and sealed as evidence. Nothing is changed or stopped; findings are flagged for your team. Every new deployment starts here so you can see what it would catch.</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Review</dt>
+              <dd>Risky requests or answers are held before delivery. A named reviewer approves, edits, or rejects each one; rules can require two different people. Edits are re-checked before release.</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.15em] text-white text-sm">Block</dt>
+              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on RTFCT’s own AI workforce.</dd>
+            </div>
+            <p className="text-white/50 text-sm">Modes are set per rule, so one deployment can watch some policies, hold others for review, and block the rest. Every decision is sealed as evidence in all three.</p>
+          </dl>
+        ),
+      }}
       useCases={{
         heading: 'Enterprise Use Cases',
         items: [
           {
             term: 'Enterprise Chatbot Governance',
-            body: 'Intercept and block toxic, hallucinated, or non-compliant outputs before they are displayed to internal or external users.',
+            body: 'Hold or block non-compliant or policy-violating outputs before they are displayed to internal or external users.',
           },
           {
             term: 'Automated HR & Hiring Tools',
@@ -64,13 +84,13 @@ export default function ProductInterceptorPage() {
           },
           {
             term: 'Financial Model Protection',
-            body: 'Prevent inadvertent PII/PHI disclosure, insider data leaks, or algorithmic drift in production models.',
+            body: 'Redact or block PII/PHI disclosure and confidential-data leaks in production models.',
           },
         ],
       }}
       actions={
         <ProductDemandAction
-          action={{ kind: 'preorder', label: 'Join the waitlist', code: 'interceptor_preorder_forensic' }}
+          action={{ kind: 'preorder', label: 'Get started', code: 'interceptor_preorder_forensic' }}
         />
       }
     >
@@ -87,19 +107,19 @@ export default function ProductInterceptorPage() {
             Interceptor Core with EU-Specific Policy Packs
           </p>
           <h2 className="text-2xl font-light uppercase leading-tight mb-6">
-            EU AI Act Enforcement (Article 50 Ready)
+            EU AI Act Support
           </h2>
 
           <p className="text-sm font-normal text-white/70 leading-relaxed mb-6">
-            Interceptor enforces EU AI Act Article 50 transparency and disclosure requirements at
-            inference time. Deploy the same sidecar architecture with EU-specific policy packs to:
+            Interceptor checks EU AI Act transparency and disclosure rules (Article 50) at inference time
+            and flags gaps. Load the EU policy packs to:
           </p>
 
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-8">
             <li>Log all high-risk AI interactions (Annex III alignment).</li>
             <li>Generate attestations for regulatory requests.</li>
             <li>Flag non-compliant outputs before they reach users.</li>
-            <li>Retain records for 1,095+ days (exceeds EU maximum logging requirements).</li>
+            <li>Retain records for 1,095+ days (the EU AI Act minimum is six months; Colorado SB 26-189 requires three years).</li>
           </ul>
 
           <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-4 text-white">
@@ -115,12 +135,12 @@ export default function ProductInterceptorPage() {
               Automatically adjusts to EU mandates.
             </li>
             <li>
-              <strong className="font-normal text-white">Court-Ready Attestations:</strong>{' '}
+              <strong className="font-normal text-white">Signed Attestations:</strong>{' '}
               Exports in EU-compliant formats (PDF/JSON with embedded hashes).
             </li>
             <li>
-              <strong className="font-normal text-white">Zero Latency:</strong> No proxy
-              routing—sidecar deployment in your infrastructure.
+              <strong className="font-normal text-white">Edge Gateway:</strong> Hosted on
+              Cloudflare’s network; no software to install in your infrastructure.
             </li>
           </ul>
 

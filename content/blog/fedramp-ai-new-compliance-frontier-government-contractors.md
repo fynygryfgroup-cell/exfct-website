@@ -35,7 +35,7 @@ Government contractors encounter the following gaps:
 
 RTFCT ensures FedRAMP compliance through:
 
-- Sovereign Vault: Stores federal data in US-based, FedRAMP-authorized infrastructure.
+- Sovereign Vault: Stores federal data in US-based, single-tenant infrastructure (RTFCT is not FedRAMP authorized today).
 - Interceptor: Provides real-time monitoring and incident response for AI systems.
 - Forge: Creates immutable audit trails for all AI interactions, meeting FedRAMP’s logging requirements.
 - Gateway: Centralizes compliance reporting for FedRAMP and other government frameworks.

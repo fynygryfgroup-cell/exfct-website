@@ -4,7 +4,7 @@ import { VerticalBriefPage, type VerticalBriefData } from "@/components/brief"
 const brief: VerticalBriefData = {
   metaTitle: "Legal & Law Firm AI Compliance — RTFCT Verticals",
   metaDescription:
-    "ABA Model Rules 1.1, 1.6, and 5.3, state bar AI ethics opinions, privilege preservation, and court-ready cryptographic attestation for law firms deploying AI.",
+    "ABA Model Rules 1.1, 1.6, and 5.3, state bar AI ethics opinions, privilege preservation, and cryptographically signed attestation for law firms deploying AI.",
   hero: {
     label: "VERTICAL PAGE",
     title: "Legal & Law Firm AI Compliance",
@@ -217,44 +217,38 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "Contaminated claims from earlier content, the verified reality, and RTFCT's mitigation.",
+        "The verified statutory reality and RTFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
-        "Contaminated Claim (Old Content)",
         "Verified Reality",
         "RTFCT Mitigation",
       ],
-      columnClasses: [null, "contaminated", "verified", "mitigation"],
+      columnClasses: [null, "verified", "mitigation"],
       rows: [
         [
           "Malpractice (AI-hallucinated work product)",
-          "Omitted in old content",
           "Actual cases: Mata ($5K sanctions), Park (disciplinary referral), multiple 2024 sanctions",
           "Forge documents human-AI review chain; Interceptor flags outputs requiring verification",
         ],
         [
           "Ethics violation (client data to unauthorized LLM)",
-          "Omitted in old content",
           "State bar discipline; potential malpractice; privilege waiver",
           "Interceptor blocks unauthorized AI data egress; Sovereign Vault isolates client data",
         ],
         [
           "GDPR (EU client data)",
-          '"EUR 10M or 3% revenue" (UK claim)',
           "Actual: up to EUR 20M or 4% global turnover (EU GDPR); up to £17.5M or 4% global annual turnover (UK GDPR, enforced by the ICO)",
           "Sovereign Vault EU residency; Forge provides Article 32 evidence",
         ],
         [
           "CCPA/CPRA (California clients)",
-          '"$10K per incident"',
           "Actual: $2,663 per violation; $7,988 intentional/minor",
           "Client data minimization enforcement; consumer request logging",
         ],
         [
           "BIPA (biometric data in e-discovery)",
-          "Omitted in old content",
           "$1,000-$5,000 per violation + attorney fees",
           "Sovereign Vault encrypts biometric data; Forge provides consent audit trails",
         ],
@@ -296,8 +290,8 @@ const brief: VerticalBriefData = {
   cta: {
     heading: "Next Step",
     body: [
-      "In 72 hours, our Sovereign Vault probe generates court-ready cryptographic proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
-      "We map your AI deployment against ABA Model Rules 1.1 (technology competence), 1.6 (confidentiality), and 5.3 (supervision), as interpreted by AI ethics opinions from your firm's admission jurisdictions (e.g., California Bar Op. 11-2024, Florida Op. 24-1, New York State Bar Op. 1240), and deliver court-ready cryptographic attestation under FRE 902(13) and 902(14).",
+      "In 72 hours, our Sovereign Vault probe generates cryptographically signed proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
+      "We map your AI deployment against ABA Model Rules 1.1 (technology competence), 1.6 (confidentiality), and 5.3 (supervision), as interpreted by AI ethics opinions from your firm's admission jurisdictions (e.g., California Bar Op. 11-2024, Florida Op. 24-1, New York State Bar Op. 1240), and deliver cryptographically signed attestation under FRE 902(13) and 902(14).",
     ],
     action: { label: "Request Diagnostic", href: "/contact" },
     disclaimer: [

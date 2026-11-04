@@ -15,11 +15,11 @@ const DOCKET = [
   },
   {
     heading: 'Ledger Specification',
-    body: 'SHA3-256 signing and chaining over every captured inference event, producing court-ready artifacts whose integrity is verifiable without RTFCT.',
+    body: 'SHA3-256 signing and chaining over every captured inference event, producing tamper-evident artifacts whose integrity is verifiable without RTFCT.',
   },
   {
     heading: 'Retention Anchor',
-    body: 'A mandatory 1,095-day (three-year) immutable retention window on every record, matching the longest common discovery horizon across covered jurisdictions.',
+    body: 'A 1,095-day (three-year) retention window on every record by design. It meets Colorado SB 26-189’s three-year requirement and exceeds the EU AI Act’s six-month minimum; HIPAA, DORA and SOX windows are longer and are supplemented.',
   },
   {
     heading: 'Jurisdiction Mapping',

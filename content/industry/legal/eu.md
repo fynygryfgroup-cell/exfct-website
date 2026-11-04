@@ -19,7 +19,7 @@ But here’s the **bigger risk**: **Legal professional privilege**. If your AI t
 
 RTFCT is the **only platform** built for **EU legal compliance**. Here’s how we protect you:
 
-**Sovereign Vault** ensures your **client data stays in EU-based infrastructure**, so you’re never at risk of **GDPR violations or privilege waivers**. **Interceptor** enforces **GDPR and privilege policies in real time**, so every AI interaction is **logged, encrypted, and protected**. And **Forge**? That’s your **tamper-proof evidence** that you’ve **preserved privilege**—no matter what.
+**Sovereign Vault** ensures your **client data stays in EU-based infrastructure**, so you reduce your exposure to **GDPR violations or privilege waivers**. **Interceptor** enforces **GDPR and privilege policies in real time**, so every AI interaction is **logged, encrypted, and protected**. And **Forge**? That’s your **tamper-proof evidence** that you’ve **preserved privilege**—no matter what.
 
 No more **hoping** your AI is GDPR-compliant. With RTFCT, you **prove** it.
 

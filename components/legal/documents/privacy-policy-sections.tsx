@@ -80,7 +80,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
             <DocP>
               <PlainEm>Plain English:</PlainEm> If you are a Sovereign Vault client, we cannot delete your
               compliance logs before your contracted retention period (e.g., 1,095 days) expires, because the system is
-              designed to provide mathematically immutable proof for court.
+              designed to provide tamper-evident, cryptographically signed records.
             </DocP>
           </div>
         </div>
@@ -344,7 +344,7 @@ export function PrivacyPolicySections(props: { primitives: PrivacyPrimitives }):
         </DocP>
         <DocP>
           <em>Note:</em> For Enterprise clients utilizing the RTFCT Substrate, evidentiary logs secured in The VLT are
-          retained under strict, mathematically immutable 1,095-day schedules as dictated by the MSA and emerging statutory
+          retained under strict, tamper-evident 1,095-day schedules as dictated by the MSA and emerging statutory
           requirements (e.g., SB 26-189).
         </DocP>
       </section>

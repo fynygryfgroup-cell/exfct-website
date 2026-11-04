@@ -38,7 +38,7 @@ export default function ZeroContactPage() {
             },
             {
               term: 'Zero Vendor Access to Payload Data',
-              body: 'By eliminating implementation consultants and proxy middleman servers, we guarantee that your data never crosses our perimeter. Self-service sidecar deployment ensures your engineers retain absolute custody of your AI inputs and outputs.',
+              body: 'By eliminating implementation consultants, onboarding is self-service: your engineers change one base URL and keep control of their policy packs. Requests pass through the RTFCT gateway, and every decision is sealed as evidence in your tenant’s own chain.',
             },
             {
               term: 'Cooperative Economics',

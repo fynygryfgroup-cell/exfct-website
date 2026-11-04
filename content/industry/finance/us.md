@@ -21,7 +21,7 @@ If you think you can **fly under the radar**, think again. The first **$10M enfo
 
 RTFCT does not just help with financial compliance—it **guarantees** it. Here is how:
 
-**VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization path (in progress)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Interceptor** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **rtfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
+**VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization (on roadmap, not yet authorized)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Interceptor** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **rtfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
 
 No more hoping your AI is compliant. With RTFCT, you **know**.
 

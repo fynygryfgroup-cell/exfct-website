@@ -4,7 +4,7 @@ import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
   title: "Integration Path — How To — RTFCT",
-  description: "Sidecar architecture and inference pipelines: zero proxy routing, sub-millisecond overhead, Bring Your Own Policy.",
+  description: "Edge gateway integration: one base-URL change, inference-time policy checks, Bring Your Own Policy.",
 }
 
 
@@ -13,33 +13,32 @@ export default function HowToIntegrationPathPage() {
     <HowToPage
       eyebrow="Pipeline Integration Path"
       subtitle="Technical Integration"
-      title="Sidecar Architecture & Inference Pipelines"
+      title="Gateway Architecture & Inference Pipelines"
       source="/how-to/integration-path"
     >
       <HowToSection heading="Overview">
         <p>
-          The biggest operational risk in AI guardrails is latency and proxy failure. Traditional
-          security tools route your LLM traffic through third-party servers, adding hundreds of
-          milliseconds of latency and introducing massive security vulnerabilities. RTFCT
-          Interceptor operates as a local sidecar wrapper.
+          The biggest operational risk in AI guardrails is integration effort. RTFCT Interceptor is an
+          OpenAI-compatible gateway hosted on Cloudflare’s edge network: change your client’s base
+          URL and every prompt and completion is checked against your policy before delivery.
         </p>
         <PipelineInspector />
       </HowToSection>
 
-      <HowToSection heading="Why Sidecar Wins">
+      <HowToSection heading="Why A Gateway">
         <HowToTerms
           items={[
             {
-              term: 'Zero Proxy Routing',
-              body: 'Your data flows directly from your server to your LLM provider (OpenAI, AWS Bedrock, Anthropic, or local Ollama instances). RTFCT never acts as a middleman proxy.',
+              term: 'One Base-URL Change',
+              body: 'Requests pass through the RTFCT gateway on the way to your LLM provider. No agents, sidecars, or packages to install.',
             },
             {
-              term: 'Sub-Millisecond Overhead',
-              body: 'Local evaluation adds under 2ms latency overhead, ensuring your user experience remains lightning-fast.',
+              term: 'Measured Overhead',
+              body: 'Added latency is measured per tenant and reported by the metrics endpoint, separately for the request path and background sealing.',
             },
             {
               term: 'Bring Your Own Policy (BYOP)',
-              body: 'Upload policy rules formatted in YAML or JSON directly into the sidecar. The engine evaluates requests locally before forwarding them to the model endpoint.',
+              body: 'Policy rules are written in YAML or JSON. The engine evaluates each request before forwarding it to the model endpoint.',
             },
           ]}
         />

@@ -91,7 +91,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
         <DocP>
           For Enterprise, Mid-Market, and Sovereign-tier clients, the cancellation, termination, and data-extraction
           procedures for the RTFCT Substrate (The Forge and The VLT) are strictly governed by your{" "}
-          <Strong>Master Services Agreement (MSA)</Strong>. Due to the mathematically immutable nature of dual-master
+          <Strong>Master Services Agreement (MSA)</Strong>. Due to the cryptographically sealed nature of dual-master
           encrypted cryptographic logs, Vault provisioning fees are generally non-refundable once the Vault architecture has
           been successfully instantiated. In the event of any conflict between this public policy and your executed MSA,
           the MSA shall strictly control.

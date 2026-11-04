@@ -93,7 +93,7 @@ export default function PlansPage() {
           Record — Available Now
         </p>
         <p className="text-sm text-[#F0F0F0]/70 max-w-3xl">
-          Every tier includes rtfct, VLT, policy packs for all jurisdictions, and court-ready
+          Every tier includes rtfct, VLT, policy packs for all jurisdictions, and tamper-evident
           attestations. What changes is volume, not coverage.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">

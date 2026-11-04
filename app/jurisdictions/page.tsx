@@ -85,7 +85,7 @@ const UNIFIERS = [
   },
   {
     title: '1,095-DAY EVIDENCE LEDGER',
-    body: 'Court-ready, cryptographically-signed records of every AI interaction — covers EU AI Act (6-month minimum, Articles 19 and 26(6)) and Colorado retention floors; extends to 1,460 days where California\'s 4-year AI hiring retention applies. Supplement for HIPAA (6 years), DORA (5 years), and SOX (7 years) where applicable.',
+    body: 'Tamper-evident, cryptographically-signed records of every AI interaction — covers EU AI Act (6-month minimum, Articles 19 and 26(6)) and Colorado retention floors; extends to 1,460 days where California\'s 4-year AI hiring retention applies. Supplement for HIPAA (6 years), DORA (5 years), and SOX (7 years) where applicable.',
   },
   {
     title: 'JURISDICTION-AWARE POLICY',

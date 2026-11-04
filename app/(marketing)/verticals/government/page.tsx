@@ -21,7 +21,7 @@ const dossier: EnforcementDossier = {
     "NOW: State AI procurement laws are active in Colorado, California, Texas, and Illinois",
     "AUGUST 2, 2026: EU AI Act Article 50 applies to government AI chatbots and public-facing tools",
     "JAN 1, 2027: Colorado SB 26-189 applies to government AI decision-making",
-    "Q1 2027: FedRAMP authorization path for AI systems becomes mandatory for new federal contracts",
+    "Projected 2027: FedRAMP authorization expected for AI systems in new federal contracts (not yet required)",
     "2027: StateRAMP adoption requirements for state-level AI procurement",
   ],
   scope:
@@ -43,8 +43,8 @@ const dossier: EnforcementDossier = {
       requirement:
         "Federal AI systems must meet FedRAMP Moderate or High authorization. Continuous monitoring is mandatory.",
       solution:
-        "FedRAMP authorization path in progress. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Authorization documentation packages are generated in FedRAMP-compliant format.",
-      coverage: "FULL STRUCTURAL COVERAGE (FEDRAMP PATH IN PROGRESS)",
+        "FedRAMP authorization is on the RTFCT roadmap; RTFCT is not FedRAMP authorized today. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Logs and control evidence export in formats that support an authorization package.",
+      coverage: "STRUCTURAL COVERAGE (FEDRAMP ON ROADMAP)",
     },
     {
       title: "FISMA AND NIST SP 800-53",
@@ -81,9 +81,9 @@ const dossier: EnforcementDossier = {
   ],
   features: [
     {
-      title: "FedRAMP-Ready Path",
+      title: "FedRAMP Roadmap",
       description:
-        "Infrastructure aligned with FedRAMP Moderate and High controls. Authorization documentation packages included.",
+        "Controls designed against FedRAMP Moderate baselines. RTFCT is not FedRAMP authorized today.",
     },
     {
       title: "StateRAMP Alignment",
@@ -113,7 +113,7 @@ const dossier: EnforcementDossier = {
   },
   included: [
     "EO 14409 governance logging and risk documentation coverage",
-    "FedRAMP authorization path (in progress)",
+    "FedRAMP authorization (on roadmap, not yet authorized)",
     "FISMA and NIST SP 800-53 compliant audit trails",
     "State AI law enforcement (Colorado, California, Texas, Illinois)",
     "FOIA-ready artifact generation and public records compliance",
