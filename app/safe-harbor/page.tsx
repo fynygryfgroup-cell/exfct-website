@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -17,14 +18,9 @@ const BODY = [
 export default function SafeHarborPage(): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="min-h-[60vh] flex flex-col justify-center px-8 lg:px-20 py-20">
-        <div className="max-w-4xl mx-auto w-full">
-          <p className="text-prague-gold font-montserrat text-sm tracking-[0.2em] uppercase mb-6">
-            The Safe Harbor
-          </p>
-          <h1 className="font-montserrat text-4xl lg:text-6xl font-light mb-10 leading-tight">
-            The era of aspirational governance is over.
-          </h1>
+      <PageBanner size="sub" eyebrow={"The Safe Harbor"} title={"The era of aspirational governance is over."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <div className="space-y-6 max-w-3xl">
             {BODY.map((paragraph, i) => (
               <p key={i} className="text-prague-bone/70 leading-[1.7]">
@@ -38,6 +34,7 @@ export default function SafeHarborPage(): JSX.Element {
               Initialize Your Substrate
             </Link>
           </div>
+        
         </div>
       </section>
     </main>

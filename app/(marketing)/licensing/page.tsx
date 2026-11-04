@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 const childVaults = [
   {
     name: "Alder & Finch",
@@ -57,14 +58,9 @@ function StatusBadge({ status }: { status: string }) {
 export default function LicensingPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="flex min-h-[60vh] items-center px-8 py-24 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-6 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            SOVEREIGN LICENSEE ARCHITECTURE
-          </p>
-          <h1 className="max-w-5xl font-montserrat text-5xl font-light leading-tight text-white lg:text-7xl">
-            White-Label Licensing
-          </h1>
+      <PageBanner size="sub" eyebrow={"Sovereign Licensee Architecture"} title={"White-Label Licensing"} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="mt-8 max-w-3xl font-montserrat text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
             Provision, govern, and audit client vaults under your firm&apos;s
             sovereign license.
@@ -75,6 +71,7 @@ export default function LicensingPage() {
             governing parent vault. Each client receives an isolated Sub-Vault
             with inherited policy and independent Coverage.
           </p>
+        
         </div>
       </section>
 

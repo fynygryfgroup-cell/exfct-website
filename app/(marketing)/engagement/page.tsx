@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -90,17 +91,13 @@ const ctaClass =
 export default function EngagementPage(): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="flex min-h-[70vh] items-center px-8 py-24 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            ENGAGEMENT MODELS
-          </p>
-          <h1 className="max-w-5xl text-5xl font-light leading-tight text-white lg:text-7xl">
-            CHOOSE YOUR ENFORCEMENT PATH.
-          </h1>
+      <PageBanner size="sub" eyebrow={"Engagement Models"} title={"Choose Your Enforcement Path."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
             Three models. One structural standard. Deployed your way.
           </p>
+        
         </div>
       </section>
 

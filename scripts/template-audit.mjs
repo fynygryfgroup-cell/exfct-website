@@ -23,13 +23,8 @@ const BUILDERS = [
 const EXEMPT = new Set(['/'])
 const LEGACY = new Set([
   // Migrated in the follow-up PRs; remove each entry as its page moves to a template.
-  '/contact',
-  '/engagement',
-  '/interceptor',
-  '/licensing',
   '/providence',
   '/resources',
-  '/vanguard',
   '/verticals/government',
   '/verticals/hr',
   '/commit',
@@ -56,7 +51,6 @@ const LEGACY = new Set([
   '/resources/webinars',
   '/resources/whitepapers/[slug]',
   '/resources/whitepapers',
-  '/safe-harbor',
   '/supermenu',
   '/vision',
   '/white-label',
