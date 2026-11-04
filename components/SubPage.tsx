@@ -22,7 +22,8 @@ export interface SubPageProps {
 
 export default function SubPage({ kicker, title, intro, sections = [], callout, children }: SubPageProps) {
   return (
-    <SubSection eyebrow={kicker} title={title} lede={intro}>
+    <SubSection eyebrow={kicker} title={title}>
+      <Row label="Overview">{intro}</Row>
       {callout && <Wide>{callout}</Wide>}
       {sections.map((s) => (
         <Row key={s.heading} label={s.heading}>

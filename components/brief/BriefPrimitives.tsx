@@ -40,19 +40,20 @@ export function Blocks({ blocks }: { blocks: BriefBlock[] }): JSX.Element {
 
 export function BriefHero({ hero }: { hero: BriefHeroData }): JSX.Element {
   return (
-    <PageBanner
-      size="sub"
-      eyebrow={hero.label}
-      title={hero.title}
-      lede={
-        <>
-          {hero.subtitle ? <p className="text-white/85">{hero.subtitle}</p> : null}
-          {hero.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </>
-      }
-    />
+    <>
+      <PageBanner size="sub" eyebrow={hero.label} title={hero.title} tagline={hero.subtitle} />
+      {hero.body.length > 0 && (
+        <section className="rft-brief-section">
+          <div className="rft-brief-inner rft-brief-inner--narrow rft-brief-body">
+            {hero.body.map((paragraph) => (
+              <p key={paragraph} className="rft-brief-lede">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   )
 }
 

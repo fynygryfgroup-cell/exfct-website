@@ -71,17 +71,9 @@ function UsResidentsTable(): JSX.Element {
 }
 
 export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
-  const DocTitle = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h1 className="font-montserrat text-3xl font-light uppercase leading-tight tracking-[0.02em] text-prague-bone sm:text-4xl">
-      {children}
-    </h1>
-  )
+  const DocTitle = (_props: { children: ReactNode }): JSX.Element => <></>
 
-  const LastUpdatedLine = (): JSX.Element => (
-    <p className="font-montserrat text-[11px] uppercase tracking-[0.12em] text-prague-bone/50">
-      Last updated {lastUpdated}
-    </p>
-  )
+  const LastUpdatedLine = (): JSX.Element => <></>
 
   const RadicalWrap = ({ children }: { children: ReactNode }): JSX.Element => (
     <section className="mt-10 space-y-5 border-l-2 border-prague-gold pl-5">{children}</section>
@@ -149,10 +141,18 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
  * area (which supplies the 4-frame chrome) and provides the obsidian field,
  * bone type, and a single gold rule.
  */
-export function LegalArticle({ children }: { children: ReactNode }): JSX.Element {
+export function LegalArticle({
+  title,
+  lastUpdated,
+  children,
+}: {
+  title: string
+  lastUpdated: string
+  children: ReactNode
+}): JSX.Element {
   return (
-    <InfoPage>
-      <article className="max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
+    <InfoPage eyebrow="Legal" title={title} tagline={`Last updated ${lastUpdated}`}>
+      <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
     </InfoPage>
   )
 }

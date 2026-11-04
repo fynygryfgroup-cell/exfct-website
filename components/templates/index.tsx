@@ -17,42 +17,53 @@ const STICKY_TOP = FRAME.top + FRAME.subBar + 32
 const CONTAINER = 'mx-auto w-full max-w-6xl px-8 lg:px-20'
 
 export interface BannerProps {
+  /** The single gold line above the title. */
   eyebrow: string
   title: string
-  lede?: ReactNode
-  /** Small label above the eyebrow (document family, e.g. "How To"). */
-  meta?: string
-  /** Availability label (burnt orange). */
+  /** The single white uppercase line under the title. Keep it to one line. */
+  tagline?: string
+  /** Availability tag (outlined burnt-orange pill), e.g. "Available", "Roadmap". */
   status?: string
-  actions?: ReactNode
 }
 
-export function PageBanner({ size, eyebrow, title, lede, meta, status, actions }: BannerProps & { size: 'section' | 'sub' }) {
+export type BannerSize = 'section' | 'sub' | 'info'
+
+const BANNER: Record<BannerSize, { height: string; title: string }> = {
+  section: { height: 'min-h-[60vh]', title: 'text-[clamp(2.5rem,5vw,4rem)]' },
+  sub: { height: 'min-h-[40vh]', title: 'text-[clamp(2.125rem,4vw,3.25rem)]' },
+  info: { height: 'min-h-[25vh]', title: 'text-[clamp(1.75rem,3vw,2.5rem)]' },
+}
+
+// Banner rules (all templates): centred; one gold eyebrow above the title; one
+// white uppercase tagline under it; one short gold rule; orange only as a
+// status pill. Paragraphs never go in the banner.
+export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProps & { size: BannerSize }) {
+  const b = BANNER[size]
   return (
     <header
-      className={`flex items-center justify-center text-center border-b ${size === 'section' ? 'min-h-[60vh]' : 'min-h-[35vh]'}`}
+      className={`flex items-center justify-center text-center border-b ${b.height}`}
       style={{
         borderColor: HAIRLINE,
         background: 'radial-gradient(circle at 50% 45%, rgba(138,112,32,0.12), transparent 62%)',
       }}
     >
-      <div className={`${CONTAINER} py-16`}>
-        {meta && <p className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">{meta}</p>}
+      <div className={`${CONTAINER} py-14`}>
         <p className="text-[13px] uppercase tracking-[0.2em] mb-5" style={{ color: GOLD }}>
           {eyebrow}
         </p>
-        <h1 className="mx-auto max-w-4xl uppercase font-light leading-[1.08] text-white text-[clamp(2.25rem,4.5vw,3.5rem)]">
-          {title}
-        </h1>
+        <h1 className={`mx-auto max-w-4xl uppercase font-light leading-[1.08] text-white ${b.title}`}>{title}</h1>
+        {tagline && (
+          <p className="mt-5 text-[13px] uppercase tracking-[0.2em] text-white/80">{tagline}</p>
+        )}
+        <div className="mx-auto mt-6 h-px w-12" style={{ background: GOLD }} aria-hidden="true" />
         {status && (
-          <p className="text-[12px] uppercase tracking-[0.15em] mt-5" style={{ color: ORANGE }}>
+          <p
+            className="mx-auto mt-6 inline-block px-3 py-1 text-[11px] uppercase tracking-[0.18em]"
+            style={{ color: ORANGE, border: `1px solid ${ORANGE}` }}
+          >
             {status}
           </p>
         )}
-        {lede && (
-          <div className="mx-auto mt-6 max-w-2xl text-lg font-normal text-white/70 leading-relaxed space-y-4">{lede}</div>
-        )}
-        {actions && <div className="mt-10 flex flex-wrap justify-center gap-4">{actions}</div>}
       </div>
     </header>
   )
@@ -118,38 +129,14 @@ export function Wide({ heading, children }: { heading?: string; children: ReactN
   )
 }
 
-/** T3 — information/document page. */
-export function InfoPage({
-  eyebrow,
-  title,
-  lede,
-  rail,
-  children,
-}: {
-  eyebrow?: string
-  title?: string
-  lede?: ReactNode
-  rail?: ReactNode
-  children: ReactNode
-}) {
+/** T3 — information/document page: compact banner, then document + optional rail. */
+export function InfoPage({ rail, children, ...banner }: BannerProps & { rail?: ReactNode; children: ReactNode }) {
   return (
     <Shell>
-      <div className={`${CONTAINER} pt-24 pb-24`}>
-        {(eyebrow || title) && (
-          <header className="max-w-3xl mb-12">
-            {eyebrow && (
-              <p className="text-[13px] uppercase tracking-[0.2em] mb-5" style={{ color: GOLD }}>
-                {eyebrow}
-              </p>
-            )}
-            {title && (
-              <h1 className="uppercase font-light leading-[1.1] text-white text-[clamp(2rem,3.6vw,2.75rem)]">{title}</h1>
-            )}
-            {lede && <div className="mt-6 text-lg font-normal text-white/70 leading-relaxed">{lede}</div>}
-          </header>
-        )}
+      <PageBanner size="info" {...banner} />
+      <div className={`${CONTAINER} pt-16 pb-24`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12">
-          <div className={rail ? 'lg:col-span-8' : 'lg:col-span-9'}>{children}</div>
+          <div className={rail ? 'lg:col-span-8' : 'lg:col-span-12'}>{children}</div>
           {rail && (
             <aside className="lg:col-span-4 border-l pl-8 hidden lg:block" style={{ borderColor: HAIRLINE }}>
               <div className="lg:sticky" style={{ top: STICKY_TOP }}>{rail}</div>

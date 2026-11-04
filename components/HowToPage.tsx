@@ -30,7 +30,7 @@ export default function HowToPage({
   pricingCta = true,
 }: HowToPageProps) {
   return (
-    <SubSection meta={eyebrow} eyebrow={subtitle} title={title}>
+    <SubSection eyebrow={`How To · ${subtitle}`} title={title} tagline={eyebrow}>
       {children}
 
       {pricingCta && (

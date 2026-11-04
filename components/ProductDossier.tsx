@@ -44,7 +44,10 @@ export default function ProductDossier({
   children,
 }: ProductDossierProps) {
   return (
-    <SubSection eyebrow={subtitle} title={title} status={statusLabel} lede={<p>{whatItIs}</p>}>
+    <SubSection eyebrow="Product" title={title} tagline={subtitle} status={statusLabel}>
+      <Row label="What It Is">
+        <p className="text-lg text-white/85">{whatItIs}</p>
+      </Row>
       <Row label="Overview">{overview}</Row>
       <Row label="Technical Specification">
         <TermList items={features} />

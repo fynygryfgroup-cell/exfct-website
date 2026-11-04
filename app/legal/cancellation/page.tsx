@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function LegalCancellationPage(): JSX.Element {
   return (
-    <LegalArticle>
+    <LegalArticle title="Cancellation Policy" lastUpdated="May 15, 2026">
       <CancellationPolicySections primitives={createLegalPrimitives("May 15, 2026")} />
     </LegalArticle>
   )
