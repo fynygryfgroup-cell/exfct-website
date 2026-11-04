@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -90,15 +91,9 @@ const KEY_LEGISLATION = [
 export default function JurisdictionsUnitedKingdomPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          A Decentralized Approach
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          United Kingdom: A Multi-Regulator Approach
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"United Kingdom: A Multi-Regulator Approach"} tagline={"A Decentralized Approach"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           The UK does not have a single AI law. Instead, it relies on a decentralized framework where existing
           regulators (ICO, FCA, CMA, Ofcom, etc.) enforce AI compliance within their respective domains. This
           approach is flexible but complex, as businesses must navigate multiple regulatory expectations.

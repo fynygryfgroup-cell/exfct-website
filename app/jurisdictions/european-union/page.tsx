@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
@@ -96,15 +97,9 @@ const COMPLIANCE_REQUIREMENTS = [
 export default function JurisdictionsEuropeanUnionPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          European Union
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          EU AI Act: The Global Standard-Setter
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"EU AI Act: The Global Standard-Setter"} tagline={"European Union"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           The EU AI Act is the most advanced and comprehensive AI regulation globally. Even with a reduced
           implementation schedule, it sets the standard for compliance worldwide. Its risk-based approach
           and extraterritorial reach mean that any business operating in the EU market must comply—or face
