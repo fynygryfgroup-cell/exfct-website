@@ -9,6 +9,7 @@ import type {
   PenaltyCell,
   PillCell,
 } from './types'
+import { PageBanner } from '@/components/templates'
 
 function isPill(cell: BriefCell): cell is PillCell {
   return typeof cell === 'object' && 'pill' in cell
@@ -39,19 +40,20 @@ export function Blocks({ blocks }: { blocks: BriefBlock[] }): JSX.Element {
 
 export function BriefHero({ hero }: { hero: BriefHeroData }): JSX.Element {
   return (
-    <header className="rft-brief-hero">
-      <div className="rft-brief-hero-inner">
-        <p className="rft-brief-label">{hero.label}</p>
-        <h1>{hero.title}</h1>
-        {hero.subtitle ? <p className="rft-brief-subtitle">{hero.subtitle}</p> : null}
-        <div className="rft-brief-divider" aria-hidden="true" />
-        {hero.body.map((paragraph) => (
-          <p key={paragraph} className="rft-brief-hero-body">
-            {paragraph}
-          </p>
-        ))}
-      </div>
-    </header>
+    <>
+      <PageBanner size="sub" eyebrow={hero.label} title={hero.title} tagline={hero.subtitle} />
+      {hero.body.length > 0 && (
+        <section className="rft-brief-section">
+          <div className="rft-brief-inner rft-brief-inner--narrow rft-brief-body">
+            {hero.body.map((paragraph) => (
+              <p key={paragraph} className="rft-brief-lede">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   )
 }
 

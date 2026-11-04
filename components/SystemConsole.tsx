@@ -33,6 +33,8 @@ const AREAS: ConsoleArea[] = [
           { label: 'VLT', href: '/product/vlt' },
           { label: 'White Label', href: '/product/white-label' },
           { label: 'Architecture', href: '/architecture' },
+          { label: 'Why RTFCT', href: '/why-rtfct' },
+          { label: 'Changelog', href: '/changelog' },
         ],
       },
       {
@@ -86,23 +88,29 @@ const AREAS: ConsoleArea[] = [
       {
         label: 'LEGAL',
         links: [
-          { label: 'Privacy', href: '/privacy' },
           { label: 'Terms & Conditions', href: '/terms' },
+          { label: 'Privacy', href: '/privacy' },
           { label: 'Cancellation Policy', href: '/cancellation' },
+          { label: 'Acceptable Use', href: '/legal/acceptable-use' },
         ],
       },
       {
         label: 'AGREEMENTS',
         links: [
+          { label: 'Master Services Agreement', href: '/legal/msa' },
+          { label: 'Partner Agreement', href: '/legal/partner-agreement' },
+          { label: 'Data Processing Addendum', href: '/legal/dpa' },
           { label: 'Licensing', href: '/licensing' },
-          { label: 'White Label', href: '/product/white-label' },
+          { label: 'Service Levels', href: '/legal/sla' },
         ],
       },
       {
         label: 'GOVERNANCE',
         links: [
           { label: 'Cryptographic Warranty', href: '/safe-harbor' },
-          { label: 'Data Privacy Guarantee', href: '/privacy' },
+          { label: 'Security & Trust', href: '/trust/security' },
+          { label: 'Subprocessors', href: '/trust/subprocessors' },
+          { label: 'How We Govern Our AI', href: '/governance/our-ai' },
         ],
       },
     ],
@@ -114,17 +122,9 @@ const AREAS: ConsoleArea[] = [
         label: 'DIRECT',
         links: [
           { label: 'Plans', href: '/plans' },
-          { label: 'Founder Pass', href: '/founder-pass' },
+          { label: 'Start Onboarding', href: 'https://connect.rtfct.net' },
           { label: 'Vanguard', href: '/vanguard' },
           { label: 'Contact', href: '/contact' },
-        ],
-      },
-      {
-        label: 'INSTRUMENTS',
-        links: [
-          { label: 'Download Proof Packs', href: '/evidence-docket' },
-          { label: 'Interceptor Waitlist', href: '/interceptor' },
-          { label: 'Verify Vault', href: '/product/vlt' },
         ],
       },
     ],
