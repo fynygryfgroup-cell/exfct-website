@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 const horizons = [
   {
     name: "NOW",
@@ -37,19 +38,9 @@ const horizons = [
 export default function RoadmapPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-screen flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-6">
-            ROADMAP
-          </p>
-          <h1 className="text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            The enforcement calendar.
-          </h1>
-          <p className="text-xl lg:text-2xl text-white/70 mb-12 max-w-3xl mx-auto">
-            These are not projections. These are statutory dates. Every organization deploying AI in these jurisdictions will face one or more of these waves.
-          </p>
-        </div>
+      <PageBanner size="section" eyebrow={"Roadmap"} title={"The enforcement calendar."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"These are not projections. These are statutory dates. Every organization deploying AI in these jurisdictions will face one or more of these waves."}</p>
       </section>
 
       {/* SECTION 2: THREE HORIZONS */}
