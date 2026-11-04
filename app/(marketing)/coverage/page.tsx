@@ -2,23 +2,14 @@
 
 import Link from "next/link"
 import CoverageTable from "@/components/marketing/CoverageTable"
+import { PageBanner } from '@/components/templates'
 
 export default function CoveragePage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* HERO */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            COVERAGE
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Coverage architecture
-          </h1>
-          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Structural coverage mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof.
-          </p>
-        </div>
+      <PageBanner size="section" eyebrow={"Coverage"} title={"Coverage architecture"} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Structural coverage mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof."}</p>
       </section>
 
       {/* THE COVERAGE DIVIDE */}

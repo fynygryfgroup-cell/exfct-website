@@ -2,23 +2,14 @@
 
 import Link from "next/link"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { PageBanner } from '@/components/templates'
 
 export default function WhyRtfctPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* HERO */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            WHY RTFCT
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Why RTFCT?
-          </h1>
-          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Trust architecture for evidence-based governance. Not aspirational policy documents. Not dashboard exports. Structural proof that your AI systems operate within the bounds of law.
-          </p>
-        </div>
+      <PageBanner size="section" eyebrow={"Why Rtfct"} title={"Why RTFCT?"} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Trust architecture for evidence-based governance. Not aspirational policy documents. Not dashboard exports. Structural proof that your AI systems operate within the bounds of law."}</p>
       </section>
 
       {/* SECTION 1: IMMUTABLE RECORDS */}
