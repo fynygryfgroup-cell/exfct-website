@@ -75,6 +75,7 @@ for (const file of pages) {
   if (EXEMPT.has(r)) continue
   if (/\bredirect\(/.test(src) && !/<main\b/.test(src)) continue
   if (BUILDERS.some((b) => src.includes(`'${b}'`) || src.includes(`"${b}"`))) continue
+  if (/<(EnforcementDossierPage|VerticalBriefPage)\b/.test(src)) continue
   if (LEGACY.has(r)) { legacy++; continue }
   bad.push(r)
 }
