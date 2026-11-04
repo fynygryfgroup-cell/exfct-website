@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { InfoPage } from '@/components/templates'
 
 /**
  * Prague Architecture legal document primitives for rtfct-website.
@@ -150,10 +151,8 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
  */
 export function LegalArticle({ children }: { children: ReactNode }): JSX.Element {
   return (
-    <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <article className="mx-auto max-w-3xl space-y-5 px-6 py-16 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90 md:px-8 md:py-20">
-        {children}
-      </article>
-    </main>
+    <InfoPage>
+      <article className="max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
+    </InfoPage>
   )
 }

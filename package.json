@@ -7,7 +7,7 @@
     "build": "node scripts/build-pdfs.mjs && next build",
     "start": "next start",
     "lint": "next lint",
-    "audit:style": "node scripts/style-audit.mjs && node scripts/claims-audit.mjs",
+    "audit:style": "node scripts/style-audit.mjs && node scripts/claims-audit.mjs && node scripts/template-audit.mjs",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "build:pdfs": "node scripts/build-pdfs.mjs"
