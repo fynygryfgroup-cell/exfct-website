@@ -48,25 +48,25 @@ export default function InterceptorPage() {
           </div>
           <div className="border-l-2 border-prague-gold pl-6 mt-10">
             <p className="text-prague-bone/80 italic text-lg">
-              You cannot buy prevention in 2027 with a log file from 2026. The Interceptor is the evolution of the VLT from witness to sentry.
+              You cannot buy prevention in 2027 with a log file from 2026. The Clearance is the evolution of the VLT from witness to sentry.
             </p>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: WHAT IS INTERCEPTOR */}
+      {/* SECTION 2: WHAT IS CLEARANCE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
               <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-                WHAT IS INTERCEPTOR
+                WHAT IS CLEARANCE
               </p>
               <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
                 The enforcement gateway
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                Interceptor sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Interceptor, where it is evaluated against your coverage policy matrix in real-time.
+                Clearance sits between your applications and AI systems as a transparent enforcement layer. Every inference request passes through Clearance, where it is evaluated against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60 mb-8">
                 Every inference request is logged to the VLT with a cryptographic signature and forwarded, whether it is allowed or held for review. Every interaction generates a tamper-evident evidentiary artifact, regardless of the enforcement outcome.
@@ -111,7 +111,7 @@ export default function InterceptorPage() {
             ARCHITECTURE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            How Interceptor works
+            How Clearance works
           </h2>
 
           <div className="border border-prague-slate/30 p-12 max-w-4xl mx-auto">
@@ -126,7 +126,7 @@ export default function InterceptorPage() {
                   <span className="text-prague-gold font-montserrat text-lg">&rarr;</span>
                 </div>
                 <div className="border-2 border-prague-gold p-4">
-                  <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">INTERCEPTOR</p>
+                  <p className="font-montserrat text-[10px] text-prague-gold tracking-wider uppercase mb-1">CLEARANCE</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">Policy Evaluation</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">SHA3-256 Signing</p>
                   <p className="font-montserrat text-[9px] text-prague-bone/40">Allow / Hold</p>
@@ -188,7 +188,7 @@ export default function InterceptorPage() {
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
-            WHY INTERCEPTOR
+            WHY CLEARANCE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Not parity. Intercept.
@@ -241,17 +241,17 @@ export default function InterceptorPage() {
         </div>
       </section>
 
-      {/* SECTION 4: INTERCEPTOR AVAILABILITY */}
+      {/* SECTION 4: CLEARANCE AVAILABILITY */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             AVAILABLE · STARTS IN WATCH MODE
           </p>
           <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Interceptor availability
+            Clearance availability
           </h2>
           <p className="text-prague-bone/60 max-w-3xl mx-auto">
-            The Interceptor is an enforcement overlay on a Record tier, not a standalone tier. It is
+            The Clearance is an enforcement overlay on a Record tier, not a standalone tier. It is
             available now: every deployment starts in watch mode, then moves rules to review or
             blocking when you are ready. It is sold as the + tier of every Record plan, from $44,000 a year.
           </p>

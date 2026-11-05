@@ -158,7 +158,7 @@ This is the only way to prove that the AI system was compliant at the moment of 
 The EU AI Act, which entered into force August 1, 2024, with phased enforcement through December 2030, classifies AI systems by risk level and imposes strict requirements on high-risk systems, including:
 
 - **Real-Time Monitoring**: High-risk AI systems must be monitored in real time to ensure compliance.
-- **Human Oversight**: If a high-risk AI system violates the Act’s provisions, humans must be able to intervene, halt, or override the system (Article 14). RTFCT’s Interceptor holds non-compliant requests for human review at the enforcement layer.
+- **Human Oversight**: If a high-risk AI system violates the Act’s provisions, humans must be able to intervene, halt, or override the system (Article 14). RTFCT’s Clearance holds non-compliant requests for human review at the enforcement layer.
 - **Immutable Logs**: Organizations must maintain immutable logs of all AI decisions and compliance checks.
 
 The EU AI Act imposes binding, enforceable obligations with penalties for non-compliance — moving beyond aspirational governance to require demonstrable controls. **Structural compliance** — controls embedded into architecture and enforced at the point of inference — is the standard the Act’s risk management and documentation requirements demand.

@@ -171,7 +171,7 @@ export default function ExposurePage() {
             Knowledge is the first step. Action is the next.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-12 max-w-2xl mx-auto">
-            Now that you understand your regulatory exposure, it is time to take action. The Interceptor provides structural coverage for all four waves of enforcement.
+            Now that you understand your regulatory exposure, it is time to take action. The Clearance provides structural coverage for all four waves of enforcement.
           </p>
           <a href="/vanguard" className="prague-btn">
             <span className="a-btn-line" />

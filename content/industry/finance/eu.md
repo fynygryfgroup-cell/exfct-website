@@ -21,7 +21,7 @@ If you are using AI for credit scoring, insurance underwriting, or fraud detecti
 
 RTFCT is the only platform architected for the **EU financial compliance trifecta** from day one. Here is how:
 
-**VLT** stores your **financial data in EU-resident infrastructure**, satisfying GDPR Article 44-49 transfer requirements and DORA's **data residency mandates** simultaneously. **Interceptor** enforces **GDPR purpose limitation, DORA ICT risk policies, and EU AI Act high-risk obligations at inference time**—one policy engine, three frameworks. And **rtfct** creates **immutable, jurisdiction-aware audit trails** that satisfy EBA inspection, national DPA review, and AI Act conformity assessment in a single evidence package.
+**VLT** stores your **financial data in EU-resident infrastructure**, satisfying GDPR Article 44-49 transfer requirements and DORA's **data residency mandates** simultaneously. **Clearance** enforces **GDPR purpose limitation, DORA ICT risk policies, and EU AI Act high-risk obligations at inference time**—one policy engine, three frameworks. And **rtfct** creates **immutable, jurisdiction-aware audit trails** that satisfy EBA inspection, national DPA review, and AI Act conformity assessment in a single evidence package.
 
 No more hoping your policies cover all three frameworks. With RTFCT, you **prove** it.
 

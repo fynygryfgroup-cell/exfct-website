@@ -40,7 +40,7 @@ Traditional compliance approaches fail to meet the EU AI Act’s requirements du
 RTFCT’s architecture addresses the EU AI Act’s requirements as follows:
 
 - Forge: Provides immutable audit trails for all AI interactions, retaining records for 1,095 days — exceeding the Act's 6-month minimum (Articles 19 and 26(6)) by over 2 years.
-- Interceptor: Enforces real-time risk management and human oversight policies, ensuring compliance at inference time.
+- Clearance: Enforces real-time risk management and human oversight policies, ensuring compliance at inference time.
 - Sovereign Vault: Stores training data and documentation in EU-based infrastructure, ensuring compliance with data governance requirements.
 - Gateway: Centralizes compliance reporting for the EU AI Act and other regulations.
 

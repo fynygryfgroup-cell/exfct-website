@@ -41,4 +41,4 @@ RTFCT’s Forge layer uses cryptography to ensure compliance:
 - Tamper-Proof Ledger: Hash-chaining ensures each event is linked to the previous one, preventing alteration.
 - Long-Term Retention: Records are retained for 1,095 days, exceeding most regulatory requirements.
 
-[REVIEW THE INTERCEPTOR ARCHITECTURE](/resources/whitepapers)
+[REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

@@ -32,7 +32,7 @@ abstract: |
 
 **What Triggers Tier 4:** The failure to implement adequate access controls (45 CFR 164.312(a)) is the most common technical violation leading to Tier 4 findings. OCR's breach portal documents over 5,000 reported incidents since 2009. Most began with configured-but-unenforced access controls.
 
-**RTFCT Mitigation:** Interceptor enforces access controls at the inference layer. Sovereign Vault isolates PHI. Forge provides 1,095 days of tamper-evident audit logs.
+**RTFCT Mitigation:** Clearance enforces access controls at the inference layer. Sovereign Vault isolates PHI. Forge provides 1,095 days of tamper-evident audit logs.
 
 ### Financial Services: SEC, FTC, GLBA
 
@@ -47,7 +47,7 @@ abstract: |
 
 **What Triggers Enforcement:** The SEC's AI washing cases are not about model quality. They are about the provability of marketing claims. The BetterHelp case is not about AI specifically — it is about the unauthorized sharing of health data for advertising. The common thread is evidence: the firms could not produce logs showing what they claimed.
 
-**RTFCT Mitigation:** Interceptor enforces disclosure tagging on AI-generated investment advice. Forge creates immutable logs of marketing-claim versus model-capability alignment. Sovereign Vault prevents unauthorized data sharing.
+**RTFCT Mitigation:** Clearance enforces disclosure tagging on AI-generated investment advice. Forge creates immutable logs of marketing-claim versus model-capability alignment. Sovereign Vault prevents unauthorized data sharing.
 
 ### GLBA: Financial Institutions
 
@@ -58,7 +58,7 @@ abstract: |
 
 **Source:** [15 USC 6805](https://www.law.cornell.edu/uscode/text/15/6805)
 
-**RTFCT Mitigation:** Interceptor enforces NPI access policies at inference time. Forge provides cryptographic proof of Safeguards Rule compliance.
+**RTFCT Mitigation:** Clearance enforces NPI access policies at inference time. Forge provides cryptographic proof of Safeguards Rule compliance.
 
 ### SOX: Public Companies
 
@@ -114,7 +114,7 @@ RTFCT's architecture is designed to produce this evidence automatically. Not as 
 
 | Regulator Question | RTFCT Answer |
 |-------------------|--------------|
-| "What controls were in place?" | Interceptor logs show every blocked unauthorized inference, with timestamp, policy, and user identity |
+| "What controls were in place?" | Clearance logs show every blocked unauthorized inference, with timestamp, policy, and user identity |
 | "Can you prove the controls worked?" | Forge provides cryptographic proof of policy enforcement, tamper-evident for the retention period |
 | "Where was the data?" | Sovereign Vault's single-tenant architecture provides contractual and technical proof of data residency |
 | "What did you know and when?" | Forge's 1,095-day immutable logs create a forensic timeline that answers before the question is asked |
@@ -154,7 +154,7 @@ This is not a scare tactic. It is an actuarial estimate based on verified statut
 
 | Component | What It Prevents | Verified ROI |
 |-----------|-----------------|--------------|
-| Interceptor | Unauthorized PHI access, AI washing, data minimization violations | Prevents Tier 4 HIPAA findings; supports SEC disclosure compliance |
+| Clearance | Unauthorized PHI access, AI washing, data minimization violations | Prevents Tier 4 HIPAA findings; supports SEC disclosure compliance |
 | Sovereign Vault | Data residency violations, privilege waiver, cross-border transfer breaches | Prevents GDPR Article 44-49 violations; ensures Schrems II compliance |
 | Forge | Inability to produce compliance evidence, tampering allegations, missing audit trails | Reduces investigation response time from weeks to hours; produces self-authenticating evidence under FRE 902(13)-(14) |
 

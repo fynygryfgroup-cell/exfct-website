@@ -32,7 +32,7 @@ Banks and financial institutions encounter the following gaps:
 RTFCT ensures GLBA compliance through:
 
 - Sovereign Vault: Stores financial data in FedRAMP-compliant infrastructure with NIST-approved encryption.
-- Interceptor: Enforces real-time access controls and data protection policies at the API level.
+- Clearance: Enforces real-time access controls and data protection policies at the API level.
 - Forge: Provides immutable audit trails for all AI interactions involving customer data.
 - Gateway: Centralizes compliance reporting for GLBA and other financial regulations.
 

@@ -11,7 +11,7 @@ export const HORIZONS: HorizonEntry[] = [
     year: '2026',
     items: [
       {
-        term: 'Interceptor GA',
+        term: 'Clearance GA',
         body: 'Inference-time enforcement leaves the waitlist and enters general availability, where it is priced for the first time, so a policy is evaluated as the call is made rather than reconstructed afterwards.',
       },
       {

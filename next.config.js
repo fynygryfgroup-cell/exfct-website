@@ -4,6 +4,8 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      { source: '/product/interceptor', destination: '/product/clearance', permanent: true },
+      { source: '/interceptor', destination: '/clearance', permanent: true },
       {
         source: '/product/roadmap-3-civitas-heart',
         destination: '/product',

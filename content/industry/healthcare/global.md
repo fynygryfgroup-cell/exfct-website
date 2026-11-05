@@ -21,7 +21,7 @@ By 2027, a global healthcare AI system will need to demonstrate compliance with 
 
 RTFCT is the only platform designed for **global healthcare compliance** without fragmentation. Here is how:
 
-**VLT** provides **region-specific data residency** (US, EU, Canada, APAC) in a **single logical vault**, so you maintain one compliance posture across all jurisdictions. **Interceptor** enforces **jurisdiction-specific policies at inference time**—HIPAA in the US, GDPR + EU AI Act in Europe, PIPEDA in Canada—without code changes. And **rtfct** creates a **unified, tamper-proof global audit trail** that satisfies every regulator's evidence requirements, from HHS OCR to EU national DPAs.
+**VLT** provides **region-specific data residency** (US, EU, Canada, APAC) in a **single logical vault**, so you maintain one compliance posture across all jurisdictions. **Clearance** enforces **jurisdiction-specific policies at inference time**—HIPAA in the US, GDPR + EU AI Act in Europe, PIPEDA in Canada—without code changes. And **rtfct** creates a **unified, tamper-proof global audit trail** that satisfies every regulator's evidence requirements, from HHS OCR to EU national DPAs.
 
 No more juggling multiple systems. No more hoping you are covered. With RTFCT, you **know**.
 

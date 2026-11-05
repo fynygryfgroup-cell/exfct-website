@@ -208,7 +208,7 @@ export default function EnforcementDossierPage({
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-prague-slate/30">
-                    {['Tier', 'Monthly', 'Annual', 'With Interceptor', 'Fit'].map((head) => (
+                    {['Tier', 'Monthly', 'Annual', 'With Clearance', 'Fit'].map((head) => (
                       <th
                         key={head}
                         className="px-4 py-3 text-xs font-light uppercase tracking-[0.12em] text-prague-gold"

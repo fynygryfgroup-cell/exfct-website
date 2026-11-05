@@ -54,7 +54,7 @@ export default function WhyRtfctPage() {
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-6 order-2 lg:order-1">
               <div className="border border-prague-slate/30 p-6">
-                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">INTERCEPTOR GATEWAY</p>
+                <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CLEARANCE GATEWAY</p>
                 <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your coverage matrix before it reaches the AI system.</p>
               </div>
               <div className="border border-prague-slate/30 p-6">
@@ -74,7 +74,7 @@ export default function WhyRtfctPage() {
                 Infrastructure-level enforcement
               </h2>
               <p className="text-prague-bone/60 mb-6">
-                RTFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Interceptor gateway evaluates every inference request against your coverage policy matrix in real-time.
+                RTFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Clearance gateway evaluates every inference request against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60">
                 Coverage is not a feature you enable. It is architecture you deploy. When enforcement is structural, violations become impossible rather than merely detectable.

@@ -32,7 +32,7 @@ const brief: VerticalBriefData = {
               "GLBA Safeguards Rule",
               "15 USC 6801, 16 CFR 314",
               "FTC enforcement; no per-violation statutory penalty but consent orders can require millions in consumer redress",
-              "Interceptor enforces NPI access policies at inference time; Forge provides cryptographic proof of Safeguards compliance",
+              "Clearance enforces NPI access policies at inference time; Forge provides cryptographic proof of Safeguards compliance",
             ],
             [
               "SOX ICFR",
@@ -44,19 +44,19 @@ const brief: VerticalBriefData = {
               "SEC AI Disclosure",
               "Proposed NPRM (July 2023), not yet final",
               "2 firms fined in 2024 (Delphia: $225K; Global Predictions: $175K) for AI washing; no comprehensive AI rule yet",
-              "Interceptor can enforce disclosure tagging on AI-generated investment advice; Forge documents compliance history",
+              "Clearance can enforce disclosure tagging on AI-generated investment advice; Forge documents compliance history",
             ],
             [
               "FTC Section 5",
               "15 USC 45",
               "Consumer redress (BetterHelp: $7.8M); consent orders with future conduct restrictions (Drizly: $0 penalty, but strict data security requirements)",
-              "Interceptor prevents data-sharing practices that trigger Section 5; Forge provides evidence of good-faith compliance",
+              "Clearance prevents data-sharing practices that trigger Section 5; Forge provides evidence of good-faith compliance",
             ],
             [
               "CFPB Fair Lending",
               "ECOA, FCRA, UDAP",
               "Pattern-or-practice discrimination in AI credit models; 2024 CFPB circular on AI in adverse action notices",
-              "Interceptor enforces adverse-action documentation requirements; Forge stores model-decision basis for fair lending audits",
+              "Clearance enforces adverse-action documentation requirements; Forge stores model-decision basis for fair lending audits",
             ],
             [
               "DORA (EU)",
@@ -114,7 +114,7 @@ const brief: VerticalBriefData = {
                 penalty:
                   "Administrative penalties up to $1,000 per violation; potential license revocation",
               },
-              "Interceptor enforces NYDFS access controls; Forge provides incident response documentation",
+              "Clearance enforces NYDFS access controls; Forge provides incident response documentation",
             ],
             [
               "California",
@@ -145,10 +145,10 @@ const brief: VerticalBriefData = {
     cards: [
       {
         number: "01",
-        title: "Interceptor: Policy Enforcement at the Point of Capital Commitment",
+        title: "Clearance: Policy Enforcement at the Point of Capital Commitment",
         blocks: [
           "In financial services, the dangerous moment is not when the model trains. It is when the model acts. When an AI system recommends a trade, approves a loan, or flags a transaction for review, that is the moment regulatory exposure crystallizes.",
-          "Interceptor evaluates the inference request against policy before execution:",
+          "Clearance evaluates the inference request against policy before execution:",
           [
             "Is the borrower in a protected class where adverse action requires specific documentation?",
             "Does the investment recommendation meet disclosure thresholds?",
@@ -198,7 +198,7 @@ const brief: VerticalBriefData = {
         header: "WITH RTFCT",
         blocks: [
           [
-            "Interceptor tags every inference that feeds into a trade recommendation with disclosure metadata, supporting SEC marketing review requirements.",
+            "Clearance tags every inference that feeds into a trade recommendation with disclosure metadata, supporting SEC marketing review requirements.",
             "Forge captures the full chain: market data inputs, model reasoning (if available), human override decisions, and execution timestamps. This documentation is cryptographically signed and tamper-evident.",
             "Sovereign Vault ensures strategy data and model outputs reside in the jurisdiction required by prime broker agreements and regulatory commitments.",
             "When the SEC asks for evidence, the fund produces a forensically sound package in hours, not months.",
@@ -227,7 +227,7 @@ const brief: VerticalBriefData = {
         [
           "SEC AI washing (marketing claims)",
           "2 firms: Delphia ($225K), Global Predictions ($175K)",
-          "Interceptor enforces disclosure tagging; Forge documents marketing-claim vs. model-capability gaps",
+          "Clearance enforces disclosure tagging; Forge documents marketing-claim vs. model-capability gaps",
         ],
         [
           "SOX ICFR (AI in financial reporting)",
@@ -237,12 +237,12 @@ const brief: VerticalBriefData = {
         [
           "GLBA Safeguards (NPI protection)",
           "Up to $100K per violation for financial institutions; individual officers up to $10K + 5 years criminal",
-          "Interceptor enforces NPI access controls at inference time",
+          "Clearance enforces NPI access controls at inference time",
         ],
         [
           "FTC Section 5 (deceptive data practices)",
           "BetterHelp: $7.8M consumer redress; Drizly: $0 monetary penalty (consent order only)",
-          "Interceptor prevents data-sharing violations; Forge provides compliance evidence",
+          "Clearance prevents data-sharing violations; Forge provides compliance evidence",
         ],
         [
           "DORA (EU financial entities)",
@@ -263,7 +263,7 @@ const brief: VerticalBriefData = {
       columnClasses: ["component", null, "output"],
       rows: [
         [
-          "Interceptor",
+          "Clearance",
           "Real-time financial data access control",
           "Blocked unauthorized inferences; reduced SEC/FTC/CFPB exposure",
         ],

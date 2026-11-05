@@ -78,7 +78,7 @@ function FounderPassForm() {
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
         
         <p className="mx-auto text-center text-[#F0F0F0] mb-2">
-          Core (RECORD) free immediately. Interceptor free, deferred until the Sovereign Gate unlocks.
+          Core (RECORD) free immediately. Clearance free, deferred until the Sovereign Gate unlocks.
         </p>
         <p className="text-sm text-[#F0F0F0]/60 mb-10">
           For pre-revenue startups and FynyGryf portfolio companies.
@@ -89,7 +89,7 @@ function FounderPassForm() {
           <div className="p-8" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
             <p className="text-lg" style={{ color: GOLD }}>Founder Pass activated.</p>
             <p className="text-sm text-[#F0F0F0]/80 mt-3">
-              Interceptor access will unlock when the Sovereign Gate opens (5 Sovereign Vault clients).
+              Clearance access will unlock when the Sovereign Gate opens (5 Sovereign Vault clients).
             </p>
           </div>
         ) : (

@@ -21,7 +21,7 @@ And it’s not just **government regulators**. **Customers** are starting to **d
 
 RTFCT is the **only platform** built for **AI compliance at scale**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **AI training data and models in a compliant, auditable format**, so your **controls are enforced and evidenced**. **Interceptor** enforces **your AI policies in real time**, ensuring every decision is **explainable, bias-free, and logged**. And **Forge**? That’s your **tamper-proof evidence** that your AI is **compliant, auditable, and defensible**.
+**Sovereign Vault** stores your **AI training data and models in a compliant, auditable format**, so your **controls are enforced and evidenced**. **Clearance** enforces **your AI policies in real time**, ensuring every decision is **explainable, bias-free, and logged**. And **Forge**? That’s your **tamper-proof evidence** that your AI is **compliant, auditable, and defensible**.
 
 No more **hoping** your AI is compliant. With RTFCT, you **know**.
 

@@ -63,7 +63,7 @@ export default function WhatIsRtfct() {
       <section className="px-8 lg:px-20 pb-12 max-w-5xl">
         <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">The tiers</h2>
         <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-8">
-          Five Record tiers, each also available with the Interceptor added. Billed monthly, or
+          Five Record tiers, each also available with the Clearance added. Billed monthly, or
           yearly for the price of ten months.
         </p>
         <div className="overflow-x-auto">
@@ -73,7 +73,7 @@ export default function WhatIsRtfct() {
                 <th className="py-3 pr-4">Tier</th>
                 <th className="py-3 pr-4">Monthly</th>
                 <th className="py-3 pr-4">Annual</th>
-                <th className="py-3 pr-4">With Interceptor</th>
+                <th className="py-3 pr-4">With Clearance</th>
                 <th className="py-3">Fit</th>
               </tr>
             </thead>
@@ -91,7 +91,7 @@ export default function WhatIsRtfct() {
           </table>
         </div>
         <p className="text-sm text-white/50 leading-relaxed mt-6 max-w-3xl">
-          Interceptor is future state and carries no pricing — it is waitlist only until general
+          Clearance is future state and carries no pricing — it is waitlist only until general
           availability. The billing toggle and the Founder Pass side door are on{' '}
           <Link href="/plans" className="underline" style={{ color: GOLD }}>
             the plans page

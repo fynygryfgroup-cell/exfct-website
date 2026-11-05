@@ -22,7 +22,7 @@ const stages: Stage[] = [
     stageName: "App Ingress",
     stageLatency: "Your Application",
     description:
-      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the RTFCT Interceptor gateway.",
+      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the RTFCT Clearance gateway.",
     m1Title: "Integration",
     m1Value: "Base-URL Change",
     m2Title: "Mode",
@@ -122,7 +122,7 @@ export default function PipelineInspector() {
     <>
       <div className="inspector-container">
         <div className="inspector-header">
-          <h2 className="inspector-title">INTERCEPTOR PIPELINE INSPECTOR v2.4</h2>
+          <h2 className="inspector-title">CLEARANCE PIPELINE INSPECTOR v2.4</h2>
           <span className="status-badge">● GATEWAY ACTIVE</span>
         </div>
 

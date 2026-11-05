@@ -14,11 +14,11 @@ const horizons = [
     name: "NEAR",
     period: "Q4 2026-Q1 2027",
     items: [
-      "Interceptor Core - US State AI laws (waitlist)",
-      "Interceptor EU",
-      "Interceptor HIPAA",
-      "Interceptor Legal",
-      "Interceptor Financial",
+      "Clearance Core - US State AI laws (waitlist)",
+      "Clearance EU",
+      "Clearance HIPAA",
+      "Clearance Legal",
+      "Clearance Financial",
       "White-label partner program",
     ],
   },
@@ -27,7 +27,7 @@ const horizons = [
     period: "2027+",
     items: [
       "Sovereign Vault",
-      "Interceptor Federal (FedRAMP/CMMC/ITAR)",
+      "Clearance Federal (FedRAMP/CMMC/ITAR)",
       "International jurisdictions (UK, Canada, Brazil)",
       "AI agent chain-of-custody",
       "Open evidentiary standard",
@@ -109,22 +109,22 @@ export default function RoadmapPage() {
               <tbody>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
-                  <td className="p-4 text-white">VLT + Interceptor Core</td>
+                  <td className="p-4 text-white">VLT + Clearance Core</td>
                   <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
-                  <td className="p-4 text-white">Interceptor Core</td>
+                  <td className="p-4 text-white">Clearance Core</td>
                   <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
-                  <td className="p-4 text-white">Interceptor EU</td>
+                  <td className="p-4 text-white">Clearance EU</td>
                   <td className="p-4 text-[#C9A227] font-light">Early Access Q4 2026</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">EU AI Act - Safety Critical (Aug 2028)</td>
-                  <td className="p-4 text-white">Interceptor EU (full)</td>
+                  <td className="p-4 text-white">Clearance EU (full)</td>
                   <td className="p-4 text-white/60">On Roadmap</td>
                 </tr>
                 <tr className="border-b border-white/5">

@@ -40,7 +40,7 @@ Organizations encounter the following gaps with FTC guidance:
 
 RTFCT ensures compliance with FTC guidance through:
 
-- Interceptor: Enforces real-time transparency and bias mitigation policies at the API level.
+- Clearance: Enforces real-time transparency and bias mitigation policies at the API level.
 - Forge: Provides immutable audit trails for all AI interactions, including bias testing and risk monitoring.
 - Sovereign Vault: Stores documentation and data in a secure, FTC-compliant repository.
 - Gateway: Centralizes compliance reporting for FTC and other US regulations.

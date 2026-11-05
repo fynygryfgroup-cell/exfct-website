@@ -194,7 +194,7 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor is available as an enforcement overlay on any Record tier; contact us to add it.
+                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Clearance is available as an enforcement overlay on any Record tier; contact us to add it.
                 </p>
                 <a href="/plans" className="prague-btn">
                   <span className="a-btn-line" />
@@ -209,7 +209,7 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
+                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Clearance roadmap. Five seats remain.
                 </p>
                 <a href="/vanguard" className="prague-btn">
                   <span className="a-btn-line" />

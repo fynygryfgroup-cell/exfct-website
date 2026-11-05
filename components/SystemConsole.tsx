@@ -41,8 +41,8 @@ const AREAS: ConsoleArea[] = [
         label: 'ROADMAP',
         links: [
           { label: 'Product Roadmap', href: '/roadmap' },
-          { label: 'Interceptor US', href: '/product/interceptor' },
-          { label: 'Interceptor EU', href: '/eu-coverage' },
+          { label: 'Clearance US', href: '/product/clearance' },
+          { label: 'Clearance EU', href: '/eu-coverage' },
           { label: 'Boundary Protocols', href: '/product/roadmap-2-boundary' },
           { label: 'Regulatory Feed', href: '/coverage' },
         ],

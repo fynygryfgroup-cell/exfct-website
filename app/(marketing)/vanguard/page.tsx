@@ -140,7 +140,7 @@ export default function VanguardPage() {
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Interceptor roadmap.
+            The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Clearance roadmap.
           </p>
         
         </div>
@@ -165,7 +165,7 @@ export default function VanguardPage() {
               {[
                 {
                   label: "DIRECT ROADMAP INFLUENCE",
-                  desc: "Vanguard members don't just provide feedback. They actively shape the Interceptor roadmap based on their front-line experience with enterprise AI breach attempts and regulatory exposure.",
+                  desc: "Vanguard members don't just provide feedback. They actively shape the Clearance roadmap based on their front-line experience with enterprise AI breach attempts and regulatory exposure.",
                 },
                 {
                   label: "INTELLIGENCE EXCHANGE",
@@ -228,11 +228,11 @@ export default function VanguardPage() {
 
           <div className="space-y-6">
             {[
-              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Interceptor roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the RTFCT engineering team." },
+              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Clearance roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the RTFCT engineering team." },
               { num: "02", title: "CUSTOM EVALUATION LOGIC", desc: "Co-develop proprietary evaluation criteria tailored to your industry, jurisdiction, and risk tolerance." },
               { num: "03", title: "INTELLIGENCE BRIEFINGS", desc: "Quarterly anonymized cross-industry threat briefings. Learn how other Vanguard members are addressing similar regulatory challenges." },
-              { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Interceptor verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
-              { num: "05", title: "DESIGN PARTNERSHIP OPPORTUNITIES", desc: "Eligibility for paid design partnerships to co-develop custom Interceptor capabilities that benefit your specific use case." },
+              { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Clearance verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
+              { num: "05", title: "DESIGN PARTNERSHIP OPPORTUNITIES", desc: "Eligibility for paid design partnerships to co-develop custom Clearance capabilities that benefit your specific use case." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
                 <div className="flex items-start gap-6">

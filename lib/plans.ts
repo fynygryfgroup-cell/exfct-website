@@ -19,7 +19,7 @@ export interface RecordTier {
   yearly: number
   /** One-line description of who the tier is for. */
   fit: string
-  /** Includes the Interceptor enforcement layer (the "+" track). */
+  /** Includes the Clearance enforcement layer (the "+" track). */
   interceptor: boolean
   /** Sizing guide for recommendations only — not a contractual limit. */
   suggestedSystems: number
@@ -47,7 +47,7 @@ export const RECORD_TIERS: RecordTier[] = [
   tier('sovereign', 'Sovereign', 250000, 'Maximum sovereignty: single-tenant isolation, air-gapped and on-premise options.', false, Infinity, Infinity),
 ]
 
-// RECORD + INTERCEPTOR — the same tiers with inference-time enforcement added.
+// RECORD + CLEARANCE — the same tiers with inference-time enforcement added.
 export const RECORD_PLUS_TIERS: RecordTier[] = [
   tier('emergent-plus', 'Emergent+', 44000, 'Entry enforcement: real-time checks for a small AI footprint.', true, 1, 250000),
   tier('practice-plus', 'Practice+', 83000, 'Full enforcement on your primary AI systems.', true, 3, 1000000),

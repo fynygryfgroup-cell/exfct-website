@@ -145,7 +145,7 @@ export default function VerticalsPage() {
             Your sector. Your coverage. Structurally covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural coverage for industries where failure has consequences.
+            Whether municipal, state, financial, healthcare, or legal, RTFCT Clearance provides structural coverage for industries where failure has consequences.
           </p>
           <Link href="/resources" className="prague-btn">
             <span className="a-btn-line" />

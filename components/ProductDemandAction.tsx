@@ -35,7 +35,7 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
     }
     return state === "done" ? (
       <p className="text-sm" style={{ color: ORANGE }}>
-        Interceptor reserved. You are in the activation queue. No charge until go-live.
+        Clearance reserved. You are in the activation queue. No charge until go-live.
       </p>
     ) : (
       <button

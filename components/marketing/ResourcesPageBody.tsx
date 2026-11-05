@@ -158,14 +158,14 @@ export default function ResourcesPageBody() {
             Architecture and implementation
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Deep technical resources for understanding how RTFCT Interceptor enforces coverage at the infrastructure level.
+            Deep technical resources for understanding how RTFCT Clearance enforces coverage at the infrastructure level.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 category: "ARCHITECTURE",
-                title: "Interceptor technical architecture",
+                title: "Clearance technical architecture",
                 desc: "How inference-time enforcement works at the infrastructure level. Gateway topology, signing flow, and vault integration.",
                 type: "WHITEPAPER",
                 href: null,
@@ -173,7 +173,7 @@ export default function ResourcesPageBody() {
               {
                 category: "INTEGRATION",
                 title: "Deployment and Integration Guide",
-                desc: "Step-by-step technical guide for deploying Interceptor alongside existing AI systems. Zero-downtime integration patterns.",
+                desc: "Step-by-step technical guide for deploying Clearance alongside existing AI systems. Zero-downtime integration patterns.",
                 type: "TECHNICAL GUIDE",
                 href: null,
               },
@@ -230,20 +230,20 @@ export default function ResourcesPageBody() {
             Build with structural coverage
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Technical resources for engineering teams integrating RTFCT Interceptor into existing AI infrastructure.
+            Technical resources for engineering teams integrating RTFCT Clearance into existing AI infrastructure.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                title: "Interceptor API reference",
-                desc: "Complete API documentation for programmatic interaction with the Interceptor enforcement gateway and VLT storage layer.",
+                title: "Clearance API reference",
+                desc: "Complete API documentation for programmatic interaction with the Clearance enforcement gateway and VLT storage layer.",
                 label: "API DOCS",
                 href: null,
               },
               {
                 title: "SDK documentation",
-                desc: "Use the standard OpenAI SDKs (Python, Node.js, Go) with the Interceptor base URL.",
+                desc: "Use the standard OpenAI SDKs (Python, Node.js, Go) with the Clearance base URL.",
                 label: "SDK",
                 href: null,
               },
@@ -255,7 +255,7 @@ export default function ResourcesPageBody() {
               },
               {
                 title: "Terraform provider",
-                desc: "Infrastructure-as-code provider for declarative Interceptor deployment and policy management.",
+                desc: "Infrastructure-as-code provider for declarative Clearance deployment and policy management.",
                 label: "IAC",
                 href: null,
               },
@@ -306,7 +306,7 @@ export default function ResourcesPageBody() {
             Structural coverage in practice
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            How organizations use RTFCT Interceptor to achieve structural coverage before enforcement begins.
+            How organizations use RTFCT Clearance to achieve structural coverage before enforcement begins.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">

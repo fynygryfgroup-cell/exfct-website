@@ -18,7 +18,7 @@ export default function HowToIntegrationPathPage() {
     >
       <HowToSection heading="Overview">
         <p>
-          The biggest operational risk in AI guardrails is integration effort. RTFCT Interceptor is an
+          The biggest operational risk in AI guardrails is integration effort. RTFCT Clearance is an
           OpenAI-compatible gateway hosted on Cloudflare’s edge network: change your client’s base
           URL and every prompt and completion is checked against your policy before delivery.
         </p>

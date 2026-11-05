@@ -24,7 +24,7 @@ interface SidebarLink {
 
 const sidebarLinks: SidebarLink[] = [
   { label: "Records", href: "/product", icon: <Layers size={18} strokeWidth={1.5} /> },
-  { label: "Interceptor", href: "/interceptor", icon: <Zap size={18} strokeWidth={1.5} /> },
+  { label: "Clearance", href: "/clearance", icon: <Zap size={18} strokeWidth={1.5} /> },
   { label: "Roadmap", href: "/roadmap", icon: <Map size={18} strokeWidth={1.5} /> },
   { label: "Vanguard", href: "/vanguard", icon: <Users size={18} strokeWidth={1.5} /> },
   { label: "Pricing", href: "/plans", icon: <BarChart3 size={18} strokeWidth={1.5} /> },

@@ -42,7 +42,7 @@ const SLIDES: Slide[] = [
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
     imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
-    cta: { label: 'SEE ARCHITECTURE', href: '/interceptor' },
+    cta: { label: 'SEE ARCHITECTURE', href: '/clearance' },
   },
   {
     id: 4,
@@ -104,7 +104,7 @@ const SLIDES: Slide[] = [
     headline: 'THE RTFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
-    imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Interceptor, Forge, Gateway.',
+    imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Clearance, Forge, Gateway.',
     cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {

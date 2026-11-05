@@ -38,7 +38,7 @@ Organizations learned the following lessons in 2026:
 RTFCT helped organizations navigate 2026’s compliance challenges through:
 
 - Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
-- Interceptor: Real-time policy enforcement to prevent violations before they occur.
+- Clearance: Real-time policy enforcement to prevent violations before they occur.
 - Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
 - Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
 

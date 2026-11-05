@@ -3,12 +3,12 @@
 export default function TerminalPanel() {
   type LT = 'cmt'|'cmd'|'ok'|'warn'|'dim'|'blank'
   const lines: { t: LT; s: string }[] = [
-    { t:'cmt', s:'# RTFCT INTERCEPTOR ENGINE v1.0.0' },
+    { t:'cmt', s:'# RTFCT CLEARANCE ENGINE v1.0.0' },
     { t:'cmt', s:'# Real-time AI enforcement gateway' },
     { t:'blank', s:'' },
     { t:'cmd', s:'$ rtfct intercept --mode=active --policy=core-us' },
     { t:'ok', s:'  \u2713  Policy loaded: US_STATE_AI_HORIZONTAL_v2.1' },
-    { t:'ok', s:'  \u2713  Interceptor bound: 0.0.0.0:9443' },
+    { t:'ok', s:'  \u2713  Clearance bound: 0.0.0.0:9443' },
     { t:'ok', s:'  \u2713  VLT anchor: 1095-day / SHA3-256' },
     { t:'blank', s:'' },
     { t:'dim', s:'[14:23:07] INTERCEPT \u2192 gpt-4o         \u2192 ALLOWED' },

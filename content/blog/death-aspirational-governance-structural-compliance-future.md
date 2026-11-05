@@ -34,7 +34,7 @@ Organizations relying on traditional methods encounter the following gaps:
 RTFCT replaces aspirational governance with structural compliance through its four-layer architecture:
 
 - Forge: Provides immutable, cryptographic audit trails for all AI interactions, stored for 1,095 days.
-- Interceptor: Enforces real-time policy controls at the API level, blocking non-compliant actions before they occur.
+- Clearance: Enforces real-time policy controls at the API level, blocking non-compliant actions before they occur.
 - Sovereign Vault: Ensures data residency and encryption in jurisdiction-specific infrastructure.
 - Gateway: Unifies compliance oversight across all systems, providing a single dashboard for audits and reporting.
 

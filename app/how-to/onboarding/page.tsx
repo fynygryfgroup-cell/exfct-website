@@ -36,7 +36,7 @@ export default function HowToOnboardingPage() {
             },
             {
               term: 'Minutes 05–12',
-              body: 'Point your existing OpenAI-compatible client at the Interceptor base URL with your tenant key.',
+              body: 'Point your existing OpenAI-compatible client at the Clearance base URL with your tenant key.',
             },
             {
               term: 'Minutes 12–20',

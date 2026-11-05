@@ -83,7 +83,7 @@ export default function CoveragePage() {
             headers={["Requirement", "FINRA Rule", "RTFCT Coverage"]}
             rows={[
               ["Books and records retention", "Rule 4511", "Automated: Cryptographically sealed records with 1,095-day anchor"],
-              ["Supervision of AI communications", "Rule 3110", "Automated: Interceptor evaluates every AI output against firm policy"],
+              ["Supervision of AI communications", "Rule 3110", "Automated: Clearance evaluates every AI output against firm policy"],
               ["Suitability of AI recommendations", "Rule 2111 / Reg BI", "Automated: Policy enforcement ensures AI outputs align with suitability obligations"],
               ["Advertising and communications", "Rule 2210", "Automated: Disclosure appending per regulatory requirements"],
               ["Business continuity", "Rule 4370", "Structural: Immutable vault with geo-redundant storage"],
@@ -174,7 +174,7 @@ export default function CoveragePage() {
             Stop writing policy documents. Start enforcing them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            The era of aspirational governance is over. RTFCT Interceptor provides the infrastructure-level enforcement that regulators require and your organization needs.
+            The era of aspirational governance is over. RTFCT Clearance provides the infrastructure-level enforcement that regulators require and your organization needs.
           </p>
           <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />

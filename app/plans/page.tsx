@@ -19,12 +19,12 @@ import {
 
 const GOLD = "#C9A227"
 
-type Track = "record" | "interceptor" | "sentinel"
+type Track = "record" | "clearance" | "tribunal"
 
 const TRACKS: { id: Track; label: string }[] = [
   { id: "record", label: "Record" },
-  { id: "interceptor", label: "Interceptor + Record" },
-  { id: "sentinel", label: "Sentinel" },
+  { id: "clearance", label: "Clearance + Record" },
+  { id: "tribunal", label: "Tribunal" },
 ]
 
 export default function PlansPage() {
@@ -86,7 +86,7 @@ export default function PlansPage() {
             )
           })}
         </div>
-        {track !== "sentinel" && (
+        {track !== "tribunal" && (
           <div className="inline-flex" style={{ background: "#1A1A1A" }}>
             {(["monthly", "yearly"] as BillingInterval[]).map((opt) => {
               const active = interval === opt
@@ -118,10 +118,10 @@ export default function PlansPage() {
         />
       )}
 
-      {track === "interceptor" && (
+      {track === "clearance" && (
         <TierZone
-          id="interceptor"
-          label="Interceptor + Record"
+          id="clearance"
+          label="Clearance + Record"
           intro="The same tiers with inference-time enforcement added. Every deployment starts in Watch mode, then you switch rules to Review or Block when you are ready."
           tiers={RECORD_PLUS_TIERS}
           interval={interval}
@@ -130,7 +130,7 @@ export default function PlansPage() {
         />
       )}
 
-      {track === "sentinel" && <SentinelZone />}
+      {track === "tribunal" && <TribunalZone />}
 
       <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
         <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
@@ -231,7 +231,7 @@ function TierZone({
   )
 }
 
-function SentinelZone() {
+function TribunalZone() {
   const [done, setDone] = useState(false)
   const [email, setEmail] = useState("")
 
@@ -240,10 +240,10 @@ function SentinelZone() {
     const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
     if (webhook) {
       try {
-        await fetch(`${webhook}/sentinel-waitlist`, {
+        await fetch(`${webhook}/tribunal-pilot`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, product: "sentinel", timestamp: new Date().toISOString() }),
+          body: JSON.stringify({ email, product: "tribunal", timestamp: new Date().toISOString() }),
         })
       } catch {
         /* optimistic — confirmation shown regardless */
@@ -254,14 +254,15 @@ function SentinelZone() {
 
   return (
     <section className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
-      <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Sentinel — Waitlist</p>
-      <h2 className="uppercase font-light text-2xl mb-4">Runtime governance for autonomous AI</h2>
+      <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Tribunal — Private preview</p>
+      <h2 className="uppercase font-light text-2xl mb-4">Clearance + Record + Tribunal</h2>
       <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
-        Sentinel governs what your AI is allowed to do: tool calls, data access and autonomous actions. It is in
-        development and not yet priced. Join the waitlist to hear first.
+        Tribunal governs what your AI agents do: it checks each tool call, data access and autonomous action
+        before it runs, and approves, holds for review or denies it. It is in private preview with design
+        partners. Request pilot access to discuss your agent architecture.
       </p>
       {done ? (
-        <p className="text-sm text-white">Thank you. We will be in touch when Sentinel opens.</p>
+        <p className="text-sm text-white">Thank you. We will be in touch about the Tribunal pilot.</p>
       ) : (
         <form onSubmit={notify} className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
           <input
@@ -275,7 +276,7 @@ function SentinelZone() {
           />
           <button type="submit" className="prague-btn">
             <span className="a-btn-line" />
-            Join waitlist
+            Request pilot access
           </button>
         </form>
       )}
