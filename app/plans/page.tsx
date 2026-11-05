@@ -19,9 +19,18 @@ import {
 
 const GOLD = "#C9A227"
 
+type Track = "record" | "interceptor" | "sentinel"
+
+const TRACKS: { id: Track; label: string }[] = [
+  { id: "record", label: "Record" },
+  { id: "interceptor", label: "Interceptor + Record" },
+  { id: "sentinel", label: "Sentinel" },
+]
+
 export default function PlansPage() {
   const router = useRouter()
   const [interval, setInterval] = useState<BillingInterval>("yearly")
+  const [track, setTrack] = useState<Track>("record")
   const [storedCode, setStoredCode] = useState<string | null>(null)
 
   // Restore toggle preference and highlight any previously-selected plan.
@@ -57,50 +66,71 @@ export default function PlansPage() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
-      <PageBanner size="sub" eyebrow={"Pricing"} title={"Plans"} tagline={"Select your tier. Commit when ready."} />
+      <PageBanner size="info" eyebrow={"Pricing"} title={"Plans"} tagline={"Select your tier. Commit when ready."} />
 
-      {/* BILLING TOGGLE */}
-      <div className="px-6 lg:px-20 max-w-6xl mx-auto mb-12">
-        <div className="inline-flex" style={{ background: "#1A1A1A" }}>
-          {(["monthly", "yearly"] as BillingInterval[]).map((opt) => {
-            const active = interval === opt
+      {/* PRODUCT + BILLING SELECTORS */}
+      <div className="px-6 lg:px-20 max-w-6xl mx-auto pt-10 flex flex-col items-center gap-4">
+        <div className="flex flex-col sm:flex-row" style={{ border: "1px solid #1A1A1A" }}>
+          {TRACKS.map((t) => {
+            const active = track === t.id
             return (
               <button
-                key={opt}
+                key={t.id}
                 type="button"
-                onClick={() => chooseInterval(opt)}
-                className="px-6 py-3 text-[13px] uppercase tracking-[0.1em]"
-                style={{
-                  background: active ? GOLD : "transparent",
-                  color: active ? "#050505" : "#FFFFFF",
-                }}
+                onClick={() => setTrack(t.id)}
+                className="px-8 py-4 text-[13px] uppercase tracking-[0.15em]"
+                style={{ background: active ? GOLD : "transparent", color: active ? "#050505" : "#FFFFFF" }}
               >
-                {opt}
+                {t.label}
               </button>
             )
           })}
         </div>
+        {track !== "sentinel" && (
+          <div className="inline-flex" style={{ background: "#1A1A1A" }}>
+            {(["monthly", "yearly"] as BillingInterval[]).map((opt) => {
+              const active = interval === opt
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => chooseInterval(opt)}
+                  className="px-6 py-2 text-[12px] uppercase tracking-[0.1em]"
+                  style={{ background: active ? "#F0F0F0" : "transparent", color: active ? "#050505" : "#FFFFFF" }}
+                >
+                  {opt}
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
-      <TierZone
-        id="record"
-        label="Record"
-        intro="Every customer starts here. Cryptographically verified, tamper-evident evidence of every AI interaction, with policy packs for every jurisdiction we cover."
-        tiers={RECORD_TIERS}
-        interval={interval}
-        storedCode={storedCode}
-        onSelect={selectTier}
-      />
+      {track === "record" && (
+        <TierZone
+          id="record"
+          label="Record"
+          intro="Every customer starts here. Cryptographically verified, tamper-evident evidence of every AI interaction, with policy packs for every jurisdiction we cover."
+          tiers={RECORD_TIERS}
+          interval={interval}
+          storedCode={storedCode}
+          onSelect={selectTier}
+        />
+      )}
 
-      <TierZone
-        id="interceptor"
-        label="Record + Interceptor"
-        intro="The same tiers with inference-time enforcement added. Every deployment starts in Watch mode, then you switch rules to Review or Block when you are ready."
-        tiers={RECORD_PLUS_TIERS}
-        interval={interval}
-        storedCode={storedCode}
-        onSelect={selectTier}
-      />
+      {track === "interceptor" && (
+        <TierZone
+          id="interceptor"
+          label="Interceptor + Record"
+          intro="The same tiers with inference-time enforcement added. Every deployment starts in Watch mode, then you switch rules to Review or Block when you are ready."
+          tiers={RECORD_PLUS_TIERS}
+          interval={interval}
+          storedCode={storedCode}
+          onSelect={selectTier}
+        />
+      )}
+
+      {track === "sentinel" && <SentinelZone />}
 
       <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
         <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
@@ -113,8 +143,6 @@ export default function PlansPage() {
           Apply to partner
         </Link>
       </section>
-
-      <SentinelZone />
 
       <p className="px-6 lg:px-20 max-w-6xl mx-auto text-sm text-[#F0F0F0]/70 text-center">
         Building for the future? If you are a pre-revenue startup or FynyGryf portfolio company,{" "}
@@ -147,11 +175,11 @@ function TierZone({
   onSelect: (base: string) => void
 }) {
   return (
-    <section id={id} className="px-6 lg:px-20 max-w-6xl mx-auto py-12">
+    <section id={id} className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
       <p className="text-[13px] uppercase tracking-[0.2em] mb-2" style={{ color: GOLD }}>
         {label} — Available now
       </p>
-      <p className="text-sm text-[#F0F0F0]/70 max-w-3xl">{intro}</p>
+      <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mx-auto">{intro}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
         {tiers.map((tier) => {
           const code = planCode(tier.base, interval)
@@ -164,7 +192,7 @@ function TierZone({
               className="p-6 flex flex-col"
               style={{ background: "#0A0A1A", border: `1px solid ${isStored ? GOLD : "#1A1A1A"}` }}
             >
-              <div className="flex items-start justify-between mb-4">
+              <div className="flex flex-col items-center gap-1 mb-4">
                 <h2 className="text-lg uppercase tracking-[0.05em]">{tier.name}</h2>
                 {isStored && (
                   <span className="text-[10px] uppercase tracking-[0.15em]" style={{ color: GOLD }}>
@@ -179,7 +207,7 @@ function TierZone({
                     <span className="text-sm text-[#F0F0F0]/60 ml-1">/year</span>
                   </p>
                   {disc.savings > 0 && (
-                    <span className="self-start mt-2 text-[11px] uppercase tracking-[0.15em] text-[#F0F0F0]/70">
+                    <span className="self-center mt-2 text-[11px] uppercase tracking-[0.15em] text-[#F0F0F0]/70">
                       Two months free
                     </span>
                   )}
@@ -225,7 +253,7 @@ function SentinelZone() {
   }
 
   return (
-    <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
+    <section className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
       <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Sentinel — Waitlist</p>
       <h2 className="uppercase font-light text-2xl mb-4">Runtime governance for autonomous AI</h2>
       <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
