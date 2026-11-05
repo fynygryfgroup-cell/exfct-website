@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ProductDossier from '@/components/ProductDossier'
-import ProductDemandAction from '@/components/ProductDemandAction'
 
 export const metadata: Metadata = {
   title: "Clearance — Inference-Time Enforcement — RTFCT",
