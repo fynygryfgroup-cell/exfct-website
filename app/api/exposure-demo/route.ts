@@ -1,5 +1,5 @@
 // Same-origin proxy for the /exposure prompt test. The demo key stays server-side;
-// the Interceptor judges the text as blocking mode would and stores nothing.
+// the Clearance judges the text as blocking mode would and stores nothing.
 export const runtime = "edge"
 
 const DEFAULT_URL = "https://rtfct-interceptor.civitasvault.workers.dev"

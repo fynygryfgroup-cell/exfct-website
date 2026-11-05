@@ -1,5 +1,5 @@
 ---
-title: "REAL-TIME POLICY ENFORCEMENT: HOW RTFCT'S INTERCEPTOR WORKS"
+title: "REAL-TIME POLICY ENFORCEMENT: HOW RTFCT'S CLEARANCE WORKS"
 date: 2026-04-15
 category: "Technical"
 excerpt: "Regulations such as HIPAA, GDPR, and the EU AI Act require real-time policy enforcement to prevent non-compliant AI interactions. Without this, organizations face fines, lawsuits, and reputational damage.
@@ -34,11 +34,11 @@ Traditional compliance methods fail due to:
 
 ## RTFCT MECHANISM
 
-RTFCT’s Interceptor layer provides real-time policy enforcement through:
+RTFCT’s Clearance layer provides real-time policy enforcement through:
 
 - Pre-Inference Evaluation: All inputs are evaluated against predefined policies before processing.
 - Block Non-Compliant Actions: Non-compliant interactions (e.g., unauthorized access, bias) are blocked at the API level.
 - Immutable Logging: All enforcement actions are logged in Forge for audit trails.
-- Cross-Jurisdictional Policies: Interceptor enforces jurisdiction-specific rules (e.g., HIPAA for US, GDPR for EU).
+- Cross-Jurisdictional Policies: Clearance enforces jurisdiction-specific rules (e.g., HIPAA for US, GDPR for EU).
 
-[REVIEW THE INTERCEPTOR ARCHITECTURE](/resources/whitepapers)
+[REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

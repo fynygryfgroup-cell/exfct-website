@@ -31,7 +31,7 @@ Before RTFCT, Provider X encountered the following gaps:
 Provider X implemented RTFCT’s four-layer architecture to achieve compliance:
 
 - Forge: Provided immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
-- Interceptor: Enforced real-time access controls and encryption policies at the API level.
+- Clearance: Enforced real-time access controls and encryption policies at the API level.
 - Sovereign Vault: Stored PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
 - Gateway: Centralized compliance reporting for HIPAA and other healthcare regulations.
 

@@ -57,7 +57,7 @@ async function downloadPdf(a: Answers, e: Exposure) {
     line(`Source: ${l.source}`, 8)
     y -= 6
   }
-  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.monthly)}/month, ${e.plan.systems} systems).`, 10, bold)
+  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.yearly)}/year).`, 10, bold)
   const url = URL.createObjectURL(new Blob([(await pdf.save()).slice().buffer as ArrayBuffer], { type: 'application/pdf' }))
   const link = document.createElement('a')
   link.href = url; link.download = 'rtfct-exposure-assessment.pdf'; link.click()
@@ -83,7 +83,7 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
   }
   return (
     <div className="border border-[#1A1A1A] bg-[#0A0A1A] p-6" data-testid="prompt-test">
-      <p className="text-[#C9A227] text-sm tracking-wider uppercase mb-2">TEST A PROMPT AGAINST THE LIVE INTERCEPTOR</p>
+      <p className="text-[#C9A227] text-sm tracking-wider uppercase mb-2">TEST A PROMPT AGAINST THE LIVE CLEARANCE</p>
       <p className="text-[#F0F0F0]/70 text-sm mb-4">Runs the real engine and Heart, judged as blocking mode would ({jurisdiction} rules). Nothing you type is stored or sealed.</p>
       <div className="flex flex-wrap gap-2 mb-3">
         {SAMPLES.map((s) => (
@@ -94,7 +94,7 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
         className="w-full bg-[#050505] border border-[#1A1A1A] p-3 text-sm text-white font-light focus:border-[#C9A227] outline-none" aria-label="Prompt to test" />
       <div className="flex items-center justify-between mt-3">
         <span className="text-xs text-[#F0F0F0]/50">{text.length}/2000</span>
-        <button type="button" disabled={busy || !text.trim()} onClick={run} className="prague-btn disabled:opacity-40">{busy ? 'CHECKING…' : 'RUN THROUGH INTERCEPTOR'}</button>
+        <button type="button" disabled={busy || !text.trim()} onClick={run} className="prague-btn disabled:opacity-40">{busy ? 'CHECKING…' : 'RUN THROUGH CLEARANCE'}</button>
       </div>
       {res && (
         <div className="mt-5 border-t border-[#1A1A1A] pt-4" aria-live="polite">

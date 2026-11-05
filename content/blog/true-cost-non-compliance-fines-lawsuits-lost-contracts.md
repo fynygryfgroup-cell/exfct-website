@@ -38,7 +38,7 @@ Traditional compliance methods fail to address the true cost of non-compliance d
 RTFCT mitigates the true cost of non-compliance through:
 
 - Forge: Immutable audit trails for all AI interactions, providing tamper-proof evidence for legal proceedings.
-- Interceptor: Real-time policy enforcement to prevent violations before they occur.
+- Clearance: Real-time policy enforcement to prevent violations before they occur.
 - Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
 - Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
 

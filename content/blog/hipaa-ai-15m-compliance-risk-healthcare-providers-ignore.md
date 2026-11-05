@@ -32,7 +32,7 @@ Healthcare providers relying on traditional methods encounter the following gaps
 RTFCT’s architecture ensures HIPAA compliance through:
 
 - Forge: Provides immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
-- Interceptor: Enforces real-time access controls and encryption policies at the API level.
+- Clearance: Enforces real-time access controls and encryption policies at the API level.
 - Sovereign Vault: Stores PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
 - Gateway: Centralizes compliance reporting for HIPAA and other healthcare regulations.
 

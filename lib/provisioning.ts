@@ -67,7 +67,7 @@ export const MSA = {
   sections: [
     {
       heading: "Services",
-      body: "CIVITAS LLC (doing business as RTFCT) provides the RTFCT structural compliance substrate, including inference-time enforcement (the Interceptor) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
+      body: "CIVITAS LLC (doing business as RTFCT) provides the RTFCT structural compliance substrate, including inference-time enforcement (the Clearance) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
     },
     {
       heading: "Evidence & Retention",

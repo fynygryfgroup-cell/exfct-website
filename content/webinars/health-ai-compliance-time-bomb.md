@@ -94,12 +94,12 @@ Narration:
 ## SLIDE 08 — RTFCT’s Solution
 
 - **Sovereign Vault**: Dedicated, **region-specific infrastructure** for PHI (US/EU).
-- **Interceptor**: **Real-time policy enforcement** at inference time.
+- **Clearance**: **Real-time policy enforcement** at inference time.
 - **Forge**: **Immutable audit trails** for all AI-PHI interactions.
 - **Gateway**: **Unified compliance** across all jurisdictions.
 
 Narration:
-> "RTFCT doesn’t just **help** with compliance—it **guarantees** it. Our **Sovereign Vault** ensures your PHI stays in the right region, under the right laws. **Interceptor** enforces your policies **in real time**, so you never process data improperly. **Forge** creates **immutable, cryptographic proof** of every AI interaction. And **Gateway** ties it all together, so you’re **covered no matter where you operate**."
+> "RTFCT doesn’t just **help** with compliance—it **guarantees** it. Our **Sovereign Vault** ensures your PHI stays in the right region, under the right laws. **Clearance** enforces your policies **in real time**, so you never process data improperly. **Forge** creates **immutable, cryptographic proof** of every AI interaction. And **Gateway** ties it all together, so you’re **covered no matter where you operate**."
 
 ## SLIDE 09 — The RTFCT Advantage
 

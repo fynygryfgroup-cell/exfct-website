@@ -32,7 +32,7 @@ Before RTFCT, Firm Y encountered the following gaps:
 Firm Y implemented RTFCT’s four-layer architecture to achieve compliance:
 
 - Forge: Provided immutable, cryptographic audit trails for all AI interactions, stored for 1,095 days.
-- Interceptor: Enforced real-time bias mitigation and access controls at the API level.
+- Clearance: Enforced real-time bias mitigation and access controls at the API level.
 - Sovereign Vault: Stored financial data in FedRAMP-compliant (US) and EU-based infrastructure.
 - Gateway: Centralized compliance reporting for GLBA, GDPR, and EU AI Act.
 
@@ -42,4 +42,4 @@ Results:
 $8M saved in potential fines during the first year.
 50% reduction in third-party audit costs.
 
-[REVIEW THE INTERCEPTOR ARCHITECTURE](/resources/whitepapers)
+[REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

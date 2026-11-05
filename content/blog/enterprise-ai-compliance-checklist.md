@@ -39,7 +39,7 @@ Enterprises encounter the following gaps:
 RTFCT’s Enterprise AI Compliance Checklist is built on its four-layer architecture:
 
 - Forge: Immutable audit trails for all AI interactions.
-- Interceptor: Real-time policy enforcement to prevent violations.
+- Clearance: Real-time policy enforcement to prevent violations.
 - Sovereign Vault: Jurisdiction-specific data storage to ensure compliance.
 - Gateway: Unified compliance dashboard for audits and reporting.
 

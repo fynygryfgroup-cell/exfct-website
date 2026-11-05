@@ -25,11 +25,11 @@ const PRODUCTS: ProductEntry[] = [
     href: '/product/vlt',
   },
   {
-    name: 'Interceptor',
+    name: 'Clearance',
     subtitle: 'Inference-Time Enforcement',
     status: 'Pre-Order',
     body: 'Evaluate every AI interaction at inference time. Bring Your Own Policy — custom rules in standard YAML/JSON, no vendor lock-in. Hosted edge gateway; integration is a base-URL change.',
-    href: '/product/interceptor',
+    href: '/product/clearance',
   },
   {
     name: 'Boundary',
@@ -60,7 +60,7 @@ export default function ProductSections() {
               One standard. Capture, store, enforce.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto leading-relaxed">
-              rtfct is the machine-readable artifact. VLT is the vault that holds it. Interceptor is
+              rtfct is the machine-readable artifact. VLT is the vault that holds it. Clearance is
               inference-time enforcement. Boundary carries the standard to the edge, and Civitas
               Heart sits above legal compliance. White-Label puts it all under your brand.
             </p>

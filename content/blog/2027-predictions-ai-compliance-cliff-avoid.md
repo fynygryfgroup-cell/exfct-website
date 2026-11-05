@@ -36,7 +36,7 @@ Organizations risk falling off the 2027 AI Compliance Cliff due to:
 RTFCT helps organizations avoid the 2027 AI Compliance Cliff through:
 
 - Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
-- Interceptor: Real-time policy enforcement to prevent violations before they occur.
+- Clearance: Real-time policy enforcement to prevent violations before they occur.
 - Sovereign Vault: Jurisdiction-specific data storage to ensure compliance with local regulations.
 - Gateway: Unified compliance dashboard for audits, reporting, and third-party oversight.
 

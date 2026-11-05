@@ -38,6 +38,6 @@ RTFCT mitigates third-party risks through:
 - Gateway: Provides unified oversight of third-party AI tools, ensuring compliance with HIPAA, GDPR, and other regulations.
 - Sovereign Vault: Ensures data residency compliance for third-party tools via jurisdiction-specific infrastructure.
 - Forge: Creates immutable audit trails for all third-party AI interactions.
-- Interceptor: Enforces real-time policy controls on third-party tools, blocking non-compliant actions.
+- Clearance: Enforces real-time policy controls on third-party tools, blocking non-compliant actions.
 
 [CALCULATE YOUR RISK](/resources/whitepapers)

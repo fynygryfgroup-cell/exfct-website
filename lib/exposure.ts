@@ -62,7 +62,7 @@ export interface Law {
   severity: Severity
   penalty: string
   obligations: string[]
-  /** Interceptor policy pack that enforces it, or null when it is only recorded in VLT. */
+  /** Clearance policy pack that enforces it, or null when it is only recorded in VLT. */
   pack: string | null
   source: string
   applies: (a: Answers) => boolean
@@ -309,11 +309,10 @@ export function assess(a: Answers, today = new Date()): Exposure {
 }
 
 export function planFor(systems: number): RecordTier {
-  const cap = (t: RecordTier) => (t.systems === 'Unlimited' ? Infinity : Number(t.systems))
-  return RECORD_TIERS.find((t) => cap(t) >= systems) ?? RECORD_TIERS[RECORD_TIERS.length - 1]
+  return RECORD_TIERS.find((t) => t.suggestedSystems >= systems) ?? RECORD_TIERS[RECORD_TIERS.length - 1]
 }
 
-/** Jurisdiction sent with the live prompt test, so the Interceptor applies the matching packs. */
+/** Jurisdiction sent with the live prompt test, so the Clearance applies the matching packs. */
 export function demoJurisdiction(a: Answers): string {
   if (a.regions.includes('eu')) return 'EU'
   if (a.regions.includes('uk')) return 'UK'

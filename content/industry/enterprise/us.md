@@ -21,7 +21,7 @@ If you think you can **wait for clarity**, think again. By 2027, **every enterpr
 
 RTFCT is the **only platform** built for **enterprise-wide AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **data in industry-specific, compliant infrastructure**, so your **controls are enforced and evidenced**. **Interceptor** enforces **all applicable policies in real time**, ensuring every AI decision is **logged, explainable, and compliant** with **GLBA, HIPAA, CCPA, or whatever applies to you**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every requirement**—no matter how many regulations you’re subject to.
+**Sovereign Vault** stores your **data in industry-specific, compliant infrastructure**, so your **controls are enforced and evidenced**. **Clearance** enforces **all applicable policies in real time**, ensuring every AI decision is **logged, explainable, and compliant** with **GLBA, HIPAA, CCPA, or whatever applies to you**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every requirement**—no matter how many regulations you’re subject to.
 
 No more **hoping** your AI is compliant. With RTFCT, you **know**.
 

@@ -36,9 +36,9 @@ describe('exposure assessment', () => {
     const one = assess(with_({ regions: ['eu'], useCases: ['credit'], systems: 1 }), today)
     const ten = assess(with_({ regions: ['eu'], useCases: ['credit'], systems: 10 }), today)
     expect(ten.score).toBeGreaterThan(one.score)
-    expect(planFor(1).base).toBe('community_s')
-    expect(planFor(4).base).toBe('fortress')
-    expect(planFor(50).base).toBe('sovereign_vault')
+    expect(planFor(1).base).toBe('emergent')
+    expect(planFor(4).base).toBe('firm')
+    expect(planFor(50).base).toBe('sovereign')
   })
 
   it('every law carries a citation, an https source and a valid date', () => {

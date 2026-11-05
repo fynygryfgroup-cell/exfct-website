@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ProductDossier from '@/components/ProductDossier'
-import ProductDemandAction from '@/components/ProductDemandAction'
 
 export const metadata: Metadata = {
-  title: "Interceptor — Inference-Time Enforcement — RTFCT",
-  description: "The go/no-go engine. Interceptor evaluates every AI interaction at inference time. Block, quarantine, or alert.",
+  title: "Clearance — Inference-Time Enforcement — RTFCT",
+  description: "The go/no-go engine. Clearance evaluates every AI interaction at inference time. Block, quarantine, or alert.",
 }
 
 const EU_BADGE = {
@@ -17,16 +16,16 @@ export default function ProductInterceptorPage() {
   return (
     <ProductDossier
       subtitle="Inference-Time Enforcement"
-      title="RTFCT Interceptor"
+      title="RTFCT Clearance"
       statusLabel="Available"
       whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
       overview={
         <p>
-          Policy is not documentation — policy is architecture. Interceptor evaluates every AI
+          Policy is not documentation — policy is architecture. Clearance evaluates every AI
           interaction in real time at inference. Bring Your Own Policy (BYOP) engine. Ingest custom
           corporate policies, statutory frameworks, or ethical rules formatted in standard YAML/JSON
           without vendor lock-in. Block, quarantine, or alert. Risk-scored. Automated.
-          Hosted at the edge: point your existing OpenAI-compatible client at the Interceptor URL. Every new deployment starts in watch-only mode so you can see what it would catch, then switch on blocking when you’re ready.
+          Hosted at the edge: point your existing OpenAI-compatible client at the Clearance URL. Every new deployment starts in watch-only mode so you can see what it would catch, then switch on blocking when you’re ready.
         </p>
       }
       features={[
@@ -89,9 +88,10 @@ export default function ProductInterceptorPage() {
         ],
       }}
       actions={
-        <ProductDemandAction
-          action={{ kind: 'preorder', label: 'Get started', code: 'interceptor_preorder_forensic' }}
-        />
+        <a href="/plans" className="prague-btn">
+          <span className="a-btn-line" />
+          See plans
+        </a>
       }
     >
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
@@ -104,14 +104,14 @@ export default function ProductInterceptorPage() {
           </div>
 
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-            Interceptor Core with EU-Specific Policy Packs
+            Clearance Core with EU-Specific Policy Packs
           </p>
           <h2 className="text-2xl font-light uppercase leading-tight mb-6">
             EU AI Act Support
           </h2>
 
           <p className="text-sm font-normal text-white/70 leading-relaxed mb-6">
-            Interceptor checks EU AI Act transparency and disclosure rules (Article 50) at inference time
+            Clearance checks EU AI Act transparency and disclosure rules (Article 50) at inference time
             and flags gaps. Load the EU policy packs to:
           </p>
 

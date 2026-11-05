@@ -40,4 +40,4 @@ RTFCT’s Forge layer provides immutable audit trails through:
 
 - Complete Capture: All AI interactions, including inputs, outputs, and policy enforcement actions, are logged.
 
-[REVIEW THE INTERCEPTOR ARCHITECTURE](/resources/whitepapers)
+[REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

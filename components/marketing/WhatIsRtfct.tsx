@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RECORD_TIERS, formatUSD } from '@/lib/plans'
+import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from '@/lib/plans'
 
 const GOLD = '#C9A227'
 const HAIRLINE = 'rgba(255,255,255,0.15)'
@@ -63,8 +63,8 @@ export default function WhatIsRtfct() {
       <section className="px-8 lg:px-20 pb-12 max-w-5xl">
         <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">The tiers</h2>
         <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-8">
-          Seven record tiers, billed monthly or annually at a 17 percent discount. Every tier
-          carries the whole standard — the tier sets volume, not entitlement.
+          Five Record tiers, each also available with the Clearance added. Billed monthly, or
+          yearly for the price of ten months.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse min-w-[560px]">
@@ -73,27 +73,25 @@ export default function WhatIsRtfct() {
                 <th className="py-3 pr-4">Tier</th>
                 <th className="py-3 pr-4">Monthly</th>
                 <th className="py-3 pr-4">Annual</th>
-                <th className="py-3 pr-4">Records</th>
-                <th className="py-3 pr-4">Systems</th>
-                <th className="py-3">Seats</th>
+                <th className="py-3 pr-4">With Clearance</th>
+                <th className="py-3">Fit</th>
               </tr>
             </thead>
             <tbody>
-              {RECORD_TIERS.map((tier) => (
+              {RECORD_TIERS.map((tier, i) => (
                 <tr key={tier.base} style={{ borderTop: `1px solid ${HAIRLINE}` }}>
                   <td className="py-4 pr-4">{tier.name}</td>
                   <td className="py-4 pr-4">{formatUSD(tier.monthly)}</td>
                   <td className="py-4 pr-4">{formatUSD(tier.yearly)}</td>
-                  <td className="py-4 pr-4">{tier.records}</td>
-                  <td className="py-4 pr-4">{tier.systems}</td>
-                  <td className="py-4">{tier.seats}</td>
+                  <td className="py-4 pr-4">{formatUSD(RECORD_PLUS_TIERS[i].yearly)}</td>
+                  <td className="py-4">{tier.fit}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="text-sm text-white/50 leading-relaxed mt-6 max-w-3xl">
-          Interceptor is future state and carries no pricing — it is waitlist only until general
+          Clearance is future state and carries no pricing — it is waitlist only until general
           availability. The billing toggle and the Founder Pass side door are on{' '}
           <Link href="/plans" className="underline" style={{ color: GOLD }}>
             the plans page

@@ -32,13 +32,13 @@ const brief: VerticalBriefData = {
               "Competence (AI-assisted work)",
               "ABA Model Rule 1.1",
               "State bars issuing AI ethics opinions (e.g., CA State Bar 2024, NY State Bar 2025); malpractice exposure for AI-hallucinated briefs",
-              "Interceptor flags AI outputs requiring human verification before client delivery; Forge documents the human-AI review chain",
+              "Clearance flags AI outputs requiring human verification before client delivery; Forge documents the human-AI review chain",
             ],
             [
               "Confidentiality",
               "ABA Model Rule 1.6",
               "Client confidentiality extends to AI inputs; transmitting client data to third-party LLMs without consent may violate Rule 1.6",
-              "Sovereign Vault isolates client matter data in single-tenant environments with no shared infrastructure; Interceptor blocks unauthorized data egress",
+              "Sovereign Vault isolates client matter data in single-tenant environments with no shared infrastructure; Clearance blocks unauthorized data egress",
             ],
             [
               "Supervision",
@@ -50,7 +50,7 @@ const brief: VerticalBriefData = {
               "Candor to Tribunal",
               "ABA Model Rule 3.3",
               "Multiple 2023-2024 sanctions for AI-hallucinated citations (Mata v. Avianca, Park v. Kim)",
-              "Interceptor validates AI-generated citations against verified legal databases before inclusion in filings",
+              "Clearance validates AI-generated citations against verified legal databases before inclusion in filings",
             ],
           ],
           sourceLabel: "Sources:",
@@ -82,7 +82,7 @@ const brief: VerticalBriefData = {
                 penalty:
                   "Administrative penalties up to $1,000 per violation; AG civil penalties up to $5,000 per violation; potential license implications",
               },
-              "Interceptor enforces NYDFS access controls; Forge provides breach notification documentation",
+              "Clearance enforces NYDFS access controls; Forge provides breach notification documentation",
             ],
             [
               "California",
@@ -120,7 +120,7 @@ const brief: VerticalBriefData = {
               "GDPR",
               { pill: "Active", tone: "active" },
               { penalty: "Up to EUR 20M or 4% global turnover" },
-              "Sovereign Vault EU data residency; Interceptor enforces Article 32 security controls",
+              "Sovereign Vault EU data residency; Clearance enforces Article 32 security controls",
             ],
             [
               "UK",
@@ -143,10 +143,10 @@ const brief: VerticalBriefData = {
     cards: [
       {
         number: "01",
-        title: "Interceptor: Privilege Protection at the Inference Layer",
+        title: "Clearance: Privilege Protection at the Inference Layer",
         blocks: [
           "The most dangerous moment for a law firm is not when the partner reviews AI output. It is when the associate sends a client document to a public LLM for summarization. That single act may waive attorney-client privilege, violate Rule 1.6, and expose the firm to malpractice liability.",
-          "Interceptor evaluates every inference request before it leaves the firm's environment:",
+          "Clearance evaluates every inference request before it leaves the firm's environment:",
           [
             "Does the request contain client-confidential information?",
             "Is the destination model approved under the firm's AI governance policy?",
@@ -201,7 +201,7 @@ const brief: VerticalBriefData = {
         header: "WITH RTFCT",
         blocks: [
           [
-            "Interceptor routes contract-review AI requests only to approved models with verified legal training data.",
+            "Clearance routes contract-review AI requests only to approved models with verified legal training data.",
             "Forge captures the full review chain: AI output, associate review timestamp, partner approval signature, and final client memo. Every step is cryptographically signed.",
             "Sovereign Vault isolates the healthcare client's data in a single-tenant environment, ensuring no commingling with other client matters.",
             "When the malpractice claim is filed, the firm produces the forensic package in hours, demonstrating reasonable care in AI supervision.",
@@ -230,12 +230,12 @@ const brief: VerticalBriefData = {
         [
           "Malpractice (AI-hallucinated work product)",
           "Actual cases: Mata ($5K sanctions), Park (disciplinary referral), multiple 2024 sanctions",
-          "Forge documents human-AI review chain; Interceptor flags outputs requiring verification",
+          "Forge documents human-AI review chain; Clearance flags outputs requiring verification",
         ],
         [
           "Ethics violation (client data to unauthorized LLM)",
           "State bar discipline; potential malpractice; privilege waiver",
-          "Interceptor blocks unauthorized AI data egress; Sovereign Vault isolates client data",
+          "Clearance blocks unauthorized AI data egress; Sovereign Vault isolates client data",
         ],
         [
           "GDPR (EU client data)",
@@ -265,7 +265,7 @@ const brief: VerticalBriefData = {
       columnClasses: ["component", null, "output"],
       rows: [
         [
-          "Interceptor",
+          "Clearance",
           "Privilege-preserving AI access control",
           "Blocked unauthorized data egress; preserved attorney-client privilege",
         ],

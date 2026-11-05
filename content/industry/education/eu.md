@@ -19,7 +19,7 @@ If you think **GDPR was bad**, wait until you see the **EU AI Act in action**. I
 
 RTFCT is the **only platform** built for **EU education compliance**. Here’s how we protect you:
 
-**Sovereign Vault** ensures your **student data stays in EU-based infrastructure**, so you reduce your exposure to **GDPR violations**. **Interceptor** enforces **GDPR, EU AI Act, and education-specific policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU education requirement**.
+**Sovereign Vault** ensures your **student data stays in EU-based infrastructure**, so you reduce your exposure to **GDPR violations**. **Clearance** enforces **GDPR, EU AI Act, and education-specific policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU education requirement**.
 
 No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
 

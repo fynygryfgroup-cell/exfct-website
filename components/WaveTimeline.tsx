@@ -21,7 +21,7 @@ const WAVES: Wave[] = [
     jurisdiction: 'EU',
     title: 'EU Transparency',
     subtitle: 'Article 50 — Chatbot identification, AI-generated content disclosure',
-    product: 'VLT + Interceptor Core',
+    product: 'VLT + Clearance Core',
     status: 'imminent',
   },
   {
@@ -30,7 +30,7 @@ const WAVES: Wave[] = [
     jurisdiction: 'US',
     title: 'US State AI Laws Coverage',
     subtitle: 'Colorado SB 26-189 (ADMT), effective January 1, 2027, + California CCPA Automated Decision-Making',
-    product: 'Interceptor Core',
+    product: 'Clearance Core',
     status: 'upcoming',
   },
   {
@@ -39,7 +39,7 @@ const WAVES: Wave[] = [
     jurisdiction: 'EU',
     title: 'EU High-Risk Enforcement',
     subtitle: 'AI Act Annex III — Full high-risk operator obligations',
-    product: 'Interceptor EU',
+    product: 'Clearance EU',
     status: 'upcoming',
   },
   {
@@ -48,7 +48,7 @@ const WAVES: Wave[] = [
     jurisdiction: 'EU',
     title: 'EU Safety-Critical',
     subtitle: 'AI Act Annex I — Safety-embedded AI full enforcement',
-    product: 'Interceptor EU',
+    product: 'Clearance EU',
     status: 'future',
   },
 ];

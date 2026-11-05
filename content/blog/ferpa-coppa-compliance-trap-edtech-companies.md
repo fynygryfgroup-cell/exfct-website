@@ -36,7 +36,7 @@ Edtech companies encounter the following gaps:
 RTFCT ensures FERPA and COPPA compliance through:
 
 - Forge: Immutable audit trails for all AI interactions involving student data.
-- Interceptor: Enforces real-time parental consent and data protection policies at the API level.
+- Clearance: Enforces real-time parental consent and data protection policies at the API level.
 - Sovereign Vault: Stores student data in FERPA/COPPA-compliant infrastructure with encryption.
 - Gateway: Centralizes compliance reporting for FERPA, COPPA, and other edtech regulations.
 

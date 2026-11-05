@@ -21,7 +21,7 @@ If you think you can **wait for clarity**, you are already behind. The EU does n
 
 RTFCT is the only platform architected for EU healthcare AI compliance from the ground up. Here is how:
 
-**VLT** isolates your health data processing in **EU-based infrastructure**, ensuring technical and organizational measures that satisfy **Article 32 GDPR** and **Article 10 EU AI Act** data governance requirements. **Interceptor** enforces your **GDPR purpose limitation and EU AI Act risk management policies at inference time**, blocking unauthorized processing before it occurs. And **rtfct** provides **immutable, cryptographic proof** of every conformity assessment, risk mitigation, and audit trail—**admissible before any EU national regulator or court**.
+**VLT** isolates your health data processing in **EU-based infrastructure**, ensuring technical and organizational measures that satisfy **Article 32 GDPR** and **Article 10 EU AI Act** data governance requirements. **Clearance** enforces your **GDPR purpose limitation and EU AI Act risk management policies at inference time**, blocking unauthorized processing before it occurs. And **rtfct** provides **immutable, cryptographic proof** of every conformity assessment, risk mitigation, and audit trail—**admissible before any EU national regulator or court**.
 
 No more hoping your documentation is sufficient. With RTFCT, you **prove** it.
 
