@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -77,18 +78,13 @@ export default function ContactPage() {
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            CONTACT
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Begin the conversation.
-          </h1>
+      <PageBanner size="section" eyebrow={"Contact"} title={"Begin the conversation."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             RTFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
+        
         </div>
       </section>
 

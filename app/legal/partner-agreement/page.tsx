@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -37,20 +38,16 @@ const SECTIONS: { heading: string; body: string }[] = [
 export default function PartnerAgreementPage() {
   return (
     <main className="min-h-full bg-[#050505] font-montserrat text-white">
+      <PageBanner size="info" eyebrow={"Agreements"} title={"Partner Agreement"} tagline={"White-Label distribution \u00b7 Civitas LLC"} />
       <article className="mx-auto max-w-3xl px-6 py-16 md:px-8 md:py-20">
-        <h1 className="rtfct-display uppercase text-[clamp(2rem,4.5vw,3rem)] leading-tight mb-3" style={{ color: GOLD }}>
-          Partner Agreement
-        </h1>
-        <p className="text-[11px] uppercase tracking-[0.12em] text-[#F0F0F0]/50 mb-10">
-          White-Label distribution · Civitas LLC
-        </p>
+        
         <div className="space-y-10">
           {SECTIONS.map((s) => (
             <section key={s.heading}>
               <h2 className="text-lg uppercase tracking-wide mb-3" style={{ color: GOLD }}>
                 {s.heading}
               </h2>
-              <p className="leading-relaxed text-[#F0F0F0]/85 text-[0.9375rem]">{s.body}</p>
+              <p className="mx-auto text-center leading-relaxed text-[#F0F0F0]/85 text-[0.9375rem]">{s.body}</p>
             </section>
           ))}
         </div>

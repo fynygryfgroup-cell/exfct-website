@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useState } from "react"
 import { WHITE_LABEL_TIER, planCode } from "@/lib/plans"
@@ -49,11 +50,10 @@ export default function WhiteLabelPage() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="sub" eyebrow={"Partners"} title={"Sovereign White Label"} />
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] mb-3">
-          Sovereign White Label
-        </h1>
-        <p className="text-[#F0F0F0] mb-6">
+        
+        <p className="mx-auto text-center text-[#F0F0F0] mb-6">
           Firm-as-client cooperative distribution. Your brand. Our infrastructure. Your markup.
         </p>
 

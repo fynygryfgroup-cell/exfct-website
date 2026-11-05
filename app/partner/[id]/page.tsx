@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -36,15 +37,12 @@ export default async function PartnerLandingPage({ params }: { params: Promise<{
   if (!partner) notFound()
 
   return (
-    <main className="min-h-full bg-[#050505] text-white font-montserrat flex items-center">
-      <section className="px-6 lg:px-20 py-24 max-w-3xl mx-auto">
-        <p className="text-[13px] uppercase tracking-[0.2em] mb-6" style={{ color: GOLD }}>
-          RTFCT × {partner.name}
-        </p>
-        <h1 className="rtfct-display uppercase text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] mb-6">
-          The forensic layer for {partner.name} builders.
-        </h1>
-        <p className="text-[#F0F0F0]/80 mb-10 max-w-2xl">
+    <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow={`RTFCT × ${partner.name}`} title={`The forensic layer for ${partner.name} builders.`} />
+      <section className="px-6 lg:px-20 py-16 max-w-3xl mx-auto text-center">
+        
+        
+        <p className="mx-auto text-center text-[#F0F0F0]/80 mb-10 max-w-2xl">
           Claim a Founder Pass: Core (RECORD) free immediately, Interceptor deferred until the Sovereign Gate unlocks.
         </p>
         <Link href={`/founder-pass?ref=${partner.id}`} className="prague-btn">

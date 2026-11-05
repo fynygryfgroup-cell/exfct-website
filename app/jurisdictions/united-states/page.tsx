@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -71,22 +72,16 @@ const FEDERAL_LAWS = [
 export default function JurisdictionsUnitedStatesPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          The US AI Regulatory Patchwork: State, Federal, and Sectoral
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          Taking Hold in America
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"Taking Hold in America"} tagline={"The US AI Regulatory Patchwork: State, Federal, and Sectoral"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           Wave 1 took effect January 1, 2026 (California AB 2013, Illinois HB 3773, CCPA updates).
           Wave 2 (August 2, 2026) brings EU Article 50 and California SB 942. Beneath them sits a
           widening lattice of state statutes with incompatible definitions and staggered effective
           dates. Without federal preemption or guidance, CISOs and General Counsels face a 50-state
           patchwork.
         </p>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           There is no federal layer to reconcile them. No single policy document can keep pace.
           Structure can.
         </p>

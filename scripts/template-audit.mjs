@@ -18,56 +18,16 @@ const BUILDERS = [
   '@/components/SubPage',
   '@/components/brief',
   '@/components/legal/LegalDoc',
+  '@/components/marketing/EnforcementDossierPage',
 ]
 // Pages that are not content pages: the home deck and pure redirects.
 const EXEMPT = new Set(['/'])
+// Continuations of the homepage opening slider: they keep its split/hero slide
+// by design (the slider clones their markup), so they sit outside the templates.
+const SLIDER = new Set(['/product', '/jurisdictions'])
+
 const LEGACY = new Set([
   // Migrated in the follow-up PRs; remove each entry as its page moves to a template.
-  '/contact',
-  '/coverage',
-  '/engagement',
-  '/interceptor',
-  '/licensing',
-  '/providence',
-  '/resources',
-  '/vanguard',
-  '/verticals/government',
-  '/verticals/hr',
-  '/verticals',
-  '/why-rtfct',
-  '/commit',
-  '/commit/processing',
-  '/commit/success',
-  '/docket/[slug]',
-  '/docket',
-  '/eu-coverage',
-  '/evidence-docket',
-  '/exposure',
-  '/founder-pass',
-  '/jurisdictions/european-union',
-  '/jurisdictions/global-patchwork',
-  '/jurisdictions',
-  '/jurisdictions/united-kingdom',
-  '/jurisdictions/united-states',
-  '/legal/partner-agreement',
-  '/login',
-  '/partner/[id]',
-  '/plans',
-  '/product',
-  '/resources/blog/[slug]',
-  '/resources/blog/page/[page]',
-  '/resources/blog',
-  '/resources/industry/[slug]',
-  '/resources/industry',
-  '/resources/webinars/[slug]',
-  '/resources/webinars',
-  '/resources/whitepapers/[slug]',
-  '/resources/whitepapers',
-  '/roadmap',
-  '/safe-harbor',
-  '/supermenu',
-  '/vision',
-  '/white-label',
 ])
 
 const pages = []
@@ -91,6 +51,8 @@ for (const file of pages) {
   if (EXEMPT.has(r)) continue
   if (/\bredirect\(/.test(src) && !/<main\b/.test(src)) continue
   if (BUILDERS.some((b) => src.includes(`'${b}'`) || src.includes(`"${b}"`))) continue
+  if (/<(EnforcementDossierPage|VerticalBriefPage|ResourceHeader|BlogIndex|ComingSoon)\b/.test(src)) continue
+  if (SLIDER.has(r)) continue
   if (LEGACY.has(r)) { legacy++; continue }
   bad.push(r)
 }

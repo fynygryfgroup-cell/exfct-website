@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -140,15 +141,9 @@ const COMPLIANCE_ACTION_PLAN = [
 export default function JurisdictionsGlobalPatchworkPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          Multi-Layered Regulation
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          Navigating the Global AI Patchwork
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"Navigating the Global AI Patchwork"} tagline={"Multi-Layered Regulation"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           AI regulation operates across <strong>five levels</strong>: municipal, state, national, international, and
           multilateral. Each layer has its own rules, penalties, and enforcement mechanisms. Without a
           unified compliance strategy, businesses risk falling through the cracks—or worse, facing

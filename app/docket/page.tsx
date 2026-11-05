@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { formatDate, getDocketEntries } from '@/lib/content'
@@ -13,21 +14,14 @@ export default function DocketIndexPage() {
 
   return (
     <main className="rft-brief">
-      <header className="rft-brief-hero">
-        <div className="rft-brief-hero-inner">
-          <p className="rft-brief-label">STATUTORY AUTOPSY</p>
-          <h1>The Docket</h1>
-          <p className="rft-brief-subtitle">
-            What the regulator asked, and what the evidence should have shown
-          </p>
-          <div className="rft-brief-divider" aria-hidden="true" />
-          <p className="rft-brief-hero-body">
+      <PageBanner size="sub" eyebrow="Statutory Autopsy" title="The Docket" tagline="What the regulator asked, and what the evidence should have shown" />
+      <section className="px-8 pt-16 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-white/70">
             Each entry is a deep-dive analysis of an actual AI enforcement action, with
             primary-source citations, the architectural failure that produced it, and the log
             structure that would have answered the examiner.
           </p>
-        </div>
-      </header>
+      </section>
 
       <section className="rft-brief-section rft-brief-section--lift">
         <div className="rft-brief-inner rft-brief-inner--narrow">

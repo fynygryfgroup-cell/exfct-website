@@ -1,18 +1,13 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 import OmnibusSource from '@/components/OmnibusSource';
 
 export default function InterceptorPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            THE EVOLUTION
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            We are evolving as the laws evolve.
-          </h1>
+      <PageBanner size="section" eyebrow={"The Evolution"} title={"We are evolving as the laws evolve."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             From Passive Records to Active Enforcement. The shift from Documentation to Prevention is the threshold every enterprise must cross. The question is not whether you will cross it. The question is whether your evidence substrate makes the crossing defensible.
           </p>
@@ -26,6 +21,7 @@ export default function InterceptorPage() {
               SEE THE ARCHITECTURE →
             </a>
           </div>
+        
         </div>
       </section>
 

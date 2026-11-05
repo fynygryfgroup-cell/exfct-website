@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useRef, useState } from "react"
 
@@ -135,18 +136,13 @@ export default function VanguardPage() {
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            THE VANGUARD
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Seven seats. Direct influence. Closed application.
-          </h1>
+      <PageBanner size="section" eyebrow={"The Vanguard"} title={"Seven seats. Direct influence. Closed application."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
             The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Interceptor roadmap.
           </p>
+        
         </div>
       </section>
 

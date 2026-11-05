@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -30,14 +31,11 @@ const DOCKET = [
 export default function EvidenceDocketPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif] min-h-full">
+      <PageBanner size="sub" eyebrow={"Resources"} title={"The Evidence Docket"} />
       <section className="px-8 lg:px-20 pt-16 pb-12 max-w-5xl">
-        <p className="text-sm font-light tracking-[0.2em] uppercase mb-6" style={{ color: GOLD }}>
-          04 — Evidence Docket
-        </p>
-        <h1 className="uppercase font-light leading-[1.08] mb-6 text-[clamp(2rem,4.5vw,3.5rem)]">
-          The Evidence Docket
-        </h1>
-        <p className="text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
+        
+        
+        <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
           Everything RTFCT produces is designed to be handed to a regulator, an auditor, or a court
           without translation. The docket is where those artifacts and their specifications live.
         </p>

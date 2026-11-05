@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import Link from "next/link"
 import { RECORD_TIERS, formatUSD } from "@/lib/plans"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
@@ -63,18 +64,9 @@ export default function EnforcementDossierPage({
 }): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="flex min-h-[70vh] items-center px-8 py-24 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            {dossier.eyebrow}
-          </p>
-          <h1 className="max-w-5xl break-words text-4xl font-light leading-tight text-white sm:text-5xl lg:text-7xl">
-            {dossier.title}
-          </h1>
-          <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
-            {dossier.subtitle}
-          </p>
-        </div>
+      <PageBanner size="sub" eyebrow={dossier.eyebrow} title={dossier.title} />
+      <section className="px-8 pt-16 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70">{dossier.subtitle}</p>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">

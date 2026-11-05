@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { PageBanner } from '@/components/templates'
 
 const verticals = [
   {
@@ -44,19 +45,9 @@ const verticals = [
 export default function VerticalsPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* HERO */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            VERTICALS
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Sector intelligence
-          </h1>
-          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Each industry carries specific evidentiary and coverage requirements. RTFCT meets them structurally with purpose-built enforcement layers.
-          </p>
-        </div>
+      <PageBanner size="section" eyebrow={"Verticals"} title={"Sector intelligence"} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. RTFCT meets them structurally with purpose-built enforcement layers."}</p>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">

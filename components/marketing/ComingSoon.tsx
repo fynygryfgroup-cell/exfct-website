@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import Link from "next/link"
 
 interface ComingSoonProps {
@@ -28,31 +29,12 @@ export default function ComingSoon({
 }: ComingSoonProps): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20 text-center">
+      <PageBanner size="sub" eyebrow={eyebrow} title={title} status={status} />
+      <section className="px-8 lg:px-20 py-16 text-center">
         <div className="max-w-2xl mx-auto">
-          <div className="mb-6 flex items-center justify-center gap-3">
-            <p
-              className="text-[#C9A227] font-montserrat text-sm tracking-[0.2em] uppercase"
-              style={{ fontWeight: 300 }}
-            >
-              {eyebrow}
-            </p>
-            <span
-              className="inline-flex items-center border border-[#C9A227] px-2 py-[2px] text-[9px] uppercase text-[#C9A227]"
-              style={{ fontWeight: 500, letterSpacing: "0.1em" }}
-            >
-              {status}
-            </span>
-          </div>
-          <h1 className="font-montserrat text-4xl lg:text-5xl font-light mb-6 leading-tight">
-            {title}
-          </h1>
           <p className="text-prague-bone/70 leading-[1.7] mb-8">{description}</p>
           {tags && tags.length > 0 && (
-            <p
-              className="text-[#C9A227] text-xs uppercase tracking-[0.12em] mb-10"
-              style={{ fontWeight: 300 }}
-            >
+            <p className="text-white/80 text-xs uppercase tracking-[0.12em] mb-10" style={{ fontWeight: 300 }}>
               {tags.join("  ·  ")}
             </p>
           )}
