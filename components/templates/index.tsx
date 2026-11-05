@@ -36,7 +36,6 @@ const BANNER_HEIGHT: Record<BannerSize, string> = {
   sub: 'min-h-[40vh]',
   info: 'min-h-[25vh]',
 }
-const WHITE_EYEBROW = process.env.NEXT_PUBLIC_BANNER_TONE === 'white'
 const TITLE = 'text-[clamp(2.25rem,4vw,3.5rem)] font-light leading-[1.08]'
 
 // Banner rules (all templates): centred; one gold eyebrow above the title; one
@@ -55,7 +54,7 @@ export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProp
       <div className={CONTAINER}>
         <p
           className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.1em] leading-none"
-          style={{ color: WHITE_EYEBROW ? '#FFFFFF' : GOLD_LIGHT, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
+          style={{ color: GOLD_LIGHT, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
         >
           {eyebrow}
         </p>
@@ -63,7 +62,7 @@ export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProp
         {tagline && (
           <p
             className="mt-5 text-[13px] uppercase tracking-[0.2em]"
-            style={{ color: WHITE_EYEBROW ? GOLD_LIGHT : 'rgba(255,255,255,0.8)' }}
+            style={{ color: 'rgba(255,255,255,0.8)' }}
           >
             {tagline}
           </p>
