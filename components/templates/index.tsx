@@ -4,7 +4,7 @@ import { FRAME } from '@/lib/frame'
 // The three RTFCT page templates. Every routed page is one of:
 //   T1 SectionHome — section landing: tall declarative banner, one centred column.
 //   T2 SubSection  — sub-section: shorter declarative banner, then label | content rows.
-//   T3 InfoPage    — document: no banner, title top-left, reading column + optional rail.
+//   T3 InfoPage    — document: compact banner, reading column + optional rail.
 // Shared rules: one container, one headline style (Montserrat Light, caps,
 // gold eyebrow), and a fixed start position below the frame for each template.
 
@@ -28,30 +28,42 @@ export interface BannerProps {
 
 export type BannerSize = 'section' | 'sub' | 'info'
 
-const BANNER: Record<BannerSize, { height: string; title: string }> = {
-  section: { height: 'min-h-[60vh]', title: 'text-[clamp(2.5rem,5vw,4rem)]' },
-  sub: { height: 'min-h-[40vh]', title: 'text-[clamp(2.125rem,4vw,3.25rem)]' },
-  info: { height: 'min-h-[25vh]', title: 'text-[clamp(1.75rem,3vw,2.5rem)]' },
+// Banner heights differ by template; everything inside starts at the same fixed
+// offset from the top, so the eyebrow and title line up across every page.
+const BANNER_HEIGHT: Record<BannerSize, string> = {
+  section: 'min-h-[60vh]',
+  sub: 'min-h-[40vh]',
+  info: 'min-h-[25vh]',
 }
+const TITLE = 'text-[clamp(2.25rem,4vw,3.5rem)] font-light leading-[1.08]'
+const EYEBROW_XL = process.env.NEXT_PUBLIC_BANNER_EYEBROW === 'xl'
 
 // Banner rules (all templates): centred; one gold eyebrow above the title; one
 // white uppercase tagline under it; one short gold rule; orange only as a
 // status pill. Paragraphs never go in the banner.
 export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProps & { size: BannerSize }) {
-  const b = BANNER[size]
   return (
     <header
-      className={`flex items-center justify-center text-center border-b ${b.height}`}
+      className={`flex justify-center text-center border-b pt-24 pb-16 ${BANNER_HEIGHT[size]}`}
       style={{
         borderColor: HAIRLINE,
         background: 'radial-gradient(circle at 50% 45%, rgba(138,112,32,0.12), transparent 62%)',
       }}
     >
-      <div className={`${CONTAINER} py-14`}>
-        <p className="text-[13px] uppercase tracking-[0.2em] mb-5" style={{ color: GOLD }}>
-          {eyebrow}
-        </p>
-        <h1 className={`mx-auto max-w-4xl uppercase font-light leading-[1.08] text-white ${b.title}`}>{title}</h1>
+      <div className={CONTAINER}>
+        {EYEBROW_XL ? (
+          <p
+            className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.14em] font-light leading-none"
+            style={{ color: 'transparent', WebkitTextStroke: `1px ${GOLD}` }}
+          >
+            {eyebrow}
+          </p>
+        ) : (
+          <p className="h-5 mb-6 flex items-center justify-center text-[13px] uppercase tracking-[0.2em] leading-none" style={{ color: GOLD }}>
+            {eyebrow}
+          </p>
+        )}
+        <h1 className={`mx-auto max-w-4xl uppercase text-white ${TITLE}`}>{title}</h1>
         {tagline && (
           <p className="mt-5 text-[13px] uppercase tracking-[0.2em] text-white/80">{tagline}</p>
         )}

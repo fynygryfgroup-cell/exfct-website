@@ -47,10 +47,10 @@ export function ResourceHeader({
 }) {
   return (
     <>
-      <div className="px-8 pt-8 lg:px-20">
+      <PageBanner size="info" eyebrow={kicker} title={title} tagline={meta && meta.length > 0 ? meta.join('  ·  ') : undefined} />
+      <div className="flex justify-center px-8 pt-8 lg:px-20">
         <Breadcrumbs trail={trail} />
       </div>
-      <PageBanner size="info" eyebrow={kicker} title={title} tagline={meta && meta.length > 0 ? meta.join('  ·  ') : undefined} />
       {(intro || actions) && (
         <section className="px-8 pt-12 text-center lg:px-20">
           {intro && <div className="mx-auto max-w-3xl text-base font-normal leading-relaxed text-white/60">{intro}</div>}
