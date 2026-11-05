@@ -233,23 +233,27 @@ function TierZone({
 
 function TribunalZone() {
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [sending, setSending] = useState(false)
   const [email, setEmail] = useState("")
 
   async function notify(e: React.FormEvent) {
     e.preventDefault()
-    const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
-    if (webhook) {
-      try {
-        await fetch(`${webhook}/tribunal-pilot`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, product: "tribunal", timestamp: new Date().toISOString() }),
-        })
-      } catch {
-        /* optimistic — confirmation shown regardless */
-      }
+    setSending(true)
+    setFailed(false)
+    try {
+      const res = await fetch("/api/webhook-proxy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: "rtfct-tribunal-pilot", email, product: "tribunal", source: "plans" }),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      setDone(true)
+    } catch {
+      setFailed(true)
+    } finally {
+      setSending(false)
     }
-    setDone(true)
   }
 
   return (
@@ -274,11 +278,18 @@ function TribunalZone() {
             className="flex-1 px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
             style={{ border: "1px solid #1A1A1A" }}
           />
-          <button type="submit" className="prague-btn">
+          <button type="submit" className="prague-btn" disabled={sending}>
             <span className="a-btn-line" />
-            Request pilot access
+            {sending ? "Sending" : "Request pilot access"}
           </button>
         </form>
+      )}
+      {failed && (
+        <p className="text-sm text-white mt-4">
+          We could not send your request. Email{" "}
+          <a className="underline" href="mailto:info@rtfct.io?subject=Tribunal%20pilot%20request">info@rtfct.io</a>{" "}
+          and we will reply directly.
+        </p>
       )}
     </section>
   )
