@@ -36,11 +36,11 @@ const BANNER_HEIGHT: Record<BannerSize, string> = {
   info: 'min-h-[25vh]',
 }
 const TITLE = 'text-[clamp(2.25rem,4vw,3.5rem)] font-light leading-[1.08]'
-const EYEBROW_XL = process.env.NEXT_PUBLIC_BANNER_EYEBROW === 'xl'
 
 // Banner rules (all templates): centred; one gold eyebrow above the title; one
 // white uppercase tagline under it; one short gold rule; orange only as a
-// status pill. Paragraphs never go in the banner.
+// status pill. Paragraphs never go in the banner. Eyebrow is set in JUST Sans
+// Outline (licensed accent face); everything else is Montserrat.
 export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProps & { size: BannerSize }) {
   return (
     <header
@@ -51,18 +51,12 @@ export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProp
       }}
     >
       <div className={CONTAINER}>
-        {EYEBROW_XL ? (
-          <p
-            className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.1em] leading-none"
-            style={{ color: GOLD, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
-          >
-            {eyebrow}
-          </p>
-        ) : (
-          <p className="h-5 mb-6 flex items-center justify-center text-[13px] uppercase tracking-[0.2em] leading-none" style={{ color: GOLD }}>
-            {eyebrow}
-          </p>
-        )}
+        <p
+          className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.1em] leading-none"
+          style={{ color: GOLD, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
+        >
+          {eyebrow}
+        </p>
         <h1 className={`mx-auto max-w-4xl uppercase text-white ${TITLE}`}>{title}</h1>
         {tagline && (
           <p className="mt-5 text-[13px] uppercase tracking-[0.2em] text-white/80">{tagline}</p>
