@@ -10,6 +10,7 @@ import { FRAME } from '@/lib/frame'
 
 export const GOLD = '#C9A227'
 export const ORANGE = '#CC5500'
+export const GOLD_LIGHT = '#E6CE7E'
 export const HAIRLINE = 'rgba(255,255,255,0.15)'
 const RULE = 'rgba(201,162,39,0.25)'
 const STICKY_TOP = FRAME.top + FRAME.subBar + 32
@@ -35,6 +36,7 @@ const BANNER_HEIGHT: Record<BannerSize, string> = {
   sub: 'min-h-[40vh]',
   info: 'min-h-[25vh]',
 }
+const WHITE_EYEBROW = process.env.NEXT_PUBLIC_BANNER_TONE === 'white'
 const TITLE = 'text-[clamp(2.25rem,4vw,3.5rem)] font-light leading-[1.08]'
 
 // Banner rules (all templates): centred; one gold eyebrow above the title; one
@@ -53,19 +55,24 @@ export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProp
       <div className={CONTAINER}>
         <p
           className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.1em] leading-none"
-          style={{ color: GOLD, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
+          style={{ color: WHITE_EYEBROW ? '#FFFFFF' : GOLD_LIGHT, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
         >
           {eyebrow}
         </p>
         <h1 className={`mx-auto max-w-4xl uppercase text-white ${TITLE}`}>{title}</h1>
         {tagline && (
-          <p className="mt-5 text-[13px] uppercase tracking-[0.2em] text-white/80">{tagline}</p>
+          <p
+            className="mt-5 text-[13px] uppercase tracking-[0.2em]"
+            style={{ color: WHITE_EYEBROW ? GOLD_LIGHT : 'rgba(255,255,255,0.8)' }}
+          >
+            {tagline}
+          </p>
         )}
         <div className="mx-auto mt-6 h-px w-12" style={{ background: GOLD }} aria-hidden="true" />
         {status && (
           <p
-            className="mx-auto mt-6 inline-block px-3 py-1 text-[11px] uppercase tracking-[0.18em]"
-            style={{ color: ORANGE, border: `1px solid ${ORANGE}` }}
+            className="mx-auto mt-6 inline-block px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-white"
+            style={{ background: 'rgba(204,85,0,0.18)', border: `1px solid ${ORANGE}` }}
           >
             {status}
           </p>
