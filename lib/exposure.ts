@@ -309,8 +309,7 @@ export function assess(a: Answers, today = new Date()): Exposure {
 }
 
 export function planFor(systems: number): RecordTier {
-  const cap = (t: RecordTier) => (t.systems === 'Unlimited' ? Infinity : Number(t.systems))
-  return RECORD_TIERS.find((t) => cap(t) >= systems) ?? RECORD_TIERS[RECORD_TIERS.length - 1]
+  return RECORD_TIERS.find((t) => t.suggestedSystems >= systems) ?? RECORD_TIERS[RECORD_TIERS.length - 1]
 }
 
 /** Jurisdiction sent with the live prompt test, so the Interceptor applies the matching packs. */

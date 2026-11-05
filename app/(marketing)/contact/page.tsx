@@ -12,11 +12,10 @@ const REDIRECT_DELAY_MS = 1800
 const FALLBACK_EMAIL = "info@rtfct.io"
 
 const PLAN_LABELS: Record<string, string> = {
-  community_s: "Community S",
-  community_m: "Community M",
-  community_l: "Community L",
-  forensic: "Forensic",
-  fortress: "Fortress",
+  emergent: "Emergent",
+  practice: "Practice",
+  firm: "Firm",
+  enterprise: "Enterprise",
   sovereign: "Sovereign",
 }
 

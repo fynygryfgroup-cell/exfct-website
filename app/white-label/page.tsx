@@ -2,7 +2,7 @@
 import { PageBanner } from '@/components/templates'
 
 import { useState } from "react"
-import { WHITE_LABEL_TIER, planCode } from "@/lib/plans"
+import { WHITE_LABEL_BASE, planCode } from "@/lib/plans"
 
 const GOLD = "#C9A227"
 
@@ -37,7 +37,7 @@ export default function WhiteLabelPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          plan_code: planCode(WHITE_LABEL_TIER.base, 'yearly'),
+          plan_code: planCode(WHITE_LABEL_BASE, 'yearly'),
           ...form,
           timestamp: new Date().toISOString(),
         }),

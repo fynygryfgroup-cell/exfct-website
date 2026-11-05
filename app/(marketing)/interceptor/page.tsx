@@ -253,11 +253,11 @@ export default function InterceptorPage() {
           <p className="text-prague-bone/60 max-w-3xl mx-auto">
             The Interceptor is an enforcement overlay on a Record tier, not a standalone tier. It is
             available now: every deployment starts in watch mode, then moves rules to review or
-            blocking when you are ready. Interceptor pricing is set with you during onboarding.
+            blocking when you are ready. It is sold as the + tier of every Record plan, from $44,000 a year.
           </p>
           <p className="text-prague-bone/60 max-w-3xl mx-auto mt-6">
-            Record coverage is available today across seven tiers, each carrying rtfct, the VLT,
-            policy packs for all jurisdictions, and tamper-evident attestations.
+            Record coverage is available today across five tiers, from $24,000 a year, each carrying
+            rtfct, the VLT, policy packs for all jurisdictions, and tamper-evident attestations.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <a href="/plans" className="prague-btn">

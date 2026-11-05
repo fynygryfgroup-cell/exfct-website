@@ -57,7 +57,7 @@ async function downloadPdf(a: Answers, e: Exposure) {
     line(`Source: ${l.source}`, 8)
     y -= 6
   }
-  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.monthly)}/month, ${e.plan.systems} systems).`, 10, bold)
+  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.yearly)}/year).`, 10, bold)
   const url = URL.createObjectURL(new Blob([(await pdf.save()).slice().buffer as ArrayBuffer], { type: 'application/pdf' }))
   const link = document.createElement('a')
   link.href = url; link.download = 'rtfct-exposure-assessment.pdf'; link.click()

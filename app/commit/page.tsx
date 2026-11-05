@@ -137,7 +137,7 @@ function CommitFlow() {
               <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
             </span>
           </div>
-          <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">Included volume: {plan.records} records</p>
+          <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">{plan.fit}</p>
           <p className="text-xs text-[#F0F0F0]/50 mt-1">Lago plan code: {plan.code}</p>
           <Link href="/plans" className="inline-block mt-4 text-sm underline" style={{ color: GOLD }}>
             Change plan

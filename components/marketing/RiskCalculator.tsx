@@ -3,22 +3,8 @@
 import { useState, useMemo } from "react"
 import { RECORD_TIERS, planCode, type RecordTier } from "@/lib/plans"
 
-// Volume ceilings that map a record estimate onto a canonical tier. The last
-// tier absorbs everything above the previous ceiling.
-const TIER_CEILINGS: Record<string, number> = {
-  community_s: 200000,
-  community_m: 500000,
-  community_l: 750000,
-  forensic: 1000000,
-  fortress: 2500000,
-  dedicated: 5000000,
-}
-
 function recommendPlan(records: number): RecordTier {
-  return (
-    RECORD_TIERS.find((tier) => records <= (TIER_CEILINGS[tier.base] ?? Infinity)) ??
-    RECORD_TIERS[RECORD_TIERS.length - 1]
-  )
+  return RECORD_TIERS.find((tier) => records <= tier.suggestedRecords) ?? RECORD_TIERS[RECORD_TIERS.length - 1]
 }
 
 const LOG_MIN = Math.log10(10000)
@@ -68,7 +54,7 @@ export default function RiskCalculator() {
     return Math.round(((result.totalMonthly * 12 - result.totalYearly) / (result.totalMonthly * 12)) * 100)
   }, [result.totalMonthly, result.totalYearly])
 
-  const isSovereign = plan.base === "sovereign_vault"
+  const isSovereign = plan.base === "sovereign"
 
   return (
     <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
