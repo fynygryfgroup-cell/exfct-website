@@ -53,8 +53,8 @@ export function PageBanner({ size, eyebrow, title, tagline, status }: BannerProp
       <div className={CONTAINER}>
         {EYEBROW_XL ? (
           <p
-            className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.14em] font-light leading-none"
-            style={{ color: 'transparent', WebkitTextStroke: `1px ${GOLD}` }}
+            className="h-12 mb-6 flex items-center justify-center text-[clamp(1.75rem,3vw,2.5rem)] uppercase tracking-[0.1em] leading-none"
+            style={{ color: GOLD, fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif' }}
           >
             {eyebrow}
           </p>

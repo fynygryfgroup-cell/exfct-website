@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
 import GlobalFrame from '@/components/GlobalFrame'
 import './globals.css'
 
@@ -8,6 +9,13 @@ import './globals.css'
 const montserrat = Montserrat({
   subsets: ['latin'],
   variable: '--font-montserrat',
+})
+
+// Licensed accent face (Just Creative), used only for the large banner eyebrow.
+const justSansOutline = localFont({
+  src: './fonts/just-sans-outline-regular.woff2',
+  variable: '--font-just-outline',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -43,7 +51,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${montserrat.className} ${montserrat.variable}`}>
+      <body className={`${montserrat.className} ${montserrat.variable} ${justSansOutline.variable}`}>
         <GlobalFrame>
           {children}
         </GlobalFrame>
