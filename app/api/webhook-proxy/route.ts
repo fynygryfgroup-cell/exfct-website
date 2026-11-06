@@ -11,8 +11,8 @@ export const runtime = "edge"
 
 // Allowlist so the route cannot be abused as an open relay to arbitrary n8n
 // paths. /vanguard and /contact use rtfct-vanguard; the /plans Tribunal pilot
-// form uses rtfct-tribunal-pilot.
-const ALLOWED_PATHS = new Set(["rtfct-vanguard", "rtfct-tribunal-pilot"])
+// form uses rtfct-tribunal-pilot; /early-access uses rtfct-early-access.
+const ALLOWED_PATHS = new Set(["rtfct-vanguard", "rtfct-tribunal-pilot", "rtfct-early-access"])
 const DEFAULT_PATH = "rtfct-vanguard"
 
 export async function POST(request: Request) {
