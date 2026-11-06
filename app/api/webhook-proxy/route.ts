@@ -10,8 +10,9 @@ import { forwardToN8n } from "@/lib/provisioning"
 export const runtime = "edge"
 
 // Allowlist so the route cannot be abused as an open relay to arbitrary n8n
-// paths. Both the /vanguard intake and the /contact form use rtfct-vanguard.
-const ALLOWED_PATHS = new Set(["rtfct-vanguard"])
+// paths. /vanguard and /contact use rtfct-vanguard; the /plans Tribunal pilot
+// form uses rtfct-tribunal-pilot.
+const ALLOWED_PATHS = new Set(["rtfct-vanguard", "rtfct-tribunal-pilot"])
 const DEFAULT_PATH = "rtfct-vanguard"
 
 export async function POST(request: Request) {
