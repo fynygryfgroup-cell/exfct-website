@@ -29,7 +29,7 @@ export default function EarlyAccessPage(): JSX.Element {
     <InfoPage eyebrow="Early Access" title="Request Early Access" tagline="Join the first deployments">
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
         <section className="space-y-6 text-base font-normal leading-relaxed text-white/70">
-          <h2 className="text-sm uppercase tracking-[0.2em]" style={{ color: GOLD }}>What is RTFCT</h2>
+          <h2 className="text-2xl font-light uppercase tracking-[0.18em]" style={{ color: GOLD }}>What is RTFCT</h2>
           <p>
             RTFCT is evidence infrastructure for AI. When regulators, auditors or opposing counsel ask what your AI
             systems did, RTFCT gives you a cryptographic record of every interaction, not a policy document.
@@ -43,7 +43,8 @@ export default function EarlyAccessPage(): JSX.Element {
             ))}
           </div>
         </section>
-        <section>
+        <section className="space-y-6">
+          <h2 className="text-2xl font-light uppercase tracking-[0.18em]" style={{ color: GOLD }}>Request Access</h2>
           <p className="text-base font-normal leading-relaxed text-white/70">
             We are onboarding a limited number of organisations onto Record and Clearance, and selecting design
             partners for the Tribunal private preview. Tell us about your AI systems and we will reply directly.

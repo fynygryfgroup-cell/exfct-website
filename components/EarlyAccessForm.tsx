@@ -41,11 +41,11 @@ export function EarlyAccessForm(): JSX.Element {
   }
 
   if (done) {
-    return <p className="mt-8 text-sm text-white">Thank you. We will be in touch shortly.</p>
+    return <p className="text-sm text-white">Thank you. We will be in touch shortly.</p>
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 grid gap-3 text-left">
+    <form onSubmit={submit} className="grid gap-3 text-left">
       <input required value={form.name} onChange={set("name")} placeholder="Full name" className={field} style={border} />
       <input required type="email" value={form.email} onChange={set("email")} placeholder="Work email" className={field} style={border} />
       <input required value={form.company} onChange={set("company")} placeholder="Organisation" className={field} style={border} />
