@@ -17,7 +17,7 @@ export default function ProductWhiteLabelPage() {
           White-Label is not infrastructure outsourcing — it is cooperative distribution. You offer
           enterprise-grade AI governance to your clients under your firm&rsquo;s brand identity.
           Every surface — management portals, compliance reports, and client-facing dashboards —
-          carries your logo, your custom color palette, and your domain. CIVITAS LLC manages the
+          carries your logo, your custom color palette, and your domain. CIVITAS GROUP LLC manages the
           underlying execution layer: the inference interception, rtfct compilation, VLT vault
           filing, and attestation rendering. The Machine-Readable Artifact never leaves our
           cryptographic perimeter. Your clients see your brand. We manage the engine.
@@ -48,7 +48,7 @@ export default function ProductWhiteLabelPage() {
         },
         {
           term: 'Branded Attestation Exports',
-          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS LLC cryptographic verification signatures.',
+          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS GROUP LLC cryptographic verification signatures.',
         },
       ]}
       callout={{
@@ -57,7 +57,7 @@ export default function ProductWhiteLabelPage() {
           <p>
             The rtfct (Machine-Readable Artifact) never leaves our vault perimeter under any
             White-Label deployment. The partner retains 100% control over the client relationship,
-            retail billing, and front-end experience. CIVITAS LLC retains exclusive custody over the
+            retail billing, and front-end experience. CIVITAS GROUP LLC retains exclusive custody over the
             interception engine, rtfct generation, and VLT filing layer.
           </p>
         ),

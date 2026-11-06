@@ -1,4 +1,4 @@
-// Server-side client for the CIVITAS LLC Connect onboarding orchestrator.
+// Server-side client for the CIVITAS GROUP LLC Connect onboarding orchestrator.
 //
 // rtfct.net is the only customer-facing surface: it captures the plan and
 // contact details, then Connect owns the contract-first sequence

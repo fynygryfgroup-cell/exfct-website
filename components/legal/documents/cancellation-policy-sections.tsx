@@ -102,7 +102,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
 
       <section className="space-y-4">
         <DocP>
-          Thank you for utilizing <Strong>CIVITAS LLC</Strong> (doing business as <Strong>RTFCT</Strong>). We hope you are
+          Thank you for utilizing <Strong>CIVITAS GROUP LLC</Strong> (doing business as <Strong>RTFCT</Strong>). We hope you are
           satisfied with your enterprise infrastructure. Please review below for more information on our cancellation and
           return policies.
         </DocP>
@@ -183,7 +183,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
           After receiving an RMA number, place the item securely in its original packaging along with your{" "}
           <Strong>Proof of Purchase and Return Form</Strong>, and mail your return to the following address:
         </DocP>
-        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS LLC</p>
+        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS GROUP LLC</p>
           <p>Attn: Returns (RMA #_____)</p>
           <p>1501 Tulane St</p>
           <p>Houston, TX 77008</p>
@@ -221,7 +221,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
       <section className="mt-12 space-y-4">
         <SectionH2>7. CONTACT US</SectionH2>
         <DocP>If you have any questions concerning our return or cancellation policy, please contact us at:</DocP>
-        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS LLC</p>
+        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS GROUP LLC</p>
           <p>
             Phone:{" "}
             <a className={linkClass} href="tel:+17205466367">
