@@ -31,14 +31,14 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "6. Trademarks",
-    body: "RTFCT is a trademark of Civitas LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
+    body: "RTFCT is a trademark of Civitas Group LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
   },
 ]
 
 export default function PartnerAgreementPage() {
   return (
     <main className="min-h-full bg-[#050505] font-montserrat text-white">
-      <PageBanner size="info" eyebrow={"Agreements"} title={"Partner Agreement"} tagline={"White-Label distribution \u00b7 Civitas LLC"} />
+      <PageBanner size="info" eyebrow={"Agreements"} title={"Partner Agreement"} tagline={"White-Label distribution \u00b7 Civitas Group LLC"} />
       <article className="mx-auto max-w-3xl px-6 py-16 md:px-8 md:py-20">
         
         <div className="space-y-10">

@@ -29,7 +29,7 @@ export default function ChromeBars({ onWordmarkTap, onMenuTap }: ChromeBarsProps
           sub-nav bar directly above it. */}
       <footer className="rft-bottombar" style={{ background: '#050505' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/slides/CIV-wordmark-white.svg" alt="CIVITAS" className="rft-civitas-svg" />
+        <img src="/assets/slides/CIV-GROUP-wordmark-white.svg" alt="CIVITAS GROUP" className="rft-civitas-svg" />
       </footer>
 
       <style dangerouslySetInnerHTML={{ __html: BARS_CSS }} />
@@ -45,11 +45,11 @@ body.rft-hero-intro .rft-topbar,body.rft-hero-intro .rft-bottombar,body.rft-hero
 .rft-topbar-mark{display:inline-flex;align-items:center;align-self:flex-start;background:transparent;border:0;padding:0;cursor:pointer;}
 .rft-rtfct-svg{height:0.65in;width:auto;display:block;}
 .rft-sigil{position:absolute;top:12px;right:12px;height:0.75in;width:0.75in;pointer-events:none;filter:drop-shadow(-3px 2px 3px rgba(0,0,0,0.9));}
-.rft-civitas-svg{height:0.85in;max-height:100%;width:auto;max-width:60vw;object-fit:contain;display:block;align-self:flex-end;}
+.rft-civitas-svg{height:0.765in;max-height:100%;width:auto;max-width:60vw;object-fit:contain;display:block;align-self:flex-end;}
 @media (max-width:${FRAME.desktopMin - 1}px){
   .rft-bottombar{height:${FRAME.bottomMobile}px;padding-right:12px;}
   .rft-rtfct-svg{height:48px;}
   .rft-sigil{height:56px;width:56px;}
-  .rft-civitas-svg{height:48px;max-width:50vw;}
+  .rft-civitas-svg{height:43px;max-width:50vw;}
 }
 `
