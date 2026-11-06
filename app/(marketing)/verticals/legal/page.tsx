@@ -290,12 +290,12 @@ const brief: VerticalBriefData = {
   cta: {
     heading: "Next Step",
     body: [
-      "In 72 hours, our Sovereign Vault probe generates cryptographically signed proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
+      "In 72 hours, our Sovereign Vault probe generates cryptographically signed proof of your firm's AI exposure — SHA3-256 sealed under FRE 902(13). Civitas Group LLC attorneys translate the technical findings into an Executive Risk Memorandum mapping your posture against ABA Model Rules 1.1, 1.6, and 5.3, the AI ethics opinions of your admission jurisdictions, and the FRCP 37(e) defensibility standard. Full delivery: 5-7 business days.",
       "We map your AI deployment against ABA Model Rules 1.1 (technology competence), 1.6 (confidentiality), and 5.3 (supervision), as interpreted by AI ethics opinions from your firm's admission jurisdictions (e.g., California Bar Op. 11-2024, Florida Op. 24-1, New York State Bar Op. 1240), and deliver cryptographically signed attestation under FRE 902(13) and 902(14).",
     ],
     action: { label: "Request Diagnostic", href: "/contact" },
     disclaimer: [
-      "Civitas LLC is a technology compliance advisory, not a law firm. The Executive Risk Memorandum is an advisory opinion based on technical telemetry, not legal advice. Client must independently verify all findings with its own counsel. No attorney-client relationship is created. Civitas liability is limited to fees paid or insurance limits, whichever is lower.",
+      "Civitas Group LLC is a technology compliance advisory, not a law firm. The Executive Risk Memorandum is an advisory opinion based on technical telemetry, not legal advice. Client must independently verify all findings with its own counsel. No attorney-client relationship is created. Civitas liability is limited to fees paid or insurance limits, whichever is lower.",
     ],
   },
   classification:

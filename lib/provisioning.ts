@@ -63,11 +63,11 @@ export function hasRequiredLeadFields(body: LeadBody): boolean {
 // in sync with the downloadable sample at /how-to/sample-msa.
 export const MSA = {
   title: "Master Services Agreement (Sample)",
-  party: "CIVITAS LLC (d/b/a RTFCT)",
+  party: "CIVITAS GROUP LLC (d/b/a RTFCT)",
   sections: [
     {
       heading: "Services",
-      body: "CIVITAS LLC (doing business as RTFCT) provides the RTFCT structural compliance substrate, including inference-time enforcement (the Clearance) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
+      body: "CIVITAS GROUP LLC (doing business as RTFCT) provides the RTFCT structural compliance substrate, including inference-time enforcement (the Clearance) and the Verified Ledger Technology (VLT) evidence ledger, as further described in an applicable Order.",
     },
     {
       heading: "Evidence & Retention",

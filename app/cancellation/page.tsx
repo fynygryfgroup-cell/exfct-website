@@ -4,7 +4,7 @@ import { CancellationPolicySections } from "@/components/legal/documents/cancell
 
 export const metadata: Metadata = {
   title: "Return & Cancellation Policy — RTFCT",
-  description: "Return and cancellation policy for CIVITAS LLC (doing business as RTFCT).",
+  description: "Return and cancellation policy for CIVITAS GROUP LLC (doing business as RTFCT).",
 }
 
 export default function CancellationPage(): JSX.Element {

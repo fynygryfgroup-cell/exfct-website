@@ -4,7 +4,7 @@ import { PrivacyPolicySections } from "@/components/legal/documents/privacy-poli
 
 export const metadata: Metadata = {
   title: "Privacy Policy — RTFCT",
-  description: "Privacy Policy for CIVITAS LLC (doing business as RTFCT).",
+  description: "Privacy Policy for CIVITAS GROUP LLC (doing business as RTFCT).",
 }
 
 export default function LegalPrivacyPage(): JSX.Element {
