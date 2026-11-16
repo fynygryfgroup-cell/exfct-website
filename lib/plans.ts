@@ -95,6 +95,22 @@ export function resolvePlan(code: string | null | undefined): ResolvedPlan | nul
   }
 }
 
+// TRIBUNAL: the agent-runtime add-on, bought alongside any Record or Clearance
+// plan and billed as its own Lago subscription (tribunal-monthly / tribunal-yearly).
+// Set `yearly` in USD to publish it; while it is null checkout does not offer it.
+export const TRIBUNAL_ADDON: { base: 'tribunal'; name: string; fit: string; yearly: number | null } = {
+  base: 'tribunal',
+  name: 'TRIBUNAL',
+  fit: 'Governs what your AI agents do: every tool call, data access and autonomous action is sealed into Record with its full causal chain.',
+  yearly: null,
+}
+
+export function tribunalPrice(interval: BillingInterval): { code: string; amount: number } | null {
+  const y = TRIBUNAL_ADDON.yearly
+  if (y === null) return null
+  return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? y : y / 10 }
+}
+
 export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`
 
 // Yearly-vs-monthly discount math (spec §III pricing). The `yearly` figure is the

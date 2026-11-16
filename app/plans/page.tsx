@@ -10,6 +10,8 @@ import {
   type RecordTier,
   planCode,
   formatUSD,
+  TRIBUNAL_ADDON,
+  tribunalPrice,
   yearlyDiscount,
   LS_SELECTED_PLAN,
   LS_BILLING_INTERVAL,
@@ -232,6 +234,23 @@ function TierZone({
 }
 
 function TribunalZone() {
+  const priced = tribunalPrice("yearly")
+  if (priced) {
+    return (
+      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
+        <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Add-on</p>
+        <h2 className="uppercase font-light text-2xl mb-4">{TRIBUNAL_ADDON.name}</h2>
+        <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-6">{TRIBUNAL_ADDON.fit}</p>
+        <p className="text-2xl mb-2" style={{ color: GOLD }}>
+          {formatUSD(priced.amount)}<span className="text-sm text-[#F0F0F0]/60 ml-1">/yr</span>
+        </p>
+        <p className="text-sm text-[#F0F0F0]/70">
+          or {formatUSD(tribunalPrice("monthly")!.amount)}/mo. Choose any Record or Clearance plan and add TRIBUNAL at checkout.
+        </p>
+      </section>
+    )
+  }
+
   const [done, setDone] = useState(false)
   const [failed, setFailed] = useState(false)
   const [sending, setSending] = useState(false)
