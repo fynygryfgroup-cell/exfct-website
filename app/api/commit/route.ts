@@ -59,9 +59,12 @@ export async function POST(request: Request) {
 
   const payload = (await res.json().catch(() => null)) as { dealId?: string; error?: string } | null
   if (!res.ok || !payload?.dealId) {
+    // Connect's 4xx are refusals with a reason (plan not billable, work email
+    // required); only its 5xx or a malformed reply is an upstream failure.
+    const refused = res.status >= 400 && res.status < 500
     return Response.json(
       { ok: false, error: payload?.error ?? "onboarding_failed" },
-      { status: 502 }
+      { status: refused ? res.status : 502 }
     )
   }
 
