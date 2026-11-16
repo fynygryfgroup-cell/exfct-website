@@ -24,6 +24,22 @@ const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:out
 const inputStyle = { border: "1px solid #1A1A1A" }
 const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
 
+function commitErrorMessage(reason: string | null): string {
+  switch (reason) {
+    case "corporate_email_required":
+      return "Please use your work email address. Nothing has been invoiced."
+    case "missing_fields":
+    case "validation_failed":
+      return "Some details are missing or invalid. Please check the form and try again."
+    case "plan_not_billable":
+    case "plan_price_mismatch":
+    case "addon_unavailable":
+      return "This plan cannot be bought online right now. Nothing has been invoiced. Please email ops@rtfct.net and we will set it up for you."
+    default:
+      return "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@rtfct.net."
+  }
+}
+
 function CommitFlow() {
   const router = useRouter()
   const params = useSearchParams()
@@ -95,23 +111,23 @@ function CommitFlow() {
     // deal id is what the status page tracks. A failure here is a real failure —
     // the customer is not told onboarding started when it did not.
     let dealId: string | null = null
+    let reason: string | null = null
     try {
       const res = await fetch("/api/commit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan_code: plan.code, ...form, tribunal: tribunal && addon !== null }),
       })
-      const payload = (await res.json().catch(() => null)) as { dealId?: string } | null
+      const payload = (await res.json().catch(() => null)) as { dealId?: string; error?: string } | null
       if (res.ok && payload?.dealId) dealId = payload.dealId
+      else reason = payload?.error ?? null
     } catch {
       /* handled below via the null dealId */
     }
 
     if (!dealId) {
       setSubmitting(false)
-      setSubmitError(
-        "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@rtfct.net."
-      )
+      setSubmitError(commitErrorMessage(reason))
       return
     }
 
