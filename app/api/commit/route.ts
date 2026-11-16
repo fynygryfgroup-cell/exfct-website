@@ -1,5 +1,5 @@
 import { hasRequiredLeadFields, type LeadBody } from "@/lib/provisioning"
-import { resolvePlan } from "@/lib/plans"
+import { resolvePlan, tribunalPrice } from "@/lib/plans"
 import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 
 // Same-origin checkout endpoint for the /commit funnel.
@@ -29,6 +29,12 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "onboarding_not_configured" }, { status: 501 })
   }
 
+  const wantsTribunal = (body as { tribunal?: unknown }).tribunal === true
+  const tribunal = wantsTribunal ? tribunalPrice(plan.interval) : null
+  if (wantsTribunal && !tribunal) {
+    return Response.json({ error: "addon_unavailable" }, { status: 400 })
+  }
+
   const contactName = `${body.firstName as string} ${body.lastName as string}`.trim()
   let res: Response
   try {
@@ -40,6 +46,7 @@ export async function POST(request: Request) {
         planName: plan.name,
         amountCents: Math.round(plan.amount * 100),
         interval: plan.interval,
+        addons: tribunal ? [{ code: tribunal.code, amountCents: Math.round(tribunal.amount * 100) }] : [],
         company: body.company,
         contactName,
         contactEmail: body.email,

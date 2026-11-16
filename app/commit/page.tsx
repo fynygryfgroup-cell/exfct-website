@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
   resolvePlan,
+  tribunalPrice,
+  TRIBUNAL_ADDON,
   formatUSD,
   LS_SELECTED_PLAN,
   LS_BILLING_INTERVAL,
@@ -73,6 +75,8 @@ function CommitFlow() {
     jurisdiction: "",
   })
 
+  const [tribunal, setTribunal] = useState(params.get("addon") === "tribunal")
+  const addon = plan ? tribunalPrice(plan.interval) : null
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -95,7 +99,7 @@ function CommitFlow() {
       const res = await fetch("/api/commit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_code: plan.code, ...form }),
+        body: JSON.stringify({ plan_code: plan.code, ...form, tribunal: tribunal && addon !== null }),
       })
       const payload = (await res.json().catch(() => null)) as { dealId?: string } | null
       if (res.ok && payload?.dealId) dealId = payload.dealId
@@ -143,6 +147,23 @@ function CommitFlow() {
             Change plan
           </Link>
         </div>
+
+        {addon ? (
+          <label className="flex items-start gap-4 p-6 mb-12 cursor-pointer" style={{ background: "#0A0A1A", border: `1px solid ${tribunal ? GOLD : "#1A1A1A"}` }}>
+            <input type="checkbox" className="mt-1" checked={tribunal} onChange={(e) => setTribunal(e.target.checked)} />
+            <span className="flex-1">
+              <span className="flex items-baseline justify-between">
+                <span className="uppercase tracking-[0.05em]">Add TRIBUNAL</span>
+                <span style={{ color: GOLD }}>
+                  +{formatUSD(addon.amount)}
+                  <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
+                </span>
+              </span>
+              <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+              <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Lago plan code: {addon.code}</span>
+            </span>
+          </label>
+        ) : null}
 
         <form onSubmit={onSubmit} className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
