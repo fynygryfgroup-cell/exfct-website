@@ -13,12 +13,23 @@ const toPlan = (t: RecordTier) => ({
   monthly: { code: planCode(t.base, "monthly"), amount: t.monthly },
 })
 
-// Add-ons are sold with a base plan on the same interval; listed only once priced.
+// Add-ons are sold with an `eligible` base plan on the same interval and come
+// with `included` ones; listed only once priced.
 function tribunal() {
   const yearly = tribunalPrice("yearly")
   const monthly = tribunalPrice("monthly")
   if (!yearly || !monthly) return []
-  return [{ base: TRIBUNAL_ADDON.base, name: TRIBUNAL_ADDON.name, fit: TRIBUNAL_ADDON.fit, yearly, monthly }]
+  return [
+    {
+      base: TRIBUNAL_ADDON.base,
+      name: TRIBUNAL_ADDON.name,
+      fit: TRIBUNAL_ADDON.fit,
+      yearly,
+      monthly,
+      eligible: TRIBUNAL_ADDON.eligible,
+      included: TRIBUNAL_ADDON.included,
+    },
+  ]
 }
 
 export function GET() {

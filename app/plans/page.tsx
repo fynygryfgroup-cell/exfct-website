@@ -245,7 +245,7 @@ function TribunalZone() {
           {formatUSD(priced.amount)}<span className="text-sm text-[#F0F0F0]/60 ml-1">/yr</span>
         </p>
         <p className="text-sm text-[#F0F0F0]/70">
-          or {formatUSD(tribunalPrice("monthly")!.amount)}/mo. Choose any Record or Clearance plan and add TRIBUNAL at checkout.
+          or {formatUSD(tribunalPrice("monthly")!.amount)}/mo. Add it at checkout to any Firm or Enterprise plan, Record or Clearance. Included with Sovereign.
         </p>
       </section>
     )
