@@ -95,14 +95,24 @@ export function resolvePlan(code: string | null | undefined): ResolvedPlan | nul
   }
 }
 
-// TRIBUNAL: the agent-runtime add-on, bought alongside any Record or Clearance
-// plan and billed as its own Lago subscription (tribunal-monthly / tribunal-yearly).
+// TRIBUNAL: the agent-runtime layer. Sold as an add-on on Firm and Enterprise
+// plans (Record or Clearance), billed as its own Lago subscription
+// (tribunal-monthly / tribunal-yearly), and included with Sovereign.
 // Set `yearly` in USD to publish it; while it is null checkout does not offer it.
-export const TRIBUNAL_ADDON: { base: 'tribunal'; name: string; fit: string; yearly: number | null } = {
+export const TRIBUNAL_ADDON: {
+  base: 'tribunal'
+  name: string
+  fit: string
+  yearly: number | null
+  eligible: readonly string[]
+  included: readonly string[]
+} = {
   base: 'tribunal',
   name: 'TRIBUNAL',
   fit: 'Governs what your AI agents do: every tool call, data access and autonomous action is sealed into Record with its full causal chain.',
-  yearly: null,
+  yearly: 35000,
+  eligible: ['firm', 'firm-plus', 'enterprise', 'enterprise-plus'],
+  included: ['sovereign', 'sovereign-plus'],
 }
 
 export function tribunalPrice(interval: BillingInterval): { code: string; amount: number } | null {
@@ -110,6 +120,13 @@ export function tribunalPrice(interval: BillingInterval): { code: string; amount
   if (y === null) return null
   return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? y : y / 10 }
 }
+
+/** The add-on price for this base plan, or null when it cannot be added to it. */
+export function tribunalOffer(base: string, interval: BillingInterval): { code: string; amount: number } | null {
+  return TRIBUNAL_ADDON.eligible.includes(base) ? tribunalPrice(interval) : null
+}
+
+export const tribunalIncluded = (base: string) => TRIBUNAL_ADDON.included.includes(base)
 
 export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`
 

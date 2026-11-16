@@ -6,7 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
   resolvePlan,
-  tribunalPrice,
+  tribunalIncluded,
+  tribunalOffer,
   TRIBUNAL_ADDON,
   formatUSD,
   LS_SELECTED_PLAN,
@@ -92,7 +93,7 @@ function CommitFlow() {
   })
 
   const [tribunal, setTribunal] = useState(params.get("addon") === "tribunal")
-  const addon = plan ? tribunalPrice(plan.interval) : null
+  const addon = plan ? tribunalOffer(plan.base, plan.interval) : null
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -179,6 +180,14 @@ function CommitFlow() {
               <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Lago plan code: {addon.code}</span>
             </span>
           </label>
+        ) : plan && tribunalIncluded(plan.base) && TRIBUNAL_ADDON.yearly !== null ? (
+          <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+            <span className="flex items-baseline justify-between">
+              <span className="uppercase tracking-[0.05em]">TRIBUNAL</span>
+              <span className="uppercase text-sm" style={{ color: GOLD }}>Included</span>
+            </span>
+            <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+          </div>
         ) : null}
 
         <form onSubmit={onSubmit} className="space-y-6">

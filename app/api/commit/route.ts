@@ -1,5 +1,5 @@
 import { hasRequiredLeadFields, type LeadBody } from "@/lib/provisioning"
-import { resolvePlan, tribunalPrice } from "@/lib/plans"
+import { resolvePlan, tribunalOffer } from "@/lib/plans"
 import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 
 // Same-origin checkout endpoint for the /commit funnel.
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   }
 
   const wantsTribunal = (body as { tribunal?: unknown }).tribunal === true
-  const tribunal = wantsTribunal ? tribunalPrice(plan.interval) : null
+  const tribunal = wantsTribunal ? tribunalOffer(plan.base, plan.interval) : null
   if (wantsTribunal && !tribunal) {
     return Response.json({ error: "addon_unavailable" }, { status: 400 })
   }
