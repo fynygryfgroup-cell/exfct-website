@@ -8,7 +8,7 @@ const JURISDICTIONS = new Set(["EU", "UK", "US", "US-CA"])
 export async function POST(request: Request) {
   const key = process.env.RTFCT_DEMO_KEY
   if (!key) return Response.json({ ok: false, error: "demo_unavailable" }, { status: 503 })
-  let body: { text?: unknown; jurisdiction?: unknown }
+  let body: { text?: unknown; jurisdiction?: unknown; phase?: unknown }
   try {
     body = (await request.json()) as typeof body
   } catch {
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       "content-type": "application/json",
       "x-rtfct-client": request.headers.get("cf-connecting-ip") ?? "anon",
     },
-    body: JSON.stringify({ text: body.text, context: { jurisdiction } }),
+    body: JSON.stringify({ text: body.text, phase: body.phase === "post" ? "post" : "pre", context: { jurisdiction } }),
   }).catch(() => null)
   if (!res) return Response.json({ ok: false, error: "interceptor_unreachable" }, { status: 502 })
   const data = await res.json().catch(() => ({}))

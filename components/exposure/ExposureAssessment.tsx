@@ -68,23 +68,35 @@ interface DemoResult {
   ok: boolean; error?: string; status?: number; outcome?: string; risk?: number; redacted?: string | null
   findings?: { rule: string; pack: string; citation: string; action: string }[]
   heart?: { outcome: string; findings: { id: string; reason: string }[] } | null
+  registry?: { verdict: string; ref: string | null; error: string | null } | null
 }
+
+const REGISTRY_PACK = 'regulation-registry'
+const VERIFY_URL = 'https://regulation-registry.com/verify/?anchor='
 
 function PromptTest({ jurisdiction }: { jurisdiction: string }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [res, setRes] = useState<DemoResult | null>(null)
+  const [phase, setPhase] = useState<'pre' | 'post'>('pre')
   const run = async () => {
     setBusy(true); setRes(null)
     try {
-      const r = await fetch('/api/exposure-demo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, jurisdiction }) })
+      const r = await fetch('/api/exposure-demo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, jurisdiction, phase }) })
       setRes((await r.json()) as DemoResult)
     } catch { setRes({ ok: false, error: 'network' }) } finally { setBusy(false) }
   }
   return (
     <div className="border border-[#1A1A1A] bg-[#0A0A1A] p-6" data-testid="prompt-test">
       <p className="text-[#C9A227] text-sm tracking-wider uppercase mb-2">TEST A PROMPT AGAINST THE LIVE CLEARANCE</p>
-      <p className="text-[#F0F0F0]/70 text-sm mb-4">Runs the real engine and Heart, judged as blocking mode would ({jurisdiction} rules). Nothing you type is stored or sealed.</p>
+      <p className="text-[#F0F0F0]/70 text-sm mb-4">Runs the real engine and Heart, plus the Regulation Registry for AI answers, judged as blocking mode would ({jurisdiction} rules). Nothing you type is stored or sealed.</p>
+      <div className="flex gap-2 mb-3" role="group" aria-label="What the text is">
+        {([['pre', 'A PROMPT'], ['post', 'AN AI ANSWER']] as const).map(([p, label]) => (
+          <button key={p} type="button" aria-pressed={phase === p} onClick={() => { setPhase(p); setRes(null) }}
+            className={`text-xs border px-3 py-1 ${phase === p ? 'border-[#C9A227] text-[#C9A227]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]'}`}>{label}</button>
+        ))}
+        {phase === 'post' && <span className="text-xs text-[#F0F0F0]/50 self-center">Answers are also checked against the Regulation Registry.</span>}
+      </div>
       <div className="flex flex-wrap gap-2 mb-3">
         {SAMPLES.map((s) => (
           <button key={s} type="button" onClick={() => setText(s)} className="text-xs border border-[#1A1A1A] px-3 py-1 text-[#F0F0F0]/70 hover:border-[#C9A227]">{s.slice(0, 38)}…</button>
@@ -105,8 +117,18 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
               <p className={`text-2xl font-light ${res.outcome === 'allow' ? 'text-[#C9A227]' : 'text-[#CC5500]'}`}>{OUTCOME[res.outcome ?? 'allow'] ?? res.outcome?.toUpperCase()}</p>
               <p className="text-xs text-[#F0F0F0]/50 mb-3">Risk {res.risk ?? 0}/100</p>
               {(res.findings ?? []).map((f) => (
-                <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · {f.citation} <span className="text-[#F0F0F0]/40">({f.pack})</span></p>
+                f.pack === REGISTRY_PACK ? (
+                  <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · {f.rule} <a href={VERIFY_URL + encodeURIComponent(f.citation)} target="_blank" rel="noopener noreferrer" className="text-[#F0F0F0]/40 hover:text-[#C9A227]">(Regulation Registry, verify citation)</a></p>
+                ) : (
+                  <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · {f.citation} <span className="text-[#F0F0F0]/40">({f.pack})</span></p>
+                )
               ))}
+              {res.registry && (
+                <p className="text-xs text-[#F0F0F0]/50 mt-2">
+                  {res.registry.error ? 'Regulation Registry unavailable; flagged for review.' : `Regulation Registry: ${res.registry.verdict.toUpperCase()}`}
+                  {res.registry.ref && <span className="text-[#F0F0F0]/30"> · audit {res.registry.ref}</span>}
+                </p>
+              )}
               {(res.heart?.findings ?? []).map((f) => (
                 <p key={f.id} className="text-sm text-[#F0F0F0]/80">HEART {f.id}: {f.reason}</p>
               ))}
