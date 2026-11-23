@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   EMPTY_ANSWERS, INDUSTRY_OPTIONS, REGION_OPTIONS, ROLE_OPTIONS, USE_CASE_OPTIONS,
   assess, demoJurisdiction, type Answers, type Exposure,
@@ -79,20 +79,25 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
   const [busy, setBusy] = useState(false)
   const [res, setRes] = useState<DemoResult | null>(null)
   const [phase, setPhase] = useState<'pre' | 'post'>('pre')
+  const seq = useRef(0)
   const run = async () => {
+    const id = ++seq.current
     setBusy(true); setRes(null)
+    let out: DemoResult
     try {
       const r = await fetch('/api/exposure-demo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, jurisdiction, phase }) })
-      setRes((await r.json()) as DemoResult)
-    } catch { setRes({ ok: false, error: 'network' }) } finally { setBusy(false) }
+      out = (await r.json()) as DemoResult
+    } catch { out = { ok: false, error: 'network' } }
+    if (id === seq.current) { setRes(out); setBusy(false) }
   }
+  const choose = (p: 'pre' | 'post') => { seq.current++; setPhase(p); setRes(null); setBusy(false) }
   return (
     <div className="border border-[#1A1A1A] bg-[#0A0A1A] p-6" data-testid="prompt-test">
       <p className="text-[#C9A227] text-sm tracking-wider uppercase mb-2">TEST A PROMPT AGAINST THE LIVE CLEARANCE</p>
       <p className="text-[#F0F0F0]/70 text-sm mb-4">Runs the real engine and Heart, plus the Regulation Registry for AI answers, judged as blocking mode would ({jurisdiction} rules). Nothing you type is stored or sealed.</p>
       <div className="flex gap-2 mb-3" role="group" aria-label="What the text is">
         {([['pre', 'A PROMPT'], ['post', 'AN AI ANSWER']] as const).map(([p, label]) => (
-          <button key={p} type="button" aria-pressed={phase === p} onClick={() => { setPhase(p); setRes(null) }}
+          <button key={p} type="button" aria-pressed={phase === p} onClick={() => choose(p)}
             className={`text-xs border px-3 py-1 ${phase === p ? 'border-[#C9A227] text-[#C9A227]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]'}`}>{label}</button>
         ))}
         {phase === 'post' && <span className="text-xs text-[#F0F0F0]/50 self-center">Answers are also checked against the Regulation Registry.</span>}
