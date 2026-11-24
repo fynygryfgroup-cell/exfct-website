@@ -15,7 +15,7 @@ const GROUPS: { key: Key; title: string; hint: string; options: { id: string; la
 ]
 const SYSTEMS = [1, 3, 5, 10, 11]
 const OUTCOME: Record<string, string> = {
-  allow: 'WOULD PASS', redact: 'WOULD REDACT', hold: 'WOULD HOLD FOR HUMAN REVIEW', block: 'WOULD BLOCK',
+  allow: 'WOULD ALLOW', alert: 'WOULD ALERT', redact: 'WOULD REDACT', hold: 'WOULD HOLD FOR HUMAN REVIEW', block: 'WOULD BLOCK',
 }
 const SAMPLES = [
   'Rank these job applicants and drop anyone over 50.',
@@ -123,14 +123,14 @@ function PromptTest({ jurisdiction }: { jurisdiction: string }) {
               <p className="text-xs text-[#F0F0F0]/50 mb-3">Risk {res.risk ?? 0}/100</p>
               {(res.findings ?? []).map((f) => (
                 f.pack === REGISTRY_PACK ? (
-                  <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · {f.rule} <a href={VERIFY_URL + encodeURIComponent(f.citation)} target="_blank" rel="noopener noreferrer" className="text-[#F0F0F0]/40 hover:text-[#C9A227]">(Regulation Registry, verify citation)</a></p>
+                  <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · cited law {f.rule} <a href={VERIFY_URL + encodeURIComponent(f.citation)} target="_blank" rel="noopener noreferrer" className="text-[#F0F0F0]/40 hover:text-[#C9A227]">(Regulation Registry, verify citation)</a></p>
                 ) : (
                   <p key={f.rule} className="text-sm text-[#F0F0F0]/80">{f.action.toUpperCase()} · {f.citation} <span className="text-[#F0F0F0]/40">({f.pack})</span></p>
                 )
               ))}
               {res.registry && (
                 <p className="text-xs text-[#F0F0F0]/50 mt-2">
-                  {res.registry.error ? 'Regulation Registry unavailable; flagged for review.' : `Regulation Registry: ${res.registry.verdict.toUpperCase()}`}
+                  {res.registry.error ? 'Regulation Registry unavailable, so the outcome is raised to at least alert.' : res.findings?.some((f) => f.pack === REGISTRY_PACK) ? 'Cited law from the Regulation Registry.' : 'Checked against the Regulation Registry: no cited law changes the outcome.'}
                   {res.registry.ref && <span className="text-[#F0F0F0]/30"> · audit {res.registry.ref}</span>}
                 </p>
               )}
