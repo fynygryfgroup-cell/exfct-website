@@ -242,10 +242,10 @@ function TribunalZone() {
         <h2 className="uppercase font-light text-2xl mb-4">{TRIBUNAL_ADDON.name}</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-6">{TRIBUNAL_ADDON.fit}</p>
         <p className="text-2xl mb-2" style={{ color: GOLD }}>
-          {formatUSD(priced.amount)}<span className="text-sm text-[#F0F0F0]/60 ml-1">/yr</span>
+          From {formatUSD(tribunalPrice("monthly")!.amount)}<span className="text-sm text-[#F0F0F0]/60 ml-1">/mo</span>
         </p>
         <p className="text-sm text-[#F0F0F0]/70">
-          or {formatUSD(tribunalPrice("monthly")!.amount)}/mo. Add it at checkout to any Firm or Enterprise plan, Record or Clearance. Included with Sovereign.
+          {Object.entries(TRIBUNAL_ADDON.monthlyByBase).map(([b, m]) => `${b[0].toUpperCase()}${b.slice(1)} ${formatUSD(m)}/mo`).join(" · ")}. Add it at checkout to any Firm or Enterprise plan, Record or Clearance. Included with Sovereign.
         </p>
       </section>
     )
