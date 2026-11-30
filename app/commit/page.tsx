@@ -1,10 +1,14 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { Suspense, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
   resolvePlan,
+  tribunalIncluded,
+  tribunalOffer,
+  TRIBUNAL_ADDON,
   formatUSD,
   LS_SELECTED_PLAN,
   LS_BILLING_INTERVAL,
@@ -20,6 +24,22 @@ const JURISDICTIONS = ["United States", "European Union", "United Kingdom", "Glo
 const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
 const inputStyle = { border: "1px solid #1A1A1A" }
 const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
+
+function commitErrorMessage(reason: string | null): string {
+  switch (reason) {
+    case "corporate_email_required":
+      return "Please use your work email address. Nothing has been invoiced."
+    case "missing_fields":
+    case "validation_failed":
+      return "Some details are missing or invalid. Please check the form and try again."
+    case "plan_not_billable":
+    case "plan_price_mismatch":
+    case "addon_unavailable":
+      return "This plan cannot be bought online right now. Nothing has been invoiced. Please email ops@exfct.com and we will set it up for you."
+    default:
+      return "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@exfct.com."
+  }
+}
 
 function CommitFlow() {
   const router = useRouter()
@@ -72,6 +92,8 @@ function CommitFlow() {
     jurisdiction: "",
   })
 
+  const [tribunal, setTribunal] = useState(params.get("addon") === "tribunal")
+  const addon = plan ? tribunalOffer(plan.base, plan.interval) : null
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -90,23 +112,23 @@ function CommitFlow() {
     // deal id is what the status page tracks. A failure here is a real failure —
     // the customer is not told onboarding started when it did not.
     let dealId: string | null = null
+    let reason: string | null = null
     try {
       const res = await fetch("/api/commit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_code: plan.code, ...form }),
+        body: JSON.stringify({ plan_code: plan.code, ...form, tribunal: tribunal && addon !== null }),
       })
-      const payload = (await res.json().catch(() => null)) as { dealId?: string } | null
+      const payload = (await res.json().catch(() => null)) as { dealId?: string; error?: string } | null
       if (res.ok && payload?.dealId) dealId = payload.dealId
+      else reason = payload?.error ?? null
     } catch {
       /* handled below via the null dealId */
     }
 
     if (!dealId) {
       setSubmitting(false)
-      setSubmitError(
-        "We could not start your onboarding. Nothing has been invoiced. Please try again, or email ops@rtfct.net."
-      )
+      setSubmitError(commitErrorMessage(reason))
       return
     }
 
@@ -123,8 +145,9 @@ function CommitFlow() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow={"Onboarding"} title={"Commit"} />
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
-        <h1 className="rtfct-display uppercase text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] mb-8">Commit</h1>
+        
 
         {/* Plan summary card (locked at top). */}
         <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
@@ -135,12 +158,37 @@ function CommitFlow() {
               <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
             </span>
           </div>
-          <p className="text-sm text-[#F0F0F0]/70">Included volume: {plan.records} records</p>
+          <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">{plan.fit}</p>
           <p className="text-xs text-[#F0F0F0]/50 mt-1">Lago plan code: {plan.code}</p>
           <Link href="/plans" className="inline-block mt-4 text-sm underline" style={{ color: GOLD }}>
             Change plan
           </Link>
         </div>
+
+        {addon ? (
+          <label className="flex items-start gap-4 p-6 mb-12 cursor-pointer" style={{ background: "#0A0A1A", border: `1px solid ${tribunal ? GOLD : "#1A1A1A"}` }}>
+            <input type="checkbox" className="mt-1" checked={tribunal} onChange={(e) => setTribunal(e.target.checked)} />
+            <span className="flex-1">
+              <span className="flex items-baseline justify-between">
+                <span className="uppercase tracking-[0.05em]">Add TRIBUNAL</span>
+                <span style={{ color: GOLD }}>
+                  +{formatUSD(addon.amount)}
+                  <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
+                </span>
+              </span>
+              <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+              <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Lago plan code: {addon.code}</span>
+            </span>
+          </label>
+        ) : plan && tribunalIncluded(plan.base) ? (
+          <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+            <span className="flex items-baseline justify-between">
+              <span className="uppercase tracking-[0.05em]">TRIBUNAL</span>
+              <span className="uppercase text-sm" style={{ color: GOLD }}>Included</span>
+            </span>
+            <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
+          </div>
+        ) : null}
 
         <form onSubmit={onSubmit} className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
@@ -228,8 +276,8 @@ function CommitSkeleton() {
             className="inline-block w-6 h-6 rounded-full animate-spin"
             style={{ border: "2px solid #1A1A1A", borderTopColor: GOLD }}
           />
-          <span className="rtfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
-            RTFCT
+          <span className="exfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
+            EXFCT
           </span>
         </div>
 

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | RTFCT",
-  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. RTFCT unifies compliance across all of them.",
+  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | EXFCT",
+  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. EXFCT unifies compliance across all of them.",
 };
 
 const REGULATION_LEVELS = [
@@ -33,17 +34,17 @@ const REGULATION_LEVELS = [
     description: "States are the primary sandbox for AI regulation, focusing on high-risk governance, training data disclosures, and consumer transparency.",
     examples: [
       {
-        name: "Colorado SB 24-205",
-        description: "Duty of care for developers/deployers to prevent algorithmic discrimination in consequential decisions.",
-        penalty: "Up to $20,000 per violation (uncapped)",
+        name: "Colorado SB 26-189 (ADMT)",
+        description: "Effective January 1, 2027. Notice, disclosure, and opt-out for automated decision-making in consequential domains. The replacement for SB 24-205, repealed on May 14, 2026.",
+        penalty: "Notice, disclosure, and opt-out obligations",
       },
       {
-        name: "California SB 53 / AB 2013 / SB 942",
+        name: "California AB 2013 / SB 942",
         description: "Mandates training dataset disclosures, safety frameworks, and watermarking for AI media.",
         penalty: "Up to $2,500 per violation",
       },
       {
-        name: "Texas RAIGA",
+        name: "Texas TRAIGA",
         description: "Prohibits AI models designed to induce self-harm, deceive voters, or systematically discriminate.",
         penalty: "Up to $10,000 per infraction",
       },
@@ -55,13 +56,13 @@ const REGULATION_LEVELS = [
     examples: [
       {
         name: "Executive Order 14409",
-        description: "Establishes a unified federal framework for AI, focusing on procurement, defense, and national security.",
+        description: "Establishes a federal framework for AI safety, security, and trustworthiness, including a voluntary 30-day pre-release review for covered frontier models.",
         penalty: "Loss of federal contracts + debarment",
       },
       {
         name: "FTC Act (Section 5)",
         description: "Prosecutes 'unfair or deceptive practices' related to AI, including bias, unauthorized data scraping, and deepfakes.",
-        penalty: "Up to $51,744 per violation + algorithmic disgorgement",
+        penalty: "Up to $53,088 per violation (16 CFR 1.98) + algorithmic disgorgement",
       },
       {
         name: "EEOC Algorithmic Accountability",
@@ -77,7 +78,7 @@ const REGULATION_LEVELS = [
       {
         name: "EU AI Act",
         description: "Risk-based framework with prohibitions on unacceptable risk systems and strict obligations for high-risk AI.",
-        penalty: "Up to €35M or 7% global turnover",
+        penalty: "Up to €15M or 3% global turnover (high-risk, Article 99(4)); up to €35M or 7% (prohibited practices, Article 99(3))",
       },
       {
         name: "UK AI Regulatory Framework",
@@ -86,8 +87,8 @@ const REGULATION_LEVELS = [
       },
       {
         name: "China Generative AI Measures",
-        description: "Mandates adherence to 'Core Socialist Values,' security assessments, and real-name registration for public-facing AI.",
-        penalty: "Service suspension + criminal liability for executives",
+        description: "China Generative AI Measures (2023): Requires security assessments, real-name registration, and alignment with state ideological requirements for public-facing AI.",
+        penalty: "Service suspension; criminal liability where conduct constitutes a crime",
       },
     ],
   },
@@ -108,7 +109,7 @@ const REGULATION_LEVELS = [
       {
         name: "OECD AI Principles",
         description: "Standards for responsible AI (fairness, transparency, robustness, security, accountability).",
-        penalty: "Used as benchmark in domestic courts for negligence",
+        penalty: "Influential international standard for responsible AI, referenced by regulators and courts as guidance.",
       },
     ],
   },
@@ -140,15 +141,9 @@ const COMPLIANCE_ACTION_PLAN = [
 export default function JurisdictionsGlobalPatchworkPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          Multi-Layered Regulation
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          Navigating the Global AI Patchwork
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"Navigating the Global AI Patchwork"} tagline={"Multi-Layered Regulation"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           AI regulation operates across <strong>five levels</strong>: municipal, state, national, international, and
           multilateral. Each layer has its own rules, penalties, and enforcement mechanisms. Without a
           unified compliance strategy, businesses risk falling through the cracks—or worse, facing
@@ -156,10 +151,10 @@ export default function JurisdictionsGlobalPatchworkPage() {
         </p>
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <Link href="/plans" className="prague-btn">
-            <span className="a-btn-line" />SEE COMPLIANCE PLANS
+            <span className="a-btn-line" />SEE PLANS
           </Link>
           <Link href="/exposure" className="prague-btn-bone">
-            <span className="a-btn-line" />CALCULATE YOUR RISK
+            <span className="a-btn-line" />CALCULATE RISK
           </Link>
         </div>
       </section>
@@ -215,29 +210,29 @@ export default function JurisdictionsGlobalPatchworkPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers Every Jurisdiction, From Day One
+            EXFCT Covers Every Jurisdiction, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The global AI patchwork is complex, but RTFCT simplifies compliance. Our structural layer
+            The global AI patchwork is complex, but EXFCT simplifies compliance. Our structural layer
             automatically enforces the strictest common denominator across all jurisdictions—so you
             can deploy AI anywhere, without fear of regulatory or social calamities.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re future-proof.
+            With EXFCT, you’re not just compliant—you’re future-proof.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">
-              <span className="a-btn-line" />SEE HOW RTFCT WORKS
+              <span className="a-btn-line" />EXPLORE
             </Link>
             <Link href="/plans" className="prague-btn-bone">
-              <span className="a-btn-line" />GET COVERAGE
+              <span className="a-btn-line" />SEE PLANS
             </Link>
           </div>
         </div>

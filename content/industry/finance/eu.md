@@ -1,35 +1,37 @@
 ---
-title: "EU: The GDPR + DORA Double Whammy"
+title: "EU: The GDPR + DORA + EU AI Act Trifecta"
 region: eu
 vertical: finance
 ---
-## EU: The GDPR + DORA Double Whammy
+## EU: The GDPR + DORA + EU AI Act Trifecta
 
-EU Finance: GDPR Fines + DORA Penalties = A €50M Problem
+EU financial services face a **three-front compliance war** that no existing toolset was built to handle.
 
-GDPR fines can hit **€20M or 4% of global revenue**. The **Digital Operational Resilience Act (DORA)** adds **another €10M–€50M** for ICT risks. And if your AI is classified as **high-risk**? Now you’re juggling **three compliance frameworks at once**.
+**GDPR** imposes **EUR 20M or 4% global turnover** for personal data violations in financial contexts. **DORA** (Regulation 2022/2554) adds **EUR 10M or 10% annual turnover** for ICT risk management failures—**including third-party AI providers**. And the **EU AI Act** piles on **EUR 35M or 7% turnover** for prohibited practices, with **high-risk obligations** covering most credit scoring, insurance pricing, and fraud detection AI.
+
+But here is what financial institutions miss: **These three frameworks overlap catastrophically.** A single AI-driven credit decision that processes personal data (GDPR), relies on a third-party model (DORA third-party risk), and uses an unvalidated algorithm (EU AI Act) creates **triple jeopardy**—three enforcement paths, three penalty regimes, one incident.
 
 ## Why This Matters Now
 
-DORA is **already in force** (January 2025). GDPR enforcement is **ramping up**. And the **EU AI Act**? It’s coming for **financial AI systems** in 2026.
+DORA is **fully applicable January 17, 2025**—meaning every EU financial institution must now demonstrate **ICT risk management** for all AI systems, including vendor oversight. The **European Banking Authority (EBA)** has issued **AI-specific guidance** under DORA. And the **EU AI Act's high-risk obligations** for financial AI begin **August 2026**.
 
-If you think **GDPR was bad**, wait until you see **DORA in action**. It requires **real-time monitoring, incident reporting, and third-party risk assessments**—all with **immutable records**. Fail, and you’re looking at **fines that can wipe out a year’s profits**.
+If you are using AI for credit scoring, insurance underwriting, or fraud detection in the EU, you are already in the enforcement window.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for the EU’s **financial compliance trifecta**. Here’s how we protect you:
+EXFCT is the only platform architected for the **EU financial compliance trifecta** from day one. Here is how:
 
-**Sovereign Vault** ensures your **customer data stays in EU-based infrastructure**, so you’re never at risk of **Schrems II** invalidations. **Interceptor** enforces **GDPR, DORA, and EU AI Act policies in real time**, so you’re always in compliance. And **Forge**? That’s your **tamper-proof evidence** for audits, inspections, or litigation.
+**VLT** stores your **financial data in EU-resident infrastructure**, satisfying GDPR Article 44-49 transfer requirements and DORA's **data residency mandates** simultaneously. **Clearance** enforces **GDPR purpose limitation, DORA ICT risk policies, and EU AI Act high-risk obligations at inference time**—one policy engine, three frameworks. And **exfct** creates **immutable, jurisdiction-aware audit trails** that satisfy EBA inspection, national DPA review, and AI Act conformity assessment in a single evidence package.
 
-No more **hoping** your policies are enough. With RTFCT, you **prove** it.
+No more hoping your policies cover all three frameworks. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
-| No ICT resilience → **DORA fines** | Real-time monitoring → **Operational compliance** |
-| Manual GDPR tracking → **Human error risk** | Automated enforcement → **Zero gaps** |
-| Cross-border guesswork → **Regulatory violations** | EU data residency → **Full compliance** |
+| Triple framework overlap → **Catastrophic fines** | Unified policy enforcement → **Single compliance posture** |
+| Third-party AI blind spots → **DORA violations** | Vendor oversight via VLT → **ICT risk managed** |
+| Unvalidated models → **AI Act enforcement** | Conformity assessment logs → **CE-ready evidence** |
 
 ## Next Steps
 

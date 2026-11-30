@@ -5,7 +5,7 @@ import {
 } from "@/components/marketing"
 
 export const metadata: Metadata = {
-  title: "EU Standard Enforcement — RTFCT",
+  title: "EU Standard Enforcement — EXFCT",
   description:
     "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
 }
@@ -16,21 +16,20 @@ const dossier: EnforcementDossier = {
   subtitle:
     "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
   context:
-    "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to 35 million EUR or 7% of global turnover, plus market withdrawal, plus criminal liability for individuals.",
+    "The European Union does not regulate AI as a product category. It regulates AI as a risk-based system with specific obligations per use case, per data type, and per deployment context. The EU AI Act is not a checklist. It is a structural governance framework. Non-compliance is not a warning. It is a fine of up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)), plus market withdrawal.",
   dates: [
     "NOW: GDPR applies to all AI systems processing personal data of EU residents",
-    "AUGUST 2, 2026: EU AI Act Article 50 applies to all general-purpose AI and high-risk systems",
-    "AUGUST 2, 2026: EU AI Act transparency obligations (Article 52) apply to chatbots and biometric systems",
-    "AUGUST 2, 2026: EU AI Act human oversight requirements (Article 14) become enforceable for high-risk systems",
+    "AUGUST 2, 2026: EU AI Act Article 50 transparency obligations take effect: chatbot identification, deepfake disclosure, and labeling of AI-generated content. (GPAI model obligations under Articles 53–55 have applied since August 2, 2025.) It does not apply to high-risk systems",
     "Q4 2026: First market surveillance authority enforcement actions with evidentiary requirements",
-    "2027: EU AI Act Annex III expansion to additional high-risk categories",
-    "2027: Full conformity assessment body accreditation requirements",
+    "DECEMBER 2, 2027: EU AI Act Annex III high-risk systems enter full enforcement. Article 14 human oversight becomes mandatory. Deferred from August 2, 2026 by the Digital Omnibus on AI, Regulation (EU) 2026/1744",
+    "AUGUST 2, 2028: EU AI Act Annex I safety legislation — product-embedded high-risk AI systems enter full enforcement",
+    "Conformity assessment body accreditation is ongoing. Notable bodies: TUV SUD, BSI, DEKRA. Accreditation timelines vary by member state",
   ],
   scope:
     "Applies to all organizations placing AI systems on the EU market, putting AI into service in the EU, or using AI outputs that affect EU residents. Includes EU-based entities, non-EU providers serving EU users, and global enterprises with EU data subjects.",
-  coverageHeading: "RTFCT EU COVERAGE",
+  coverageHeading: "EXFCT EU COVERAGE",
   coverageIntro:
-    "How the RTFCT EU Standard meets the requirements structurally, Article by Article.",
+    "How the EXFCT EU Standard meets the requirements structurally, Article by Article.",
   coverageItems: [
     {
       title: "ARTICLE 6 (CLASSIFICATION OF HIGH-RISK AI SYSTEMS)",
@@ -53,7 +52,7 @@ const dossier: EnforcementDossier = {
       requirement:
         "High-risk AI systems must maintain comprehensive technical documentation including system architecture, performance metrics, and risk management.",
       solution:
-        "The VLT automatically generates technical documentation from every inference log, system change, and performance metric. The documentation is cryptographically signed and updated in real time. Conformity assessment packages are generated with one click.",
+        "The VLT automatically generates technical documentation from every inference log, system change, and performance metric. The documentation is cryptographically signed and updated in real time. Conformity assessment evidence packs export with one click.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
@@ -73,7 +72,7 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "ARTICLE 50 (GENERAL-PURPOSE AI MODELS)",
+      title: "ARTICLES 53–55 (GENERAL-PURPOSE AI MODELS)",
       requirement:
         "General-purpose AI models with systemic risk must maintain systemic risk documentation, security testing records, and incident reporting.",
       solution:
@@ -81,11 +80,11 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "ARTICLE 52 (TRANSPARENCY OBLIGATIONS)",
+      title: "ARTICLE 50 (TRANSPARENCY FOR INTERACTIVE SYSTEMS AND AI-GENERATED CONTENT)",
       requirement:
         "AI systems interacting with humans must disclose that they are AI. Users must be informed of AI-generated content.",
       solution:
-        "Automated transparency disclosure logging. Every AI-generated interaction is logged with the disclosure timestamp, user acknowledgment, and content classification. The transparency record proves compliance with Article 52.",
+        "Automated transparency disclosure logging. Every AI-generated interaction is logged with the disclosure timestamp, user acknowledgment, and content classification. The transparency record demonstrates compliance with Article 50, which governs chatbot identification, deepfake disclosure, and labeling of AI-generated content.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
@@ -99,7 +98,7 @@ const dossier: EnforcementDossier = {
     {
       title: "ARTICLE 85 (REMEDIES AND PENALTIES)",
       requirement:
-        "Non-compliant AI systems are subject to market withdrawal, fines, and criminal liability. Evidence of compliance must be defensible.",
+        "Non-compliant AI systems are subject to market withdrawal and fines of up to €15M or 3% of global turnover (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)). Evidence of compliance must be defensible.",
       solution:
         "The complete evidentiary chain in the VLT provides defensible proof of compliance. Every system change, every training update, every inference, and every human oversight record is cryptographically sealed. The compliance record is court- and regulator-ready.",
       coverage: "FULL STRUCTURAL COVERAGE",
@@ -120,14 +119,14 @@ const dossier: EnforcementDossier = {
         "Every EU AI Act Article is mapped to a specific VLT structural feature. No gaps.",
     },
     {
-      title: "Conformity Assessment Package Generation",
+      title: "Conformity Assessment Evidence Export",
       description:
         "One-click generation of technical documentation, risk management files, and post-market monitoring reports for notified bodies.",
     },
     {
       title: "Multi-Lingual Transparency Disclosure",
       description:
-        "Automatic generation of Article 52 disclosures in all 24 EU languages.",
+        "Automated generation of Article 50 disclosures that are clear and accessible to the people interacting with AI systems. Multi-language disclosure is a product capability, not a statutory requirement.",
     },
     {
       title: "Market Surveillance Evidence",
@@ -143,7 +142,7 @@ const dossier: EnforcementDossier = {
   pricing: {
     label: "EU STANDARD",
     note:
-      "12-month minimum commitment. Conformity assessment package generation included.",
+      "12-month minimum commitment. Conformity assessment evidence export included.",
   },
   included: [
     "Article 6 automatic classification tagging",
@@ -151,21 +150,22 @@ const dossier: EnforcementDossier = {
     "Article 13 technical documentation auto-generation",
     "Article 14 human oversight enforcement and logging",
     "Article 15 accuracy, robustness, and cybersecurity monitoring",
-    "Article 50 general-purpose AI model systemic risk logging",
-    "Article 52 transparency disclosure automation",
+    "Article 12 automatic logging for high-risk systems (6-month minimum retention under Articles 19 and 26(6))",
+    "Article 50 transparency disclosure automation (interactive systems and AI-generated content)",
+    "Articles 53–55 general-purpose AI model obligations logging",
     "Article 71 post-market monitoring and reporting",
     "Article 85 defensible compliance evidence",
     "GDPR Articles 5, 13, 14, 15, 22, 35 alignment",
-    "Multi-lingual transparency disclosure (24 EU languages)",
+    "Multi-lingual transparency disclosure",
     "Market surveillance evidence package generation",
     "Cross-border EU and US coverage",
     "Priority EU regulatory update notifications",
-    "1,095-day immutable VLT retention",
+    "1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6))",
   ],
   compliance: {
     heading: "EU COMPLIANCE",
     body:
-      "The EU AI Act is not a future problem. It is an August 2026 enforcement reality. The RTFCT EU Standard provides structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The conformity assessment package is ready before the auditor arrives.",
+      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The EXFCT EU Standard supports structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The evidence your conformity assessment needs is ready before the auditor arrives.",
   },
   vanguard: {
     heading: "THE EU VANGUARD COHORT",
@@ -175,7 +175,7 @@ const dossier: EnforcementDossier = {
   },
   customPolicy: {
     body:
-      "Have your own proprietary compliance framework or internal governance policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+      "Have your own proprietary compliance framework or internal governance policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the EXFCT enforcement layer.",
   },
 }
 

@@ -1,8 +1,9 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Engagement Models — RTFCT",
+  title: "Engagement Models — EXFCT",
   description:
     "Three models. One structural standard. Deployed your way.",
 }
@@ -11,7 +12,7 @@ const verticals = [
   "Legal: ABA Model Rules, Texas TRAIGA, eDiscovery, state bar ethics",
   "Healthcare: HIPAA, HITECH, PHI protection, clinical audit trails",
   "Finance: SEC, FINRA, DORA, MiFID II, market abuse detection",
-  "Government: EO 14110, FedRAMP path, FISMA, FOIA, state procurement",
+  "Government: EO 14409, FedRAMP path, FISMA, FOIA, state procurement",
   "HR: Illinois, NYC, Colorado, EEOC, California ADM, candidate consent",
   "EU Standard: Article-by-Article EU AI Act coverage, GDPR alignment, multi-lingual transparency",
 ]
@@ -42,7 +43,7 @@ const models = [
     eyebrow: "BRING YOUR OWN POLICY",
     title: "DEDICATED SUBSTRATE.",
     introduction:
-      "The custom path. You have your own regulatory framework, internal compliance policies, or proprietary risk models. We ingest them into the RTFCT enforcement layer and build a dedicated substrate around your requirements.",
+      "The custom path. You have your own regulatory framework, internal compliance policies, or proprietary risk models. We ingest them into the EXFCT enforcement layer and build a dedicated substrate around your requirements.",
     details: [],
     listLabel: "The Dedicated Substrate includes:",
     included: [
@@ -64,7 +65,7 @@ const models = [
     eyebrow: "WHITE LABEL",
     title: "SOVEREIGN VAULT.",
     introduction:
-      "The channel path. You do not use RTFCT. You sell it. The infrastructure is invisible. Your brand is absolute. Your clients see your logo, your domain, your legal disclaimers. You deliver structural compliance as a managed service.",
+      "The channel path. You do not use EXFCT. You sell it. The infrastructure is invisible. Your brand is absolute. Your clients see your logo, your domain, your legal disclaimers. You deliver structural compliance as a managed service.",
     details: [],
     listLabel: "The white-label program (add-on to Sovereign Vault, $249,000 / year) includes:",
     included: [
@@ -90,27 +91,23 @@ const ctaClass =
 export default function EngagementPage(): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="flex min-h-[70vh] items-center px-8 py-24 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            ENGAGEMENT MODELS
-          </p>
-          <h1 className="max-w-5xl text-5xl font-light leading-tight text-white lg:text-7xl">
-            CHOOSE YOUR ENFORCEMENT PATH.
-          </h1>
+      <PageBanner size="sub" eyebrow={"Engagement Models"} title={"Choose Your Enforcement Path."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
             Three models. One structural standard. Deployed your way.
           </p>
+        
         </div>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            THE RTFCT ENGAGEMENT MODEL
+            THE EXFCT ENGAGEMENT MODEL
           </p>
           <p className="mt-6 text-xl font-light leading-relaxed text-prague-bone/70">
-            RTFCT is not a single product. It is a compliance infrastructure
+            EXFCT is not a single product. It is a compliance infrastructure
             that adapts to your organization size, regulatory complexity, and
             operational maturity. Every path uses the same Sidecar Capture
             foundation, the same VLT ledger, and the same cryptographic

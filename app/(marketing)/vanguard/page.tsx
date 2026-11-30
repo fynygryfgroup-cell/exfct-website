@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useRef, useState } from "react"
 
@@ -11,9 +12,9 @@ const PROXY_URL = "/api/webhook-proxy"
 
 // Tertiary fallback inbox when both the proxy and the secure form are
 // unreachable. Configurable — see PR notes.
-const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_EMAIL = "info@exfct.com"
 const FALLBACK_MAILTO = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-  "RTFCT Vanguard Application",
+  "EXFCT Vanguard Application",
 )}`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
@@ -135,18 +136,13 @@ export default function VanguardPage() {
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            THE VANGUARD
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Seven seats. Direct influence. Closed application.
-          </h1>
+      <PageBanner size="section" eyebrow={"The Vanguard"} title={"Seven seats. Direct influence. Closed application."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Interceptor roadmap.
+            The Vanguard Cohort is not an early access program. It is a governing consortium that actively co-develops the Clearance roadmap.
           </p>
+        
         </div>
       </section>
 
@@ -169,7 +165,7 @@ export default function VanguardPage() {
               {[
                 {
                   label: "DIRECT ROADMAP INFLUENCE",
-                  desc: "Vanguard members don't just provide feedback. They actively shape the Interceptor roadmap based on their front-line experience with enterprise AI breach attempts and regulatory exposure.",
+                  desc: "Vanguard members don't just provide feedback. They actively shape the Clearance roadmap based on their front-line experience with enterprise AI breach attempts and regulatory exposure.",
                 },
                 {
                   label: "INTELLIGENCE EXCHANGE",
@@ -232,11 +228,11 @@ export default function VanguardPage() {
 
           <div className="space-y-6">
             {[
-              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Interceptor roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the RTFCT engineering team." },
+              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Clearance roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the EXFCT engineering team." },
               { num: "02", title: "CUSTOM EVALUATION LOGIC", desc: "Co-develop proprietary evaluation criteria tailored to your industry, jurisdiction, and risk tolerance." },
               { num: "03", title: "INTELLIGENCE BRIEFINGS", desc: "Quarterly anonymized cross-industry threat briefings. Learn how other Vanguard members are addressing similar regulatory challenges." },
-              { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Interceptor verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
-              { num: "05", title: "DESIGN PARTNERSHIP OPPORTUNITIES", desc: "Eligibility for paid design partnerships to co-develop custom Interceptor capabilities that benefit your specific use case." },
+              { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Clearance verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
+              { num: "05", title: "DESIGN PARTNERSHIP OPPORTUNITIES", desc: "Eligibility for paid design partnerships to co-develop custom Clearance capabilities that benefit your specific use case." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
                 <div className="flex items-start gap-6">
@@ -267,7 +263,7 @@ export default function VanguardPage() {
                 Current as of July 2026, two of the seven Vanguard seats have been filled. Five seats remain available for qualifying organizations.
               </p>
               <p className="text-prague-gold font-montserrat text-xl font-light tracking-wider uppercase">
-                WAVE 1 CLOSES AUGUST 2, 2026
+                WAVE 2 CLOSES AUGUST 2, 2026
               </p>
             </div>
             <div>
@@ -313,7 +309,7 @@ export default function VanguardPage() {
                 APPLICATION RECEIVED.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Your application is in review. The RTFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
+                Your application is in review. The EXFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact" className="prague-btn">
@@ -470,7 +466,7 @@ export default function VanguardPage() {
                 </div>
                 <div>
                   <label htmlFor="referral" className={labelClass}>
-                    How did you hear about RTFCT?
+                    How did you hear about EXFCT?
                   </label>
                   <input
                     id="referral"
@@ -536,14 +532,14 @@ export default function VanguardPage() {
             Shape the future of AI coverage.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Five seats remain. Wave 1 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
+            Five seats remain. Wave 2 closes August 2, 2026. The organizations that join the Vanguard will not just survive the coverage storm - they will define how it is weathered.
           </p>
           <a href="/contact" className="prague-btn">
             <span className="a-btn-line" />
             SPEAK WITH THE TEAM
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
-            Vanguard seats are confirmed directly with the RTFCT team. Five seats remaining.
+            Vanguard seats are confirmed directly with the EXFCT team. Five seats remaining.
           </p>
         </div>
       </section>

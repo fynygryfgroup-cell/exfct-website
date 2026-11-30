@@ -3,13 +3,13 @@ import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc
 import { PrivacyPolicySections } from "@/components/legal/documents/privacy-policy-sections"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — RTFCT",
-  description: "Privacy Notice for CIVITAS LLC (doing business as RTFCT).",
+  title: "Privacy Policy — EXFCT",
+  description: "Privacy Notice for CIVITAS GROUP LLC (doing business as EXFCT).",
 }
 
 export default function PrivacyPage(): JSX.Element {
   return (
-    <LegalArticle>
+    <LegalArticle title="Privacy Policy" lastUpdated="May 15, 2026">
       <PrivacyPolicySections primitives={createLegalPrimitives("May 15, 2026")} />
     </LegalArticle>
   )

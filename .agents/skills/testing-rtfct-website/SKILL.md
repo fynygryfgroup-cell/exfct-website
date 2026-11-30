@@ -50,14 +50,17 @@ CSP can break the site if too restrictive. Check:
 
 ## Testing Site Rendering
 
-### Homepage (`/`)
-- Full-screen split slider with 9 slides
-- Dark background (#090909)
-- Navigation dots on right side
-- Slide counter (e.g., "01/09") in bottom-left
-- Enforcement timeline panel on right side of slide 1
-- Arrow keys (Up/Down) navigate between slides
-- SVG lattice panel on VLT slide (slide 3)
+### Homepage (`/`) — DECK vs EXECUTIVE views (PR #101 recovery)
+The homepage has two views controlled by `HomeViewContext` (`components/HomeViewContext.tsx`):
+- **First visit** (no `rtfct-visited` key in localStorage) lands on the **DECK** view: full-screen side-by-side 11-slide split slider (`components/SplitSlider.tsx`), right-side dot rail with counter "01 / 11", ArrowUp/Down + wheel navigation. Loading the page sets `rtfct-visited=1`.
+- **Every reload after that** lands on the **EXECUTIVE** view: a 12-card grid (3 primary cards spanning 4 grid cols labeled WAVE 1/2/3 + 9 secondary spanning 3 cols, glassmorphic `backdrop-filter: blur(12px)`). Hover flips text/image layers; cards with ids 4, 5, 8, 9 (`TEXT_HEAVY_IDS`) show image at rest and text on hover, all others the inverse. Card 11 → `/jurisdictions`, card 12 → `/resources/whitepapers`.
+- To re-test the first-visit path run `localStorage.removeItem('rtfct-visited')` and reload.
+- The SubBar (below the top frame) has RTFCT wordmark + MENU on the left, ^/v arrows + 12 dots in the center (deck view on `/` only; the 12th dot opens the console), and DECK / EXECUTIVE / PLANS on the right — active view button gets a gold `#C9A227` background with dark text.
+- The MENU button opens the **Systems Console** (`components/SystemConsole.tsx`): fixed left panel `min(800px,100vw)` wide with 6 horizontal tabs (PRODUCT / JURISDICTIONS / RESOURCES / HOW TO / PLANS / LEGAL); Escape and outside-click close it.
+- Caution: right after a browser Back navigation to `/`, the first click on a SubBar view button may not register while React re-hydrates — wait ~1-2s or click again before concluding the toggle is broken.
+
+### Prague buttons
+CTA buttons use `.prague-btn` (and `-bone`/`-light` variants) from `app/globals.css`: 180px min-width x 42px height, white box border + white text at rest, hover changes text only to blood orange `#CC5500` while the box stays white. The legacy `rtfct-btn` classes must not appear anywhere.
 
 ### Interior Pages (`/product`, `/architecture`, `/roadmap`, etc.)
 - GlobalFrame layout: RTFCT logo top bar + left sidebar navigation
@@ -79,6 +82,37 @@ done
 
 Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every deep route**, while `rtfct-website.pages.dev` served them all 200. Diagnostic tell: the current Pages deployment emits `x-nextjs-prerender: 1` on prerendered routes; if the apex responses lack that header, the apex is pointing at a different origin. This is a Cloudflare custom-domain/binding issue (fix in the Cloudflare dashboard: re-point the custom domain to the current Pages project's production deployment, or remove a stale Worker/route), NOT a code bug in the PR. Flag it to the user rather than editing code.
 
+## Serving the app locally for browser testing
+
+Cloudflare previews are not always available (the PR page may 404 for the fetcher). To test locally:
+
+```bash
+pkill -f 'next-server|next start' ; rm -rf .next node_modules/.cache ; npm run build && npx next start -p 3000
+```
+
+- **Always wipe `.next` before verifying a removal.** A stale build silently serves deleted strings: a run once reported a removed mega-menu link as still present when the source was clean.
+- Never run `npm run build` while a dev/prod server is live — you get "Application error: a client-side exception" from a stale server serving old chunks. Kill first, rebuild, then start.
+- Chrome CDP is normally on `http://localhost:29229`; useful for objective geometry/opacity/timing probes (`Runtime.evaluate`) and `Page.startScreencast` frame capture when you need to prove "no flash of X before Y".
+- For mobile-width passes resize the real window (`wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz; wmctrl -r :ACTIVE: -e 0,50,30,600,1100`) rather than browser zoom.
+- If pointer input goes phantom (pointer moves on its own, clicks land where you did not click, `xdotool getmouselocation` disagrees with your last move), stop using `xdotool` and drive everything through CDP `Input.dispatchMouseEvent` / `Input.dispatchKeyEvent` — it is immune to display-level interference and costs only a little native fidelity.
+- Chrome's omnibox autocompletes to previously visited query URLs. After typing a URL press `Delete` before `Return`, otherwise `localhost:3000/` silently becomes `localhost:3000/?deck`.
+
+## Tailwind utility classes (check the branch before blaming a PR)
+
+`production` HAS the `@tailwind` directives (restored in #111); `main` does not, and `main` is a dead-end lineage. If Tailwind-classed components render unstyled, check which base the branch came from before reporting it.
+
+Historical detail, for a branch off `main`: `app/globals.css` contains **no `@tailwind base/components/utilities` directives** even though `tailwindcss` is a dependency with a `tailwind.config.js`. Consequence: any component styled with Tailwind utilities renders completely unstyled at runtime.
+
+Confirmed symptoms:
+- `components/Preloader.tsx` uses `fixed inset-0 z-[100] bg-[#050505] flex ...`; at runtime the element computes to `position: static`, `z-index: auto`, transparent background — i.e. the RTFCT intro overlay never covers the screen, so intro timing/frameless behaviour cannot be visually verified.
+- `/jurisdictions` renders with default browser styling (blue underlined links, dark-on-dark headings).
+
+Before reporting this against a PR, check it on `main`:
+```bash
+git show main:app/globals.css | grep -c '@tailwind'   # 0 == pre-existing
+```
+Workaround for verifying intro/overlay logic despite this: instrument via CDP (`getComputedStyle`, `document.body.classList.contains('rft-hero-intro')`, timestamped screencast frames) and report the visual gap separately. The real fix would be adding the `@tailwind` directives to `app/globals.css`, but that risks a global visual reflow — raise it with the user, don't do it inside an unrelated PR.
+
 ## Known Issues
 
 - `[VANGUARD_INTAKE_URL]` and `[APPOINTMENTS_URL]` are placeholder hrefs that will 404 — these are intentional placeholders, not bugs
@@ -90,7 +124,8 @@ Symptom seen before: `rtfct.net` returned 200 only for `/` and **404 for every d
 ```bash
 npm install
 npm run build    # Next.js production build
-npm test         # Jest test suite (97 tests)
+npm test         # Jest test suite (6 GlobalFrame failures are pre-existing on production)
+# npm run lint   # DOES NOT WORK: no eslint config or dependency, drops into Next's interactive setup prompt
 npm run dev      # Local dev server (port 3000)
 ```
 

@@ -1,3 +1,4 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PricingCta from '@/components/marketing/PricingCta'
@@ -13,9 +14,9 @@ import {
 } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Resources — RTFCT',
+  title: 'Resources — EXFCT',
   description:
-    'The RTFCT intelligence archive: whitepapers, industry briefings by jurisdiction, recorded webinars, and regulatory commentary.',
+    'The EXFCT intelligence archive: whitepapers, industry briefings by jurisdiction, recorded webinars, and regulatory commentary.',
 }
 
 export default function ResourcesPage() {
@@ -53,11 +54,12 @@ export default function ResourcesPage() {
 
   return (
     <main className="min-h-full bg-prague-obsidian font-montserrat text-prague-bone">
+      <PageBanner size="section" eyebrow={"Resources"} title={"Intelligence archive"} />
       <section className="px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-6 text-sm font-light uppercase tracking-[0.2em] text-prague-gold">Resources</p>
-          <h1 className="mb-6 text-5xl font-light uppercase leading-tight lg:text-7xl">Intelligence archive</h1>
-          <p className="mb-16 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/60 lg:text-2xl">
+          
+          
+          <p className="mx-auto text-center mb-16 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/60 lg:text-2xl">
             Technical documentation, regulatory analysis, and architectural guidance for organizations building
             structural AI coverage.
           </p>

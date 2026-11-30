@@ -24,7 +24,7 @@ describe('EnforcementTimelinePanel', () => {
       'Colorado Chatbot Safety Law',
       'EU AI Act Annex III',
       'EU AI Act Annex I',
-      'FedRAMP / EO 14110',
+      'FedRAMP / EO 14409',
       'SEC / FINRA / DORA',
       'HIPAA AI Requirements',
       'State AI Acts',
@@ -54,7 +54,7 @@ describe('EnforcementTimelinePanel', () => {
 
   it('renders the coverage bar section', () => {
     render(<EnforcementTimelinePanel />);
-    expect(screen.getByText('RTFCT FORENSIC COVERAGE')).toBeInTheDocument();
+    expect(screen.getByText('EXFCT FORENSIC COVERAGE')).toBeInTheDocument();
     expect(screen.getByText('NOW')).toBeInTheDocument();
     expect(screen.getByText('2028+')).toBeInTheDocument();
   });

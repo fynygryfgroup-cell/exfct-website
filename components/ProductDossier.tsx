@@ -1,8 +1,6 @@
-"use client"
 import type { ReactNode } from 'react'
+import { GOLD, HAIRLINE, Row, SubSection, Wide } from '@/components/templates'
 
-const ORANGE = '#CC5500'
-const HAIRLINE = 'rgba(255,255,255,0.15)'
 
 export interface DossierFeature {
   term: string
@@ -17,7 +15,7 @@ export interface DossierUseCases {
 export interface ProductDossierProps {
   subtitle: string
   title: string
-  /** PRE-ORDER / ROADMAP status label (blood orange). */
+  /** PRE-ORDER / ROADMAP status label (burnt orange). */
   statusLabel?: string
   whatItIs: string
   overview: ReactNode
@@ -31,12 +29,8 @@ export interface ProductDossierProps {
   children?: ReactNode
 }
 
-function DossierHeading({ children }: { children: ReactNode }) {
-  return <h2 className="rtfct-header-md">{children}</h2>
-}
-
-// Enterprise dossier layout for the six product pages: standardized gold subtitle,
-// uppercase H1, then WHAT IT IS / OVERVIEW / TECHNICAL SPECIFICATION / USE CASES.
+// Product pages use the T2 sub-section template: declarative banner, then
+// label | content rows (WHAT IT IS / OVERVIEW / SPECIFICATION / USE CASES).
 export default function ProductDossier({
   subtitle,
   title,
@@ -50,63 +44,45 @@ export default function ProductDossier({
   children,
 }: ProductDossierProps) {
   return (
-    <main className="bg-[#050505] text-white font-montserrat min-h-full">
-      <section className="rtfct-section max-w-5xl">
-        <p className="rtfct-eyebrow">{subtitle}</p>
-        <h1 className="rtfct-header-xl">{title}</h1>
-        {statusLabel && (
-          <p className="text-[12px] uppercase tracking-[0.15em] mt-5" style={{ color: ORANGE }}>
-            {statusLabel}
-          </p>
-        )}
-      </section>
-
-      <section className="rtfct-section max-w-5xl">
-        <DossierHeading>What It Is</DossierHeading>
-        <p className="rtfct-body-lg">{whatItIs}</p>
-      </section>
-
-      <section className="rtfct-section max-w-5xl">
-        <DossierHeading>Overview</DossierHeading>
-        <div className="rtfct-body-md space-y-4">{overview}</div>
-      </section>
-
-      <section className="rtfct-section max-w-5xl">
-        <DossierHeading>Technical Specification & Key Features</DossierHeading>
-        <dl className="max-w-3xl">
-          {features.map((f) => (
-            <div key={f.term} className="border-t py-5" style={{ borderColor: HAIRLINE }}>
-              <dt className="text-sm font-light uppercase tracking-[0.12em] text-white">{f.term}</dt>
-              <dd className="mt-2 text-base font-normal text-white/70 leading-relaxed">{f.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
+    <SubSection eyebrow="Product" title={title} tagline={subtitle} status={statusLabel}>
+      <Row label="What It Is">
+        <p className="text-lg text-white/85">{whatItIs}</p>
+      </Row>
+      <Row label="Overview">{overview}</Row>
+      <Row label="Technical Specification">
+        <TermList items={features} />
+      </Row>
       {callout && (
-        <section className="rtfct-section max-w-5xl">
-          <div className="border y-1" style={{ borderColor: HAIRLINE }}>
-            <DossierHeading>{callout.heading}</DossierHeading>
-            <div className="rtfct-body-md">{callout.body}</div>
+        <Row label={callout.heading}>
+          <div className="bg-[#0A0A1A] p-8" style={{ border: `1px solid ${HAIRLINE}`, borderLeft: `2px solid ${GOLD}` }}>
+            <div className="text-sm font-normal text-white/70 leading-relaxed space-y-3">{callout.body}</div>
           </div>
-        </section>
+        </Row>
       )}
-
-      <section className="rtfct-section max-w-5xl">
-        <DossierHeading>Use Cases</DossierHeading>
-        <dl className="max-w-3xl">
-          {useCases.items.map((f) => (
-            <div key={f.term} className="border-t py-5" style={{ borderColor: HAIRLINE }}>
-              <dt className="text-sm font-light uppercase tracking-[0.12em] text-white">{f.term}</dt>
-              <dd className="mt-2 text-base font-normal text-white/70 leading-relaxed">{f.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {actions && <section className="rtfct-section max-w-5xl">{actions}</section>}
-
+      <Row label={useCases.heading}>
+        <TermList items={useCases.items} white />
+      </Row>
+      {actions && (
+        <Wide>
+          <div className="flex flex-wrap gap-4">{actions}</div>
+        </Wide>
+      )}
       {children}
-    </main>
+    </SubSection>
+  )
+}
+
+function TermList({ items, white }: { items: DossierFeature[]; white?: boolean }) {
+  return (
+    <dl>
+      {items.map((f, i) => (
+        <div key={f.term} className={`${i ? 'border-t' : ''} py-5 first:pt-0`} style={{ borderColor: HAIRLINE }}>
+          <dt className={`text-[13px] uppercase tracking-[0.12em] mb-2 ${white ? 'text-white' : ''}`} style={white ? undefined : { color: GOLD }}>
+            {f.term}
+          </dt>
+          <dd className="text-sm font-normal text-white/70 leading-relaxed">{f.body}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

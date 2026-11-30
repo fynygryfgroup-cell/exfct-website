@@ -17,7 +17,7 @@ import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
 
-// The locked palette (RTFCT.NET definitive spec, July 2026).
+// The locked palette (EXFCT.COM definitive spec, July 2026).
 // Lowercased, both #rgb and #rrggbb forms.
 const ALLOWED_HEX = new Set([
   '#050505', // Void / Bar Black — background + universal chrome bars
@@ -31,6 +31,22 @@ const ALLOWED_HEX = new Set([
   '#ffffff',
   '#000',
   '#000000',
+  // Briefing-page palette (rtfct_page_component_style_guide, Aug 2026) —
+  // declared once as custom properties on `.rft-brief` in app/globals.css.
+  '#0a0a0a', // Void Light — section lift + evidence blocks
+  '#111111', // Void Lift — card surfaces
+  '#e6ce7e', // Gold Light — pull quotes, prose links
+  '#8a7020', // Gold Muted — dividers, table rules
+  '#355663', // Institutional Blue — enforcement labels
+  '#4a7a8a', // Blue Light — enforcement text
+  '#e6e6e6', // Text Body
+  '#999999', // Text Muted
+  '#666666', // Text Dim
+  '#c94a4a', // Alert Red — contaminated-claim column
+  '#4a9a6a', // Success Green — verified column
+  '#1a0a0a', // Alert Red wash — exposure cell background
+  '#0a1a0a', // Success Green wash — verified cell background
+  '#0a1a15', // Mitigation cell background
 ])
 
 // The Global Patchwork homepage hero + Jurisdictions section use only the
@@ -39,12 +55,12 @@ const ALLOWED_HEX = new Set([
 const HERO_ALLOWED_HEX = new Set()
 const HERO_PATHS = ['components/SplitSlider']
 
-// Files/dirs that are off-limits (portal, composer tooling, generated, tests).
+// Files/dirs that are off-limits (generated, tests, tooling).
 const SKIP_DIRS = new Set([
   'node_modules', '.next', '.git', 'workers', 'migrations', 'schema',
   'schemas', 'seed', 'templates', 'docs', '__tests__', 'scripts',
 ])
-const SKIP_PATH_SUBSTR = ['/composer', 'components/composer']
+const SKIP_PATH_SUBSTR = []
 
 const TARGET_DIRS = ['app', 'components']
 

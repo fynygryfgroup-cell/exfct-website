@@ -2,26 +2,26 @@ import type { Metadata } from 'next'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "White-Label — Partner Distribution — RTFCT",
-  description: "Cooperative distribution. Resell RTFCT under your brand; the Machine-Readable Artifact never leaves our cryptographic perimeter.",
+  title: "White-Label — Partner Distribution — EXFCT",
+  description: "Cooperative distribution. Resell EXFCT under your brand; the Machine-Readable Artifact never leaves our cryptographic perimeter.",
 }
 
 export default function ProductWhiteLabelPage() {
   return (
     <ProductDossier
       subtitle="Partner Distribution"
-      title="Powered by RTFCT"
-      whatItIs="Resell RTFCT under your brand. You manage the client relationship. We manage the process. Cooperative distribution."
+      title="Powered by EXFCT"
+      whatItIs="Resell EXFCT under your brand. You manage the client relationship. We manage the process. Cooperative distribution."
       overview={
         <p>
           White-Label is not infrastructure outsourcing — it is cooperative distribution. You offer
           enterprise-grade AI governance to your clients under your firm&rsquo;s brand identity.
           Every surface — management portals, compliance reports, and client-facing dashboards —
-          carries your logo, your custom color palette, and your domain. CIVITAS LLC manages the
-          underlying execution layer: the inference interception, RTFCT compilation, VLT vault
+          carries your logo, your custom color palette, and your domain. CIVITAS GROUP LLC manages the
+          underlying execution layer: the inference interception, exfct compilation, VLT vault
           filing, and attestation rendering. The Machine-Readable Artifact never leaves our
           cryptographic perimeter. Your clients see your brand. We manage the engine.
-          &ldquo;Powered by RTFCT&rdquo; appears in the footer as a non-negotiable co-brand seal.
+          &ldquo;Powered by EXFCT&rdquo; appears in the footer as a non-negotiable co-brand seal.
           You invoice your clients; we invoice you at wholesale rates.
         </p>
       }
@@ -36,11 +36,11 @@ export default function ProductWhiteLabelPage() {
         },
         {
           term: 'Logical Process Isolation',
-          body: 'Client data and administrative access are strictly partitioned, while the underlying RTFCT remains securely anchored in our cryptographic vault.',
+          body: 'Client data and administrative access are strictly partitioned, while the underlying exfct remains securely anchored in our cryptographic vault.',
         },
         {
           term: 'Cryptographic Co-Brand Lock',
-          body: 'Non-removable, non-negotiable "Powered by RTFCT" verification footer lock rendered on all exports and interfaces.',
+          body: 'Non-removable, non-negotiable "Powered by EXFCT" verification footer lock rendered on all exports and interfaces.',
         },
         {
           term: 'Cooperative Revenue Mechanics',
@@ -48,17 +48,17 @@ export default function ProductWhiteLabelPage() {
         },
         {
           term: 'Branded Attestation Exports',
-          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS LLC cryptographic verification signatures.',
+          body: 'Client evidence dockets feature the partner\u2019s official firm header alongside CIVITAS GROUP LLC cryptographic verification signatures.',
         },
       ]}
       callout={{
         heading: 'Critical Architectural Requirement',
         body: (
           <p>
-            The RTFCT (Machine-Readable Artifact) never leaves our vault perimeter under any
+            The exfct (Machine-Readable Artifact) never leaves our vault perimeter under any
             White-Label deployment. The partner retains 100% control over the client relationship,
-            retail billing, and front-end experience. CIVITAS LLC retains exclusive custody over the
-            interception engine, RTFCT generation, and VLT filing layer.
+            retail billing, and front-end experience. CIVITAS GROUP LLC retains exclusive custody over the
+            interception engine, exfct generation, and VLT filing layer.
           </p>
         ),
       }}

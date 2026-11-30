@@ -1,5 +1,7 @@
+import { PageBanner } from '@/components/templates'
 import Link from "next/link"
-import { RECORD_TIERS, formatUSD } from "@/lib/plans"
+import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from "@/lib/plans"
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export interface CoverageItem {
   title: string
@@ -62,18 +64,9 @@ export default function EnforcementDossierPage({
 }): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <section className="flex min-h-[70vh] items-center px-8 py-24 lg:px-20">
-        <div className="mx-auto w-full max-w-6xl">
-          <p className="mb-6 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            {dossier.eyebrow}
-          </p>
-          <h1 className="max-w-5xl break-words text-4xl font-light leading-tight text-white sm:text-5xl lg:text-7xl">
-            {dossier.title}
-          </h1>
-          <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
-            {dossier.subtitle}
-          </p>
-        </div>
+      <PageBanner size="sub" eyebrow={dossier.eyebrow} title={dossier.title} />
+      <section className="px-8 pt-16 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70">{dossier.subtitle}</p>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
@@ -118,6 +111,7 @@ export default function EnforcementDossierPage({
                         {detail}
                       </p>
                     )}
+                    {isOmnibusDate(timing) && <OmnibusSource />}
                   </div>
                 )
               })}
@@ -155,7 +149,7 @@ export default function EnforcementDossierPage({
                   </div>
                   <div>
                     <p className="text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
-                      RTFCT SOLUTION
+                      EXFCT SOLUTION
                     </p>
                     <p className="mt-2 text-sm font-light leading-relaxed text-prague-bone/60">
                       {item.solution}
@@ -214,7 +208,7 @@ export default function EnforcementDossierPage({
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-prague-slate/30">
-                    {['Tier', 'Monthly', 'Annual', 'Records', 'Systems', 'Seats'].map((head) => (
+                    {['Tier', 'Monthly', 'Annual', 'With Clearance', 'Fit'].map((head) => (
                       <th
                         key={head}
                         className="px-4 py-3 text-xs font-light uppercase tracking-[0.12em] text-prague-gold"
@@ -225,7 +219,7 @@ export default function EnforcementDossierPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {RECORD_TIERS.map((tier) => (
+                  {RECORD_TIERS.map((tier, i) => (
                     <tr key={tier.base} className="border-b border-prague-slate/15">
                       <td className="px-4 py-3 text-sm font-light text-white">{tier.name}</td>
                       <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
@@ -234,16 +228,17 @@ export default function EnforcementDossierPage({
                       <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
                         {formatUSD(tier.yearly)}/yr
                       </td>
-                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.records}</td>
-                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.systems}</td>
-                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.seats}</td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">
+                        {formatUSD(RECORD_PLUS_TIERS[i].yearly)}/yr
+                      </td>
+                      <td className="px-4 py-3 text-sm font-light text-prague-bone/60">{tier.fit}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="mt-8 border-t border-prague-slate/30 pt-5 text-xs font-light leading-relaxed text-prague-bone/50">
-              {dossier.pricing.note} Annual billing is monthly less 17 percent.
+              {dossier.pricing.note} Yearly billing costs ten months of the monthly price.
             </p>
             <a href="/plans" className="prague-btn mt-8">
               <span className="a-btn-line" />

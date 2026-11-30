@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "CIVITAS GaaS vs SaaS — How To — RTFCT",
-  description: "Governance-as-a-Service: data sovereignty by design. Zero-payload storage, local sidecar deployment, cryptographic attestations.",
+  title: "Civitas GaaS vs SaaS — How To — EXFCT",
+  description: "Governance-as-a-Service: data sovereignty by design. Hosted edge gateway, cryptographic attestations.",
 }
 
 const HAIRLINE = 'rgba(255,255,255,0.15)'
@@ -16,8 +16,8 @@ const ROWS: { dimension: string; saas: string; gaas: string }[] = [
   },
   {
     dimension: 'Deployment',
-    saas: 'Forced cloud proxy routing.',
-    gaas: 'Local sidecar / edge native: runs directly inside your cluster or container.',
+    saas: 'Installed agents and months of integration work.',
+    gaas: 'Edge native: an OpenAI-compatible gateway on Cloudflare’s network; one base-URL change.',
   },
   {
     dimension: 'Pricing Model',
@@ -31,10 +31,10 @@ const ROWS: { dimension: string; saas: string; gaas: string }[] = [
   },
 ]
 
-export default function HowToCIVITASGaasVsSaasPage() {
+export default function HowToCivitasGaasVsSaasPage() {
   return (
     <HowToPage
-      eyebrow="CIVITAS GaaS vs. Traditional SaaS"
+      eyebrow="Civitas GaaS vs. Traditional SaaS"
       subtitle="Architectural Comparison"
       title="Governance-as-a-Service: Data Sovereignty by Design"
       source="/how-to/civitas-gaas-vs-saas"

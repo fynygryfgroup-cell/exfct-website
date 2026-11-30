@@ -1,5 +1,6 @@
 "use client"
 import React, { useEffect, useRef } from 'react';
+import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 interface EnforcementEvent {
   id: number;
@@ -13,14 +14,14 @@ interface EnforcementEvent {
 const ENFORCEMENT_EVENTS: EnforcementEvent[] = [
   { id: 1, date: 'AUG 2, 2026', title: 'EU AI Act Article 50', jurisdiction: 'EU', description: 'Chatbot identification and AI-generated content disclosure', status: 'imminent' },
   { id: 2, date: 'JAN 1, 2026', title: 'Texas TRAIGA 2.0', jurisdiction: 'US-TX', description: 'Categorical AI bans for government and private sector', status: 'active' },
-  { id: 3, date: 'JAN 1, 2026', title: 'California AI Laws', jurisdiction: 'US-CA', description: 'SB 53, AB 2013, SB 942 - Frontier AI transparency and watermarking', status: 'active' },
+  { id: 3, date: 'JAN 1, 2026', title: 'California AI Laws', jurisdiction: 'US-CA', description: 'AB 2013 and SB 942 - training-data disclosure and content provenance', status: 'active' },
   { id: 4, date: 'FEB 2026', title: 'Illinois AI Video Interview Act', jurisdiction: 'US-IL', description: 'Employer consent for AI interview analysis', status: 'active' },
   { id: 5, date: 'AUG 2025', title: 'EU AI Act GPAI', jurisdiction: 'EU', description: 'General Purpose AI systemic risk obligations', status: 'active' },
   { id: 7, date: 'JAN 1, 2027', title: 'California CCPA ADM', jurisdiction: 'US-CA', description: 'Automated decision-making consumer opt-outs and pre-use notices', status: 'imminent' },
   { id: 8, date: 'JAN 1, 2027', title: 'Colorado Chatbot Safety Law', jurisdiction: 'US-CO', description: 'SB 26-1263 - Chatbot transparency and safety requirements', status: 'imminent' },
   { id: 9, date: 'DEC 2, 2027', title: 'EU AI Act Annex III', jurisdiction: 'EU', description: 'Full high-risk AI operator obligations', status: 'upcoming' },
   { id: 10, date: 'AUG 2, 2028', title: 'EU AI Act Annex I', jurisdiction: 'EU', description: 'Safety-embedded AI systems full enforcement', status: 'upcoming' },
-  { id: 11, date: '2027', title: 'FedRAMP / EO 14110', jurisdiction: 'US-FED', description: 'Federal AI governance and risk management requirements', status: 'upcoming' },
+  { id: 11, date: '2027', title: 'FedRAMP / EO 14409', jurisdiction: 'US-FED', description: 'Federal AI governance and risk management requirements', status: 'upcoming' },
   { id: 12, date: 'Q1 2027', title: 'SEC / FINRA / DORA', jurisdiction: 'US-EU', description: 'Financial sector AI coverage and operational resilience', status: 'upcoming' },
   { id: 13, date: '2027', title: 'HIPAA AI Requirements', jurisdiction: 'US-FED', description: 'Healthcare AI privacy and security obligations', status: 'upcoming' },
   { id: 14, date: '2027', title: 'State AI Acts', jurisdiction: 'US-STATE', description: 'Multiple state-level AI governance laws coming online', status: 'upcoming' },
@@ -99,14 +100,14 @@ export default function EnforcementTimelinePanel() {
               <div style={getDateStyle(event.status)}>{event.date}</div>
               <div style={titleStyle}>{event.title}</div>
               <div style={getJurisdictionStyle(event.status)}>{event.jurisdiction}</div>
-              <div style={descriptionStyle}>{event.description}</div>
+              <div style={descriptionStyle}>{event.description}{isOmnibusDate(event.date) && <OmnibusSource />}</div>
               <div style={getStatusLabelStyle(event.status)}>{style.label}</div>
             </div>
           );
         })}
       </div>
       <div style={coverageContainerStyle}>
-        <div style={coverageTitleStyle}>RTFCT FORENSIC COVERAGE</div>
+        <div style={coverageTitleStyle}>EXFCT FORENSIC COVERAGE</div>
         <div style={coverageBarContainerStyle}>
           <div style={coverageBarStyle} />
         </div>

@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { Suspense, useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
@@ -9,7 +10,7 @@ const INACTIVE = "#1A1A1A"
 
 // Where a provisioned customer continues. Only ever offered once Connect
 // reports the tenant as actually provisioned.
-const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "https://connect.rtfct.net"
+const CONNECT_URL = process.env.NEXT_PUBLIC_CONNECT_START_URL || "https://connect.exfct.com"
 
 const POLL_INTERVAL_MS = 5000
 
@@ -156,7 +157,7 @@ function OnboardingStatus() {
       {state === "provisioned" ? (
         <div>
           <a href={CONNECT_URL} className="text-sm underline" style={{ color: GOLD }}>
-            Continue to RTFCT Connect
+            Continue to EXFCT Connect
           </a>
         </div>
       ) : null}
@@ -183,9 +184,9 @@ function Shell({
   children?: React.ReactNode
 }) {
   return (
-    <main className="min-h-full bg-[#050505] text-white font-montserrat flex items-center justify-center px-6 py-24">
-      <div className="text-center max-w-xl">
-        <h1 className="RTFCT-display uppercase text-[clamp(1.75rem,4vw,2.75rem)] mb-4">{title}</h1>
+    <main className="min-h-full bg-[#050505] text-white font-montserrat">
+      <PageBanner size="info" eyebrow="Onboarding" title={title} />
+      <div className="mx-auto text-center max-w-xl px-6 pt-12 pb-24">
         <p className="text-sm text-[#F0F0F0]/70 mb-10">{body}</p>
         {children}
       </div>

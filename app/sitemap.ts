@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
-import { getBlogPageCount, getBlogPosts, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
+import { getBlogPageCount, getBlogPosts, getDocketEntries, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
 
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rtfct.net").replace(/\/$/, "")
+const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://exfct.com").replace(/\/$/, "")
 
 // All publicly crawlable routes. Utility/redirect-only paths (e.g. /demo) and
 // internal test pages are intentionally excluded.
@@ -22,14 +22,14 @@ const ROUTES = [
   "/coverage",
   "/eu-coverage",
   "/exposure",
-  "/interceptor",
+  "/clearance",
   "/resources",
-  "/why-rtfct",
+  "/why-exfct",
   "/contact",
   "/vanguard",
-  "/product/rtfct",
+  "/product/exfct",
   "/product/vlt",
-  "/product/interceptor",
+  "/product/clearance",
   "/product/roadmap-2-boundary",
   "/product/white-label",
   "/zero-contact",
@@ -39,6 +39,7 @@ const ROUTES = [
   "/how-to/civitas-gaas-vs-saas",
   "/how-to/provisioning",
   "/evidence-docket",
+  "/docket",
   "/changelog",
   "/supermenu",
   "/login",
@@ -46,6 +47,8 @@ const ROUTES = [
   "/terms",
   "/cancellation",
   "/safe-harbor",
+  "/founder-pass",
+  "/white-label",
 ]
 
 // Resource routes are derived from the canonical markdown under /content.
@@ -56,6 +59,7 @@ function resourceRoutes(): string[] {
   routes.push(...getWebinars().map((webinar) => `/resources/webinars/${webinar.slug}`))
   routes.push(...getBlogPosts().map((post) => `/resources/blog/${post.slug}`))
   for (let page = 2; page <= getBlogPageCount(); page += 1) routes.push(`/resources/blog/page/${page}`)
+  routes.push(...getDocketEntries().map((entry) => `/docket/${entry.slug}`))
   return routes
 }
 

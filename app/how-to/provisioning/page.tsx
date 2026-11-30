@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Provisioning — How To — RTFCT",
+  title: "Provisioning — How To — EXFCT",
   description: "Immediate access and unattended support: credential dispatch, first intercept walkthrough, and usage telemetry.",
 }
 

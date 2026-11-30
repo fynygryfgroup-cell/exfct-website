@@ -5,35 +5,35 @@ import {
 } from "@/components/marketing"
 
 export const metadata: Metadata = {
-  title: "Government Enforcement — RTFCT Verticals",
+  title: "Government Enforcement — EXFCT Verticals",
   description:
-    "FedRAMP path, EO 14110, and public-sector AI governance.",
+    "FedRAMP path, EO 14409, and public-sector AI governance.",
 }
 
 const dossier: EnforcementDossier = {
   eyebrow: "VERTICAL ENFORCEMENT · GOVERNMENT",
   title: "GOVERNMENT ENFORCEMENT. STRUCTURALLY ENFORCED.",
-  subtitle: "FedRAMP path, EO 14110, and public-sector AI governance.",
+  subtitle: "FedRAMP path, EO 14409, and public-sector AI governance.",
   context:
     "Government AI is not a procurement preference. It is a national security and public trust issue. Every federal agency AI system must meet FedRAMP authorization. Every state agency must comply with a patchwork of procurement standards, ADMT laws, and executive orders. The penalty for failure is not a fine. It is contract termination, loss of authorization, and public scandal.",
   dates: [
-    "NOW: EO 14110 requires federal agencies to implement AI governance and risk management",
+    "NOW: EO 14409 establishes a voluntary framework for covered frontier model review and prioritizes cyber defense for federal AI systems",
     "NOW: State AI procurement laws are active in Colorado, California, Texas, and Illinois",
     "AUGUST 2, 2026: EU AI Act Article 50 applies to government AI chatbots and public-facing tools",
     "JAN 1, 2027: Colorado SB 26-189 applies to government AI decision-making",
-    "Q1 2027: FedRAMP authorization path for AI systems becomes mandatory for new federal contracts",
+    "Projected 2027: FedRAMP authorization expected for AI systems in new federal contracts (not yet required)",
     "2027: StateRAMP adoption requirements for state-level AI procurement",
   ],
   scope:
     "Applies to all federal agencies, state agencies, municipal governments, public universities, law enforcement, public health departments, and government contractors using AI for constituent services, permitting, public safety, administration, or decision-making.",
-  coverageHeading: "RTFCT GOVERNMENT COVERAGE",
+  coverageHeading: "EXFCT GOVERNMENT COVERAGE",
   coverageIntro:
-    "How the RTFCT Government Vertical meets the requirements structurally.",
+    "How the EXFCT Government Vertical meets the requirements structurally.",
   coverageItems: [
     {
-      title: "EO 14110 (FEDERAL AI GOVERNANCE)",
+      title: "EO 14409 (ADVANCED AI SECURITY)",
       requirement:
-        "Federal agencies must implement AI governance frameworks, risk assessments, and safety testing for AI systems.",
+        "Establishes voluntary pre-release review for covered frontier models and prioritizes cyber defense of federal systems. EXFCT's VLT provides the governance logging and risk documentation that supports agency compliance.",
       solution:
         "The VLT provides complete AI governance logging with automated risk assessment documentation. Every AI system is logged with its governance framework, risk profile, and safety test results. NIST AI RMF alignment is built into the evidentiary structure.",
       coverage: "FULL STRUCTURAL COVERAGE",
@@ -43,8 +43,8 @@ const dossier: EnforcementDossier = {
       requirement:
         "Federal AI systems must meet FedRAMP Moderate or High authorization. Continuous monitoring is mandatory.",
       solution:
-        "FedRAMP-ready infrastructure path. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Authorization documentation packages are generated in FedRAMP-compliant format.",
-      coverage: "FULL STRUCTURAL COVERAGE (FEDRAMP PATH IN PROGRESS)",
+        "FedRAMP authorization is on the EXFCT roadmap; EXFCT is not FedRAMP authorized today. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Logs and control evidence export in formats that support an authorization package.",
+      coverage: "STRUCTURAL COVERAGE (FEDRAMP ON ROADMAP)",
     },
     {
       title: "FISMA AND NIST SP 800-53",
@@ -59,7 +59,7 @@ const dossier: EnforcementDossier = {
       requirement:
         "State agencies must comply with state AI procurement standards, ADMT laws, and transparency requirements.",
       solution:
-        "Jurisdiction-specific enforcement for Colorado SB 24-205, California AB 2013, Texas TRAIGA, and Illinois AI Video Interview Act. Every AI-generated constituent communication, permit decision, and administrative action is logged with state-specific evidentiary requirements.",
+        "Jurisdiction-specific enforcement for Colorado SB 26-189, California AB 2013, Texas TRAIGA, and Illinois AI Video Interview Act. Every AI-generated constituent communication, permit decision, and administrative action is logged with state-specific evidentiary requirements.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
@@ -71,19 +71,19 @@ const dossier: EnforcementDossier = {
       coverage: "FULL STRUCTURAL COVERAGE",
     },
     {
-      title: "EU AI ACT ARTICLE 50 (GOVERNMENT AI SYSTEMS)",
+      title: "EU AI ACT ARTICLE 12 (HIGH-RISK LOGGING) + ARTICLE 50 (TRANSPARENCY)",
       requirement:
-        "High-risk AI systems used by public authorities must maintain logs, ensure human oversight, and provide transparency.",
+        "High-risk AI systems used by public authorities must maintain automatic logs (Article 12). AI systems interacting with the public must disclose their AI nature (Article 50).",
       solution:
-        "The VLT captures every government AI inference with full technical documentation, human oversight attestation, and transparency metadata. The evidentiary chain satisfies Article 50 logging requirements for high-risk AI systems.",
+        "The VLT captures every government AI inference with full technical documentation, human oversight attestation, and transparency metadata. The evidentiary chain supports Article 12 logging for high-risk AI systems and Article 50 transparency for public-facing AI.",
       coverage: "FULL STRUCTURAL COVERAGE",
     },
   ],
   features: [
     {
-      title: "FedRAMP-Ready Path",
+      title: "FedRAMP Roadmap",
       description:
-        "Infrastructure aligned with FedRAMP Moderate and High controls. Authorization documentation packages included.",
+        "Controls designed against FedRAMP Moderate baselines. EXFCT is not FedRAMP authorized today.",
     },
     {
       title: "StateRAMP Alignment",
@@ -112,14 +112,14 @@ const dossier: EnforcementDossier = {
       "12-month minimum commitment. FedRAMP path documentation included.",
   },
   included: [
-    "EO 14110 AI governance and risk management coverage",
-    "FedRAMP-ready infrastructure path (authorization in progress)",
+    "EO 14409 governance logging and risk documentation coverage",
+    "FedRAMP authorization (on roadmap, not yet authorized)",
     "FISMA and NIST SP 800-53 compliant audit trails",
     "State AI law enforcement (Colorado, California, Texas, Illinois)",
     "FOIA-ready artifact generation and public records compliance",
     "StateRAMP alignment for multi-state procurement",
     "Public safety audit trail and evidentiary export",
-    "EU AI Act Article 50 high-risk system logging",
+    "EU AI Act Article 12 high-risk system logging + Article 50 transparency obligations",
     "Constituent communication logging",
     "Priority government regulatory update notifications",
     "1,095-day immutable VLT retention",
@@ -127,7 +127,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "GOVERNMENT COMPLIANCE",
     body:
-      "Government AI is a public trust. The RTFCT Government Vertical provides structural compliance for federal, state, and municipal AI systems. Every decision is auditable. Every record is producible. Every citizen is protected.",
+      "Government AI is a public trust. The EXFCT Government Vertical provides structural compliance for federal, state, and municipal AI systems. Every decision is auditable. Every record is producible. Every citizen is protected.",
   },
   vanguard: {
     heading: "THE GOVERNMENT VANGUARD COHORT",
@@ -137,7 +137,7 @@ const dossier: EnforcementDossier = {
   },
   customPolicy: {
     body:
-      "Have your own proprietary procurement standards or agency-specific governance frameworks? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+      "Have your own proprietary procurement standards or agency-specific governance frameworks? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the EXFCT enforcement layer.",
   },
 }
 

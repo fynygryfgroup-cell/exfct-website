@@ -1,5 +1,5 @@
 ---
-title: "HOW A HEALTHCARE PROVIDER REDUCED HIPAA RISK BY 90% WITH RTFCT"
+title: "HOW A HEALTHCARE PROVIDER REDUCED HIPAA RISK BY 90% WITH EXFCT"
 date: 2026-07-08
 category: "Return on Investment"
 excerpt: "A multi-state healthcare provider (anonymized as 'Provider X') faced significant HIPAA compliance risks due to its use of black-box AI systems for patient diagnostics and treatment recommendations."
@@ -19,19 +19,19 @@ Provider X needed to implement the following to achieve HIPAA compliance:
 
 ## COMMON FAILURE MODES
 
-Before RTFCT, Provider X encountered the following gaps:
+Before EXFCT, Provider X encountered the following gaps:
 
 - Manual Logging: Human-maintained records were alterable and unreliable, leaving the provider vulnerable to fines.
 - Black-Box AI: The provider’s AI systems lacked explainability or audit trails, making it impossible to prove compliance.
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption created compliance gaps.
 - Post-Hoc Audits: Retrospective reviews could not prevent violations or provide real-time enforcement.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-Provider X implemented RTFCT’s four-layer architecture to achieve compliance:
+Provider X implemented EXFCT’s four-layer architecture to achieve compliance:
 
 - Forge: Provided immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
-- Interceptor: Enforced real-time access controls and encryption policies at the API level.
+- Clearance: Enforced real-time access controls and encryption policies at the API level.
 - Sovereign Vault: Stored PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
 - Gateway: Centralized compliance reporting for HIPAA and other healthcare regulations.
 

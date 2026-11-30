@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { PageBanner } from '@/components/templates'
 
 const verticals = [
   {
@@ -24,8 +25,8 @@ const verticals = [
   {
     name: "Government",
     href: "/verticals/government",
-    description: "FedRAMP path, EO 14110, and public-sector AI governance for federal, state, and municipal systems.",
-    regulations: ["EO 14110", "FedRAMP path", "FISMA", "FOIA"],
+    description: "FedRAMP path, EO 14409, and public-sector AI governance for federal, state, and municipal systems.",
+    regulations: ["EO 14409", "FedRAMP path", "FISMA", "FOIA"],
   },
   {
     name: "HR",
@@ -44,19 +45,9 @@ const verticals = [
 export default function VerticalsPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* HERO */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            VERTICALS
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Sector intelligence
-          </h1>
-          <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 max-w-3xl mx-auto">
-            Each industry carries specific evidentiary and coverage requirements. RTFCT meets them structurally with purpose-built enforcement layers.
-          </p>
-        </div>
+      <PageBanner size="section" eyebrow={"Verticals"} title={"Sector intelligence"} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. EXFCT meets them structurally with purpose-built enforcement layers."}</p>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
@@ -154,7 +145,7 @@ export default function VerticalsPage() {
             Your sector. Your coverage. Structurally covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether municipal, state, financial, healthcare, or legal, RTFCT Interceptor provides structural coverage for industries where failure has consequences.
+            Whether municipal, state, financial, healthcare, or legal, EXFCT Clearance provides structural coverage for industries where failure has consequences.
           </p>
           <Link href="/resources" className="prague-btn">
             <span className="a-btn-line" />

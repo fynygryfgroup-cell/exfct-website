@@ -20,35 +20,35 @@ const stages: Stage[] = [
     label: "01 // INGRESS SPECIFICATION",
     stageNumber: "01 // INGRESS",
     stageName: "App Ingress",
-    stageLatency: "Client Memory",
+    stageLatency: "Your Application",
     description:
-      "Prompt and context payloads initiate inside your cluster container. The Interceptor SDK wraps the native LLM client locally in memory before network socket dispatch.",
-    m1Title: "Data Boundary",
-    m1Value: "Zero-Payload Storage",
-    m2Title: "Proxy Status",
-    m2Value: "Bypassed (Local)",
+      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the EXFCT Clearance gateway.",
+    m1Title: "Integration",
+    m1Value: "Base-URL Change",
+    m2Title: "Mode",
+    m2Value: "Watch-Only (New Tenant)",
     json: {
-      interceptor_version: "2.4.0-sidecar",
+      gateway: "exfct-interceptor",
       client_environment: "production-us-east-1",
-      data_boundary_mode: "ZERO_PAYLOAD_STORAGE",
-      proxy_routed: false,
+      mode: "AUDIT",
+      tenant: "example-tenant",
     },
   },
   {
-    label: "02 // SIDECAR EVALUATION",
-    stageNumber: "02 // SIDECAR",
+    label: "02 // GATEWAY EVALUATION",
+    stageNumber: "02 // GATEWAY",
     stageName: "Policy Eval",
-    stageLatency: "< 1.42ms Overhead",
+    stageLatency: "Pre + Post Checks",
     description:
-      "The sidecar evaluates the payload against your active BYOP YAML rule set. SHA3-256 signatures are calculated locally with sub-millisecond execution overhead.",
-    m1Title: "Latency Overhead",
-    m1Value: "< 1.42ms p99",
+      "The gateway evaluates the prompt against your active BYOP rule set before it reaches the model, and the completion before it reaches the user. Each decision is hashed with SHA3-256 and signed with Ed25519.",
+    m1Title: "Risk Bands",
+    m1Value: "Alert 30 / Hold 60 / Block 85",
     m2Title: "Policy Result",
     m2Value: "ALLOWED (Score: 12)",
     json: {
-      policy_wave: "rtfct-policy-wave-01",
+      policy_wave: "exfct-policy-wave-01",
       rules_evaluated: 42,
-      execution_latency_ms: 1.42,
+      phase: "pre",
       enforcement_outcome: "ALLOWED",
       risk_score: 12,
     },
@@ -57,18 +57,18 @@ const stages: Stage[] = [
     label: "03 // MODEL API DISPATCH",
     stageNumber: "03 // MODEL API",
     stageName: "Direct Inferences",
-    stageLatency: "Zero Proxy Routing",
+    stageLatency: "Forwarded",
     description:
-      "Your application sends the prompt directly to OpenAI, AWS Bedrock, or local Ollama instances. RTFCT never intercepts or re-routes raw socket connections.",
+      "Allowed requests are forwarded by the gateway to your model provider. Held requests wait for a named human reviewer; blocked requests never reach the model.",
     m1Title: "Transport Layer",
-    m1Value: "Direct SSL Socket",
-    m2Title: "Latency Added",
-    m2Value: "0.00ms (No Proxy)",
+    m1Value: "TLS via Gateway",
+    m2Title: "Overhead",
+    m2Value: "Reported per Tenant",
     json: {
       target_provider: "AWS Bedrock",
       model_id: "claude-3-5-sonnet",
-      direct_socket_connection: true,
-      payload_intercepted_in_transit: false,
+      routed_via_gateway: true,
+      outcome: "allow",
     },
   },
   {
@@ -83,7 +83,7 @@ const stages: Stage[] = [
     m2Title: "Filing Mode",
     m2Value: "Async Background Queue",
     json: {
-      rtfct_hash:
+      exfct_hash:
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       signature_algorithm: "SHA3-256",
       vault_destination: "vlt_sovereign_primary",
@@ -122,8 +122,8 @@ export default function PipelineInspector() {
     <>
       <div className="inspector-container">
         <div className="inspector-header">
-          <h2 className="inspector-title">INTERCEPTOR PIPELINE INSPECTOR v2.4</h2>
-          <span className="status-badge">● SIDECAR ACTIVE</span>
+          <h2 className="inspector-title">CLEARANCE PIPELINE INSPECTOR v2.4</h2>
+          <span className="status-badge">● GATEWAY ACTIVE</span>
         </div>
 
         <div className="pipeline-nav">
@@ -185,11 +185,11 @@ export default function PipelineInspector() {
 const INSPECTOR_CSS = `
 .inspector-container {
   --bg-color: #050505;
-  --card-bg: #090909;
+  --card-bg: #050505;
   --border-color: #1a1a1a;
   --gold-accent: #C9A227;
   --text-main: #FFFFFF;
-  --text-muted: #888888;
+  --text-muted: rgba(240, 240, 240, 0.55);
   --font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 100%;
   max-width: 900px;
@@ -209,7 +209,7 @@ const INSPECTOR_CSS = `
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #070707;
+  background-color: #050505;
 }
 
 .inspector-title {
@@ -225,9 +225,9 @@ const INSPECTOR_CSS = `
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 1px;
-  color: #00FF66;
-  background: rgba(0, 255, 102, 0.05);
-  border: 1px solid rgba(0, 255, 102, 0.2);
+  color: #C9A227;
+  background: rgba(201, 162, 39, 0.05);
+  border: 1px solid rgba(201, 162, 39, 0.2);
   padding: 4px 8px;
   border-radius: 2px;
 }
@@ -236,7 +236,7 @@ const INSPECTOR_CSS = `
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--border-color);
-  background-color: #040404;
+  background-color: #050505;
 }
 
 .pipeline-stage {
@@ -313,7 +313,7 @@ const INSPECTOR_CSS = `
   font-size: 11px;
   font-weight: 300;
   line-height: 1.6;
-  color: #CCCCCC;
+  color: #F0F0F0;
   margin: 0;
 }
 
@@ -325,8 +325,8 @@ const INSPECTOR_CSS = `
 }
 
 .metric-card {
-  background: #020202;
-  border: 1px solid #141414;
+  background: #050505;
+  border: 1px solid #1A1A1A;
   padding: 10px;
   border-radius: 2px;
 }
@@ -346,27 +346,27 @@ const INSPECTOR_CSS = `
 }
 
 .json-viewer {
-  background-color: #020202;
+  background-color: #050505;
   border: 1px solid var(--border-color);
   padding: 16px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family);
   font-size: 10px;
   line-height: 1.5;
-  color: #A0A0A0;
+  color: rgba(240, 240, 240, 0.65);
   overflow-x: auto;
   border-radius: 2px;
   margin: 0;
 }
 
 .json-key { color: var(--gold-accent); }
-.json-string { color: #88C0D0; }
-.json-number { color: #B48EAD; }
-.json-boolean { color: #A3BE8C; }
+.json-string { color: #F0F0F0; }
+.json-number { color: #C9A227; }
+.json-boolean { color: #CC5500; }
 
 .inspector-footer {
   padding: 12px 20px;
   border-top: 1px solid var(--border-color);
-  background-color: #040404;
+  background-color: #050505;
   font-size: 9px;
   color: var(--text-muted);
   display: flex;

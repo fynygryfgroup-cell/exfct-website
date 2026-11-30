@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "United Kingdom — A Multi-Regulator Approach | RTFCT",
-  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. RTFCT unifies compliance across all of them.",
+  title: "United Kingdom — A Multi-Regulator Approach | EXFCT",
+  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. EXFCT unifies compliance across all of them.",
 };
 
 const UK_REGULATORS = [
@@ -29,7 +30,7 @@ const UK_REGULATORS = [
     name: "Ofcom",
     domain: "Communications & Media",
     enforcement: "Oversees AI use in broadcasting, telecommunications, and online content (e.g., deepfakes, misinformation).",
-    penalty: "Fines up to £250,000 or 5% of relevant revenue.",
+    penalty: "Fines up to £18M or 10% of qualifying worldwide revenue (Online Safety Act 2023).",
   },
   {
     name: "MHRA (Medicines and Healthcare Products Regulatory Agency)",
@@ -75,11 +76,11 @@ const KEY_LEGISLATION = [
   },
   {
     name: "Equality Act 2010",
-    description: "Prohibits discrimination in AI-driven decisions (e.g., hiring, lending) and requires bias audits for high-risk systems.",
+    description: "Prohibits discrimination in AI-driven decisions (e.g., hiring, lending). The Equality and Human Rights Commission may investigate systemic AI-related discrimination.",
   },
   {
     name: "Consumer Rights Act 2015",
-    description: "Holds businesses liable for AI-generated outputs that cause harm or mislead consumers (e.g., chatbots, recommendation systems).",
+    description: "Governs consumer rights for goods and services, including those delivered by AI. Misleading AI-generated outputs may constitute unfair commercial practices.",
   },
   {
     name: "Automated and Electric Vehicles Act 2018",
@@ -90,25 +91,19 @@ const KEY_LEGISLATION = [
 export default function JurisdictionsUnitedKingdomPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* Hero Section */}
-      <section className="px-8 lg:px-20 pt-32 pb-24 text-center">
-        <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
-          A Decentralized Approach
-        </p>
-        <h1 className="uppercase font-light text-[clamp(2rem,4vw,3.5rem)] leading-tight mb-8 max-w-5xl mx-auto">
-          United Kingdom: Multi-Regulator Enforcement
-        </h1>
-        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-12 leading-relaxed">
+      <PageBanner size="sub" eyebrow="Jurisdictions" title={"United Kingdom: A Multi-Regulator Approach"} tagline={"A Decentralized Approach"} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <p className="text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed">
           The UK does not have a single AI law. Instead, it relies on a decentralized framework where existing
           regulators (ICO, FCA, CMA, Ofcom, etc.) enforce AI compliance within their respective domains. This
           approach is flexible but complex, as businesses must navigate multiple regulatory expectations.
         </p>
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <Link href="/plans" className="prague-btn">
-            <span className="a-btn-line" />SEE COMPLIANCE PLANS
+            <span className="a-btn-line" />SEE PLANS
           </Link>
           <Link href="/exposure" className="prague-btn-bone">
-            <span className="a-btn-line" />CALCULATE YOUR RISK
+            <span className="a-btn-line" />CALCULATE RISK
           </Link>
         </div>
       </section>
@@ -183,29 +178,29 @@ export default function JurisdictionsUnitedKingdomPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+            EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The UK’s multi-regulator approach is complex, but RTFCT simplifies compliance. Our structural layer
+            The UK’s multi-regulator approach is complex, but EXFCT simplifies compliance. Our structural layer
             automatically adapts to sector-specific rules—whether you’re dealing with the ICO, FCA, or CMA—so
             you can deploy AI with confidence.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re ahead of the curve.
+            With EXFCT, you’re not just compliant—you’re ahead of the curve.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">
-              <span className="a-btn-line" />SEE HOW RTFCT WORKS
+              <span className="a-btn-line" />EXPLORE
             </Link>
             <Link href="/plans" className="prague-btn-bone">
-              <span className="a-btn-line" />GET COVERAGE
+              <span className="a-btn-line" />SEE PLANS
             </Link>
           </div>
         </div>

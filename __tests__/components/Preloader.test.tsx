@@ -22,10 +22,10 @@ describe('Preloader', () => {
     window.localStorage.clear();
   });
 
-  it('renders all five RTFCT letters', () => {
+  it('renders all five EXFCT letters', () => {
     renderPreloader();
     expect(screen.getByText('R')).toBeInTheDocument();
-    // T appears twice in RTFCT
+    // T appears twice in EXFCT
     const tLetters = screen.getAllByText('T');
     expect(tLetters).toHaveLength(2);
     expect(screen.getByText('F')).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(3400); });
   });
 
-  it('writes RTFCT once, slowly, without re-sweeping', () => {
+  it('writes EXFCT once, slowly, without re-sweeping', () => {
     renderPreloader();
     const r = screen.getByText('R');
     // The single pass completes with every letter lit...
@@ -113,6 +113,14 @@ describe('Preloader', () => {
     // After the pass + hold, the intro lifts and the frame is released.
     act(() => { jest.advanceTimersByTime(2400); });
     expect(document.body.classList.contains('rft-hero-intro')).toBe(false);
+  });
+
+  it('paints above the Prague chrome so the frame never flashes first', () => {
+    const { container } = renderPreloader();
+    const wrapper = container.firstChild as HTMLElement;
+    // The bars sit at z-index 120 and the body class that hides them only lands
+    // after hydration, so the curtain itself has to be the topmost layer.
+    expect(Number(wrapper.style.zIndex)).toBeGreaterThan(120);
   });
 
   it('removes the intro body class on unmount', () => {

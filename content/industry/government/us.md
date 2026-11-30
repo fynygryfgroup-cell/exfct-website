@@ -17,17 +17,17 @@ The **White House is cracking down**. In 2024, **OMB issued a memo** requiring a
 
 If you think you can **wait for clarity**, think again. By 2026, **every government AI system** will need to be **FedRAMP-compliant and AI Executive Order-ready**. And if you’re not prepared, **you’ll be left behind**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **government AI compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **government AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **AI data in FedRAMP-authorized infrastructure**, so you’re never at risk of **authorization suspension**. **Interceptor** enforces **FedRAMP and AI Executive Order policies in real time**, ensuring every AI decision is **logged, explainable, and bias-free**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every government requirement**—from **continuous monitoring to red-team testing**.
+**Sovereign Vault** stores your **AI data in single-tenant infrastructure built toward FedRAMP controls**, so your **authorization evidence is ready when you need it**. **Clearance** enforces **FedRAMP and AI Executive Order policies in real time**, ensuring every AI decision is **logged, explainable, and reviewable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every government requirement**—from **continuous monitoring to red-team testing**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Black-box AI → **FedRAMP suspension** | Explainable AI → **Authorization-ready** |
 | No bias audits → **Contract loss** | Automated audits → **Zero risk** |

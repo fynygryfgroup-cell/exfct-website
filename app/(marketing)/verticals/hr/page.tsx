@@ -5,7 +5,7 @@ import {
 } from "@/components/marketing"
 
 export const metadata: Metadata = {
-  title: "HR Enforcement — RTFCT Verticals",
+  title: "HR Enforcement — EXFCT Verticals",
   description:
     "Employment AI compliance for hiring, evaluation, and workforce management.",
 }
@@ -27,9 +27,9 @@ const dossier: EnforcementDossier = {
   ],
   scope:
     "Applies to all employers, HR technology vendors, staffing agencies, and workforce management platforms using AI for recruiting, interviewing, performance evaluation, compensation, scheduling, or termination.",
-  coverageHeading: "RTFCT HR COVERAGE",
+  coverageHeading: "EXFCT HR COVERAGE",
   coverageIntro:
-    "How the RTFCT HR Vertical meets the requirements structurally.",
+    "How the EXFCT HR Vertical meets the requirements structurally.",
   coverageItems: [
     {
       title: "ILLINOIS AI VIDEO INTERVIEW ACT (820 ILCS 42)",
@@ -117,7 +117,7 @@ const dossier: EnforcementDossier = {
     "Colorado SB 26-189 employment ADMT coverage",
     "EEOC discrimination detection and logging",
     "California CCPA ADM applicant rights enforcement",
-    "EU AI Act Article 50 high-risk system logging",
+    "EU AI Act Article 12 high-risk system logging + Article 50 transparency obligations",
     "Candidate consent management and withdrawal",
     "Bias audit trail and annual report generation",
     "Adverse action documentation and human review gates",
@@ -129,7 +129,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "HR COMPLIANCE",
     body:
-      "HR AI is not a productivity tool. It is a civil rights exposure. The RTFCT HR Vertical provides structural compliance for hiring, evaluation, and workforce management AI. Every candidate is protected. Every decision is defensible. Every audit is ready.",
+      "HR AI is not a productivity tool. It is a civil rights exposure. The EXFCT HR Vertical provides structural compliance for hiring, evaluation, and workforce management AI. Every candidate is protected. Every decision is defensible. Every audit is ready.",
   },
   vanguard: {
     heading: "THE HR VANGUARD COHORT",
@@ -139,7 +139,7 @@ const dossier: EnforcementDossier = {
   },
   customPolicy: {
     body:
-      "Have your own proprietary hiring standards or institutional diversity policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+      "Have your own proprietary hiring standards or institutional diversity policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the EXFCT enforcement layer.",
   },
 }
 

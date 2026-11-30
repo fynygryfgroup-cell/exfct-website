@@ -1,4 +1,5 @@
 "use client"
+import { PageBanner } from '@/components/templates'
 
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -8,14 +9,13 @@ const REDIRECT_DELAY_MS = 1800
 
 // Tertiary fallback when the same-origin webhook proxy (and thus the n8n
 // Factory Relay) is unreachable. Configurable inbox — see PR notes.
-const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_EMAIL = "info@exfct.com"
 
 const PLAN_LABELS: Record<string, string> = {
-  community_s: "Community S",
-  community_m: "Community M",
-  community_l: "Community L",
-  forensic: "Forensic",
-  fortress: "Fortress",
+  emergent: "Emergent",
+  practice: "Practice",
+  firm: "Firm",
+  enterprise: "Enterprise",
   sovereign: "Sovereign",
 }
 
@@ -70,25 +70,20 @@ export default function ContactPage() {
   }
 
   const fallbackMailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "RTFCT — Contact",
+    "EXFCT — Contact",
   )}&body=${encodeURIComponent(
     `Name: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
   )}`
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      {/* SECTION 1: HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-6">
-            CONTACT
-          </p>
-          <h1 className="font-montserrat text-5xl lg:text-7xl font-light mb-6 leading-tight">
-            Begin the conversation.
-          </h1>
+      <PageBanner size="section" eyebrow={"Contact"} title={"Begin the conversation."} />
+      <section className="px-8 lg:px-20 pt-16 text-center">
+        <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            RTFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
+            EXFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
+        
         </div>
       </section>
 
@@ -199,7 +194,7 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Interceptor waitlist (deploys Q4 2026) is open to existing customers.
+                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Clearance is available as an enforcement overlay on any Record tier; contact us to add it.
                 </p>
                 <a href="/plans" className="prague-btn">
                   <span className="a-btn-line" />
@@ -214,7 +209,7 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Interceptor roadmap. Five seats remain.
+                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Clearance roadmap. Five seats remain.
                 </p>
                 <a href="/vanguard" className="prague-btn">
                   <span className="a-btn-line" />
@@ -225,9 +220,9 @@ export default function ContactPage() {
               {/* GENERAL INQUIRIES */}
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { label: "PRESS", email: "press@rtfct.io" },
-                  { label: "PARTNERSHIPS", email: "partners@rtfct.io" },
-                  { label: "GENERAL", email: "info@rtfct.io" },
+                  { label: "PRESS", email: "press@exfct.com" },
+                  { label: "PARTNERSHIPS", email: "partners@exfct.com" },
+                  { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
                   <div key={i} className="border border-prague-slate/40 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">

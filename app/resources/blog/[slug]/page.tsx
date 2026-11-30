@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getBlogPost(slug)
   if (!post) return {}
   return {
-    title: `${post.title} — Blog — RTFCT`,
+    title: `${post.title} — Blog — EXFCT`,
     description: post.excerpt,
   }
 }

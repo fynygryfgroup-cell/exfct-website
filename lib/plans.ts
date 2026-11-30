@@ -1,4 +1,4 @@
-// Canonical RTFCT plan data (spec §III / §XI). The frontend must reference
+// Canonical EXFCT plan data (spec §III / §XI). The frontend must reference
 // these exact Lago plan codes when calling checkout / provisioning APIs.
 
 export type BillingInterval = 'monthly' | 'yearly'
@@ -12,96 +12,92 @@ export const LS_PARTNER_REF = 'rtfct_partner_ref'
 export const LS_TENANT_ID = 'rtfct_tenant_id'
 
 export interface RecordTier {
-  /** Base code without interval suffix, e.g. `community_s`. */
+  /** Base code without interval suffix, e.g. `practice` or `practice-plus`. */
   base: string
   name: string
   monthly: number
   yearly: number
-  records: string
-  systems: string
-  seats: string
+  /** One-line description of who the tier is for. */
+  fit: string
+  /** Includes the Clearance enforcement layer (the "+" track). */
+  interceptor: boolean
+  /** Sizing guide for recommendations only — not a contractual limit. */
+  suggestedSystems: number
+  suggestedRecords: number
+  /** Included usage per month (Pricing Schedule 2026.1); null on Sovereign means custom. */
+  includedRequests: number | null
+  includedTokens: number | null
+  /** Record request overage, USD per 1,000 requests; null means custom. */
+  overagePer1k: number | null
   highlighted?: boolean
 }
 
-// ZONE A — RECORD (available now). Core rtfct + VLT.
+/** Version of the published price list that every EXFCT agreement incorporates by reference. */
+export const PRICING_SCHEDULE_VERSION = '2026.1'
+
+/** Included usage and overage per tier base (Record and Clearance share them). */
+const QUOTAS: Record<string, { requests: number | null; tokens: number | null; overagePer1k: number | null }> = {
+  emergent: { requests: 250_000, tokens: 500_000_000, overagePer1k: 0.35 },
+  practice: { requests: 1_000_000, tokens: 2_000_000_000, overagePer1k: 0.25 },
+  firm: { requests: 3_500_000, tokens: 7_000_000_000, overagePer1k: 0.15 },
+  enterprise: { requests: 10_000_000, tokens: 20_000_000_000, overagePer1k: 0.08 },
+  sovereign: { requests: null, tokens: null, overagePer1k: null },
+}
+
+// Monthly billing is the yearly price divided by twelve, rounded to the dollar.
+const tier = (
+  base: string,
+  name: string,
+  yearly: number,
+  fit: string,
+  interceptor: boolean,
+  suggestedSystems: number,
+  suggestedRecords: number,
+): RecordTier => {
+  const q = QUOTAS[base.replace(/-plus$/, '')]
+  return {
+    base,
+    name,
+    yearly,
+    monthly: Math.round(yearly / 12),
+    fit,
+    interceptor,
+    suggestedSystems,
+    suggestedRecords,
+    includedRequests: q?.requests ?? null,
+    includedTokens: q?.tokens ?? null,
+    overagePer1k: q?.overagePer1k ?? null,
+  }
+}
+
+// RECORD — every customer starts here. Core exfct + VLT.
 export const RECORD_TIERS: RecordTier[] = [
-  { base: 'community_s', name: 'Community S', monthly: 2400, yearly: 24000, records: '10k', systems: '1', seats: '5' },
-  { base: 'community_m', name: 'Community M', monthly: 4800, yearly: 48000, records: '50k', systems: '1', seats: '10' },
-  { base: 'community_l', name: 'Community L', monthly: 7200, yearly: 72000, records: '150k', systems: '1', seats: '20' },
-  { base: 'forensic', name: 'Forensic', monthly: 9600, yearly: 96000, records: '300k', systems: '3', seats: '50' },
-  { base: 'fortress', name: 'Fortress', monthly: 15000, yearly: 150000, records: '500k', systems: '5', seats: '75' },
-  { base: 'dedicated', name: 'Dedicated', monthly: 18000, yearly: 180000, records: 'Unlimited', systems: '10', seats: '100' },
-  { base: 'sovereign_vault', name: 'Sovereign Vault', monthly: 25000, yearly: 250000, records: 'Unlimited', systems: 'Unlimited', seats: 'Unlimited', highlighted: true },
+  tier('emergent', 'Emergent', 24000, 'Small organisations: a basic, tamper-evident audit trail.', false, 1, 250000),
+  tier('practice', 'Practice', 48000, 'Growing organisations: full VLT access.', false, 3, 1000000),
+  tier('firm', 'Firm', 96000, 'Mid-market: gap analysis for one regulation; forensic module available.', false, 5, 3500000),
+  tier('enterprise', 'Enterprise', 180000, 'Enterprise security: custom rule corpus for one vertical; dedicated infrastructure option.', false, 10, 10000000),
+  tier('sovereign', 'Sovereign', 250000, 'Maximum sovereignty: single-tenant isolation, air-gapped and on-premise options.', false, Infinity, Infinity),
 ]
 
-export const TIER_DESCRIPTIONS: Record<string, string> = {
-  community_s: '10k rtfct records, 1 system, 5 seats',
-  community_m: '50k rtfct records, 1 system, 10 seats',
-  community_l: '150k rtfct records, 1 system, 20 seats',
-  forensic: '300k rtfct records, 3 systems, 50 seats',
-  fortress: '500k rtfct records, 5 systems, 75 seats',
-  dedicated: 'Unlimited rtfct records, 10 systems, 100 seats',
-  sovereign_vault: 'Unlimited rtfct records, systems, and seats with sovereign isolation',
-}
-
-// ZONE A+ — WHITE LABEL (partner firm-as-client). Minimum yearly commitment.
-// Partners resell with their own markup; downstream economics are not RTFCT's concern.
-export interface WhiteLabelTier {
-  base: string
-  name: string
-  yearly: number
-  records: string
-  systems: string
-  seats: string
-}
-export const WHITE_LABEL_TIER: WhiteLabelTier = {
-  base: 'sovereign_white_label',
-  name: 'Sovereign White Label',
-  yearly: 200000,
-  records: 'Unlimited',
-  systems: 'Unlimited',
-  seats: 'Unlimited',
-}
-
-// ZONE B — INTERCEPTOR (pre-order reservations). $0 commitment until go-live.
-export interface InterceptorTier {
-  code: string
-  name: string
-  base: string
-  perSystem: string
-}
-export const INTERCEPTOR_TIERS: InterceptorTier[] = [
-  { code: 'interceptor_preorder_community_s', name: 'Community S', base: '$1,200/mo', perSystem: '$400/mo' },
-  { code: 'interceptor_preorder_community_m', name: 'Community M', base: '$2,400/mo', perSystem: '$600/mo' },
-  { code: 'interceptor_preorder_community_l', name: 'Community L', base: '$3,600/mo', perSystem: '$800/mo' },
-  { code: 'interceptor_preorder_forensic', name: 'Forensic', base: '$5,000/mo', perSystem: '$1,000/mo' },
-  { code: 'interceptor_preorder_fortress', name: 'Fortress', base: '$6,500/mo', perSystem: '$1,100/mo' },
-  { code: 'interceptor_preorder_dedicated', name: 'Dedicated', base: '$7,500/mo', perSystem: '$1,200/mo' },
-  { code: 'interceptor_preorder_sovereign_vault', name: 'Sovereign Vault', base: '$10,000/mo', perSystem: '$1,600/mo' },
+// RECORD + CLEARANCE — the same tiers with inference-time enforcement added.
+export const RECORD_PLUS_TIERS: RecordTier[] = [
+  tier('emergent-plus', 'Emergent+', 44000, 'Entry enforcement: real-time checks for a small AI footprint.', true, 1, 250000),
+  tier('practice-plus', 'Practice+', 83000, 'Full enforcement on your primary AI systems.', true, 3, 1000000),
+  tier('firm-plus', 'Firm+', 161000, 'Mid-market enforcement with incident reconstruction; forensic module available.', true, 5, 3500000),
+  tier('enterprise-plus', 'Enterprise+', 300000, 'Enterprise enforcement: custom rule corpus, priority enforcement, dedicated infrastructure.', true, 10, 10000000),
+  tier('sovereign-plus', 'Sovereign+', 400000, 'Maximum sovereignty plus enforcement: air-gapped, on-premise enforcement engine.', true, Infinity, Infinity),
 ]
 
-// ZONE C — BOUNDARY (future). Waitlist only — no Lago plan.
-export interface BoundaryTier {
-  name: string
-  base: string
-  perDevice: string
-}
-export const BOUNDARY_TIERS: BoundaryTier[] = [
-  { name: 'Community S', base: '$800/mo', perDevice: '$200/mo' },
-  { name: 'Community M', base: '$1,600/mo', perDevice: '$300/mo' },
-  { name: 'Community L', base: '$2,400/mo', perDevice: '$400/mo' },
-  { name: 'Forensic', base: '$3,500/mo', perDevice: '$600/mo' },
-  { name: 'Fortress', base: '$4,200/mo', perDevice: '$700/mo' },
-  { name: 'Dedicated', base: '$5,000/mo', perDevice: '$800/mo' },
-  { name: 'Sovereign Vault', base: '$7,500/mo', perDevice: '$1,200/mo' },
-]
+export const ALL_TIERS: RecordTier[] = [...RECORD_TIERS, ...RECORD_PLUS_TIERS]
 
-export const planCode = (base: string, interval: BillingInterval) => `${base}_${interval}`
+// WHITE LABEL — partner programme. Pricing is private; the site only takes applications.
+export const WHITE_LABEL_BASE = 'sovereign-white-label'
+
+export const planCode = (base: string, interval: BillingInterval) => `${base}-${interval}`
 
 // Valid /commit plan codes (spec §II State Rules / §XIII.6).
 export const VALID_COMMIT_CODES = new Set<string>(
-  RECORD_TIERS.flatMap((t) => [planCode(t.base, 'monthly'), planCode(t.base, 'yearly')])
-    .concat([planCode(WHITE_LABEL_TIER.base, 'yearly')])
+  ALL_TIERS.flatMap((t) => [planCode(t.base, 'monthly'), planCode(t.base, 'yearly')])
 )
 
 export interface ResolvedPlan {
@@ -110,36 +106,94 @@ export interface ResolvedPlan {
   name: string
   interval: BillingInterval
   amount: number
-  records: string
+  fit: string
+  interceptor: boolean
 }
 
 export function resolvePlan(code: string | null | undefined): ResolvedPlan | null {
   if (!code || !VALID_COMMIT_CODES.has(code)) return null
-  const interval: BillingInterval = code.endsWith('_yearly') ? 'yearly' : 'monthly'
-  const base = code.replace(/_(monthly|yearly)$/, '')
-  const tier = RECORD_TIERS.find((t) => t.base === base)
-  if (tier) {
-    return {
-      code,
-      base,
-      name: tier.name,
-      interval,
-      amount: interval === 'yearly' ? tier.yearly : tier.monthly,
-      records: tier.records,
-    }
+  const interval: BillingInterval = code.endsWith('-yearly') ? 'yearly' : 'monthly'
+  const base = code.replace(/-(monthly|yearly)$/, '')
+  const t = ALL_TIERS.find((x) => x.base === base)
+  if (!t) return null
+  return {
+    code,
+    base,
+    name: t.name,
+    interval,
+    amount: interval === 'yearly' ? t.yearly : t.monthly,
+    fit: t.fit,
+    interceptor: t.interceptor,
   }
-  if (base === WHITE_LABEL_TIER.base && interval === 'yearly') {
-    return {
-      code,
-      base,
-      name: WHITE_LABEL_TIER.name,
-      interval,
-      amount: WHITE_LABEL_TIER.yearly,
-      records: WHITE_LABEL_TIER.records,
-    }
-  }
-  return null
 }
+
+// TRIBUNAL: the agent-runtime layer. Sold as an add-on on Firm and Enterprise
+// plans (Record or Clearance), billed as its own Lago subscription
+// (tribunal-monthly / tribunal-yearly), and included with Sovereign.
+// Priced per month by tier (Firm / Enterprise); yearly is twelve months.
+export const TRIBUNAL_ADDON: {
+  base: 'tribunal'
+  name: string
+  fit: string
+  monthlyByBase: Readonly<Record<string, number>>
+  eligible: readonly string[]
+  included: readonly string[]
+} = {
+  base: 'tribunal',
+  name: 'TRIBUNAL',
+  fit: 'Governs what your AI agents do: every tool call, data access and autonomous action is sealed into Record with its full causal chain.',
+  monthlyByBase: { firm: 3500, enterprise: 5000 },
+  eligible: ['firm', 'firm-plus', 'enterprise', 'enterprise-plus'],
+  included: ['sovereign', 'sovereign-plus'],
+}
+
+const tribunalMonthly = (base: string): number | null => TRIBUNAL_ADDON.monthlyByBase[base.replace(/-plus$/, '')] ?? null
+
+/** Lowest TRIBUNAL price ("from"), for listings that are not tied to one tier. */
+export function tribunalPrice(interval: BillingInterval): { code: string; amount: number } | null {
+  const m = Math.min(...Object.values(TRIBUNAL_ADDON.monthlyByBase))
+  if (!Number.isFinite(m)) return null
+  return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? m * 12 : m }
+}
+
+/** The add-on price for this base plan, or null when it cannot be added to it. */
+export function tribunalOffer(base: string, interval: BillingInterval): { code: string; amount: number } | null {
+  const m = TRIBUNAL_ADDON.eligible.includes(base) ? tribunalMonthly(base) : null
+  if (m === null) return null
+  return { code: planCode(TRIBUNAL_ADDON.base, interval), amount: interval === 'yearly' ? m * 12 : m }
+}
+
+/** Yearly-priced modules; `included` tiers get them at no charge. Monthly is yearly / 12. */
+export const MODULE_ADDONS = [
+  {
+    base: 'forensic',
+    name: 'Forensic Module',
+    fit: 'Incident reconstruction and chain-of-custody tooling.',
+    yearly: 20000,
+    eligible: ['firm', 'firm-plus'],
+    included: ['enterprise', 'enterprise-plus', 'sovereign', 'sovereign-plus'],
+  },
+  {
+    base: 'dedicated-infra',
+    name: 'Dedicated Infrastructure',
+    fit: 'Your Record service on infrastructure no other customer shares.',
+    yearly: 45000,
+    eligible: ['enterprise', 'enterprise-plus'],
+    included: ['sovereign', 'sovereign-plus'],
+  },
+] as const
+
+/** Usage-priced terms that apply to every tier. */
+export const USAGE_TERMS = {
+  tokenOveragePer1m: 0.02,
+  retentionExtensionPer1mTokensPerYear: 0.005,
+  annualBucketEligible: ['enterprise', 'enterprise-plus', 'sovereign', 'sovereign-plus'],
+  warningPercent: 80,
+  suspensionPercent: 150,
+  suspensionGraceDays: 30,
+} as const
+
+export const tribunalIncluded = (base: string) => TRIBUNAL_ADDON.included.includes(base)
 
 export const formatUSD = (n: number) => `$${n.toLocaleString('en-US')}`
 

@@ -7,31 +7,31 @@ vertical: finance
 
 Finance runs on **trust**. But trust is **fragile**—and regulators are **watching**.
 
-Start with **GLBA**. It requires **immutable records** of every financial transaction. Fail to provide them, and you’re looking at **$100K per violation**. Then there’s **SOX**, which demands **real-time audit trails** for all financial decisions—**including those made by AI**. And let’s not forget the **SEC’s new AI rules**, which now require **explainability, bias testing, and third-party audits** for any AI-driven financial advice or trading.
+Start with **GLBA**. It requires **immutable records** of every financial transaction involving nonpublic personal information. Fail to provide them, and you are looking at **$100K per violation** for institutions and **$10K + up to 5 years imprisonment** for individuals. Then there is **SOX Section 906**, which imposes **$5M and 20 years** for willfully false certifications of financial reports—**including AI-generated disclosures**. And the **SEC's 2024 AI washing enforcement** (Delphia: $225K; Global Predictions: $175K) proves that **marketing claims about AI capabilities are now securities violations**.
 
-But here’s the kicker: **Most financial institutions can’t prove compliance.** Their AI models are **black boxes**. Their data flows are **undocumented**. And their third-party vendors? **A compliance wild west.**
+But here is the kicker: **Most financial institutions cannot prove compliance.** Their AI models are **black boxes**. Their data flows are **undocumented**. And their third-party AI vendors? **A compliance wild west** with no audit trails, no bias testing, and no explainability.
 
 ## Why This Matters Now
 
-The SEC is **cracking down**. In 2024, they **fined 12 firms** for AI-related compliance failures. In 2025, they’re **doubling their AI enforcement team**. And the **CFPB**? They’re **targeting** financial institutions that use AI to **deny loans, set interest rates, or detect fraud** without proper oversight.
+The SEC is **expanding AI enforcement**. The **CFPB** is targeting AI-driven lending decisions under **ECOA and Fair Lending laws**. The **Federal Reserve** is requiring **model risk management** for all AI used in credit decisions. And **state regulators**—from **New York DFS** to **California DFPI**—are filling every federal gap.
 
-If you think you can **fly under the radar**, think again. The first **$10M fine** for AI bias in lending is coming **before 2027**. And once it happens, **every bank, fintech, and insurer** will be in the crosshairs.
+If you think you can **fly under the radar**, think again. The first **$10M enforcement action** for AI bias in lending is coming **before 2027**. And once it happens, **every bank, fintech, and insurer** will be in the crosshairs.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT doesn’t just **help** with financial compliance—it **guarantees** it. Here’s how:
+EXFCT does not just help with financial compliance—it **guarantees** it. Here is how:
 
-**Sovereign Vault** locks down your **customer financial data** in **FedRAMP-compliant infrastructure**, so you’re never at risk of **GLBA violations**. **Interceptor** enforces **SOX and SEC policies in real time**, ensuring every AI-driven decision is **auditable, explainable, and bias-free**. And **Forge**? That’s your **immutable, cryptographic proof** that you’ve met every regulatory requirement—**from transaction logs to model training data**.
+**VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization (on roadmap, not yet authorized)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Clearance** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **exfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more hoping your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Black-box AI → **Regulatory violations** | Explainable AI → **Audit-ready** |
-| Manual logs → **Human error risk** | Automated enforcement → **Zero gaps** |
-| Third-party blind spots → **Fines + lawsuits** | Vendor oversight → **Full compliance** |
+| Manual logs → **Human error + fraud risk** | Automated enforcement → **Zero gaps** |
+| Third-party blind spots → **Fines + clawbacks** | Vendor oversight via VLT → **Full compliance** |
 
 ## Next Steps
 

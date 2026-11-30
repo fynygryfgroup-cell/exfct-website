@@ -1,9 +1,9 @@
 /**
  * First-visit detection for the home page.
  *
- * A first-time visitor gets the narrative: the RTFCT intro, then the split
- * slider. Every visit after that lands straight on the executive grid so the
- * deck is never a toll gate. The marker is a cookie rather than localStorage so
+ * Every arrival opens on the split slider; the marker only decides whether the
+ * EXFCT intro plays in full or as a short curtain. It is a cookie rather than
+ * localStorage so
  * it survives in browsers that partition or clear web storage more eagerly,
  * with localStorage as a fallback when cookies are refused.
  */
@@ -30,9 +30,3 @@ export function markVisited(): void {
   }
 }
 
-/** `/?deck` always forces the full opener, so the narrative stays demoable. */
-export function deckForced(): boolean {
-  if (typeof window === 'undefined') return false
-  const params = new URLSearchParams(window.location.search)
-  return params.has('deck')
-}

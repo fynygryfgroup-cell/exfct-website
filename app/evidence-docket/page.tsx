@@ -1,9 +1,10 @@
+import { PageBanner } from '@/components/templates'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Evidence Docket — RTFCT',
-  description: 'The RTFCT evidence docket: proof pack artifacts, ledger specifications, and the sample contractual record.',
+  title: 'Evidence Docket — EXFCT',
+  description: 'The EXFCT evidence docket: proof pack artifacts, ledger specifications, and the sample contractual record.',
 }
 
 const GOLD = '#C9A227'
@@ -15,11 +16,11 @@ const DOCKET = [
   },
   {
     heading: 'Ledger Specification',
-    body: 'SHA3-256 signing and chaining over every captured inference event, producing court-ready artifacts whose integrity is verifiable without RTFCT.',
+    body: 'SHA3-256 signing and chaining over every captured inference event, producing tamper-evident artifacts whose integrity is verifiable without EXFCT.',
   },
   {
     heading: 'Retention Anchor',
-    body: 'A mandatory 1,095-day (three-year) immutable retention window on every record, matching the longest common discovery horizon across covered jurisdictions.',
+    body: 'A 1,095-day (three-year) retention window on every record by design. It meets Colorado SB 26-189’s three-year requirement and exceeds the EU AI Act’s six-month minimum; HIPAA, DORA and SOX windows are longer and are supplemented.',
   },
   {
     heading: 'Jurisdiction Mapping',
@@ -30,15 +31,12 @@ const DOCKET = [
 export default function EvidenceDocketPage() {
   return (
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif] min-h-full">
+      <PageBanner size="sub" eyebrow={"Resources"} title={"The Evidence Docket"} />
       <section className="px-8 lg:px-20 pt-16 pb-12 max-w-5xl">
-        <p className="text-sm font-light tracking-[0.2em] uppercase mb-6" style={{ color: GOLD }}>
-          04 — Evidence Docket
-        </p>
-        <h1 className="uppercase font-light leading-[1.08] mb-6 text-[clamp(2rem,4.5vw,3.5rem)]">
-          The Evidence Docket
-        </h1>
-        <p className="text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
-          Everything RTFCT produces is designed to be handed to a regulator, an auditor, or a court
+        
+        
+        <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
+          Everything EXFCT produces is designed to be handed to a regulator, an auditor, or a court
           without translation. The docket is where those artifacts and their specifications live.
         </p>
       </section>
@@ -68,6 +66,14 @@ export default function EvidenceDocketPage() {
               Start with a plan
             </Link>
             .
+          </p>
+          <p className="text-sm text-white/70 mt-6">
+            Enforcement analysis lives in{' '}
+            <Link href="/docket" className="underline" style={{ color: GOLD }}>
+              the Docket
+            </Link>
+            : Statutory Autopsies of actual AI enforcement actions, with the log structure that
+            would have answered the examiner.
           </p>
           <p className="text-sm text-white/70 mt-6">
             Vault specifications are documented on the{' '}

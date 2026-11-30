@@ -10,8 +10,8 @@ Recent developments include:"
 AI compliance regulations are evolving rapidly, with new laws, enforcement actions, and guidance issued monthly. Organizations that fail to stay updated risk fines, lawsuits, and reputational damage.
 Recent developments include:
 
-- Colorado SB 24-205: Effective July 1, 2026, with $20K per violation for AI governance failures.
-- EU AI Act: Enforcement begins for high-risk AI systems, with €35M fines for non-compliance.
+- Colorado SB 26-189 (ADMT): Effective January 1, 2027, with up to $20K per violation under the Colorado Consumer Protection Act.
+- EU AI Act: High-risk enforcement moves to December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)), with penalties up to €15M or 3% of global turnover for high-risk system non-compliance (Article 99(4)), and up to €35M or 7% for prohibited practices (Article 99(3)).
 - FTC Guidance: New AI-specific rules for unfair or deceptive practices.
 - HHS Audits: Expanded HIPAA audits for AI systems in healthcare.
 
@@ -33,9 +33,9 @@ Organizations encounter the following gaps:
 - Gap Analyses: Without automated tools, organizations miss critical compliance gaps.
 - Training Gaps: Employees and vendors unaware of new requirements increase risk.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
+EXFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 
 - Regulatory Feed: Real-time updates on new laws, enforcement actions, and guidance.
 - Gap Analysis Tools: Automated assessments to identify missing controls.
@@ -44,7 +44,7 @@ RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 
 July 2026 Updates:
 
-- Colorado SB 24-205: Effective July 1, 2026.
+- Colorado SB 26-189 (ADMT): Effective January 1, 2027.
 - EU AI Act: Enforcement begins for high-risk AI systems.
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.

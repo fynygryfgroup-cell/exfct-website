@@ -26,7 +26,7 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
-  // The RTFCT intro animation is the ONLY frameless surface. Hide the universal
+  // The EXFCT intro animation is the ONLY frameless surface. Hide the universal
   // Prague top/bottom bars while it holds the screen, then release them as the
   // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {
@@ -56,8 +56,13 @@ export default function Preloader({ onComplete }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center"
+      className="rft-intro fixed inset-0 bg-[#050505] flex items-center justify-center"
       style={{
+        // Above the Prague chrome (z-120), not below it: the overlay is in the
+        // prerendered HTML, so sitting above the bars means the first paint is
+        // already pure void — no glimpse of the frame before the class that
+        // hides it lands after hydration.
+        zIndex: 130,
         transform: out ? 'translateY(-100%)' : 'translateY(0)',
         transition: out ? `transform ${exitMs}ms cubic-bezier(0.77,0,0.175,1)` : 'none',
       }}

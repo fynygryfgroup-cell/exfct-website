@@ -223,6 +223,45 @@ export function getWhitepaper(slug: string): Whitepaper | undefined {
   return getWhitepapers().find((w) => w.slug === slug)
 }
 
+// --------------------------------------------------------------------- docket
+
+export interface DocketEntry extends MarkdownDoc {
+  title: string
+  headline: string
+  docketNumber: string
+  docketDate: string
+  category: string
+  enforcementBody: string
+  summary: string
+  nextSlug: string
+  nextTitle: string
+}
+
+export function getDocketEntries(): DocketEntry[] {
+  const dir = path.join(CONTENT_ROOT, 'docket')
+  return listMarkdown(dir)
+    .map((file) => {
+      const doc = readDoc(path.join(dir, file), file.replace(/\.md$/, ''))
+      return {
+        ...doc,
+        title: str(doc.data, 'title', doc.slug),
+        headline: str(doc.data, 'headline', str(doc.data, 'title', doc.slug)),
+        docketNumber: str(doc.data, 'docketNumber'),
+        docketDate: str(doc.data, 'docketDate'),
+        category: str(doc.data, 'category', 'Statutory Autopsy'),
+        enforcementBody: str(doc.data, 'enforcementBody'),
+        summary: str(doc.data, 'summary'),
+        nextSlug: str(doc.data, 'nextSlug'),
+        nextTitle: str(doc.data, 'nextTitle'),
+      }
+    })
+    .sort((a, b) => (a.docketNumber < b.docketNumber ? 1 : -1))
+}
+
+export function getDocketEntry(slug: string): DocketEntry | undefined {
+  return getDocketEntries().find((entry) => entry.slug === slug)
+}
+
 // ------------------------------------------------------------------- industry
 
 export function getVerticals(): Vertical[] {

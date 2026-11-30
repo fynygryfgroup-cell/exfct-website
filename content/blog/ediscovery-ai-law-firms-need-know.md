@@ -12,7 +12,7 @@ Failure to comply with eDiscovery requests can result in:
 Sanctions (e.g., adverse inference rulings, case dismissals).
 Monetary penalties (e.g., fines for spoliation of evidence).
 Reputational damage (e.g., loss of client trust).
-In In re Adobe Inc. Privacy Litigation (2021), the court sanctioned Adobe for failing to produce AI-generated logs, demonstrating the legal risks of black-box systems.
+In December 2021, J.P. Morgan Securities admitted to widespread recordkeeping failures and paid $200 million ($125M to the SEC, $75M to the CFTC). From at least January 2018 through November 2020, employees at every level — including managing directors — discussed securities business on personal devices and messaging apps, and none of those records were preserved. The firm had policies prohibiting off-channel communications; what it lacked was system-enforced capture. The penalty was for the missing records themselves.
 
 ## STRUCTURAL REQUIREMENTS
 
@@ -32,13 +32,13 @@ Law firms and their clients encounter the following eDiscovery gaps:
 - Lack of Searchability: AI-generated data stored in unindexed formats (e.g., proprietary databases) cannot be efficiently searched.
 - Spoliation Risks: Organizations that purge AI logs before the legal retention period expires violate eDiscovery rules.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures eDiscovery compliance through:
+EXFCT ensures eDiscovery compliance through:
 
 - Forge: Provides immutable, searchable audit trails for all AI interactions, meeting FRCP Rule 37(e) requirements.
 - Sovereign Vault: Stores AI-generated data in a litigation-ready format, ensuring chain of custody.
-- Interceptor: Enforces real-time logging policies, ensuring all interactions are recorded for eDiscovery.
+- Clearance: Enforces real-time logging policies, ensuring all interactions are recorded for eDiscovery.
 - Gateway: Centralizes data collection and production for litigation holds.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)

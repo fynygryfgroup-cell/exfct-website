@@ -31,12 +31,12 @@ Edtech companies encounter the following gaps:
 - Black-Box AI: Systems lacking explainability or audit trails cannot prove compliance with FERPA or COPPA.
 - Data Retention: Companies that fail to delete data upon request violate both FERPA and COPPA.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures FERPA and COPPA compliance through:
+EXFCT ensures FERPA and COPPA compliance through:
 
 - Forge: Immutable audit trails for all AI interactions involving student data.
-- Interceptor: Enforces real-time parental consent and data protection policies at the API level.
+- Clearance: Enforces real-time parental consent and data protection policies at the API level.
 - Sovereign Vault: Stores student data in FERPA/COPPA-compliant infrastructure with encryption.
 - Gateway: Centralizes compliance reporting for FERPA, COPPA, and other edtech regulations.
 

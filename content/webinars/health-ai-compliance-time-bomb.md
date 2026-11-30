@@ -16,7 +16,7 @@ The full slide script follows. Video hosting is being provisioned; the slide dec
 - **Subhead**: Why Waiting Until 2027 Will Cost You Millions
 
 Narration:
-> "Healthcare is at a crossroads. AI is transforming diagnostics, treatment, and patient care—but **compliance is lagging behind**. By the end of 2027, the regulatory landscape will look **radically different**, and organizations that haven’t prepared will face **fines, lawsuits, and lost contracts**. This isn’t fearmongering. It’s **inevitable**. Today, we’ll show you **what’s coming**, **why it matters**, and **how RTFCT can future-proof your organization**—before it’s too late."
+> "Healthcare is at a crossroads. AI is transforming diagnostics, treatment, and patient care—but **compliance is lagging behind**. By the end of 2027, the regulatory landscape will look **radically different**, and organizations that haven’t prepared will face **fines, lawsuits, and lost contracts**. This isn’t fearmongering. It’s **inevitable**. Today, we’ll show you **what’s coming**, **why it matters**, and **how EXFCT can future-proof your organization**—before it’s too late."
 
 ## SLIDE 02 — The AI Revolution in Healthcare
 
@@ -41,12 +41,12 @@ Narration:
 ## SLIDE 04 — The Regulatory Patchwork (2026)
 
 - **US**:
-  - **HIPAA**: $1.5M/year fines for willful neglect.
-  - **State Laws**: Colorado SB 24-205 ($20K/violation), California CCPA ($10K/incident).
+  - **HIPAA**: up to $2.19M/year per identical provision for willful neglect (Tier 4, 2026 inflation-adjusted).
+  - **State Laws**: Colorado SB 26-189 (ADMT, up to $20K/violation), California CCPA ($10K/incident).
   - **FTC**: Cracking down on AI bias and unfair practices.
 - **EU**:
   - **GDPR**: €20M or 4% global revenue fines.
-  - **EU AI Act (2026)**: €35M or 7% global revenue for high-risk AI (Annex I = healthcare).
+  - **EU AI Act (Dec 2027 / Aug 2028)**: up to €15M or 3% global revenue for high-risk AI non-compliance (Article 99(4)); medical-device AI falls under Annex I from August 2, 2028.
 - **Global**: UK, Canada, and APAC following suit with similar frameworks.
 
 Narration:
@@ -68,7 +68,7 @@ Narration:
   - **Expanded HIPAA**: Stricter rules for AI/ML in healthcare.
   - **State Laws**: More states adopting **AI-specific regulations** (e.g., New York, Texas).
 - **EU**:
-  - **EU AI Act Enforcement**: Full implementation + first **€35M fines**.
+  - **EU AI Act Enforcement**: Annex III high-risk obligations apply from December 2, 2027 (deferred by the Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)).
   - **GDPR Updates**: New rules for **AI and biometric data**.
 - **Global**:
   - **UN AI Resolution**: Potential global framework.
@@ -79,11 +79,11 @@ Narration:
 
 ## SLIDE 07 — The 2027 Scenario
 
-- **Without RTFCT**:
+- **Without EXFCT**:
   - No evidence of compliance efforts.
   - Maximum penalties for violations.
   - Lost contracts to competitors with **proven compliance**.
-- **With RTFCT**:
+- **With EXFCT**:
   - **1,095-day forensic record** of good-faith efforts.
   - Reduced penalties (regulators **reward proactive compliance**).
   - **Competitive advantage** in bidding for contracts.
@@ -91,29 +91,29 @@ Narration:
 Narration:
 > "Here’s the **nightmare scenario** for 2027: You’re hit with a **compliance violation**. Regulators ask for your **audit trails**, your **policy enforcement logs**, your **proof of good-faith efforts**. And you have **nothing**. No evidence. No defense. **Maximum penalties**. Meanwhile, your competitors—**the ones who prepared**—are winning contracts because they can **prove** they’re compliant. That’s the **cliff** we’re heading toward."
 
-## SLIDE 08 — RTFCT’s Solution
+## SLIDE 08 — EXFCT’s Solution
 
 - **Sovereign Vault**: Dedicated, **region-specific infrastructure** for PHI (US/EU).
-- **Interceptor**: **Real-time policy enforcement** at inference time.
+- **Clearance**: **Real-time policy enforcement** at inference time.
 - **Forge**: **Immutable audit trails** for all AI-PHI interactions.
 - **Gateway**: **Unified compliance** across all jurisdictions.
 
 Narration:
-> "RTFCT doesn’t just **help** with compliance—it **guarantees** it. Our **Sovereign Vault** ensures your PHI stays in the right region, under the right laws. **Interceptor** enforces your policies **in real time**, so you never process data improperly. **Forge** creates **immutable, cryptographic proof** of every AI interaction. And **Gateway** ties it all together, so you’re **covered no matter where you operate**."
+> "EXFCT doesn’t just **help** with compliance—it **guarantees** it. Our **Sovereign Vault** ensures your PHI stays in the right region, under the right laws. **Clearance** enforces your policies **in real time**, so you never process data improperly. **Forge** creates **immutable, cryptographic proof** of every AI interaction. And **Gateway** ties it all together, so you’re **covered no matter where you operate**."
 
-## SLIDE 09 — The RTFCT Advantage
+## SLIDE 09 — The EXFCT Advantage
 
 - **Pre-Enforcement**: Start **now** to build your **compliance history**.
 - **Cost-Effective**: **$24K–$250K/year** vs. **millions in fines**.
 - **ROI**: **10x–4,000x** return on investment (avoiding just **one violation** pays for itself).
 
 Narration:
-> "The best part? **You don’t have to wait**. RTFCT’s **pre-enforcement architecture** lets you **start building your compliance history today**. For less than the cost of **one violation**, you get **peace of mind**, **competitive advantage**, and **future-proofing** against whatever 2027 throws at you."
+> "The best part? **You don’t have to wait**. EXFCT’s **pre-enforcement architecture** lets you **start building your compliance history today**. For less than the cost of **one violation**, you get **peace of mind**, **competitive advantage**, and **future-proofing** against whatever 2027 throws at you."
 
 ## SLIDE 10 — The Choice Is Yours
 
 - **Option 1**: Do nothing. **Risk fines, lawsuits, and irrelevance by 2027.**
-- **Option 2**: Start with RTFCT. **Future-proof your organization today.**
+- **Option 2**: Start with EXFCT. **Future-proof your organization today.**
 
 Narration:
 > "So here’s the question: **What’s your move?** Do you **gamble** that regulators won’t come for you? Or do you **act now** to ensure you’re **prepared, protected, and ahead of the curve**? The choice is yours—but the clock is **ticking**."
@@ -122,7 +122,7 @@ Narration:
 
 - [Request a compliance review](/contact)
 - [Download the webinar slides](/downloads/webinars/health-ai-compliance-time-bomb.pdf)
-- [Explore RTFCT for healthcare](/resources/industry/healthcare)
+- [Explore EXFCT for healthcare](/resources/industry/healthcare)
 
 Narration:
 > "Ready to **future-proof** your healthcare AI? **Book a free compliance audit** to see where you stand. Or **download the slides** to share with your team. Either way, **don’t wait until 2027** to start thinking about this. **The time is now.**"

@@ -3,7 +3,7 @@ import { render, act } from '@testing-library/react'
 import JurisdictionsHandoff from '@/components/JurisdictionsHandoff'
 
 // The hand-off overlay must never cover the universal Prague bars: it is inset
-// to the reserved rails (96px top, 64/120px bottom) and sits below the bars'
+// to the reserved rails and sub-nav bars (132px top, 100/156px bottom) and sits below the bars'
 // z-index (120), so the chrome stays visible and unmoved during the transition.
 describe('JurisdictionsHandoff', () => {
   beforeEach(() => jest.useFakeTimers())
@@ -27,8 +27,8 @@ describe('JurisdictionsHandoff', () => {
   it('insets the overlay to the reserved Prague rails instead of covering the viewport', () => {
     const { container } = render(<JurisdictionsHandoff onComplete={jest.fn()} />)
     const sheet = css(container)
-    expect(sheet).toContain('.rft-ho{position:fixed;top:96px;bottom:64px;left:0;right:0;')
-    expect(sheet).toContain('@media (min-width:1024px){.rft-ho{bottom:120px;}}')
+    expect(sheet).toContain('.rft-ho{position:fixed;top:132px;bottom:100px;left:0;right:0;')
+    expect(sheet).toContain('@media (min-width:1024px){.rft-ho{bottom:156px;}}')
     expect(sheet).not.toContain('.rft-ho{position:fixed;inset:0;')
   })
 

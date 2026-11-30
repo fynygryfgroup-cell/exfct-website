@@ -4,7 +4,7 @@ subtitle: "The architecture of active compliance versus passive monitoring"
 order: 3
 published: 2026-07-28
 abstract: |
-  AI compliance architectures fall into two postures. Passive Monitoring, implemented as a Sidecar, logs the input and output after the model has already executed the query, and relies on a later audit to detect violations. Active Enforcement, implemented as an Interceptor, evaluates the query against policy before it reaches the model, blocks or allows it in real time, and writes cryptographic evidence of the decision.
+  AI compliance architectures fall into two postures. Passive Monitoring, implemented as a Sidecar, logs the input and output after the model has already executed the query, and relies on a later audit to detect violations. Active Enforcement, implemented as an Clearance, evaluates the query against policy before it reaches the model, blocks or allows it in real time, and writes cryptographic evidence of the decision.
 
   This paper compares the two architectures on data flow, latency, failure modes, evidentiary weight, and total cost, and sets out the migration path from sidecar logging to inference-time enforcement.
 ---
@@ -17,7 +17,7 @@ abstract: |
 ### Overview
 AI compliance and security architectures fall into two fundamental postures: **Passive Monitoring** and **Active Enforcement**. The distinction lies in when and how compliance is evaluated relative to the AI inference process.
 
-Passive Monitoring, typically implemented as a Sidecar, operates after the AI model has executed a query. It logs the input, output, and metadata for later review, relying on human or automated audits to detect violations. Active Enforcement, implemented as an Interceptor, operates before the query reaches the model. It evaluates the query against pre-defined policies and either blocks or allows it in real time, with cryptographic evidence of the decision.
+Passive Monitoring, typically implemented as a Sidecar, operates after the AI model has executed a query. It logs the input, output, and metadata for later review, relying on human or automated audits to detect violations. Active Enforcement, implemented as an Clearance, operates before the query reaches the model. It evaluates the query against pre-defined policies and either blocks or allows it in real time, with cryptographic evidence of the decision.
 
 ### Architectural Descriptions
 
@@ -31,9 +31,9 @@ Passive Monitoring, typically implemented as a Sidecar, operates after the AI mo
   - Evidence is stored in alterable logs (e.g., database entries).
   - Compliance gaps exist between execution and audit.
 
-#### Active Enforcement (Interceptor Posture)
+#### Active Enforcement (Clearance Posture)
 - **Data Flow**:
-  Application sends query to Interceptor → Interceptor evaluates query against pre-compiled policies → If compliant, Interceptor signs the query and forwards it to the AI model → If non-compliant, Interceptor blocks the query and returns a cryptographic artifact proving the decision.
+  Application sends query to Clearance → Clearance evaluates query against pre-compiled policies → If compliant, Clearance signs the query and forwards it to the AI model → If non-compliant, Clearance blocks the query and returns a cryptographic artifact proving the decision.
 
 - **Latency Impact**: Real-time evaluation adds minimal overhead, optimized for instantaneous decision-making.
 - **Failure Modes**:
@@ -52,14 +52,14 @@ Passive Monitoring, typically implemented as a Sidecar, operates after the AI mo
 [DATABASE] ---AUDIT---> [COMPLIANCE TEAM]
 ```
 
-#### Active Enforcement (Interceptor Posture)
+#### Active Enforcement (Clearance Posture)
 ```
-[APPLICATION] ---QUERY---> [INTERCEPTOR]
-[INTERCEPTOR] ---EVALUATE---> [POLICY ENGINE]
-[POLICY ENGINE] ---ALLOW/BLOCK---> [INTERCEPTOR]
-[INTERCEPTOR] ---SIGNED QUERY---> [AI MODEL]
+[APPLICATION] ---QUERY---> [CLEARANCE]
+[CLEARANCE] ---EVALUATE---> [POLICY ENGINE]
+[POLICY ENGINE] ---ALLOW/BLOCK---> [CLEARANCE]
+[CLEARANCE] ---SIGNED QUERY---> [AI MODEL]
 [AI MODEL] ---RESPONSE---> [APPLICATION]
-[INTERCEPTOR] ---ARTIFACT---> [CRYPTOGRAPHIC LOG]
+[CLEARANCE] ---ARTIFACT---> [CRYPTOGRAPHIC LOG]
 ```
 
 ---
@@ -71,7 +71,7 @@ A common objection to Active Enforcement is the assumption that real-time policy
 
 However, modern architectures optimize for performance through:
 - Edge deployment: Policies are evaluated at the edge, close to the application.
-- Policy pre-compilation: Policies are compiled into executable bytecode and loaded into the Interceptor at startup.
+- Policy pre-compilation: Policies are compiled into executable bytecode and loaded into the Clearance at startup.
 - Cryptographic signing at the gateway: Occurs at the edge, not in a remote service.
 
 ### Comparative ROI
@@ -94,12 +94,12 @@ When Passive Monitoring fails, the consequences are severe:
 
 ### Active Enforcement: The "Prevent and Prove" Model
 When Active Enforcement fails, the system defaults to a secure state:
-1. **Block by Default**: If the Interceptor cannot evaluate a policy, it blocks the query and returns a cryptographic artifact proving the failure.
+1. **Block by Default**: If the Clearance cannot evaluate a policy, it blocks the query and returns a cryptographic artifact proving the failure.
 2. **Allow with Artifact**: If the query is compliant, it is signed and forwarded. The signature serves as tamper-proof evidence of compliance.
 3. **No Compliance Gap**: Non-compliant queries are never executed.
 
 ### Failure Mode Comparison
-| Failure Mode               | Passive Monitoring (Sidecar Posture) | Active Enforcement (Interceptor Posture) |
+| Failure Mode               | Passive Monitoring (Sidecar Posture) | Active Enforcement (Clearance Posture) |
 |----------------------------|---------------------------------------|------------------------------------------|
 | Query Executed?            | Yes                                   | No                                       |
 | Evidence Tamperable?       | Yes (database logs)                   | No (cryptographic artifact)              |
@@ -117,13 +117,13 @@ Traditional compliance relies on:
 - **Subjectivity**: Interpretations of policies can vary, leading to inconsistent enforcement.
 
 ### Policy as Executable Code
-The Interceptor posture treats policies as executable rules, evaluated at inference time:
+The Clearance posture treats policies as executable rules, evaluated at inference time:
 1. **Policy Language**: Policies are written in a structured format for machine evaluation.
-2. **Pre-Compilation**: Policies are compiled and loaded into the Interceptor at startup.
-3. **Runtime Evaluation**: The Interceptor evaluates the compiled policy against each query before execution.
+2. **Pre-Compilation**: Policies are compiled and loaded into the Clearance at startup.
+3. **Runtime Evaluation**: The Clearance evaluates the compiled policy against each query before execution.
 
 ### The Difference: "We Have a Policy" vs. "The System Cannot Execute a Non-Compliant Query"
-| Approach                     | Human-Interpreted Policy | Policy as Code (Interceptor Posture) |
+| Approach                     | Human-Interpreted Policy | Policy as Code (Clearance Posture) |
 |------------------------------|---------------------------|--------------------------------------|
 | Enforcement                  | Manual                    | Automatic                            |
 | Consistency                  | Low (human error)         | High (deterministic)                 |
@@ -142,15 +142,15 @@ Traditional logging systems store compliance data in databases, which have criti
 3. **No Non-Repudiation**: Cannot prove who created or modified a log entry.
 
 ### Cryptographic Signing at the Edge
-The Interceptor posture uses cryptographic signing to create tamper-proof evidence:
+The Clearance posture uses cryptographic signing to create tamper-proof evidence:
 1. **Signing Process**:
-   - The Interceptor generates a hash of the query, policy evaluation result, and timestamp.
-   - The hash is signed with the Interceptor's private key.
+   - The Clearance generates a hash of the query, policy evaluation result, and timestamp.
+   - The hash is signed with the Clearance's private key.
    - The signed artifact is returned to the application and stored in an immutable log.
 
 2. **Verification Process**:
-   - Any party can verify the artifact using the Interceptor's public key.
-   - The signature proves the artifact was created by the Interceptor and has not been tampered with.
+   - Any party can verify the artifact using the Clearance's public key.
+   - The signature proves the artifact was created by the Clearance and has not been tampered with.
 
 ### Comparison: Database Logs vs. Cryptographic Artifacts
 | Feature               | Database Logs               | Cryptographic Artifacts          |
@@ -162,49 +162,49 @@ The Interceptor posture uses cryptographic signing to create tamper-proof eviden
 
 ---
 
-## THE SIDECAR VS. INTERCEPTOR DUALITY
+## THE SIDECAR VS. CLEARANCE DUALITY
 
 ### When to Use Sidecar (Passive Monitoring Posture)
 The Sidecar posture is suitable for:
 - **Non-Regulated Use Cases**: Where compliance is not a legal requirement (e.g., internal R&D, non-sensitive data).
 - **Debugging and Analytics**: Capturing input/output for model improvement or debugging.
-- **Legacy Systems**: Where modifying the application to integrate an Interceptor is not feasible.
+- **Legacy Systems**: Where modifying the application to integrate an Clearance is not feasible.
 
-### When to Use Interceptor (Active Enforcement Posture)
-The Interceptor posture is required for:
+### When to Use Clearance (Active Enforcement Posture)
+The Clearance posture is required for:
 - **Regulated Industries**: Healthcare (HIPAA), finance (GLBA), or government (FedRAMP).
 - **Sensitive Data**: PII, PHI, or proprietary information.
 - **High-Risk Queries**: Queries that could cause harm if executed (e.g., biased outputs, data leaks).
 
 ### The Upgrade Path
-Organizations can start with a Sidecar posture for non-critical use cases and upgrade to an Interceptor posture as compliance requirements evolve:
+Organizations can start with a Sidecar posture for non-critical use cases and upgrade to an Clearance posture as compliance requirements evolve:
 1. **Phase 1**: Deploy Sidecar for logging and analytics.
-2. **Phase 2**: Integrate Interceptor for high-risk queries or regulated data.
-3. **Phase 3**: Replace Sidecar with Interceptor for all queries, using the Sidecar only for debugging.
+2. **Phase 2**: Integrate Clearance for high-risk queries or regulated data.
+3. **Phase 3**: Keep passive Sidecar logging only for debugging and route all queries through the Clearance.
 
 ---
 
 ## INTEGRATION PATTERNS
 
-### How the Interceptor Posture Integrates with Applications
-The Interceptor is designed to be non-intrusive, requiring minimal changes to existing applications. It supports three integration patterns:
+### How the Clearance Posture Integrates with Applications
+The Clearance is designed to be non-intrusive, requiring minimal changes to existing applications. It supports three integration patterns:
 
 #### 1. SDK Injector
-- **Description**: A lightweight SDK is injected into the application code. The SDK intercepts AI queries and routes them through the Interceptor.
+- **Description**: A lightweight SDK is injected into the application code. The SDK intercepts AI queries and routes them through the Clearance.
 - **Pros**: Full control over query routing; supports complex logic (e.g., retry on failure).
 - **Cons**: Requires code changes.
 - **Best For**: AI-native startups, custom applications.
 
 #### 2. Edge Deployment
-- **Description**: The Interceptor is deployed as a sidecar container or service mesh (e.g., Istio, Linkerd) alongside the application. Queries are automatically routed through the Interceptor.
+- **Description**: In this pattern, the enforcement layer is deployed alongside the application in a container or service mesh (e.g., Istio, Linkerd) alongside the application. Queries are automatically routed through the Clearance.
 - **Pros**: No code changes; transparent to the application.
 - **Cons**: Requires infrastructure support (e.g., Kubernetes, service mesh).
 - **Best For**: Cloud-native enterprises, microservices architectures.
 
 #### 3. Zero-Code Configuration
-- **Description**: The Interceptor is deployed as a reverse proxy or API gateway. Applications send queries to the Interceptor's endpoint, which forwards compliant queries to the AI model.
+- **Description**: The Clearance is deployed as a reverse proxy or API gateway. Applications send queries to the Clearance's endpoint, which forwards compliant queries to the AI model. This is the pattern EXFCT ships today; the SDK and edge-mesh patterns are not currently offered.
 - **Pros**: No code or infrastructure changes.
-- **Cons**: All queries must route through the Interceptor; may introduce a single point of failure.
+- **Cons**: All queries must route through the Clearance; may introduce a single point of failure.
 - **Best For**: Legacy enterprises, quick start deployments.
 
 ### Integration Pattern Comparison
@@ -219,7 +219,7 @@ The Interceptor is designed to be non-intrusive, requiring minimal changes to ex
 ## CONCLUSION: COMPLIANCE AS INFRASTRUCTURE
 
 ### The Shift from Dashboards to Infrastructure
-Traditional compliance tools focus on dashboards: visual interfaces for auditing logs and detecting violations after the fact. This approach is reactive, manual, and prone to gaps. The Interceptor posture treats compliance as infrastructure: a foundational layer that prevents violations before they occur.
+Traditional compliance tools focus on dashboards: visual interfaces for auditing logs and detecting violations after the fact. This approach is reactive, manual, and prone to gaps. The Clearance posture treats compliance as infrastructure: a foundational layer that prevents violations before they occur.
 
 | Paradigm               | Compliance as Dashboard          | Compliance as Infrastructure       |
 |------------------------|-----------------------------------|-------------------------------------|
@@ -241,8 +241,8 @@ Traditional compliance tools focus on dashboards: visual interfaces for auditing
 ### The Next Frontier
 The next frontier in AI compliance is **network-layer enforcement**: embedding compliance checks into the network itself (e.g., at the API gateway or load balancer). This would enable universal compliance, zero-trust AI, and global policies across all AI systems, on-premises and in the cloud.
 
-*The Interceptor posture is the first step toward this vision, proving that compliance can be active, real-time, and tamper-proof—not just a checkbox, but a guarantee.*
+*The Clearance posture is the first step toward this vision, proving that compliance can be active, real-time, and tamper-proof—not just a checkbox, but a guarantee.*
 
 ---
 
-*RTFCT Technologies, 2026*
+*EXFCT Technologies, 2026*

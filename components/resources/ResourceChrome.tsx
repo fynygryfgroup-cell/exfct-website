@@ -1,6 +1,7 @@
 // Shared chrome for the RESOURCES section: breadcrumbs, page header, cards.
 // Prague palette, sharp corners, Montserrat at weight 400 or lighter.
 import type { ReactNode } from 'react'
+import { PageBanner } from '@/components/templates'
 import Link from 'next/link'
 
 export interface Crumb {
@@ -45,16 +46,18 @@ export function ResourceHeader({
   actions?: ReactNode
 }) {
   return (
-    <header className="px-8 pb-10 pt-12 lg:px-20">
-      <Breadcrumbs trail={trail} />
-      <p className="mb-5 text-[11px] font-light uppercase tracking-[0.25em] text-[#C9A227]">{kicker}</p>
-      <h1 className="max-w-4xl text-[clamp(1.75rem,4vw,3rem)] font-light uppercase leading-[1.1]">{title}</h1>
-      {meta && meta.length > 0 && (
-        <p className="mt-5 text-[10px] font-light uppercase tracking-[0.2em] text-white/40">{meta.join('  ·  ')}</p>
+    <>
+      <PageBanner size="info" eyebrow={kicker} title={title} tagline={meta && meta.length > 0 ? meta.join('  ·  ') : undefined} />
+      <div className="flex justify-center px-8 pt-8 lg:px-20">
+        <Breadcrumbs trail={trail} />
+      </div>
+      {(intro || actions) && (
+        <section className="px-8 pt-12 text-center lg:px-20">
+          {intro && <div className="mx-auto max-w-3xl text-base font-normal leading-relaxed text-white/60">{intro}</div>}
+          {actions && <div className="mt-8 flex flex-wrap items-center justify-center gap-4">{actions}</div>}
+        </section>
       )}
-      {intro && <div className="mt-6 max-w-3xl text-base font-normal leading-relaxed text-white/60">{intro}</div>}
-      {actions && <div className="mt-8 flex flex-wrap items-center gap-4">{actions}</div>}
-    </header>
+    </>
   )
 }
 
