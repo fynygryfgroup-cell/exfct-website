@@ -4,7 +4,7 @@ import { ResourceCard, ResourceHeader } from '@/components/resources/ResourceChr
 import { getVerticals } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Industry — Resources — RTFCT',
+  title: 'Industry — Resources — EXFCT',
   description:
     'Sector intelligence for healthcare, finance, legal, government, enterprise, education, and AI providers, with US, EU, and global jurisdiction views.',
 }

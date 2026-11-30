@@ -17,17 +17,17 @@ Regulators are **cracking down**. In 2024, the **FTC fined a company $25M** for 
 
 If you think you can **wait for clarity**, think again. By 2027, **every enterprise AI system** will need to be **compliant with a dozen+ regulations**. And if you’re not prepared, **you’ll be left behind**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **enterprise-wide AI compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **enterprise-wide AI compliance**. Here’s how we protect you:
 
 **Sovereign Vault** stores your **data in industry-specific, compliant infrastructure**, so your **controls are enforced and evidenced**. **Clearance** enforces **all applicable policies in real time**, ensuring every AI decision is **logged, explainable, and compliant** with **GLBA, HIPAA, CCPA, or whatever applies to you**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every requirement**—no matter how many regulations you’re subject to.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented compliance → **Regulatory violations** | Unified platform → **Full coverage** |
 | Manual tracking → **Human error risk** | Automated enforcement → **Zero gaps** |

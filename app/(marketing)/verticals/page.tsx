@@ -47,7 +47,7 @@ export default function VerticalsPage() {
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       <PageBanner size="section" eyebrow={"Verticals"} title={"Sector intelligence"} />
       <section className="px-8 lg:px-20 pt-16 text-center">
-        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. RTFCT meets them structurally with purpose-built enforcement layers."}</p>
+        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. EXFCT meets them structurally with purpose-built enforcement layers."}</p>
       </section>
 
       <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
@@ -145,7 +145,7 @@ export default function VerticalsPage() {
             Your sector. Your coverage. Structurally covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether municipal, state, financial, healthcare, or legal, RTFCT Clearance provides structural coverage for industries where failure has consequences.
+            Whether municipal, state, financial, healthcare, or legal, EXFCT Clearance provides structural coverage for industries where failure has consequences.
           </p>
           <Link href="/resources" className="prague-btn">
             <span className="a-btn-line" />

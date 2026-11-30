@@ -31,9 +31,9 @@ Organizations encounter the following risks with third-party AI tools:
 - Cross-Border Data: Third-party tools storing data outside compliant jurisdictions violate data residency laws.
 - Black-Box Systems: Vendors using unexplained AI models cannot provide the audit trails required for compliance.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT mitigates third-party risks through:
+EXFCT mitigates third-party risks through:
 
 - Gateway: Provides unified oversight of third-party AI tools, ensuring compliance with HIPAA, GDPR, and other regulations.
 - Sovereign Vault: Ensures data residency compliance for third-party tools via jurisdiction-specific infrastructure.

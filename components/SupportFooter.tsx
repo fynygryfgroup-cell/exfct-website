@@ -4,7 +4,7 @@ import { useState } from "react"
 
 const GOLD = "#C9A227"
 const HAIRLINE = "rgba(255,255,255,0.15)"
-const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_EMAIL = "info@exfct.com"
 
 // Required disclosure footer on every HOW TO page: an email + technical issue
 // form only. No phone, no sales calls, no demos.
@@ -32,7 +32,7 @@ export default function SupportFooter({ source }: { source: string }) {
   }
 
   const mailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "RTFCT — Technical Inquiry",
+    "EXFCT — Technical Inquiry",
   )}&body=${encodeURIComponent(`Email: ${email}\n\n${message}`)}`
 
   return (

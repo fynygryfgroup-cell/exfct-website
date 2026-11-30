@@ -17,17 +17,17 @@ The US is **following the EU’s lead**. In 2024, the **White House issued an ex
 
 And it’s not just **government regulators**. **Customers** are starting to **demand AI compliance proofs** before signing contracts. **Investors** are asking for **AI risk assessments** before funding rounds. And **insurers**? They’re **excluding AI-related claims** if you can’t prove due diligence.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **AI compliance at scale**. Here’s how we protect you:
+EXFCT is the **only platform** built for **AI compliance at scale**. Here’s how we protect you:
 
 **Sovereign Vault** stores your **AI training data and models in a compliant, auditable format**, so your **controls are enforced and evidenced**. **Clearance** enforces **your AI policies in real time**, ensuring every decision is **explainable, bias-free, and logged**. And **Forge**? That’s your **tamper-proof evidence** that your AI is **compliant, auditable, and defensible**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Black-box AI → **Regulatory violations** | Explainable AI → **Audit-ready** |
 | No bias testing → **FTC/SEC fines** | Automated bias detection → **Zero risk** |

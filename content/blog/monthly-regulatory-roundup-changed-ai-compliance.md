@@ -33,9 +33,9 @@ Organizations encounter the following gaps:
 - Gap Analyses: Without automated tools, organizations miss critical compliance gaps.
 - Training Gaps: Employees and vendors unaware of new requirements increase risk.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
+EXFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 
 - Regulatory Feed: Real-time updates on new laws, enforcement actions, and guidance.
 - Gap Analysis Tools: Automated assessments to identify missing controls.

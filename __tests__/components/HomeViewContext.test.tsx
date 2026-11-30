@@ -4,7 +4,7 @@ import { HomeViewProvider, useHomeView } from '@/components/HomeViewContext'
 import { VISIT_COOKIE } from '@/lib/visit'
 
 // Every arrival lands on the split slider. The visit marker only shortens the
-// RTFCT intro on return visits; the executive grid is reached from the sub-bar.
+// EXFCT intro on return visits; the executive grid is reached from the sub-bar.
 
 function Probe() {
   const { view, returning } = useHomeView()

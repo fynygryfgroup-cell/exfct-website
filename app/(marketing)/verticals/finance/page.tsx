@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { VerticalBriefPage, type VerticalBriefData } from "@/components/brief"
 
 const brief: VerticalBriefData = {
-  metaTitle: "Financial Services AI Compliance — RTFCT Verticals",
+  metaTitle: "Financial Services AI Compliance — EXFCT Verticals",
   metaDescription:
     "SEC, FTC, GLBA, SOX, CFPB, DORA, and state AI exposure for financial institutions — with the architecture that produces the evidence.",
   hero: {
@@ -10,7 +10,7 @@ const brief: VerticalBriefData = {
     title: "Financial Services AI Compliance",
     subtitle: "Where Capital Markets and Enforcement Converge",
     body: [
-      "Financial institutions deploying AI face the densest regulatory overlap in any sector: SEC disclosure rules, FTC consumer protection, GLBA safeguards, SOX internal controls, CFPB fair lending, state insurance regulations, and emerging AI-specific statutes. Most vendors offer monitoring. RTFCT offers structural compliance — controls embedded in architecture, not layered on top of it.",
+      "Financial institutions deploying AI face the densest regulatory overlap in any sector: SEC disclosure rules, FTC consumer protection, GLBA safeguards, SOX internal controls, CFPB fair lending, state insurance regulations, and emerging AI-specific statutes. Most vendors offer monitoring. EXFCT offers structural compliance — controls embedded in architecture, not layered on top of it.",
     ],
   },
   terrain: {
@@ -20,12 +20,12 @@ const brief: VerticalBriefData = {
         heading: "Federal",
         table: {
           caption:
-            "Federal financial-services AI requirements, their statutory basis, enforcement reality, and RTFCT coverage.",
+            "Federal financial-services AI requirements, their statutory basis, enforcement reality, and EXFCT coverage.",
           columns: [
             "Requirement",
             "Statutory Basis",
             "Enforcement Reality",
-            "What RTFCT Provides",
+            "What EXFCT Provides",
           ],
           rows: [
             [
@@ -85,9 +85,9 @@ const brief: VerticalBriefData = {
         heading: "State",
         table: {
           caption:
-            "State AI, privacy, and cybersecurity statutes affecting financial AI, with status, penalty structure, and RTFCT mapping.",
+            "State AI, privacy, and cybersecurity statutes affecting financial AI, with status, penalty structure, and EXFCT mapping.",
           variant: "matrix",
-          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "RTFCT Mapping"],
+          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "EXFCT Mapping"],
           rows: [
             [
               "Colorado",
@@ -140,7 +140,7 @@ const brief: VerticalBriefData = {
     intro: [
       "Financial regulators do not assess your AI for accuracy. They assess it for accountability.",
       'When the SEC investigates AI washing, they do not ask "Was the model good?" They ask: "What did you claim? What did the model actually do? Can you prove the difference?" When the CFPB examines a credit model for disparate impact, they do not ask "Is the model fair?" They ask: "What data trained it? What decisions did it make? Can you reproduce the outcome?"',
-      "Most AI governance tools give you dashboards. RTFCT gives you evidence.",
+      "Most AI governance tools give you dashboards. EXFCT gives you evidence.",
     ],
     cards: [
       {
@@ -188,14 +188,14 @@ const brief: VerticalBriefData = {
       },
       {
         tone: "without",
-        header: "WITHOUT RTFCT",
+        header: "WITHOUT EXFCT",
         blocks: [
           "The fund scrambles to produce documentation. The LLM provider has no audit trail of inference inputs. The fund's logs are in a SaaS dashboard that exports to CSV. The SEC's investigation stretches for months. Penalty exposure includes AI washing fines and reputational damage.",
         ],
       },
       {
         tone: "with",
-        header: "WITH RTFCT",
+        header: "WITH EXFCT",
         blocks: [
           [
             "Clearance tags every inference that feeds into a trade recommendation with disclosure metadata, supporting SEC marketing review requirements.",
@@ -214,13 +214,13 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "The verified statutory reality and RTFCT's mitigation.",
+        "The verified statutory reality and EXFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
         "Verified Reality",
-        "RTFCT Mitigation",
+        "EXFCT Mitigation",
       ],
       columnClasses: [null, "verified", "mitigation"],
       rows: [
@@ -256,7 +256,7 @@ const brief: VerticalBriefData = {
     heading: "What You Get",
     table: {
       caption:
-        "RTFCT components, their financial-services capability, and the output they produce.",
+        "EXFCT components, their financial-services capability, and the output they produce.",
       variant: "mapping",
       stackOnMobile: true,
       columns: ["Component", "Capability", "Output"],
@@ -293,7 +293,7 @@ const brief: VerticalBriefData = {
     action: { label: "Request Diagnostic", href: "/contact" },
   },
   classification:
-    "Document Classification: RTFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
+    "Document Classification: EXFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
 }
 
 export const metadata: Metadata = {

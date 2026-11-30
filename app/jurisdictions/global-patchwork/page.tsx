@@ -3,8 +3,8 @@ import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | RTFCT",
-  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. RTFCT unifies compliance across all of them.",
+  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | EXFCT",
+  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. EXFCT unifies compliance across all of them.",
 };
 
 const REGULATION_LEVELS = [
@@ -210,22 +210,22 @@ export default function JurisdictionsGlobalPatchworkPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers Every Jurisdiction, From Day One
+            EXFCT Covers Every Jurisdiction, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The global AI patchwork is complex, but RTFCT simplifies compliance. Our structural layer
+            The global AI patchwork is complex, but EXFCT simplifies compliance. Our structural layer
             automatically enforces the strictest common denominator across all jurisdictions—so you
             can deploy AI anywhere, without fear of regulatory or social calamities.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re future-proof.
+            With EXFCT, you’re not just compliant—you’re future-proof.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

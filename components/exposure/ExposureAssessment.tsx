@@ -42,7 +42,7 @@ async function downloadPdf(a: Answers, e: Exposure) {
     for (const w of words) { if (f.widthOfTextAtSize(`${cur} ${w}`, size) > 500) flush(); cur = cur ? `${cur} ${w}` : w }
     if (cur) flush()
   }
-  line('RTFCT', 10, bold, rgb(0.79, 0.64, 0.15))
+  line('EXFCT', 10, bold, rgb(0.79, 0.64, 0.15))
   line('AI REGULATORY EXPOSURE ASSESSMENT', 18, bold)
   line(`Generated ${new Date().toUTCString()}. Indicative only, not legal advice.`, 9)
   y -= 8
@@ -53,14 +53,14 @@ async function downloadPdf(a: Answers, e: Exposure) {
     line(`${l.name.toUpperCase()} — ${l.inForce ? 'IN FORCE' : `FROM ${date(l.date)}`}`, 11, bold)
     line(`${l.citation}. Penalty: ${l.penalty}.`, 9)
     for (const o of l.obligations) line(`• ${o}`, 9)
-    line(l.pack ? `RTFCT: enforced by the ${l.pack} policy pack and sealed in VLT.` : 'RTFCT: recorded in VLT; no enforcement pack yet.', 9)
+    line(l.pack ? `EXFCT: enforced by the ${l.pack} policy pack and sealed in VLT.` : 'EXFCT: recorded in VLT; no enforcement pack yet.', 9)
     line(`Source: ${l.source}`, 8)
     y -= 6
   }
   line(`Suggested plan: ${e.plan.name} (${usd(e.plan.yearly)}/year).`, 10, bold)
   const url = URL.createObjectURL(new Blob([(await pdf.save()).slice().buffer as ArrayBuffer], { type: 'application/pdf' }))
   const link = document.createElement('a')
-  link.href = url; link.download = 'rtfct-exposure-assessment.pdf'; link.click()
+  link.href = url; link.download = 'exfct-exposure-assessment.pdf'; link.click()
   URL.revokeObjectURL(url)
 }
 
@@ -199,7 +199,7 @@ export default function ExposureAssessment() {
               <p className="text-sm text-[#F0F0F0]/60">Choose where you operate and what your AI does to see which laws apply.</p>
             ) : (
               <>
-                <p className="text-xs text-[#F0F0F0]/60 mb-4">{e.laws.length} {e.laws.length === 1 ? 'law applies' : 'laws apply'} · {e.laws.filter((l) => l.inForce).length} in force · {e.covered} enforced by RTFCT policy packs</p>
+                <p className="text-xs text-[#F0F0F0]/60 mb-4">{e.laws.length} {e.laws.length === 1 ? 'law applies' : 'laws apply'} · {e.laws.filter((l) => l.inForce).length} in force · {e.covered} enforced by EXFCT policy packs</p>
                 <ul className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
                   {e.laws.map((l) => (
                     <li key={l.id} className="border-l border-[#C9A227] pl-3">

@@ -17,17 +17,17 @@ In the **US**, you need **immutable logs for eDiscovery**. In the **EU**, you ne
 
 The result? **A compliance puzzle with no clear solution.** Most global firms either **ignore the problem** (until they get sanctioned) or **over-engineer** their systems to the point of paralysis. Neither works.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** designed for **global legal compliance**. Here’s how we do it:
+EXFCT is the **only platform** designed for **global legal compliance**. Here’s how we do it:
 
 **Sovereign Vault** lets you **store client data in region-specific infrastructure** (US, EU, APAC), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **eDiscovery rules, GDPR, or privilege requirements**. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you practice**.
 
-No more **juggling** multiple systems. No more **hoping** you’re covered. With RTFCT, you **know**.
+No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented systems → **Compliance gaps** | Unified platform → **Global coverage** |
 | Manual tracking → **Human error risk** | Automated enforcement → **Zero gaps** |

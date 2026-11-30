@@ -209,7 +209,7 @@ export default function InterceptorPage() {
               {
                 label: "THE 13 DEADLINES AS CODE",
                 narrative: "Every wave gets a versioned policy package.",
-                desc: "Not a PDF. A versioned rtfct-policy-wave-N package deployed to your enforcement layer. Coverage as infrastructure, not documentation.",
+                desc: "Not a PDF. A versioned exfct-policy-wave-N package deployed to your enforcement layer. Coverage as infrastructure, not documentation.",
               },
               {
                 label: "FORENSIC RELAY",
@@ -219,12 +219,12 @@ export default function InterceptorPage() {
               {
                 label: "PROOF OF CHAIN",
                 narrative: "Proof of Decision vs. Proof of Architecture.",
-                desc: "Others sign decisions. RTFCT signs the entire evidentiary chain. Every request, every evaluation, every policy version, cryptographically sealed.",
+                desc: "Others sign decisions. EXFCT signs the entire evidentiary chain. Every request, every evaluation, every policy version, cryptographically sealed.",
               },
               {
                 label: "PARTNER POSITION",
                 narrative: "Explainability is not our lane.",
-                desc: "Fiddler tells you why the model drifted. RTFCT proves you knew it drifted and did nothing. We are the accountability layer, not the observability layer.",
+                desc: "Fiddler tells you why the model drifted. EXFCT proves you knew it drifted and did nothing. We are the accountability layer, not the observability layer.",
               },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/30 p-6">
@@ -257,7 +257,7 @@ export default function InterceptorPage() {
           </p>
           <p className="text-prague-bone/60 max-w-3xl mx-auto mt-6">
             Record coverage is available today across five tiers, from $24,000 a year, each carrying
-            rtfct, the VLT, policy packs for all jurisdictions, and tamper-evident attestations.
+            exfct, the VLT, policy packs for all jurisdictions, and tamper-evident attestations.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <a href="/plans" className="prague-btn">

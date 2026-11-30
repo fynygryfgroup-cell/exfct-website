@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { InfoPage } from "@/components/templates"
 
 export const metadata: Metadata = {
-  title: "Service Levels — RTFCT",
+  title: "Service Levels — EXFCT",
   description: "Availability and support commitments.",
 }
 

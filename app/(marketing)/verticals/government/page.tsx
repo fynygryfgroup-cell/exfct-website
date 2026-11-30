@@ -5,7 +5,7 @@ import {
 } from "@/components/marketing"
 
 export const metadata: Metadata = {
-  title: "Government Enforcement — RTFCT Verticals",
+  title: "Government Enforcement — EXFCT Verticals",
   description:
     "FedRAMP path, EO 14409, and public-sector AI governance.",
 }
@@ -26,14 +26,14 @@ const dossier: EnforcementDossier = {
   ],
   scope:
     "Applies to all federal agencies, state agencies, municipal governments, public universities, law enforcement, public health departments, and government contractors using AI for constituent services, permitting, public safety, administration, or decision-making.",
-  coverageHeading: "RTFCT GOVERNMENT COVERAGE",
+  coverageHeading: "EXFCT GOVERNMENT COVERAGE",
   coverageIntro:
-    "How the RTFCT Government Vertical meets the requirements structurally.",
+    "How the EXFCT Government Vertical meets the requirements structurally.",
   coverageItems: [
     {
       title: "EO 14409 (ADVANCED AI SECURITY)",
       requirement:
-        "Establishes voluntary pre-release review for covered frontier models and prioritizes cyber defense of federal systems. RTFCT's VLT provides the governance logging and risk documentation that supports agency compliance.",
+        "Establishes voluntary pre-release review for covered frontier models and prioritizes cyber defense of federal systems. EXFCT's VLT provides the governance logging and risk documentation that supports agency compliance.",
       solution:
         "The VLT provides complete AI governance logging with automated risk assessment documentation. Every AI system is logged with its governance framework, risk profile, and safety test results. NIST AI RMF alignment is built into the evidentiary structure.",
       coverage: "FULL STRUCTURAL COVERAGE",
@@ -43,7 +43,7 @@ const dossier: EnforcementDossier = {
       requirement:
         "Federal AI systems must meet FedRAMP Moderate or High authorization. Continuous monitoring is mandatory.",
       solution:
-        "FedRAMP authorization is on the RTFCT roadmap; RTFCT is not FedRAMP authorized today. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Logs and control evidence export in formats that support an authorization package.",
+        "FedRAMP authorization is on the EXFCT roadmap; EXFCT is not FedRAMP authorized today. The VLT provides continuous monitoring logs with immutable audit trails. Every access, every change, and every inference is logged. Logs and control evidence export in formats that support an authorization package.",
       coverage: "STRUCTURAL COVERAGE (FEDRAMP ON ROADMAP)",
     },
     {
@@ -83,7 +83,7 @@ const dossier: EnforcementDossier = {
     {
       title: "FedRAMP Roadmap",
       description:
-        "Controls designed against FedRAMP Moderate baselines. RTFCT is not FedRAMP authorized today.",
+        "Controls designed against FedRAMP Moderate baselines. EXFCT is not FedRAMP authorized today.",
     },
     {
       title: "StateRAMP Alignment",
@@ -127,7 +127,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "GOVERNMENT COMPLIANCE",
     body:
-      "Government AI is a public trust. The RTFCT Government Vertical provides structural compliance for federal, state, and municipal AI systems. Every decision is auditable. Every record is producible. Every citizen is protected.",
+      "Government AI is a public trust. The EXFCT Government Vertical provides structural compliance for federal, state, and municipal AI systems. Every decision is auditable. Every record is producible. Every citizen is protected.",
   },
   vanguard: {
     heading: "THE GOVERNMENT VANGUARD COHORT",
@@ -137,7 +137,7 @@ const dossier: EnforcementDossier = {
   },
   customPolicy: {
     body:
-      "Have your own proprietary procurement standards or agency-specific governance frameworks? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+      "Have your own proprietary procurement standards or agency-specific governance frameworks? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the EXFCT enforcement layer.",
   },
 }
 

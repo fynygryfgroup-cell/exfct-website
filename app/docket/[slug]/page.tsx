@@ -15,9 +15,9 @@ export function generateStaticParams(): { slug: string }[] {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const entry = getDocketEntry(slug)
-  if (!entry) return { title: 'Docket — RTFCT' }
+  if (!entry) return { title: 'Docket — EXFCT' }
   return {
-    title: `${entry.title} — RTFCT Docket`,
+    title: `${entry.title} — EXFCT Docket`,
     description: entry.summary,
   }
 }
@@ -51,7 +51,7 @@ export default async function DocketPostPage({ params }: PageProps) {
           <div className="rft-docket-evidence">
             <h2>About the Docket</h2>
             <p>
-              The RTFCT Docket is a series of Statutory Autopsies — deep-dive analyses of actual AI
+              The EXFCT Docket is a series of Statutory Autopsies — deep-dive analyses of actual AI
               enforcement actions, with primary-source citations, architectural implications, and
               actionable next steps. Each post examines what went wrong, what the regulator actually
               asked, and what the evidence should have shown.
@@ -82,7 +82,7 @@ export default async function DocketPostPage({ params }: PageProps) {
       </article>
 
       <p className="rft-brief-classification">
-        Document Classification: RTFCT Docket | Statutory Autopsy | Primary-Source Verified | Last
+        Document Classification: EXFCT Docket | Statutory Autopsy | Primary-Source Verified | Last
         Updated: {formatDate(entry.docketDate)}
       </p>
     </main>

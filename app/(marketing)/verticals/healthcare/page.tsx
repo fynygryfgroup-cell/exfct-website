@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { VerticalBriefPage, type VerticalBriefData } from "@/components/brief"
 
 const brief: VerticalBriefData = {
-  metaTitle: "Healthcare AI Compliance — RTFCT Verticals",
+  metaTitle: "Healthcare AI Compliance — EXFCT Verticals",
   metaDescription:
     "HIPAA, FDA, and state AI exposure for clinical, administrative, and patient-facing AI — with the architecture that produces the evidence.",
   hero: {
@@ -10,7 +10,7 @@ const brief: VerticalBriefData = {
     title: "Healthcare AI Compliance",
     subtitle: "When Patient Outcomes and Legal Exposure Converge",
     body: [
-      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention requirement for compliance documentation (medical record retention varies by state), FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. RTFCT addresses the architectural layer beneath it.",
+      "Healthcare organizations deploying AI face a collision of regulatory gravity: HIPAA's six-year retention requirement for compliance documentation (medical record retention varies by state), FDA's software-as-medical-device pathway, state biometric laws, and emerging AI-specific statutes. Most compliance programs address the first layer. EXFCT addresses the architectural layer beneath it.",
     ],
   },
   terrain: {
@@ -20,12 +20,12 @@ const brief: VerticalBriefData = {
         heading: "Federal",
         table: {
           caption:
-            "Federal healthcare AI requirements, their statutory basis, enforcement reality, and RTFCT coverage.",
+            "Federal healthcare AI requirements, their statutory basis, enforcement reality, and EXFCT coverage.",
           columns: [
             "Requirement",
             "Statutory Basis",
             "Enforcement Reality",
-            "What RTFCT Provides",
+            "What EXFCT Provides",
           ],
           rows: [
             [
@@ -69,9 +69,9 @@ const brief: VerticalBriefData = {
         heading: "State",
         table: {
           caption:
-            "State AI and privacy statutes affecting healthcare AI, with status, penalty structure, and RTFCT mapping.",
+            "State AI and privacy statutes affecting healthcare AI, with status, penalty structure, and EXFCT mapping.",
           variant: "matrix",
-          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "RTFCT Mapping"],
+          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "EXFCT Mapping"],
           rows: [
             [
               "Colorado",
@@ -130,7 +130,7 @@ const brief: VerticalBriefData = {
     intro: [
       "HIPAA compliance is not achieved by checking boxes. It is achieved by embedding control into infrastructure.",
       "Most AI governance tools sit off to the side: they observe, they alert, they generate reports. They do not stop unauthorized PHI access at the moment of inference. They do not cryptographically bind audit logs to prevent tampering. They do not enforce data residency by architectural design rather than policy configuration.",
-      "RTFCT's stack is built on three architectural principles that map directly to HIPAA's Security Rule:",
+      "EXFCT's stack is built on three architectural principles that map directly to HIPAA's Security Rule:",
     ],
     cards: [
       {
@@ -139,7 +139,7 @@ const brief: VerticalBriefData = {
         blocks: [
           "Clearance sits at the API layer between your AI system and your data. It evaluates every inference request against policy — not after the fact, but before the data leaves the vault. If a role-based access control rule, a data residency constraint, or a minimum necessary standard would be violated, the request is blocked. The event is logged in Forge. The SOC receives the alert through your existing SIEM.",
           "This is the difference between detecting a breach and preventing one. OCR's breach portal shows over 5,000 reported incidents since 2009. Most began with access controls that were configured but not enforced at the point of execution.",
-          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. RTFCT's Clearance enforces compliance at the point of action — every AI action is checked against policy and sealed, and every action that fails is held for human review.",
+          "In 2017, Memorial Healthcare System paid $5.5 million to OCR after investigators found it had failed to implement procedures to regularly review audit logs — allowing employees to impermissibly access the records of about 115,000 patients without detection. OCR stated directly: ‘A lack of access controls and regular review of audit logs helps hackers or malevolent insiders to cover their electronic tracks.’ Memorial had access policies. It had audit logging technology. What it lacked was the operational enforcement to make those controls real. EXFCT's Clearance enforces compliance at the point of action — every AI action is checked against policy and sealed, and every action that fails is held for human review.",
         ],
       },
       {
@@ -172,14 +172,14 @@ const brief: VerticalBriefData = {
       },
       {
         tone: "without",
-        header: "WITHOUT RTFCT",
+        header: "WITHOUT EXFCT",
         blocks: [
           "The health system discovers the compliance gap during an OCR investigation or FDA inspection. Remediation costs include legal fees, penalty exposure, potential 510(k) submission delays, and reputational damage.",
         ],
       },
       {
         tone: "with",
-        header: "WITH RTFCT",
+        header: "WITH EXFCT",
         blocks: [
           [
             "Clearance evaluates every prompt against PHI access policies before transmission to the LLM.",
@@ -197,13 +197,13 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "The verified statutory reality and RTFCT's mitigation.",
+        "The verified statutory reality and EXFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
         "Verified Reality",
-        "RTFCT Mitigation",
+        "EXFCT Mitigation",
       ],
       columnClasses: [null, "verified", "mitigation"],
       rows: [
@@ -233,7 +233,7 @@ const brief: VerticalBriefData = {
   mapping: {
     heading: "What You Get",
     table: {
-      caption: "RTFCT components, their healthcare capability, and the output they produce.",
+      caption: "EXFCT components, their healthcare capability, and the output they produce.",
       variant: "mapping",
       stackOnMobile: true,
       columns: ["Component", "Capability", "Output"],
@@ -270,7 +270,7 @@ const brief: VerticalBriefData = {
     action: { label: "Request Diagnostic", href: "/contact" },
   },
   classification:
-    "Document Classification: RTFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
+    "Document Classification: EXFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
 }
 
 export const metadata: Metadata = {

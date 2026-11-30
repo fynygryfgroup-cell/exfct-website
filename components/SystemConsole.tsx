@@ -29,11 +29,11 @@ const AREAS: ConsoleArea[] = [
         label: 'PLATFORM',
         links: [
           { label: 'Vision', href: '/product' },
-          { label: 'RTFCT', href: '/product/rtfct' },
+          { label: 'EXFCT', href: '/product/exfct' },
           { label: 'VLT', href: '/product/vlt' },
           { label: 'White Label', href: '/product/white-label' },
           { label: 'Architecture', href: '/architecture' },
-          { label: 'Why RTFCT', href: '/why-rtfct' },
+          { label: 'Why EXFCT', href: '/why-exfct' },
           { label: 'Changelog', href: '/changelog' },
         ],
       },
@@ -122,7 +122,7 @@ const AREAS: ConsoleArea[] = [
         label: 'DIRECT',
         links: [
           { label: 'Plans', href: '/plans' },
-          { label: 'Start Onboarding', href: 'https://connect.rtfct.net' },
+          { label: 'Start Onboarding', href: 'https://connect.exfct.com' },
           { label: 'Vanguard', href: '/vanguard' },
           { label: 'Contact', href: '/contact' },
         ],

@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Evidence Docket — RTFCT',
-  description: 'The RTFCT evidence docket: proof pack artifacts, ledger specifications, and the sample contractual record.',
+  title: 'Evidence Docket — EXFCT',
+  description: 'The EXFCT evidence docket: proof pack artifacts, ledger specifications, and the sample contractual record.',
 }
 
 const GOLD = '#C9A227'
@@ -16,7 +16,7 @@ const DOCKET = [
   },
   {
     heading: 'Ledger Specification',
-    body: 'SHA3-256 signing and chaining over every captured inference event, producing tamper-evident artifacts whose integrity is verifiable without RTFCT.',
+    body: 'SHA3-256 signing and chaining over every captured inference event, producing tamper-evident artifacts whose integrity is verifiable without EXFCT.',
   },
   {
     heading: 'Retention Anchor',
@@ -36,7 +36,7 @@ export default function EvidenceDocketPage() {
         
         
         <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
-          Everything RTFCT produces is designed to be handed to a regulator, an auditor, or a court
+          Everything EXFCT produces is designed to be handed to a regulator, an auditor, or a court
           without translation. The docket is where those artifacts and their specifications live.
         </p>
       </section>

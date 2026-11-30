@@ -17,17 +17,17 @@ Regulators are **sharing enforcement data.** The US **FTC** and **EU DPAs** have
 
 By 2027, a global healthcare AI system will need to demonstrate compliance with **at least 12 distinct regulatory frameworks** simultaneously. Most organizations have visibility into **one or two**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the only platform designed for **global healthcare compliance** without fragmentation. Here is how:
+EXFCT is the only platform designed for **global healthcare compliance** without fragmentation. Here is how:
 
-**VLT** provides **region-specific data residency** (US, EU, Canada, APAC) in a **single logical vault**, so you maintain one compliance posture across all jurisdictions. **Clearance** enforces **jurisdiction-specific policies at inference time**—HIPAA in the US, GDPR + EU AI Act in Europe, PIPEDA in Canada—without code changes. And **rtfct** creates a **unified, tamper-proof global audit trail** that satisfies every regulator's evidence requirements, from HHS OCR to EU national DPAs.
+**VLT** provides **region-specific data residency** (US, EU, Canada, APAC) in a **single logical vault**, so you maintain one compliance posture across all jurisdictions. **Clearance** enforces **jurisdiction-specific policies at inference time**—HIPAA in the US, GDPR + EU AI Act in Europe, PIPEDA in Canada—without code changes. And **exfct** creates a **unified, tamper-proof global audit trail** that satisfies every regulator's evidence requirements, from HHS OCR to EU national DPAs.
 
-No more juggling multiple systems. No more hoping you are covered. With RTFCT, you **know**.
+No more juggling multiple systems. No more hoping you are covered. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented compliance → **Cross-border violations** | Unified global posture → **Jurisdiction-agnostic coverage** |
 | Manual transfer assessments → **Schrems II exposure** | Automated SCC compliance → **Transfer-safe by design** |

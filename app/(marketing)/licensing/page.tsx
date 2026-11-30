@@ -168,7 +168,7 @@ export default function LicensingPage() {
             <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
               Requires an active Sovereign Vault license ($249,000 / year), which
               gates the white-label program. Each provisioned client Sub-Vault is
-              billed at $200,000 / year. You set your own resale price; RTFCT
+              billed at $200,000 / year. You set your own resale price; EXFCT
               provisions and supports each instance while you own the client
               relationship.
             </p>

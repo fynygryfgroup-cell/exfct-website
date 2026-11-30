@@ -27,9 +27,9 @@ Banks and financial institutions encounter the following gaps:
 - Fragmented Tools: Disparate solutions for encryption, access control, and risk assessment create compliance gaps.
 - Post-Hoc Audits: Retrospective reviews cannot prevent violations or provide real-time enforcement.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures GLBA compliance through:
+EXFCT ensures GLBA compliance through:
 
 - Sovereign Vault: Stores financial data in FedRAMP-compliant infrastructure with NIST-approved encryption.
 - Clearance: Enforces real-time access controls and data protection policies at the API level.

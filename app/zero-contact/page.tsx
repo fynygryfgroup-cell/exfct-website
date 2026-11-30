@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Zero-Contact Onboarding — RTFCT",
+  title: "Zero-Contact Onboarding — EXFCT",
   description: "Why zero-contact onboarding: compliance infrastructure must deploy at the speed of software, not the speed of a statement of work.",
 }
 
@@ -22,7 +22,7 @@ export default function ZeroContactPage() {
           billable services revenue.
         </p>
         <p>
-          For CIVITAS and RTFCT, that model is fundamentally incompatible with statutory compliance.
+          For CIVITAS and EXFCT, that model is fundamentally incompatible with statutory compliance.
           When regulatory deadlines carry fines enforced by state attorneys general (e.g., up to $20,000 per violation under the Colorado Consumer Protection Act for SB 26-189 violations; 60-day cure period applies through 2029),
           organizations do not have 90 days to negotiate a statement of work. Compliance
           infrastructure must deploy at the speed of software.
@@ -38,7 +38,7 @@ export default function ZeroContactPage() {
             },
             {
               term: 'Zero Vendor Access to Payload Data',
-              body: 'By eliminating implementation consultants, onboarding is self-service: your engineers change one base URL and keep control of their policy packs. Requests pass through the RTFCT gateway, and every decision is sealed as evidence in your tenant’s own chain.',
+              body: 'By eliminating implementation consultants, onboarding is self-service: your engineers change one base URL and keep control of their policy packs. Requests pass through the EXFCT gateway, and every decision is sealed as evidence in your tenant’s own chain.',
             },
             {
               term: 'Cooperative Economics',

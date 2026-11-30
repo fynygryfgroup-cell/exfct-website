@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { FRAME } from '@/lib/frame'
 
-// The three RTFCT page templates. Every routed page is one of:
+// The three EXFCT page templates. Every routed page is one of:
 //   T1 SectionHome — section landing: tall declarative banner, one centred column.
 //   T2 SubSection  — sub-section: shorter declarative banner, then label | content rows.
 //   T3 InfoPage    — document: compact banner, reading column + optional rail.

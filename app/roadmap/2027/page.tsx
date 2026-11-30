@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SubPage from '@/components/SubPage'
 
 export const metadata: Metadata = {
-  title: "2027 — Roadmap — RTFCT",
-  description: "The RTFCT 2027 roadmap: Boundary perimeter enforcement, white-label GA, and EU high-risk enforcement readiness.",
+  title: "2027 — Roadmap — EXFCT",
+  description: "The EXFCT 2027 roadmap: Boundary perimeter enforcement, white-label GA, and EU high-risk enforcement readiness.",
 }
 
 export default function Roadmap2027Page() {

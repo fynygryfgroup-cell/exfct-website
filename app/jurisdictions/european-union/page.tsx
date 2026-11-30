@@ -4,8 +4,8 @@ import Link from 'next/link';
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export const metadata: Metadata = {
-  title: "European Union — The EU AI Act: Global Standard-Setter | RTFCT",
-  description: "The EU AI Act is the most advanced AI regulation globally. Even with delayed implementation, it sets the standard for compliance. RTFCT handles it all.",
+  title: "European Union — The EU AI Act: Global Standard-Setter | EXFCT",
+  description: "The EU AI Act is the most advanced AI regulation globally. Even with delayed implementation, it sets the standard for compliance. EXFCT handles it all.",
 };
 
 const IMPLEMENTATION_TIMELINE = [
@@ -82,7 +82,7 @@ const COMPLIANCE_REQUIREMENTS = [
   },
   {
     requirement: "Logging & Record-Keeping",
-    description: "Log all AI system operations for traceability (Article 12) and retain automatically generated logs for a minimum of 6 months (Articles 19 and 26(6)). RTFCT retains for 1,095 days — exceeding the regulatory floor by over 2 years to cover civil litigation and product liability windows.",
+    description: "Log all AI system operations for traceability (Article 12) and retain automatically generated logs for a minimum of 6 months (Articles 19 and 26(6)). EXFCT retains for 1,095 days — exceeding the regulatory floor by over 2 years to cover civil litigation and product liability windows.",
   },
   {
     requirement: "Transparency Obligations",
@@ -186,22 +186,22 @@ export default function JurisdictionsEuropeanUnionPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+            EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The EU AI Act is complex, but RTFCT simplifies compliance. Our structural layer automatically
+            The EU AI Act is complex, but EXFCT simplifies compliance. Our structural layer automatically
             enforces risk management, data governance, and transparency obligations—so you can focus on
             innovation, not regulation.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re future-proof.
+            With EXFCT, you’re not just compliant—you’re future-proof.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

@@ -32,7 +32,7 @@ abstract: |
 
 **What Triggers Tier 4:** The failure to implement adequate access controls (45 CFR 164.312(a)) is the most common technical violation leading to Tier 4 findings. OCR's breach portal documents over 5,000 reported incidents since 2009. Most began with configured-but-unenforced access controls.
 
-**RTFCT Mitigation:** Clearance enforces access controls at the inference layer. Sovereign Vault isolates PHI. Forge provides 1,095 days of tamper-evident audit logs.
+**EXFCT Mitigation:** Clearance enforces access controls at the inference layer. Sovereign Vault isolates PHI. Forge provides 1,095 days of tamper-evident audit logs.
 
 ### Financial Services: SEC, FTC, GLBA
 
@@ -47,7 +47,7 @@ abstract: |
 
 **What Triggers Enforcement:** The SEC's AI washing cases are not about model quality. They are about the provability of marketing claims. The BetterHelp case is not about AI specifically — it is about the unauthorized sharing of health data for advertising. The common thread is evidence: the firms could not produce logs showing what they claimed.
 
-**RTFCT Mitigation:** Clearance enforces disclosure tagging on AI-generated investment advice. Forge creates immutable logs of marketing-claim versus model-capability alignment. Sovereign Vault prevents unauthorized data sharing.
+**EXFCT Mitigation:** Clearance enforces disclosure tagging on AI-generated investment advice. Forge creates immutable logs of marketing-claim versus model-capability alignment. Sovereign Vault prevents unauthorized data sharing.
 
 ### GLBA: Financial Institutions
 
@@ -58,7 +58,7 @@ abstract: |
 
 **Source:** [15 USC 6805](https://www.law.cornell.edu/uscode/text/15/6805)
 
-**RTFCT Mitigation:** Clearance enforces NPI access policies at inference time. Forge provides cryptographic proof of Safeguards Rule compliance.
+**EXFCT Mitigation:** Clearance enforces NPI access policies at inference time. Forge provides cryptographic proof of Safeguards Rule compliance.
 
 ### SOX: Public Companies
 
@@ -69,7 +69,7 @@ abstract: |
 
 **Source:** [18 USC 1350](https://www.law.cornell.edu/uscode/text/18/1350)
 
-**RTFCT Mitigation:** Forge creates immutable AI decision logs for financial reporting audit trails. Cryptographic signing ensures tamper-evidence for ICFR documentation.
+**EXFCT Mitigation:** Forge creates immutable AI decision logs for financial reporting audit trails. Cryptographic signing ensures tamper-evidence for ICFR documentation.
 
 ## THE VERIFIED STATE EXPOSURE MODEL
 
@@ -110,9 +110,9 @@ Regulators across jurisdictions consistently recognize structural compliance as 
 - **EU Member State DPAs:** Article 83(2) of GDPR lists "degree of responsibility" and "measures taken" as mitigating factors.
 - **ICO (UK):** Organizations with "accountability measures" receive reduced fines.
 
-RTFCT's architecture is designed to produce this evidence automatically. Not as an afterthought. As a byproduct of normal operations.
+EXFCT's architecture is designed to produce this evidence automatically. Not as an afterthought. As a byproduct of normal operations.
 
-| Regulator Question | RTFCT Answer |
+| Regulator Question | EXFCT Answer |
 |-------------------|--------------|
 | "What controls were in place?" | Clearance logs show every blocked unauthorized inference, with timestamp, policy, and user identity |
 | "Can you prove the controls worked?" | Forge provides cryptographic proof of policy enforcement, tamper-evident for the retention period |
@@ -150,7 +150,7 @@ For a mid-sized enterprise ($500M revenue, 5,000 employees) with AI deployed in 
 
 This is not a scare tactic. It is an actuarial estimate based on verified statutory penalties and conservative probability assumptions. The actual exposure for any given organization depends on its specific deployment, jurisdictions, and controls.
 
-## THE RTFCT ALTERNATIVE
+## THE EXFCT ALTERNATIVE
 
 | Component | What It Prevents | Verified ROI |
 |-----------|-----------------|--------------|
@@ -162,12 +162,12 @@ This is not a scare tactic. It is an actuarial estimate based on verified statut
 
 Request the Verified Penalty Exposure Analysis. We evaluate your organization's actual AI deployment against the verified statutory matrix and calculate your specific exposure — not with fabricated figures, but with primary-source verified penalties and realistic probability modeling.
 
-**Deliverable:** A confidential memo with your organization's verified penalty exposure, prioritized risk scenarios, and a remediation roadmap tied to RTFCT's architecture.
+**Deliverable:** A confidential memo with your organization's verified penalty exposure, prioritized risk scenarios, and a remediation roadmap tied to EXFCT's architecture.
 
 [Request Exposure Analysis](/contact)
 
 ---
 
-*Document Classification: RTFCT Legal Intelligence | Primary-Source Verified | Zero Speculation | Last Updated: August 25, 2026*
+*Document Classification: EXFCT Legal Intelligence | Primary-Source Verified | Zero Speculation | Last Updated: August 25, 2026*
 
 *Note: All penalty figures reflect statutory maximums. Actual penalties depend on enforcement discretion, cooperation, and mitigating factors. Structural compliance — cryptographic evidence of good-faith efforts — is consistently recognized as a mitigating factor across jurisdictions.*

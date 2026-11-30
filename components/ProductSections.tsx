@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import FutureOfRtfct from '@/components/marketing/FutureOfRtfct'
+import FutureOfExfct from '@/components/marketing/FutureOfExfct'
 
 // Static Product page surface below the hero: a discovery index of the six
 // canonical products. Pricing lives on /plans; this page is discovery only.
@@ -13,10 +13,10 @@ interface ProductEntry {
 
 const PRODUCTS: ProductEntry[] = [
   {
-    name: 'rtfct',
+    name: 'exfct',
     subtitle: 'Machine-Readable Artifact',
     body: 'The cryptographic proof format. Every AI interaction captured as a self-verifying record — it cannot be altered without invalidating the chain.',
-    href: '/product/rtfct',
+    href: '/product/exfct',
   },
   {
     name: 'VLT',
@@ -35,13 +35,13 @@ const PRODUCTS: ProductEntry[] = [
     name: 'Boundary',
     subtitle: 'The Edge Protocol',
     status: 'Roadmap',
-    body: 'The rtfct standard extended to every edge node. Mobile apps, IoT sensors, and autonomous systems generate rtfcts and file to VLT. Offline-first.',
+    body: 'The exfct standard extended to every edge node. Mobile apps, IoT sensors, and autonomous systems generate exfcts and file to VLT. Offline-first.',
     href: '/product/roadmap-2-boundary',
   },
   {
     name: 'White-Label',
     subtitle: 'Partner Distribution',
-    body: 'Cooperative distribution. You sell RTFCT to your clients under your brand. We manage the process; the artifact never leaves our cryptographic perimeter.',
+    body: 'Cooperative distribution. You sell EXFCT to your clients under your brand. We manage the process; the artifact never leaves our cryptographic perimeter.',
     href: '/product/white-label',
   },
 ]
@@ -60,7 +60,7 @@ export default function ProductSections() {
               One standard. Capture, store, enforce.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto leading-relaxed">
-              rtfct is the machine-readable artifact. VLT is the vault that holds it. Clearance is
+              exfct is the machine-readable artifact. VLT is the vault that holds it. Clearance is
               inference-time enforcement. Boundary carries the standard to the edge, and Civitas
               Heart sits above legal compliance. White-Label puts it all under your brand.
             </p>
@@ -97,9 +97,9 @@ export default function ProductSections() {
         </div>
       </section>
 
-      {/* THE FUTURE OF RTFCT — the product horizons behind the suite above */}
+      {/* THE FUTURE OF EXFCT — the product horizons behind the suite above */}
       <section className="pb-8">
-        <FutureOfRtfct />
+        <FutureOfExfct />
       </section>
 
       {/* CLOSING CTA */}

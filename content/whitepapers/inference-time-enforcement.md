@@ -202,7 +202,7 @@ The Clearance is designed to be non-intrusive, requiring minimal changes to exis
 - **Best For**: Cloud-native enterprises, microservices architectures.
 
 #### 3. Zero-Code Configuration
-- **Description**: The Clearance is deployed as a reverse proxy or API gateway. Applications send queries to the Clearance's endpoint, which forwards compliant queries to the AI model. This is the pattern RTFCT ships today; the SDK and edge-mesh patterns are not currently offered.
+- **Description**: The Clearance is deployed as a reverse proxy or API gateway. Applications send queries to the Clearance's endpoint, which forwards compliant queries to the AI model. This is the pattern EXFCT ships today; the SDK and edge-mesh patterns are not currently offered.
 - **Pros**: No code or infrastructure changes.
 - **Cons**: All queries must route through the Clearance; may introduce a single point of failure.
 - **Best For**: Legacy enterprises, quick start deployments.
@@ -245,4 +245,4 @@ The next frontier in AI compliance is **network-layer enforcement**: embedding c
 
 ---
 
-*RTFCT Technologies, 2026*
+*EXFCT Technologies, 2026*

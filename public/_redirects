@@ -1,0 +1,4 @@
+# EXFCT rebrand: any request reaching a rtfct.net Pages deployment 301s to exfct.com.
+# Also configure a Cloudflare Bulk Redirect on the rtfct.net zone (account-level).
+https://rtfct.net/* https://exfct.com/:splat 301
+https://www.rtfct.net/* https://exfct.com/:splat 301

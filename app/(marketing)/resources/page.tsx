@@ -14,9 +14,9 @@ import {
 } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Resources — RTFCT',
+  title: 'Resources — EXFCT',
   description:
-    'The RTFCT intelligence archive: whitepapers, industry briefings by jurisdiction, recorded webinars, and regulatory commentary.',
+    'The EXFCT intelligence archive: whitepapers, industry briefings by jurisdiction, recorded webinars, and regulatory commentary.',
 }
 
 export default function ResourcesPage() {

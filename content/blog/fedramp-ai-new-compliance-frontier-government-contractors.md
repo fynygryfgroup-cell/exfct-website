@@ -31,11 +31,11 @@ Government contractors encounter the following gaps:
 - Cross-Border Data: AI systems storing federal data outside the US violate FedRAMP’s data residency requirements.
 - Black-Box AI: Systems lacking explainability or audit trails cannot prove compliance to auditors.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures FedRAMP compliance through:
+EXFCT ensures FedRAMP compliance through:
 
-- Sovereign Vault: Stores federal data in US-based, single-tenant infrastructure (RTFCT is not FedRAMP authorized today).
+- Sovereign Vault: Stores federal data in US-based, single-tenant infrastructure (EXFCT is not FedRAMP authorized today).
 - Clearance: Provides real-time monitoring and incident response for AI systems.
 - Forge: Creates immutable audit trails for all AI interactions, meeting FedRAMP’s logging requirements.
 - Gateway: Centralizes compliance reporting for FedRAMP and other government frameworks.

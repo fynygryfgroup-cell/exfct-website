@@ -14,7 +14,7 @@ function ComingSoonBadge() {
 const comparisonRows = [
   {
     capability: "Inference-time enforcement",
-    rtfct: "Inference-time policy evaluation and logging",
+    exfct: "Inference-time policy evaluation and logging",
     oneTrust: "Governance workflow",
     normAi: "Regulatory analysis",
     credoAi: "Governance controls",
@@ -22,7 +22,7 @@ const comparisonRows = [
   },
   {
     capability: "Cryptographic evidence chain",
-    rtfct: "SHA3-256 at inference",
+    exfct: "SHA3-256 at inference",
     oneTrust: "Documented records",
     normAi: "Mapped requirements",
     credoAi: "Assessment records",
@@ -30,7 +30,7 @@ const comparisonRows = [
   },
   {
     capability: "Retention anchor",
-    rtfct: "1,095-day VLT minimum",
+    exfct: "1,095-day VLT minimum",
     oneTrust: "Policy configured",
     normAi: "Not core",
     credoAi: "Policy configured",
@@ -38,7 +38,7 @@ const comparisonRows = [
   },
   {
     capability: "Deployment posture",
-    rtfct: "Single-tenant VLT deployment",
+    exfct: "Single-tenant VLT deployment",
     oneTrust: "Cloud platform",
     normAi: "Cloud platform",
     credoAi: "Cloud platform",
@@ -90,7 +90,7 @@ export default function ResourcesPageBody() {
             Evidence infrastructure compared with governance platforms.
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-            The distinction is architectural: RTFCT evaluates and records at
+            The distinction is architectural: EXFCT evaluates and records at
             inference time. Conventional governance platforms organize policy,
             risk, and assessment work around the system.
           </p>
@@ -101,7 +101,7 @@ export default function ResourcesPageBody() {
                 <tr className="border-b border-prague-gold/40">
                   {[
                     "CAPABILITY",
-                    "RTFCT",
+                    "EXFCT",
                     "ONETRUST",
                     "NORM AI",
                     "CREDO AI",
@@ -126,7 +126,7 @@ export default function ResourcesPageBody() {
                       {row.capability}
                     </th>
                     <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
-                      {row.rtfct}
+                      {row.exfct}
                     </td>
                     <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
                       {row.oneTrust}
@@ -158,7 +158,7 @@ export default function ResourcesPageBody() {
             Architecture and implementation
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Deep technical resources for understanding how RTFCT Clearance enforces coverage at the infrastructure level.
+            Deep technical resources for understanding how EXFCT Clearance enforces coverage at the infrastructure level.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -230,7 +230,7 @@ export default function ResourcesPageBody() {
             Build with structural coverage
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Technical resources for engineering teams integrating RTFCT Clearance into existing AI infrastructure.
+            Technical resources for engineering teams integrating EXFCT Clearance into existing AI infrastructure.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -306,7 +306,7 @@ export default function ResourcesPageBody() {
             Structural coverage in practice
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            How organizations use RTFCT Clearance to achieve structural coverage before enforcement begins.
+            How organizations use EXFCT Clearance to achieve structural coverage before enforcement begins.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">

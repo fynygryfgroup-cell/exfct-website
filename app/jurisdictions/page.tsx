@@ -4,9 +4,9 @@ import JurisdictionsHero from '@/components/JurisdictionsHero'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 
 export const metadata: Metadata = {
-  title: 'Jurisdictions — RTFCT',
+  title: 'Jurisdictions — EXFCT',
   description:
-    'The global regulatory patchwork: EU AI Act, US federal rules, and 50 state laws — and how RTFCT unifies structural compliance across all of them.',
+    'The global regulatory patchwork: EU AI Act, US federal rules, and 50 state laws — and how EXFCT unifies structural compliance across all of them.',
 }
 
 interface Jurisdiction {
@@ -81,7 +81,7 @@ const JURISDICTIONS: Jurisdiction[] = [
 const UNIFIERS = [
   {
     title: 'ONE STRUCTURAL ANCHOR',
-    body: 'RTFCT enforces controls at inference time, not on paper. A single interceptor layer satisfies the strictest common denominator across every regime.',
+    body: 'EXFCT enforces controls at inference time, not on paper. A single interceptor layer satisfies the strictest common denominator across every regime.',
   },
   {
     title: '1,095-DAY EVIDENCE LEDGER',
@@ -133,14 +133,14 @@ export default function JurisdictionsPage() {
         </div>
       </section>
 
-      {/* HOW RTFCT UNIFIES */}
+      {/* HOW EXFCT UNIFIES */}
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
             One Structural Layer
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-center mb-16 max-w-4xl mx-auto">
-            RTFCT unifies the patchwork
+            EXFCT unifies the patchwork
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {UNIFIERS.map((u) => (

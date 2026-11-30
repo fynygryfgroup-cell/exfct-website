@@ -87,11 +87,11 @@ export default function RoadmapPage() {
         </div>
       </section>
 
-      {/* SECTION 3: RTFCT COVERAGE POSTURE */}
+      {/* SECTION 3: EXFCT COVERAGE POSTURE */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
-            RTFCT COVERAGE POSTURE
+            EXFCT COVERAGE POSTURE
           </p>
           <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
             Coverage against each wave.
@@ -102,7 +102,7 @@ export default function RoadmapPage() {
               <thead>
                 <tr className="border-b border-white/10">
                   <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">REGULATORY WAVE</th>
-                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">RTFCT COVERAGE</th>
+                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">EXFCT COVERAGE</th>
                   <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">STATUS</th>
                 </tr>
               </thead>
@@ -129,17 +129,17 @@ export default function RoadmapPage() {
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">HIPAA AI Enforcement</td>
-                  <td className="p-4 text-white">RTFCT HIPAA</td>
+                  <td className="p-4 text-white">EXFCT HIPAA</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">SEC/FINRA AI Coverage</td>
-                  <td className="p-4 text-white">RTFCT FINANCE</td>
+                  <td className="p-4 text-white">EXFCT FINANCE</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
                 <tr className="border-b border-white/5">
                   <td className="p-4 text-white/80">ABA AI Rules - Legal</td>
-                  <td className="p-4 text-white">RTFCT LEGAL</td>
+                  <td className="p-4 text-white">EXFCT LEGAL</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
               </tbody>

@@ -33,9 +33,9 @@ Traditional compliance methods fail to address the true cost of non-compliance d
 - Fragmented Systems: Disparate tools for logging, access control, and encryption create gaps that expose organizations to penalties.
 - Reputational Risk: Organizations that cannot prove compliance risk losing customer trust and contracts.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT mitigates the true cost of non-compliance through:
+EXFCT mitigates the true cost of non-compliance through:
 
 - Forge: Immutable audit trails for all AI interactions, providing tamper-proof evidence for legal proceedings.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.

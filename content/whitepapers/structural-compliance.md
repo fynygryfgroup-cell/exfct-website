@@ -15,7 +15,7 @@ abstract: |
 | THE "REASONABLE EFFORT" TRAP | Policy existence is not proof of control. Recordkeeping enforcement (*In the Matter of J.P. Morgan Securities LLC*, SEC, 2021) and HIPAA enforcement (*Memorial Healthcare System*, OCR, 2017) turned on the records and controls the organization actually had, not the policies it published. |
 | STRUCTURAL VS. ASPIRATIONAL | Aspirational governance (policies, training, audits) cannot enforce compliance at the point of inference. Structural governance embeds compliance into architecture, as seen in building codes, aviation, and pharmaceutical manufacturing. |
 | THE INFERENCE-TIME STANDARD | Compliance must be enforced at the moment of AI decision-making. Post-hoc logging is evidence of failure, not proof of compliance. 1,095-day VLT retention — exceeding the EU AI Act's six-month minimum (Articles 19 and 26(6)) — and 7.7TB planetary scale make passive approaches obsolete. |
-| TAMPER-EVIDENT EVIDENCE | Regulators and courts require evidence integrity and reliable records. RTFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
+| TAMPER-EVIDENT EVIDENCE | Regulators and courts require evidence integrity and reliable records. EXFCT delivers this through cryptographic sealing, tamper-evident audit trails, and timestamped policy evaluations. Without these, organizations cannot prove compliance at scale. |
 | CONCLUSION | The legal standard is shifting from "Did you have a policy?" to "Did your architecture prevent the violation?" Compliance is a balance-sheet asset, not a cost center. Structural compliance is the capital expenditure required to operate at planetary scale under perpetual ambiguity. |
 
 ---
@@ -158,7 +158,7 @@ This is the only way to prove that the AI system was compliant at the moment of 
 The EU AI Act, which entered into force August 1, 2024, with phased enforcement through December 2030, classifies AI systems by risk level and imposes strict requirements on high-risk systems, including:
 
 - **Real-Time Monitoring**: High-risk AI systems must be monitored in real time to ensure compliance.
-- **Human Oversight**: If a high-risk AI system violates the Act’s provisions, humans must be able to intervene, halt, or override the system (Article 14). RTFCT’s Clearance holds non-compliant requests for human review at the enforcement layer.
+- **Human Oversight**: If a high-risk AI system violates the Act’s provisions, humans must be able to intervene, halt, or override the system (Article 14). EXFCT’s Clearance holds non-compliant requests for human review at the enforcement layer.
 - **Immutable Logs**: Organizations must maintain immutable logs of all AI decisions and compliance checks.
 
 The EU AI Act imposes binding, enforceable obligations with penalties for non-compliance — moving beyond aspirational governance to require demonstrable controls. **Structural compliance** — controls embedded into architecture and enforced at the point of inference — is the standard the Act’s risk management and documentation requirements demand.

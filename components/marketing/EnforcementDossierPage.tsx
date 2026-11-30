@@ -149,7 +149,7 @@ export default function EnforcementDossierPage({
                   </div>
                   <div>
                     <p className="text-[10px] font-light uppercase tracking-[0.18em] text-prague-gold">
-                      RTFCT SOLUTION
+                      EXFCT SOLUTION
                     </p>
                     <p className="mt-2 text-sm font-light leading-relaxed text-prague-bone/60">
                       {item.solution}

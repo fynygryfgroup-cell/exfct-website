@@ -9,7 +9,7 @@ const REDIRECT_DELAY_MS = 1800
 
 // Tertiary fallback when the same-origin webhook proxy (and thus the n8n
 // Factory Relay) is unreachable. Configurable inbox — see PR notes.
-const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_EMAIL = "info@exfct.com"
 
 const PLAN_LABELS: Record<string, string> = {
   emergent: "Emergent",
@@ -70,7 +70,7 @@ export default function ContactPage() {
   }
 
   const fallbackMailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "RTFCT — Contact",
+    "EXFCT — Contact",
   )}&body=${encodeURIComponent(
     `Name: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
   )}`
@@ -81,7 +81,7 @@ export default function ContactPage() {
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            RTFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
+            EXFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
         
         </div>
@@ -220,9 +220,9 @@ export default function ContactPage() {
               {/* GENERAL INQUIRIES */}
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { label: "PRESS", email: "press@rtfct.io" },
-                  { label: "PARTNERSHIPS", email: "partners@rtfct.io" },
-                  { label: "GENERAL", email: "info@rtfct.io" },
+                  { label: "PRESS", email: "press@exfct.com" },
+                  { label: "PARTNERSHIPS", email: "partners@exfct.com" },
+                  { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
                   <div key={i} className="border border-prague-slate/40 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "Clearance — Inference-Time Enforcement — RTFCT",
+  title: "Clearance — Inference-Time Enforcement — EXFCT",
   description: "The go/no-go engine. Clearance evaluates every AI interaction at inference time. Block, quarantine, or alert.",
 }
 
@@ -16,7 +16,7 @@ export default function ProductInterceptorPage() {
   return (
     <ProductDossier
       subtitle="Inference-Time Enforcement"
-      title="RTFCT Clearance"
+      title="EXFCT Clearance"
       statusLabel="Available"
       whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
       overview={
@@ -47,7 +47,7 @@ export default function ProductInterceptorPage() {
         },
         {
           term: 'Hosted Edge Gateway',
-          body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the RTFCT gateway on the way to your model provider.',
+          body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the EXFCT gateway on the way to your model provider.',
         },
       ]}
       callout={{
@@ -64,7 +64,7 @@ export default function ProductInterceptorPage() {
             </div>
             <div>
               <dt className="uppercase tracking-[0.15em] text-white text-sm">Block</dt>
-              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on RTFCT’s own AI workforce.</dd>
+              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on EXFCT’s own AI workforce.</dd>
             </div>
             <p className="text-white/50 text-sm">Modes are set per rule, so one deployment can watch some policies, hold others for review, and block the rest. Every decision is sealed as evidence in all three.</p>
           </dl>

@@ -3,8 +3,8 @@ import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc
 import { TermsOfServiceSections } from "@/components/legal/documents/terms-of-service-sections"
 
 export const metadata: Metadata = {
-  title: "Terms of Service — RTFCT",
-  description: "Terms of Service for CIVITAS GROUP LLC (doing business as RTFCT).",
+  title: "Terms of Service — EXFCT",
+  description: "Terms of Service for CIVITAS GROUP LLC (doing business as EXFCT).",
 }
 
 export default function TermsPage(): JSX.Element {

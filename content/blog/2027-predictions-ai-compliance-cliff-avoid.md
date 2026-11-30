@@ -31,9 +31,9 @@ Organizations risk falling off the 2027 AI Compliance Cliff due to:
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption create compliance gaps.
 - Lack of Preparation: Organizations that wait for clarity will be left behind as regulations evolve.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT helps organizations avoid the 2027 AI Compliance Cliff through:
+EXFCT helps organizations avoid the 2027 AI Compliance Cliff through:
 
 - Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.

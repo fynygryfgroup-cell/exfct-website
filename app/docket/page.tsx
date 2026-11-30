@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { formatDate, getDocketEntries } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'The Docket — RTFCT',
+  title: 'The Docket — EXFCT',
   description:
     'Statutory Autopsies: primary-source analyses of actual AI enforcement actions, what the regulator asked, and what the evidence should have shown.',
 }

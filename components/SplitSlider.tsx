@@ -101,17 +101,17 @@ const SLIDES: Slide[] = [
   {
     id: 10,
     contentType: 'image-first',
-    headline: 'THE RTFCT DIFFERENCE',
+    headline: 'THE EXFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
-    imageAlt: 'A 3D render of the RTFCT architecture: Sovereign Vault, Clearance, Forge, Gateway.',
+    imageAlt: 'A 3D render of the EXFCT architecture: Sovereign Vault, Clearance, Forge, Gateway.',
     cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {
     id: 11,
     contentType: 'image-first',
     headline: 'EXPLORE THE JURISDICTIONS',
-    subhead: 'Dive into the global regulatory landscape and how RTFCT unifies compliance.',
+    subhead: 'Dive into the global regulatory landscape and how EXFCT unifies compliance.',
     image: '/assets/slides/slide-11.webp',
     imageAlt: 'A globe with glowing latitude and longitude lines and hotspots over key jurisdictions.',
     cta: { label: 'EXPLORE', href: '/jurisdictions' },
@@ -531,7 +531,7 @@ export default function SplitSlider() {
     <section
       ref={rootRef}
       className="rfth"
-      aria-label="RTFCT global patchwork prologue"
+      aria-label="EXFCT global patchwork prologue"
       aria-roledescription="carousel"
     >
       <style dangerouslySetInnerHTML={{ __html: SLIDER_CSS }} />

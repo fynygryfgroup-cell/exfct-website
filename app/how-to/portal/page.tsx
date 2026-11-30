@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Portal — How To — RTFCT",
+  title: "Portal — How To — EXFCT",
   description: "Portal operations and evidence navigation: forensic record search, policy configuration, and attestation exports.",
 }
 
@@ -16,7 +16,7 @@ export default function HowToPortalPage() {
     >
       <HowToSection heading="Overview">
         <p>
-          The RTFCT Portal is not a marketing dashboard or a vanity analytics suite. It is a
+          The EXFCT Portal is not a marketing dashboard or a vanity analytics suite. It is a
           high-density, forensic management console engineered for General Counsel, CISOs, and
           system auditors. It provides complete visibility into system telemetry, policy
           evaluations, and tamper-evident evidence exports.

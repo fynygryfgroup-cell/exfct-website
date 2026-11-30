@@ -19,17 +19,17 @@ The HHS is **doubling down**. In 2024, they **expanded HIPAA audits** to include
 
 If you think you can **wait for clarity**, think again. By 2027, the **patchwork of state and federal laws** will be **even more complex**—and the penalties **even steeper**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT doesn't just **help** with healthcare compliance—it **guarantees** it. Here's how:
+EXFCT doesn't just **help** with healthcare compliance—it **guarantees** it. Here's how:
 
-**VLT** isolates your **PHI in single-tenant, encrypted infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces your **HIPAA policies in real time**, blocking improper data use before it happens. And **rtfct** provides **immutable, cryptographic proof** that you've met every requirement—**from patient consent to audit trails**.
+**VLT** isolates your **PHI in single-tenant, encrypted infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces your **HIPAA policies in real time**, blocking improper data use before it happens. And **exfct** provides **immutable, cryptographic proof** that you've met every requirement—**from patient consent to audit trails**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | No audit trails → **Maximum penalties** | 1,095-day forensic record → **Reduced fines** |
 | Reactive compliance → **Fines + lawsuits** | Proactive compliance → **Competitive advantage** |

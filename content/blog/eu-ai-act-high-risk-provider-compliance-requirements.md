@@ -24,7 +24,7 @@ The EU AI Act mandates the following for high-risk AI systems:
 - Data Governance: Training, validation, and testing data sets must be documented and compliant with EU data protection laws (Article 10).
 - Technical Documentation: Organizations must maintain detailed technical documentation to demonstrate compliance (Article 11).
 - Human Oversight: High-risk AI systems must include mechanisms for human oversight to prevent or minimize harm (Article 14).
-- Immutable Logging: All AI interactions must be logged (Article 12) and retained for a minimum of 6 months (Articles 19 and 26(6)). RTFCT retains for 1,095 days — exceeding the Act's 6-month minimum by over 2 years.
+- Immutable Logging: All AI interactions must be logged (Article 12) and retained for a minimum of 6 months (Articles 19 and 26(6)). EXFCT retains for 1,095 days — exceeding the Act's 6-month minimum by over 2 years.
 
 ## COMMON FAILURE MODES
 
@@ -35,9 +35,9 @@ Traditional compliance approaches fail to meet the EU AI Act’s requirements du
 - No Real-Time Enforcement: Post-hoc audits cannot prevent harm or ensure compliance with human oversight requirements.
 - Cross-Border Gaps: Organizations operating in multiple jurisdictions often fail to align with EU-specific requirements.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s architecture addresses the EU AI Act’s requirements as follows:
+EXFCT’s architecture addresses the EU AI Act’s requirements as follows:
 
 - Forge: Provides immutable audit trails for all AI interactions, retaining records for 1,095 days — exceeding the Act's 6-month minimum (Articles 19 and 26(6)) by over 2 years.
 - Clearance: Enforces real-time risk management and human oversight policies, ensuring compliance at inference time.

@@ -22,10 +22,10 @@ describe('Preloader', () => {
     window.localStorage.clear();
   });
 
-  it('renders all five RTFCT letters', () => {
+  it('renders all five EXFCT letters', () => {
     renderPreloader();
     expect(screen.getByText('R')).toBeInTheDocument();
-    // T appears twice in RTFCT
+    // T appears twice in EXFCT
     const tLetters = screen.getAllByText('T');
     expect(tLetters).toHaveLength(2);
     expect(screen.getByText('F')).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe('Preloader', () => {
     act(() => { jest.advanceTimersByTime(3400); });
   });
 
-  it('writes RTFCT once, slowly, without re-sweeping', () => {
+  it('writes EXFCT once, slowly, without re-sweeping', () => {
     renderPreloader();
     const r = screen.getByText('R');
     // The single pass completes with every letter lit...

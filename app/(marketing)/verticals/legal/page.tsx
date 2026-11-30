@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { VerticalBriefPage, type VerticalBriefData } from "@/components/brief"
 
 const brief: VerticalBriefData = {
-  metaTitle: "Legal & Law Firm AI Compliance — RTFCT Verticals",
+  metaTitle: "Legal & Law Firm AI Compliance — EXFCT Verticals",
   metaDescription:
     "ABA Model Rules 1.1, 1.6, and 5.3, state bar AI ethics opinions, privilege preservation, and cryptographically signed attestation for law firms deploying AI.",
   hero: {
@@ -20,12 +20,12 @@ const brief: VerticalBriefData = {
         heading: "Professional Responsibility",
         table: {
           caption:
-            "Professional responsibility requirements for AI-assisted legal work, their authority, enforcement reality, and RTFCT coverage.",
+            "Professional responsibility requirements for AI-assisted legal work, their authority, enforcement reality, and EXFCT coverage.",
           columns: [
             "Requirement",
             "Authority",
             "Enforcement Reality",
-            "What RTFCT Provides",
+            "What EXFCT Provides",
           ],
           rows: [
             [
@@ -70,9 +70,9 @@ const brief: VerticalBriefData = {
         heading: "Data Protection & Security",
         table: {
           caption:
-            "Data-protection statutes affecting law firm AI, with status, penalty structure, and RTFCT mapping.",
+            "Data-protection statutes affecting law firm AI, with status, penalty structure, and EXFCT mapping.",
           variant: "matrix",
-          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "RTFCT Mapping"],
+          columns: ["Jurisdiction", "Law", "Status", "Penalty Structure", "EXFCT Mapping"],
           rows: [
             [
               "New York",
@@ -138,7 +138,7 @@ const brief: VerticalBriefData = {
     heading: "The Architectural Argument",
     intro: [
       "Legal practice is built on trust. Trust is built on evidence. When a law firm uses AI to draft contracts, research precedent, or analyze discovery, the client, the court, and the malpractice carrier all ask the same question: how do you know the AI did not compromise the work product?",
-      "Most AI governance tools answer this with policies. RTFCT answers it with architecture.",
+      "Most AI governance tools answer this with policies. EXFCT answers it with architecture.",
     ],
     cards: [
       {
@@ -191,14 +191,14 @@ const brief: VerticalBriefData = {
       },
       {
         tone: "without",
-        header: "WITHOUT RTFCT",
+        header: "WITHOUT EXFCT",
         blocks: [
           "The firm has no record of which AI tool generated the recommendation, what prompt produced it, or whether any attorney verified it. The malpractice carrier settles. The firm's reputation is damaged.",
         ],
       },
       {
         tone: "with",
-        header: "WITH RTFCT",
+        header: "WITH EXFCT",
         blocks: [
           [
             "Clearance routes contract-review AI requests only to approved models with verified legal training data.",
@@ -217,13 +217,13 @@ const brief: VerticalBriefData = {
     ],
     table: {
       caption:
-        "The verified statutory reality and RTFCT's mitigation.",
+        "The verified statutory reality and EXFCT's mitigation.",
       variant: "exposure",
       stackOnMobile: true,
       columns: [
         "Risk Scenario",
         "Verified Reality",
-        "RTFCT Mitigation",
+        "EXFCT Mitigation",
       ],
       columnClasses: [null, "verified", "mitigation"],
       rows: [
@@ -258,7 +258,7 @@ const brief: VerticalBriefData = {
   mapping: {
     heading: "What You Get",
     table: {
-      caption: "RTFCT components, their law firm capability, and the output they produce.",
+      caption: "EXFCT components, their law firm capability, and the output they produce.",
       variant: "mapping",
       stackOnMobile: true,
       columns: ["Component", "Capability", "Output"],
@@ -299,7 +299,7 @@ const brief: VerticalBriefData = {
     ],
   },
   classification:
-    "Document Classification: RTFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
+    "Document Classification: EXFCT Vertical Intelligence | Primary-Source Verified | Last Updated: August 25, 2026",
 }
 
 export const metadata: Metadata = {

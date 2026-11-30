@@ -17,17 +17,17 @@ The **FTC is cracking down**. In 2024, they **fined an edtech company $20M** for
 
 If you think you can **fly under the radar**, think again. By 2027, **every education AI system** will need to be **FERPA/COPPA-compliant and state-law-ready**. And if you’re not prepared, **you’ll be left behind**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **education AI compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **education AI compliance**. Here’s how we protect you:
 
 **Sovereign Vault** stores **student data in single-tenant, encrypted infrastructure**, so you reduce your exposure to **violation fines**. **Clearance** enforces **FERPA, COPPA, and state law policies in real time**, ensuring every AI interaction is **logged, consented, and compliant**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every education requirement**—from **parental consent to data deletion requests**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **know**.
+No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | No parental consent → **FERPA/COPPA fines** | Automated consent tracking → **Full compliance** |
 | Black-box AI → **Audit failures** | Explainable AI → **Audit-ready** |

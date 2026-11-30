@@ -17,17 +17,17 @@ In the **EU**, it’s the **AI Act**. In the **US**, it’s **federal and state 
 
 The result? **A global compliance arms race**. And if you’re not **preparing now**, you’ll be **left behind**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** designed for **global AI compliance**. Here’s how we do it:
+EXFCT is the **only platform** designed for **global AI compliance**. Here’s how we do it:
 
 **Sovereign Vault** lets you **store AI data in region-specific infrastructure** (US, EU, China, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **EU AI Act, US federal law, or Chinese data rules**. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you deploy AI**.
 
-No more **juggling** multiple systems. No more **hoping** you’re covered. With RTFCT, you **know**.
+No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented compliance → **Market exclusion** | Unified platform → **Global coverage** |
 | Manual tracking → **Human error risk** | Automated enforcement → **Zero gaps** |

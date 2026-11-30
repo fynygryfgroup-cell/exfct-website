@@ -3,8 +3,8 @@ import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "United Kingdom — A Multi-Regulator Approach | RTFCT",
-  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. RTFCT unifies compliance across all of them.",
+  title: "United Kingdom — A Multi-Regulator Approach | EXFCT",
+  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. EXFCT unifies compliance across all of them.",
 };
 
 const UK_REGULATORS = [
@@ -178,22 +178,22 @@ export default function JurisdictionsUnitedKingdomPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+            EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The UK’s multi-regulator approach is complex, but RTFCT simplifies compliance. Our structural layer
+            The UK’s multi-regulator approach is complex, but EXFCT simplifies compliance. Our structural layer
             automatically adapts to sector-specific rules—whether you’re dealing with the ICO, FCA, or CMA—so
             you can deploy AI with confidence.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re ahead of the curve.
+            With EXFCT, you’re not just compliant—you’re ahead of the curve.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

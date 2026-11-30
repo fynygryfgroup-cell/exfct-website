@@ -33,9 +33,9 @@ Structural compliance requires:
 - Fragmented Systems: Disparate tools for logging, access control, and encryption create compliance gaps.
 - Black-Box AI: Systems lacking explainability or audit trails cannot prove compliance to regulators.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT replaces "reasonable effort" with structural compliance through:
+EXFCT replaces "reasonable effort" with structural compliance through:
 
 - Forge: Immutable audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Real-time policy enforcement to prevent violations before they occur.

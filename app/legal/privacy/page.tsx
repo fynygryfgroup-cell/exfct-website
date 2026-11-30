@@ -3,8 +3,8 @@ import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc
 import { PrivacyPolicySections } from "@/components/legal/documents/privacy-policy-sections"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — RTFCT",
-  description: "Privacy Policy for CIVITAS GROUP LLC (doing business as RTFCT).",
+  title: "Privacy Policy — EXFCT",
+  description: "Privacy Policy for CIVITAS GROUP LLC (doing business as EXFCT).",
 }
 
 export default function LegalPrivacyPage(): JSX.Element {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Onboarding — How To — RTFCT",
+  title: "Onboarding — How To — EXFCT",
   description: "Instant provisioning: zero consultants, zero delays. The 20-minute self-service deployment path.",
 }
 
@@ -17,7 +17,7 @@ export default function HowToOnboardingPage() {
       <HowToSection heading="Overview">
         <p>
           Enterprise compliance should not require a six-week professional services engagement.
-          RTFCT-Connect is built for engineering teams that need immediate execution. From token
+          EXFCT-Connect is built for engineering teams that need immediate execution. From token
           generation to your first intercepted inference call, the setup path is entirely automated,
           self-serve, and verified by code — not sales reps.
         </p>
@@ -32,7 +32,7 @@ export default function HowToOnboardingPage() {
           items={[
             {
               term: 'Minutes 00–05',
-              body: 'Automated account creation via RTFCT-Connect and instant cryptographic tenant key generation.',
+              body: 'Automated account creation via EXFCT-Connect and instant cryptographic tenant key generation.',
             },
             {
               term: 'Minutes 05–12',

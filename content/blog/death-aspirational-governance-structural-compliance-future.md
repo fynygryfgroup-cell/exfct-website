@@ -13,7 +13,7 @@ Courts and regulators have repeatedly rejected arguments that "reasonable effort
 
 Modern compliance mandates provable, auditable systems with the following characteristics:
 
-- Immutable Records: All interactions must be cryptographically logged and tamper-proof for the duration required by law (e.g., 6 years for HIPAA, 1,095 days for RTFCT’s Forge).
+- Immutable Records: All interactions must be cryptographically logged and tamper-proof for the duration required by law (e.g., 6 years for HIPAA, 1,095 days for EXFCT’s Forge).
 - Real-Time Enforcement: Policies must be enforced at the system level, not relied upon to be followed by individuals.
 - Third-Party Oversight: Vendors and subcontractors must demonstrate compliance with the same rigor as primary organizations.
 - Cross-Jurisdictional Alignment: Systems must comply with all applicable regulations (e.g., HIPAA for US healthcare, GDPR for EU data).
@@ -29,9 +29,9 @@ Organizations relying on traditional methods encounter the following gaps:
 - Black-Box Systems: AI models lacking explainability or audit trails cannot prove compliance to regulators.
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption create compliance gaps.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT replaces aspirational governance with structural compliance through its four-layer architecture:
+EXFCT replaces aspirational governance with structural compliance through its four-layer architecture:
 
 - Forge: Provides immutable, cryptographic audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Enforces real-time policy controls at the API level, blocking non-compliant actions before they occur.

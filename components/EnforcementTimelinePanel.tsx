@@ -107,7 +107,7 @@ export default function EnforcementTimelinePanel() {
         })}
       </div>
       <div style={coverageContainerStyle}>
-        <div style={coverageTitleStyle}>RTFCT FORENSIC COVERAGE</div>
+        <div style={coverageTitleStyle}>EXFCT FORENSIC COVERAGE</div>
         <div style={coverageBarContainerStyle}>
           <div style={coverageBarStyle} />
         </div>

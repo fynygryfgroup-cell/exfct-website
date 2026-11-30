@@ -5,7 +5,7 @@ import {
 } from "@/components/marketing"
 
 export const metadata: Metadata = {
-  title: "EU Standard Enforcement — RTFCT",
+  title: "EU Standard Enforcement — EXFCT",
   description:
     "Full structural coverage of the EU AI Act, GDPR, and cross-border alignment.",
 }
@@ -27,9 +27,9 @@ const dossier: EnforcementDossier = {
   ],
   scope:
     "Applies to all organizations placing AI systems on the EU market, putting AI into service in the EU, or using AI outputs that affect EU residents. Includes EU-based entities, non-EU providers serving EU users, and global enterprises with EU data subjects.",
-  coverageHeading: "RTFCT EU COVERAGE",
+  coverageHeading: "EXFCT EU COVERAGE",
   coverageIntro:
-    "How the RTFCT EU Standard meets the requirements structurally, Article by Article.",
+    "How the EXFCT EU Standard meets the requirements structurally, Article by Article.",
   coverageItems: [
     {
       title: "ARTICLE 6 (CLASSIFICATION OF HIGH-RISK AI SYSTEMS)",
@@ -165,7 +165,7 @@ const dossier: EnforcementDossier = {
   compliance: {
     heading: "EU COMPLIANCE",
     body:
-      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The RTFCT EU Standard supports structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The evidence your conformity assessment needs is ready before the auditor arrives.",
+      "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The EXFCT EU Standard supports structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The evidence your conformity assessment needs is ready before the auditor arrives.",
   },
   vanguard: {
     heading: "THE EU VANGUARD COHORT",
@@ -175,7 +175,7 @@ const dossier: EnforcementDossier = {
   },
   customPolicy: {
     body:
-      "Have your own proprietary compliance framework or internal governance policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the RTFCT enforcement layer.",
+      "Have your own proprietary compliance framework or internal governance policies? The Dedicated Substrate tier supports BYOP policy intake. We map your framework into the EXFCT enforcement layer.",
   },
 }
 

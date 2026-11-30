@@ -9,7 +9,7 @@ export default function JurisdictionsHero() {
         <h1 className="rft-jx-headline">Six Jurisdictional Regimes</h1>
         <p className="rft-jx-subhead">
           EU AI Act. US federal rules. Fifty state laws. No two are the same — and none of them
-          wait. This is the regulatory landscape, and how RTFCT unifies compliance across it.
+          wait. This is the regulatory landscape, and how EXFCT unifies compliance across it.
         </p>
         <div className="rft-jx-cta-row">
           <a href="/exposure" className="prague-btn">

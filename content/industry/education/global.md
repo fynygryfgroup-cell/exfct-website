@@ -17,17 +17,17 @@ In the **US**, you need **FERPA/COPPA compliance**. In the **EU**, you need **GD
 
 The result? **A compliance puzzle with no clear solution.** Most global edtech companies either **ignore the problem** (until they get fined) or **over-engineer** their systems to the point of paralysis. Neither works.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** designed for **global education compliance**. Here’s how we do it:
+EXFCT is the **only platform** designed for **global education compliance**. Here’s how we do it:
 
 **Sovereign Vault** lets you **store student data in region-specific infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so you can show you’re meeting **FERPA, GDPR, or local education rules**. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
 
-No more **juggling** multiple systems. No more **hoping** you’re covered. With RTFCT, you **know**.
+No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented systems → **Compliance gaps** | Unified platform → **Global coverage** |
 | Manual tracking → **Human error risk** | Automated enforcement → **Zero gaps** |

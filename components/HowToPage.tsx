@@ -37,7 +37,7 @@ export default function HowToPage({
         <PricingCta
           heading="Ready to run this for real?"
           label="Choose Your Plan"
-          secondary={{ label: 'What RTFCT Is Today', href: '/vision' }}
+          secondary={{ label: 'What EXFCT Is Today', href: '/vision' }}
         />
       )}
 

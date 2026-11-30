@@ -22,13 +22,13 @@ const stages: Stage[] = [
     stageName: "App Ingress",
     stageLatency: "Your Application",
     description:
-      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the RTFCT Clearance gateway.",
+      "Your application sends the request with its existing OpenAI-compatible client. The only change is the base URL, which points at the EXFCT Clearance gateway.",
     m1Title: "Integration",
     m1Value: "Base-URL Change",
     m2Title: "Mode",
     m2Value: "Watch-Only (New Tenant)",
     json: {
-      gateway: "rtfct-interceptor",
+      gateway: "exfct-interceptor",
       client_environment: "production-us-east-1",
       mode: "AUDIT",
       tenant: "example-tenant",
@@ -46,7 +46,7 @@ const stages: Stage[] = [
     m2Title: "Policy Result",
     m2Value: "ALLOWED (Score: 12)",
     json: {
-      policy_wave: "rtfct-policy-wave-01",
+      policy_wave: "exfct-policy-wave-01",
       rules_evaluated: 42,
       phase: "pre",
       enforcement_outcome: "ALLOWED",
@@ -83,7 +83,7 @@ const stages: Stage[] = [
     m2Title: "Filing Mode",
     m2Value: "Async Background Queue",
     json: {
-      rtfct_hash:
+      exfct_hash:
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       signature_algorithm: "SHA3-256",
       vault_destination: "vlt_sovereign_primary",

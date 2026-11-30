@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SubPage from '@/components/SubPage'
 
 export const metadata: Metadata = {
-  title: "2026 — Roadmap — RTFCT",
-  description: "The RTFCT 2026 roadmap: interceptor hardening, VLT general availability, and jurisdiction coverage expansion.",
+  title: "2026 — Roadmap — EXFCT",
+  description: "The EXFCT 2026 roadmap: interceptor hardening, VLT general availability, and jurisdiction coverage expansion.",
 }
 
 export default function Roadmap2026Page() {
@@ -22,7 +22,7 @@ export default function Roadmap2026Page() {
           body: (
             <div className="space-y-2">
               <p className="text-white">Milestone: EU AI Act Article 50 Enforcement</p>
-              <p>RTFCT Coverage: Clearance Core + EU Policy Packs (Live)</p>
+              <p>EXFCT Coverage: Clearance Core + EU Policy Packs (Live)</p>
               <p>
                 Status: <span style={{ color: '#8AFF00' }}>✓ Ready</span>
               </p>

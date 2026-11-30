@@ -3,10 +3,10 @@
 export default function TerminalPanel() {
   type LT = 'cmt'|'cmd'|'ok'|'warn'|'dim'|'blank'
   const lines: { t: LT; s: string }[] = [
-    { t:'cmt', s:'# RTFCT CLEARANCE ENGINE v1.0.0' },
+    { t:'cmt', s:'# EXFCT CLEARANCE ENGINE v1.0.0' },
     { t:'cmt', s:'# Real-time AI enforcement gateway' },
     { t:'blank', s:'' },
-    { t:'cmd', s:'$ rtfct intercept --mode=active --policy=core-us' },
+    { t:'cmd', s:'$ exfct intercept --mode=active --policy=core-us' },
     { t:'ok', s:'  \u2713  Policy loaded: US_STATE_AI_HORIZONTAL_v2.1' },
     { t:'ok', s:'  \u2713  Clearance bound: 0.0.0.0:9443' },
     { t:'ok', s:'  \u2713  VLT anchor: 1095-day / SHA3-256' },
@@ -38,7 +38,7 @@ export default function TerminalPanel() {
           <div className="w-3 h-3 rounded-full bg-[#1A1A1A]"/>
           <div className="w-3 h-3 rounded-full bg-[#C9A227]/60"/>
           <div className="w-3 h-3 rounded-full bg-[#CC5500] animate-pulse"/>
-          <span className="ml-3 font-montserrat text-[10px] text-white/25">rtfct-interceptor — bash</span>
+          <span className="ml-3 font-montserrat text-[10px] text-white/25">exfct-interceptor — bash</span>
         </div>
         <div className="p-5 font-montserrat text-[11px] leading-[1.65]">
           {lines.map((l, i) => (

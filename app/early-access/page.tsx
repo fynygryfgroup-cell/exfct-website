@@ -3,8 +3,8 @@ import { InfoPage } from "@/components/templates"
 import { EarlyAccessForm } from "@/components/EarlyAccessForm"
 
 export const metadata: Metadata = {
-  title: "Request Early Access — RTFCT",
-  description: "Request early access to RTFCT Record, Clearance and the Tribunal private preview.",
+  title: "Request Early Access — EXFCT",
+  description: "Request early access to EXFCT Record, Clearance and the Tribunal private preview.",
 }
 
 const GOLD = "#C9A227"
@@ -29,10 +29,10 @@ export default function EarlyAccessPage(): JSX.Element {
     <InfoPage eyebrow="Early Access" title="Request Early Access" tagline="Join the first deployments">
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
         <section className="space-y-6 text-base font-normal leading-relaxed text-white/70">
-          <h2 className="text-2xl font-light uppercase tracking-[0.18em]" style={{ color: GOLD }}>What is RTFCT</h2>
+          <h2 className="text-2xl font-light uppercase tracking-[0.18em]" style={{ color: GOLD }}>What is EXFCT</h2>
           <p>
-            RTFCT is evidence infrastructure for AI. When regulators, auditors or opposing counsel ask what your AI
-            systems did, RTFCT gives you a cryptographic record of every interaction, not a policy document.
+            EXFCT is evidence infrastructure for AI. When regulators, auditors or opposing counsel ask what your AI
+            systems did, EXFCT gives you a cryptographic record of every interaction, not a policy document.
           </p>
           <div className="space-y-5">
             {PRODUCTS.map((p) => (

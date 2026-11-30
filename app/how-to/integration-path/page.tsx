@@ -3,7 +3,7 @@ import PipelineInspector from '@/components/PipelineInspector'
 import HowToPage, { HowToSection, HowToTerms } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Integration Path — How To — RTFCT",
+  title: "Integration Path — How To — EXFCT",
   description: "Edge gateway integration: one base-URL change, inference-time policy checks, Bring Your Own Policy.",
 }
 
@@ -18,7 +18,7 @@ export default function HowToIntegrationPathPage() {
     >
       <HowToSection heading="Overview">
         <p>
-          The biggest operational risk in AI guardrails is integration effort. RTFCT Clearance is an
+          The biggest operational risk in AI guardrails is integration effort. EXFCT Clearance is an
           OpenAI-compatible gateway hosted on Cloudflare’s edge network: change your client’s base
           URL and every prompt and completion is checked against your policy before delivery.
         </p>
@@ -30,7 +30,7 @@ export default function HowToIntegrationPathPage() {
           items={[
             {
               term: 'One Base-URL Change',
-              body: 'Requests pass through the RTFCT gateway on the way to your LLM provider. No agents, sidecars, or packages to install.',
+              body: 'Requests pass through the EXFCT gateway on the way to your LLM provider. No agents, sidecars, or packages to install.',
             },
             {
               term: 'Measured Overhead',

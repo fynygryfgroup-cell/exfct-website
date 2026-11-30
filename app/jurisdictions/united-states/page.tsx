@@ -3,8 +3,8 @@ import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "United States — The US AI Regulatory Patchwork: State, Federal, and Sectoral | RTFCT",
-  description: "Wave 1 took effect January 1, 2026 (California AB 2013, Illinois HB 3773, CCPA updates). Wave 2 (August 2, 2026) brings EU Article 50 and California SB 942. Without federal preemption, CISOs and GCs face a 50-state patchwork. RTFCT unifies it all.",
+  title: "United States — The US AI Regulatory Patchwork: State, Federal, and Sectoral | EXFCT",
+  description: "Wave 1 took effect January 1, 2026 (California AB 2013, Illinois HB 3773, CCPA updates). Wave 2 (August 2, 2026) brings EU Article 50 and California SB 942. Without federal preemption, CISOs and GCs face a 50-state patchwork. EXFCT unifies it all.",
 };
 
 const STATE_LAWS = [
@@ -157,17 +157,17 @@ export default function JurisdictionsUnitedStatesPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
+      {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
           <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+            EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            While regulators scramble and laws multiply, RTFCT provides a single structural
+            While regulators scramble and laws multiply, EXFCT provides a single structural
             compliance layer that satisfies the strictest common denominator across every
             regime. One interceptor. One evidence ledger. One policy framework. Total coverage.
           </p>

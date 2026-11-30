@@ -36,9 +36,9 @@ Organizations encounter the following gaps with FTC guidance:
 - No Risk Monitoring: Organizations that fail to monitor AI systems for unfair practices are liable for violations.
 - Incomplete Documentation: Manual or fragmented logs cannot prove compliance in FTC investigations.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures compliance with FTC guidance through:
+EXFCT ensures compliance with FTC guidance through:
 
 - Clearance: Enforces real-time transparency and bias mitigation policies at the API level.
 - Forge: Provides immutable audit trails for all AI interactions, including bias testing and risk monitoring.

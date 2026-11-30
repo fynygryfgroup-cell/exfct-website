@@ -17,17 +17,17 @@ The SEC is **expanding AI enforcement**. The **CFPB** is targeting AI-driven len
 
 If you think you can **fly under the radar**, think again. The first **$10M enforcement action** for AI bias in lending is coming **before 2027**. And once it happens, **every bank, fintech, and insurer** will be in the crosshairs.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT does not just help with financial compliance—it **guarantees** it. Here is how:
+EXFCT does not just help with financial compliance—it **guarantees** it. Here is how:
 
-**VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization (on roadmap, not yet authorized)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Clearance** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **rtfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
+**VLT** isolates your **customer financial data in infrastructure on a FedRAMP authorization (on roadmap, not yet authorized)**, ensuring GLBA Safeguards Rule compliance and **NPI access control** at the data layer. **Clearance** enforces **SOX, SEC, and fair lending policies at inference time**, ensuring every AI-driven credit, trading, or advisory decision is **auditable, explainable, and bias-tested**. And **exfct** provides **immutable, cryptographically signed proof** of every compliance requirement—from transaction logs to model training data governance.
 
-No more hoping your AI is compliant. With RTFCT, you **know**.
+No more hoping your AI is compliant. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Black-box AI → **Regulatory violations** | Explainable AI → **Audit-ready** |
 | Manual logs → **Human error + fraud risk** | Automated enforcement → **Zero gaps** |

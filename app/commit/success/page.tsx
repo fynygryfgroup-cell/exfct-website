@@ -4,7 +4,7 @@ import Link from "next/link"
 const GOLD = "#C9A227"
 
 // Terminal success page for the commit funnel (RFT-159). Replaces the dead-end
-// redirect to connect.rtfct.net/start while the Connect backend (RFT-98) is
+// redirect to connect.exfct.com/start while the Connect backend (RFT-98) is
 // being deployed, so the funnel always lands somewhere working.
 export default function CommitSuccessPage() {
   return (
@@ -35,7 +35,7 @@ export default function CommitSuccessPage() {
         </div>
 
         <Link href="/" className="text-sm underline" style={{ color: GOLD }}>
-          Return to rtfct.net
+          Return to exfct.com
         </Link>
       </div>
     </main>

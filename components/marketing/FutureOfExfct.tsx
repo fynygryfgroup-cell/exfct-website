@@ -48,13 +48,13 @@ export const HORIZONS: HorizonEntry[] = [
   },
 ]
 
-// "What RTFCT will become" — the three delivery horizons. Regulatory deadlines
+// "What EXFCT will become" — the three delivery horizons. Regulatory deadlines
 // live on /roadmap; this is the product line, not the enforcement calendar.
-export default function FutureOfRtfct() {
+export default function FutureOfExfct() {
   return (
     <section className="px-8 lg:px-20 pb-12 max-w-5xl">
       <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">
-        What RTFCT will become
+        What EXFCT will become
       </h2>
       <p className="text-base font-normal text-white/70 leading-relaxed max-w-3xl mb-10">
         The standard does not stop at the record. Each horizon below is a product commitment, and

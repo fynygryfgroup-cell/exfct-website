@@ -15,17 +15,17 @@ The EU is **not messing around**. The **EU AI Act** is already in force for high
 
 If you think **GDPR was bad**, wait until you see the **EU AI Act + NIS2 combo**. It requires **risk assessments, incident reporting, and third-party audits**—all with **immutable records**. Fail, and you’re looking at **fines that can bankrupt your agency**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **EU government compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **EU government compliance**. Here’s how we protect you:
 
 **Sovereign Vault** ensures your **data stays in EU-based infrastructure**, so your **GDPR and AI Act data-residency evidence** is always at hand. **Clearance** enforces **GDPR, EU AI Act, and NIS2 policies in real time**, so every AI interaction is **logged, encrypted, and auditable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU public sector requirement**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
+No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual incident reporting → **Human error risk** | Real-time monitoring → **Zero gaps** |

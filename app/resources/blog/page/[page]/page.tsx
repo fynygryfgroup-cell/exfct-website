@@ -14,8 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { page } = await params
   return {
-    title: `Blog — Page ${page} — Resources — RTFCT`,
-    description: 'RTFCT commentary on AI regulation, enforcement timelines, and the engineering of structural compliance.',
+    title: `Blog — Page ${page} — Resources — EXFCT`,
+    description: 'EXFCT commentary on AI regulation, enforcement timelines, and the engineering of structural compliance.',
   }
 }
 

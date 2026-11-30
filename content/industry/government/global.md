@@ -17,17 +17,17 @@ In the **US**, you need **FedRAMP compliance**. In the **EU**, you need **GDPR +
 
 The result? **A compliance puzzle with no clear solution.** Most global government entities either **ignore the problem** (until they lose a contract) or **over-engineer** their systems to the point of paralysis. Neither works.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** designed for **global government compliance**. Here’s how we do it:
+EXFCT is the **only platform** designed for **global government compliance**. Here’s how we do it:
 
 **Sovereign Vault** lets you **store data in region-specific, compliant infrastructure** (US, EU, etc.), so you can meet **local data-residency rules**. **Clearance** enforces **jurisdiction-specific policies in real time**, so your **FedRAMP, GDPR, and NIS2 controls** are enforced and evidenced. And **Forge**? That’s your **global, tamper-proof audit trail**—proof that you’re compliant **no matter where you operate**.
 
-No more **juggling** multiple systems. No more **hoping** you’re covered. With RTFCT, you **know**.
+No more **juggling** multiple systems. No more **hoping** you’re covered. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Fragmented systems → **Compliance gaps** | Unified platform → **Global coverage** |
 | Manual tracking → **Human error risk** | Automated enforcement → **Zero gaps** |

@@ -17,17 +17,17 @@ DORA is **fully applicable January 17, 2025**—meaning every EU financial insti
 
 If you are using AI for credit scoring, insurance underwriting, or fraud detection in the EU, you are already in the enforcement window.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the only platform architected for the **EU financial compliance trifecta** from day one. Here is how:
+EXFCT is the only platform architected for the **EU financial compliance trifecta** from day one. Here is how:
 
-**VLT** stores your **financial data in EU-resident infrastructure**, satisfying GDPR Article 44-49 transfer requirements and DORA's **data residency mandates** simultaneously. **Clearance** enforces **GDPR purpose limitation, DORA ICT risk policies, and EU AI Act high-risk obligations at inference time**—one policy engine, three frameworks. And **rtfct** creates **immutable, jurisdiction-aware audit trails** that satisfy EBA inspection, national DPA review, and AI Act conformity assessment in a single evidence package.
+**VLT** stores your **financial data in EU-resident infrastructure**, satisfying GDPR Article 44-49 transfer requirements and DORA's **data residency mandates** simultaneously. **Clearance** enforces **GDPR purpose limitation, DORA ICT risk policies, and EU AI Act high-risk obligations at inference time**—one policy engine, three frameworks. And **exfct** creates **immutable, jurisdiction-aware audit trails** that satisfy EBA inspection, national DPA review, and AI Act conformity assessment in a single evidence package.
 
-No more hoping your policies cover all three frameworks. With RTFCT, you **prove** it.
+No more hoping your policies cover all three frameworks. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Triple framework overlap → **Catastrophic fines** | Unified policy enforcement → **Single compliance posture** |
 | Third-party AI blind spots → **DORA violations** | Vendor oversight via VLT → **ICT risk managed** |

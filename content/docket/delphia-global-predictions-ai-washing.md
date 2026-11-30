@@ -38,7 +38,7 @@ This is the gap that kills AI governance programs: the moment when a regulator a
 
 ## What the Logs Should Have Shown
 
-If either firm had deployed forensic-grade inference logging — what RTFCT calls the Open Evidence Standard (OES) — the SEC's examination would have looked different.
+If either firm had deployed forensic-grade inference logging — what EXFCT calls the Open Evidence Standard (OES) — the SEC's examination would have looked different.
 
 An OES-compliant log for an AI-driven investment recommendation includes:
 
@@ -59,7 +59,7 @@ The SEC's 2024 AI washing cases are the first in what will be a long enforcement
 
 The question is not whether your firm will be examined. It is whether your infrastructure can answer the examiner's questions before they ask them.
 
-## The RTFCT Diagnostic
+## The EXFCT Diagnostic
 
 Every Statutory Autopsy ends with a next step. This one is simple:
 

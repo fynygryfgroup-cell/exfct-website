@@ -2,8 +2,8 @@ import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Partner Agreement — RTFCT White-Label",
-  description: "Full partner terms for RTFCT White-Label cooperative distribution.",
+  title: "Partner Agreement — EXFCT White-Label",
+  description: "Full partner terms for EXFCT White-Label cooperative distribution.",
 }
 
 const GOLD = "#C9A227"
@@ -11,19 +11,19 @@ const GOLD = "#C9A227"
 const SECTIONS: { heading: string; body: string }[] = [
   {
     heading: "1. Cooperative Distribution",
-    body: "The White-Label program authorizes the Partner to resell RTFCT to the Partner's clients under the Partner's brand. Every client-facing interface — Portal, reports, and dashboards — carries the Partner's logo, color palette, and domain. RTFCT operates the backend process: interception, rtfct generation, vault filing, and attestation export.",
+    body: "The White-Label program authorizes the Partner to resell EXFCT to the Partner's clients under the Partner's brand. Every client-facing interface — Portal, reports, and dashboards — carries the Partner's logo, color palette, and domain. EXFCT operates the backend process: interception, exfct generation, vault filing, and attestation export.",
   },
   {
     heading: "2. Cryptographic Perimeter",
-    body: "The Machine-Readable Artifact never leaves the RTFCT cryptographic perimeter. The Partner's clients see the Partner's brand; RTFCT operates the process. This is cooperative distribution, not infrastructure licensing and not an air-gapped deployment.",
+    body: "The Machine-Readable Artifact never leaves the EXFCT cryptographic perimeter. The Partner's clients see the Partner's brand; EXFCT operates the process. This is cooperative distribution, not infrastructure licensing and not an air-gapped deployment.",
   },
   {
     heading: "3. Co-Brand Lock",
-    body: "\"Powered by RTFCT\" appears in the footer of every White-Label surface as the co-brand lock. The co-brand lock may not be removed, obscured, or altered.",
+    body: "\"Powered by EXFCT\" appears in the footer of every White-Label surface as the co-brand lock. The co-brand lock may not be removed, obscured, or altered.",
   },
   {
     heading: "4. Invoicing",
-    body: "The Partner invoices the Partner's clients. RTFCT invoices the Partner. Wholesale pricing, volume commitments, and settlement terms are confirmed during partner onboarding.",
+    body: "The Partner invoices the Partner's clients. EXFCT invoices the Partner. Wholesale pricing, volume commitments, and settlement terms are confirmed during partner onboarding.",
   },
   {
     heading: "5. Term and Termination",
@@ -31,7 +31,7 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "6. Trademarks",
-    body: "RTFCT is a trademark of Civitas Group LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
+    body: "EXFCT is a trademark of Civitas Group LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
   },
 ]
 

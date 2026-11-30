@@ -20,16 +20,16 @@ Firm Y needed to implement the following to achieve compliance:
 
 ## COMMON FAILURE MODES
 
-Before RTFCT, Firm Y encountered the following gaps:
+Before EXFCT, Firm Y encountered the following gaps:
 
 - Black-Box AI: The firm’s AI systems lacked explainability or audit trails, making it impossible to prove compliance to regulators.
 - Manual Processes: Human-maintained logs were alterable and unreliable, leaving the firm vulnerable to fines.
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption created compliance gaps.
 - Cross-Border Risks: The firm’s global operations exposed it to conflicting regulatory requirements (e.g., GLBA vs. GDPR).
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-Firm Y implemented RTFCT’s four-layer architecture to achieve compliance:
+Firm Y implemented EXFCT’s four-layer architecture to achieve compliance:
 
 - Forge: Provided immutable, cryptographic audit trails for all AI interactions, stored for 1,095 days.
 - Clearance: Enforced real-time bias mitigation and access controls at the API level.

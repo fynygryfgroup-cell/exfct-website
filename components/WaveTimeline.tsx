@@ -217,7 +217,7 @@ export default function WaveTimeline() {
             marginBottom: '0.5rem',
           }}
         >
-          RTFCT FORENSIC COVERAGE
+          EXFCT FORENSIC COVERAGE
         </div>
         <div
           style={{
