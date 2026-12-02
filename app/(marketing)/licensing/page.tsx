@@ -298,11 +298,11 @@ export default function LicensingPage() {
             Partner are by invitation.
           </p>
           <a
-            href="/vanguard"
+            href="/contact"
             className="prague-btn mt-10"
           >
             <span className="a-btn-line" aria-hidden="true" />
-            REQUEST ARCHITECTURE REVIEW →
+            APPLY AS A PARTNER →
           </a>
         </div>
       </section>
