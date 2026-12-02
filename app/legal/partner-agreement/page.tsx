@@ -23,14 +23,18 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "4. Invoicing",
-    body: "The Partner invoices the Partner's clients. RTFCT invoices the Partner. Wholesale pricing, volume commitments, and settlement terms are confirmed during partner onboarding.",
+    body: "The Partner invoices the Partner's clients. RTFCT invoices the Partner. The Partner pays an annual platform fee, or a prepaid annual commitment at an invitation-only level, and every client subscription, add-on, and overage is billed to the Partner at one flat wholesale discount off the direct list price. Fees and discounts are set in the Partner Pricing Schedule, provided on application. The Partner's payment obligations do not depend on collecting from its clients.",
   },
   {
-    heading: "5. Term and Termination",
+    heading: "5. Lift As We Climb",
+    body: "There are three partner levels: Standard Partner (by application), Founding Partner and Apex Partner (by invitation). Partner clients use the same tiers and rules as direct clients, so a client moves from Emergent to Sovereign without new terms. There are no capacity pools, usage audits, or automatic graduation triggers: a Partner may move up at any time and down at renewal.",
+  },
+  {
+    heading: "6. Term and Termination",
     body: "This Agreement continues until terminated in accordance with its terms. Upon termination, the Partner's provisioning rights end, and the treatment of records already filed to the Vault is governed by the applicable retention floor and the client's data portability rights.",
   },
   {
-    heading: "6. Trademarks",
+    heading: "7. Trademarks",
     body: "RTFCT is a trademark of Civitas Group LLC. Nothing in this Agreement transfers ownership of either party's marks. Each party grants the other a limited license to use its marks solely as required to operate the White-Label program.",
   },
 ]
