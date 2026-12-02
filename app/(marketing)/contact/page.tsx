@@ -28,10 +28,21 @@ export default function ContactPage() {
     message: "",
   })
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [interest, setInterest] = useState<"partner" | null>(null)
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    const plan = new URLSearchParams(window.location.search).get("plan")
+    const params = new URLSearchParams(window.location.search)
+    if (params.get("interest") === "partner") {
+      setInterest("partner")
+      setFormData((prev) =>
+        prev.message
+          ? prev
+          : { ...prev, message: "I'd like to apply as a White-Label Partner." }
+      )
+      return
+    }
+    const plan = params.get("plan")
     if (!plan) return
     const label = PLAN_LABELS[plan]
     if (!label) return
@@ -55,14 +66,19 @@ export default function ContactPage() {
       const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: "rtfct-vanguard", source: "/contact", ...formData }),
+        body: JSON.stringify({
+          path: "rtfct-vanguard",
+          source: interest ? `/contact?interest=${interest}` : "/contact",
+          ...(interest ? { interest } : {}),
+          ...formData,
+        }),
         signal: abortRef.current.signal,
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
       setStatus("success")
       setFormData({ name: "", email: "", org: "", message: "" })
-      setTimeout(() => router.push("/plans"), REDIRECT_DELAY_MS)
+      setTimeout(() => router.push(interest === "partner" ? "/licensing" : "/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")
