@@ -298,7 +298,7 @@ export default function LicensingPage() {
             Partner are by invitation.
           </p>
           <a
-            href="/contact"
+            href="/contact?interest=partner"
             className="prague-btn mt-10"
           >
             <span className="a-btn-line" aria-hidden="true" />
