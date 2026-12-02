@@ -170,7 +170,7 @@ function CommitFlow() {
             <input type="checkbox" className="mt-1" checked={tribunal} onChange={(e) => setTribunal(e.target.checked)} />
             <span className="flex-1">
               <span className="flex items-baseline justify-between">
-                <span className="uppercase tracking-[0.05em]">Add TRIBUNAL</span>
+                <span className="uppercase tracking-[0.05em]">Add Tribunal</span>
                 <span style={{ color: GOLD }}>
                   +{formatUSD(addon.amount)}
                   <span className="text-sm text-[#F0F0F0]/60 ml-1">/{plan.interval === "yearly" ? "yr" : "mo"}</span>
@@ -183,7 +183,7 @@ function CommitFlow() {
         ) : plan && tribunalIncluded(plan.base) ? (
           <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
             <span className="flex items-baseline justify-between">
-              <span className="uppercase tracking-[0.05em]">TRIBUNAL</span>
+              <span className="uppercase tracking-[0.05em]">Tribunal</span>
               <span className="uppercase text-sm" style={{ color: GOLD }}>Included</span>
             </span>
             <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>

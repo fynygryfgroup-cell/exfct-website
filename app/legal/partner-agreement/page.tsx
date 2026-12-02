@@ -27,7 +27,7 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "5. Lift As We Climb",
-    body: "There are three partner levels: Standard Partner (by application), Founding Partner and Apex Partner (by invitation). Partner clients use the same tiers and rules as direct clients, so a client moves from Emergent to Sovereign without new terms. There are no capacity pools, usage audits, or automatic graduation triggers: a Partner may move up at any time and down at renewal.",
+    body: "There are three partner levels: Standard Partner (by application), Founding Partner and Global Partner (by invitation). Partner clients use the same tiers and rules as direct clients, so a client moves from Emergent to Sovereign without new terms. There are no capacity pools, usage audits, or automatic graduation triggers: a Partner may move up at any time and down at renewal.",
   },
   {
     heading: "6. Term and Termination",

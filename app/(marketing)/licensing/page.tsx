@@ -47,14 +47,14 @@ const partnerLevels = [
     access: "Invitation only",
     billing: "Prepaid annual commitment, drawn down per sub-client",
     includes:
-      "A deeper partner discount, dedicated infrastructure for your client tenants, Forensic Module resale rights and a seat in the ecosystem compliance advisory forum.",
+      "A deeper partner discount, a dedicated sovereign node for your client tenants, and wholesale resale rights for Tribunal and the Forensic Module.",
   },
   {
-    name: "Apex Partner",
+    name: "Global Partner",
     access: "Invitation only",
     billing: "Prepaid annual commitment, drawn down per sub-client",
     includes:
-      "The deepest partner discount, everything in Founding Partner, custom statutory rulebooks, multi-region deployment and optional territory or vertical exclusivity.",
+      "The deepest partner discount, everything in Founding Partner, multi-region sovereign deployment and optional territory or vertical exclusivity.",
   },
 ]
 
@@ -294,7 +294,7 @@ export default function LicensingPage() {
             Lift as we climb.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
-            Standard Partner is open by application. Founding Partner and Apex
+            Standard Partner is open by application. Founding Partner and Global
             Partner are by invitation.
           </p>
           <a

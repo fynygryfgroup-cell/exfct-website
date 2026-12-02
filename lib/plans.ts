@@ -124,7 +124,7 @@ export function resolvePlan(code: string | null | undefined): ResolvedPlan | nul
   }
 }
 
-// TRIBUNAL: the agent-runtime layer. Sold as an add-on on Firm and Enterprise
+// Tribunal: the agent-runtime layer. Sold as an add-on on Firm and Enterprise
 // plans (Record or Clearance), billed as its own Lago subscription
 // (tribunal-monthly / tribunal-yearly), and included with Sovereign.
 // Priced per month by tier (Firm / Enterprise); yearly is twelve months.
@@ -137,7 +137,7 @@ export const TRIBUNAL_ADDON: {
   included: readonly string[]
 } = {
   base: 'tribunal',
-  name: 'TRIBUNAL',
+  name: 'Tribunal',
   fit: 'Governs what your AI agents do: every tool call, data access and autonomous action is sealed into Record with its full causal chain.',
   monthlyByBase: { firm: 3500, enterprise: 5000 },
   eligible: ['firm', 'firm-plus', 'enterprise', 'enterprise-plus'],
