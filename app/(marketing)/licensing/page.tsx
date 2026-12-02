@@ -27,11 +27,35 @@ const childVaults = [
 ]
 
 const masterSettings = [
-  ["LICENSE", "Sovereign"],
-  ["BILLING", "Firm consolidated"],
+  ["PARTNER LEVEL", "Founding Partner"],
+  ["BILLING", "Wholesale, per sub-client"],
   ["GLOBAL POLICIES", "14 enforced"],
   ["RETENTION FLOOR", "1,095 days"],
   ["SUB-VAULTS", "4 provisioned"],
+]
+
+const partnerLevels = [
+  {
+    name: "Standard Partner",
+    access: "By application",
+    billing: "Annual platform fee + wholesale per sub-client",
+    includes:
+      "Your branded portal, reports and domain. Pay as you go: each client is billed to you at the partner discount, including add-ons and overage.",
+  },
+  {
+    name: "Founding Partner",
+    access: "Invitation only",
+    billing: "Prepaid annual commitment, drawn down per sub-client",
+    includes:
+      "A deeper partner discount, dedicated infrastructure for your client tenants, Forensic Module resale rights and a seat in the ecosystem compliance advisory forum.",
+  },
+  {
+    name: "Apex Partner",
+    access: "Invitation only",
+    billing: "Prepaid annual commitment, drawn down per sub-client",
+    includes:
+      "The deepest partner discount, everything in Founding Partner, custom statutory rulebooks, multi-region deployment and optional territory or vertical exclusivity.",
+  },
 ]
 
 function StatusBadge({ status }: { status: string }) {
@@ -58,7 +82,7 @@ function StatusBadge({ status }: { status: string }) {
 export default function LicensingPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <PageBanner size="sub" eyebrow={"Sovereign Licensee Architecture"} title={"White-Label Licensing"} />
+      <PageBanner size="sub" eyebrow={"Lift As We Climb"} title={"White-Label Licensing"} />
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="mt-8 max-w-3xl font-montserrat text-xl font-light leading-relaxed text-prague-bone/70 lg:text-2xl">
@@ -66,10 +90,11 @@ export default function LicensingPage() {
             sovereign license.
           </p>
           <p className="mt-10 max-w-3xl border-l border-prague-gold pl-6 font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
-            The white-label program is an add-on to an active Sovereign Vault
-            license ($249,000 / year). A Sovereign Licensee maintains the
-            governing parent vault. Each client receives an isolated Sub-Vault
-            with inherited policy and independent Coverage.
+            The white-label program is one partner model with one rule: every
+            client you provision is billed to you at a flat wholesale discount off
+            the direct list price for its tier. A partner maintains the governing
+            parent vault. Each client receives an isolated Sub-Vault with
+            inherited policy and independent Coverage.
           </p>
         
         </div>
@@ -96,7 +121,7 @@ export default function LicensingPage() {
                 Hartwell Legal Group
               </h2>
               <p className="mt-2 font-montserrat text-sm font-light text-prague-bone/60">
-                Sovereign Licensee · master policy authority
+                White-label partner · master policy authority
               </p>
             </div>
 
@@ -152,27 +177,38 @@ export default function LicensingPage() {
             LICENSING
           </p>
           <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
-            Institutional licensing with resalable client capacity.
+            One wholesale discount. Every tier. Every client.
           </h2>
 
-          <div className="mt-14 max-w-2xl border border-prague-gold/60 p-10">
-            <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
-              WHITE-LABEL ADD-ON
-            </p>
-            <h2 className="mt-5 font-montserrat text-4xl font-light leading-snug text-white lg:text-5xl">
-              $200,000 per year
-              <span className="block text-xl text-prague-bone/60 lg:text-2xl">
-                per sub-client instance
-              </span>
-            </h2>
-            <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-              Requires an active Sovereign Vault license ($249,000 / year), which
-              gates the white-label program. Each provisioned client Sub-Vault is
-              billed at $200,000 / year. You set your own resale price; RTFCT
-              provisions and supports each instance while you own the client
-              relationship.
-            </p>
+          <p className="mt-6 max-w-3xl font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
+            Your clients use the same tiers as direct clients (Emergent, Practice,
+            Firm, Enterprise and Sovereign, with Record or Record + Clearance), so a
+            client can grow from one tier to the next without new terms. There are
+            no capacity pools, usage audits or graduation triggers. You set your
+            own resale price and keep the difference.
+          </p>
+
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {partnerLevels.map((level) => (
+              <article key={level.name} className="border border-prague-gold/60 p-8">
+                <p className="font-montserrat text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
+                  {level.access}
+                </p>
+                <h2 className="mt-4 font-montserrat text-2xl font-light uppercase leading-snug text-white">
+                  {level.name}
+                </h2>
+                <p className="mt-2 font-montserrat text-sm font-light text-prague-bone/70">
+                  {level.billing}
+                </p>
+                <p className="mt-5 font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
+                  {level.includes}
+                </p>
+              </article>
+            ))}
           </div>
+          <p className="mt-6 font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-bone/40">
+            Partner pricing is provided on application under the Partner Pricing Schedule.
+          </p>
         </div>
       </section>
 
@@ -255,18 +291,18 @@ export default function LicensingPage() {
       <section className="px-8 py-24 text-center lg:px-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
-            Provision client sovereignty under one license.
+            Lift as we climb.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl font-montserrat text-base font-light leading-relaxed text-prague-bone/60">
-            White-label licensing is available exclusively to Sovereign
-            Licensees.
+            Standard Partner is open by application. Founding Partner and Apex
+            Partner are by invitation.
           </p>
           <a
-            href="/vanguard"
+            href="/contact"
             className="prague-btn mt-10"
           >
             <span className="a-btn-line" aria-hidden="true" />
-            REQUEST ARCHITECTURE REVIEW →
+            APPLY AS A PARTNER →
           </a>
         </div>
       </section>

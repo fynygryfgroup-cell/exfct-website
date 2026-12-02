@@ -90,9 +90,6 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
 
 export const ALL_TIERS: RecordTier[] = [...RECORD_TIERS, ...RECORD_PLUS_TIERS]
 
-// WHITE LABEL — partner programme. Pricing is private; the site only takes applications.
-export const WHITE_LABEL_BASE = 'sovereign-white-label'
-
 export const planCode = (base: string, interval: BillingInterval) => `${base}-${interval}`
 
 // Valid /commit plan codes (spec §II State Rules / §XIII.6).
