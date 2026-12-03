@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useHomeView } from './HomeViewContext'
 
 const LETTERS = [
-  { char: 'R', weight: 100 },
-  { char: 'T', weight: 200 },
+  { char: 'E', weight: 100 },
+  { char: 'X', weight: 200 },
   { char: 'F', weight: 300 },
   { char: 'C', weight: 300 },
   { char: 'T', weight: 400 },
