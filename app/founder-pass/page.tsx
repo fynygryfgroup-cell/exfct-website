@@ -20,6 +20,7 @@ function FounderPassForm() {
   const params = useSearchParams()
   const [ref, setRef] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [form, setForm] = useState({
     company: "",
     email: "",
@@ -60,16 +61,22 @@ function FounderPassForm() {
     e.preventDefault()
     // Same-origin capture (server-side forward to n8n). This is the site's only
     // lead-capture path, so it must not depend on a build-time public webhook.
+    setFailed(false)
     try {
-      await fetch("/api/founder-pass", {
+      const res = await fetch("/api/founder-pass", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ref, ...form }),
       })
+      const result = (await res.json().catch(() => null)) as { captured?: boolean } | null
+      if (res.ok && result?.captured) {
+        setDone(true)
+        return
+      }
     } catch {
-      /* optimistic */
+      /* network error: report below */
     }
-    setDone(true)
+    setFailed(true)
   }
 
   return (
@@ -158,6 +165,11 @@ function FounderPassForm() {
               <span className="a-btn-line" />
               Apply for Founder Pass
             </button>
+            {failed ? (
+              <p className="text-sm" role="alert" style={{ color: GOLD }}>
+                Your application was not received. Please try again.
+              </p>
+            ) : null}
           </form>
         )}
       </section>
