@@ -1,24 +1,21 @@
 import type { Metadata } from "next"
-import { InfoPage } from "@/components/templates"
+import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc"
+import { DpaSections } from "@/components/legal/documents/dpa-sections"
 
 export const metadata: Metadata = {
-  title: "Data Processing Addendum — EXFCT",
-  description: "GDPR Article 28.",
+  title: "Data Processing Addendum (DPA) — EXFCT",
+  description: "GDPR Article 28, UK IDTA, and U.S. State Privacy Data Processing Addendum for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function LegalDpaPage(): JSX.Element {
   return (
-    <InfoPage eyebrow="Agreements" title="Data Processing Addendum" tagline="GDPR Article 28" status="In preparation">
-      <div className="mx-auto max-w-3xl space-y-5 text-base font-normal leading-relaxed text-white/70">
-        <p>The Data Processing Addendum sets out how EXFCT processes personal data on a customer's behalf: subject matter, duration, categories of data, security measures, and sub-processing.</p>
-        <p>This document is in preparation. Until it is published, request a copy through Contact.</p>
-        <p className="pt-6">
-          <a href="/contact" className="prague-btn">
-            <span className="a-btn-line" />
-            REQUEST THE DPA →
-          </a>
-        </p>
-      </div>
-    </InfoPage>
+    <LegalArticle
+      eyebrow="Agreements"
+      title="Data Processing Addendum (DPA)"
+      lastUpdated="December 4, 2026"
+      tagline="GDPR Article 28 · UK IDTA · U.S. State Privacy · Last updated December 4, 2026"
+    >
+      <DpaSections primitives={createLegalPrimitives("December 4, 2026")} />
+    </LegalArticle>
   )
 }

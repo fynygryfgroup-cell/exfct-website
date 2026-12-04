@@ -1,24 +1,21 @@
 import type { Metadata } from "next"
-import { InfoPage } from "@/components/templates"
+import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc"
+import { MasterServicesAgreementSections } from "@/components/legal/documents/master-services-agreement-sections"
 
 export const metadata: Metadata = {
   title: "Master Services Agreement — EXFCT",
-  description: "MSA v2.6.",
+  description: "EXFCT Master Services Agreement (Version 3.0) for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function LegalMsaPage(): JSX.Element {
   return (
-    <InfoPage eyebrow="Agreements" title="Master Services Agreement" tagline="MSA v2.6" status="In preparation">
-      <div className="mx-auto max-w-3xl space-y-5 text-base font-normal leading-relaxed text-white/70">
-        <p>Every EXFCT engagement is governed by the CIVITAS GROUP LLC Master Services Agreement (v2.6). It is presented in full, and signed, during onboarding in EXFCT Connect.</p>
-        <p>A public reading copy with a plain-English summary beside each section is in preparation.</p>
-        <p className="pt-6">
-          <a href="https://connect.exfct.com" className="prague-btn" target="_blank" rel="noopener noreferrer">
-            <span className="a-btn-line" />
-            START ONBOARDING IN EXFCT CONNECT →
-          </a>
-        </p>
-      </div>
-    </InfoPage>
+    <LegalArticle
+      eyebrow="Agreements"
+      title="Master Services Agreement"
+      lastUpdated="December 4, 2026"
+      tagline="Version 3.0 · Last updated December 4, 2026"
+    >
+      <MasterServicesAgreementSections primitives={createLegalPrimitives("December 4, 2026")} />
+    </LegalArticle>
   )
 }

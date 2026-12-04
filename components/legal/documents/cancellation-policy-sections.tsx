@@ -1,22 +1,6 @@
-import type { ReactNode } from "react";
+import type { LegalPrimitives } from "@/components/legal/LegalDoc"
 
-export type CancellationPrimitives = {
-  DocTitle: (props: { children: ReactNode }) => JSX.Element;
-  LastUpdatedLine: () => JSX.Element;
-  RadicalWrap: (props: { children: ReactNode }) => JSX.Element;
-  RadicalH2: (props: { children: ReactNode }) => JSX.Element;
-  LeadH2: (props: { children: ReactNode }) => JSX.Element;
-  SectionH2: (props: { children: ReactNode }) => JSX.Element;
-  ItalicLead: (props: { children: ReactNode }) => JSX.Element;
-  PlainEm: (props: { children: ReactNode }) => JSX.Element;
-  AddressBlock: (props: { children: ReactNode }) => JSX.Element;
-  DocP: (props: { children: ReactNode }) => JSX.Element;
-  Strong: (props: { children: ReactNode }) => JSX.Element;
-  Hr: () => JSX.Element;
-  linkClass: string;
-};
-
-export function CancellationPolicySections(props: { primitives: CancellationPrimitives }): JSX.Element {
+export function CancellationPolicySections(props: { primitives: LegalPrimitives }): JSX.Element {
   const {
     DocTitle,
     LastUpdatedLine,
@@ -31,51 +15,55 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
     Strong,
     Hr,
     linkClass,
-  } = props.primitives;
+  } = props.primitives
 
   return (
     <>
-<header className="space-y-4">
-        <DocTitle>Return &amp; Cancellation Policy</DocTitle>
+      <header className="space-y-4">
+        <DocTitle>Cancellation Policy</DocTitle>
         <LastUpdatedLine />
+        <ItalicLead>
+          The following summary highlights key operational boundaries for convenience only. The binding legal terms
+          follow below; for contracted enterprise clients, your executed Master Services Agreement (MSA) controls.
+        </ItalicLead>
       </header>
 
       <RadicalWrap>
-        <RadicalH2>In the spirit of radical transparency</RadicalH2>
+        <RadicalH2>Your core protections</RadicalH2>
         <DocP>
-          This guide translates our Cancellation Policy into plain English. Because we provision heavy computational
-          infrastructure, standard e-commerce return rules do not apply to our core products.
-        </DocP>
-        <DocP>
-          <Strong>YOUR CORE PROTECTIONS:</Strong>
+          This guide translates our Cancellation Policy into plain English. Because we provision dedicated cryptographic
+          infrastructure and multi-year evidentiary storage, standard consumer e-commerce return rules do not apply to
+          our core products.
         </DocP>
         <div className="space-y-5">
           <div className="space-y-2">
             <DocP>
-              <Strong>1. COMPUTE IS FINAL SALE:</Strong>
+              <Strong>1. PROVISIONED INFRASTRUCTURE IS FINAL SALE:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> Because provisioning a Sovereign Vault requires massive,
-              non-recoverable computational resources and cryptographic locking, Vault provisioning fees are non-refundable once
-              the Vault is built.
-            </DocP>
-          </div>
-          <div className="space-y-2">
-            <DocP>
-              <Strong>2. STANDARD SAAS CANCELLATION:</Strong>
-            </DocP>
-            <DocP>
-              <PlainEm>Plain English:</PlainEm> If you are on a standard monthly SaaS tier, you can cancel at any
-              time through your portal, and you simply won&apos;t be billed for the next month.
+              <PlainEm>Plain English:</PlainEm> Because provisioning isolated tenant namespaces, KMS keys, and
+              cryptographic VLT storage requires non-recoverable infrastructure allocation, subscription fees are
+              non-refundable once provisioned, except as expressly provided in your MSA.
             </DocP>
           </div>
           <div className="space-y-2">
             <DocP>
-              <Strong>3. HARDWARE RETURNS:</Strong>
+              <Strong>2. STANDARD SUBSCRIPTION CANCELLATION:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> If we shipped you physical hardware, you can return it within 30
-              days, subject to a 15% restocking fee, provided you haven&apos;t &quot;jailbroken&quot; or tampered with the device.
+              <PlainEm>Plain English:</PlainEm> You may cancel renewal of your subscription at any time through your
+              account portal or by written notice prior to your renewal window, and you will not be billed for the next
+              term.
+            </DocP>
+          </div>
+          <div className="space-y-2">
+            <DocP>
+              <Strong>3. 90-DAY EXPORT &amp; VLT LEGAL ESCROW:</Strong>
+            </DocP>
+            <DocP>
+              <PlainEm>Plain English:</PlainEm> Upon termination, you have 90 days to export your sealed VLT records in
+              machine-readable format, or you may elect VLT Legal Escrow cold storage to satisfy 1,095-day or 1,460-day
+              statutory retention requirements.
             </DocP>
           </div>
         </div>
@@ -84,155 +72,105 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
       <section className="mt-10 space-y-4">
         <LeadH2>Critical enterprise distinction: MSA supremacy</LeadH2>
         <DocP>
-          <Strong>Please Note:</Strong> This Cancellation Policy applies strictly to general software-as-a-service (SaaS)
-          subscriptions, physical hardware (if applicable), and public interactions managed through the EXFCT Connect
-          portal.
+          <Strong>Please Note:</Strong> This Cancellation Policy applies to self-service subscriptions and public portal
+          interactions managed through exfct.com.
         </DocP>
         <DocP>
-          For Enterprise, Mid-Market, and Sovereign-tier clients, the cancellation, termination, and data-extraction
-          procedures for the EXFCT Substrate (The Forge and The VLT) are strictly governed by your{" "}
-          <Strong>Master Services Agreement (MSA)</Strong>. Due to the cryptographically sealed nature of dual-master
-          encrypted cryptographic logs, Vault provisioning fees are generally non-refundable once the Vault architecture has
-          been successfully instantiated. In the event of any conflict between this public policy and your executed MSA,
-          the MSA shall strictly control.
+          For Enterprise, Practice, Firm, and Sovereign-tier clients utilizing the EXFCT Products (VLT, Record,
+          Clearance, and Tribunal), cancellation, termination, pro-rata remedies, data export, and VLT Legal Escrow
+          procedures are strictly governed by your executed Master Services Agreement (MSA) and Order Form. In the event
+          of any conflict between this public policy and your executed MSA, the MSA shall strictly control.
+        </DocP>
+        <DocP>
+          Thank you for utilizing CIVITAS GROUP LLC (doing business as EXFCT). Please review below for more information
+          on our cancellation, renewal, and post-termination data policies.
         </DocP>
       </section>
 
       <Hr />
 
       <section className="space-y-4">
+        <SectionH2>1. SUBSCRIPTION CANCELLATIONS &amp; NON-RENEWAL</SectionH2>
         <DocP>
-          Thank you for utilizing <Strong>CIVITAS GROUP LLC</Strong> (doing business as <Strong>EXFCT</Strong>). We hope you are
-          satisfied with your enterprise infrastructure. Please review below for more information on our cancellation and
-          return policies.
+          You may cancel renewal of your subscription through your EXFCT account portal or by sending written notice to{" "}
+          <a href="mailto:legal@exfct.com" className={linkClass}>
+            legal@exfct.com
+          </a>{" "}
+          at least thirty (30) days (or sixty (60) days for multi-year commitments) prior to the end of your current
+          subscription term. Cancellation takes effect at the end of the current paid billing period.
         </DocP>
       </section>
 
-      <section className="mt-12 space-y-4">
-        <SectionH2>1. SUBSCRIPTION CANCELLATIONS</SectionH2>
+      <section className="space-y-4">
+        <SectionH2>2. SOFTWARE SUBSCRIPTIONS &amp; COMPUTE ALLOCATIONS (FINAL SALE)</SectionH2>
         <DocP>
-          You can cancel your standard monthly or annual SaaS subscription at any time by logging into your EXFCT Connect
-          account. Your cancellation will take effect at the end of the current paid billing term.
+          Subscription fees, API request allocations, token ingestion volume, and custom policy-pack engineering
+          deliverables are non-cancellable and non-refundable once the billing period or statement of work has
+          commenced, except in the event of CIVITAS GROUP LLC&apos;s uncured material breach or persistent SLA failure
+          as expressly set forth in your MSA and Service Level Addendum.
         </DocP>
+      </section>
+
+      <section className="space-y-4">
+        <SectionH2>3. POST-TERMINATION DATA EXPORT &amp; VLT LEGAL ESCROW</SectionH2>
+        <DocP>Following expiration or termination of a subscription:</DocP>
+        <ul className="list-disc space-y-2 pl-6 text-prague-bone/80">
+          <li>
+            <Strong>90-Day Retrieval Window:</Strong> Clients have ninety (90) days to export sealed VLT records, Merkle
+            verification receipts, and Chain-of-Custody logs in standard machine-readable formats (JSON/CSV).
+          </li>
+          <li>
+            <Strong>VLT Legal Escrow:</Strong> If statutory retention floors (such as a 1,095-day or 1,460-day retention
+            period) or active litigation holds require continued preservation beyond 90 days, Clients may elect
+            read-only VLT Legal Escrow preservation at the rates specified in their Order Form.
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <SectionH2>4. DEDICATED HARDWARE APPLIANCES (IF APPLICABLE)</SectionH2>
         <DocP>
-          If you are unsatisfied with our Services, please email us at{" "}
-          <a className={linkClass} href="mailto:legal@fynygryfgroup.com">
-            <Strong>legal@fynygryfgroup.com</Strong>
+          Only where CIVITAS GROUP LLC has expressly contracted in a signed Order Form to ship dedicated on-premise
+          hardware appliances, returns of defective or unopened hardware must be authorized in writing via a Return
+          Merchandise Authorization (RMA) issued by{" "}
+          <a href="mailto:legal@exfct.com" className={linkClass}>
+            legal@exfct.com
+          </a>{" "}
+          within thirty (30) days of delivery. Returned hardware must be undamaged, untampered with, and scrubbed of all
+          Client Data prior to shipment.
+        </DocP>
+      </section>
+
+      <section className="space-y-4">
+        <SectionH2>5. B2B COMMERCIAL SCOPE</SectionH2>
+        <DocP>
+          EXFCT Products and Services are offered exclusively to commercial, institutional, and governmental
+          organizations for business and regulatory compliance purposes, and are not consumer goods.
+        </DocP>
+      </section>
+
+      <section className="space-y-4">
+        <SectionH2>6. CONTACT US</SectionH2>
+        <DocP>
+          If you have any questions concerning our cancellation or post-termination policies, please contact us at:
+        </DocP>
+        <AddressBlock>
+          CIVITAS GROUP LLC (d/b/a EXFCT)
+          <br />
+          1501 Tulane Street
+          <br />
+          Houston, TX 77008
+          <br />
+          United States
+          <br />
+          Phone: (+1) 954-685-2960
+          <br />
+          Email:{" "}
+          <a href="mailto:legal@exfct.com" className={linkClass}>
+            legal@exfct.com
           </a>
-          .
-        </DocP>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>2. DIGITAL GOODS &amp; COMPUTE-TIME (FINAL SALE)</SectionH2>
-        <DocP>
-          Due to the intensive computational resources required to provision sovereign architecture, the following items and
-          services are designated as <Strong>&quot;Final Sale&quot;</Strong> and are strictly ineligible for return, refund,
-          or exchange:
-        </DocP>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>SaaS subscription access (once the billing cycle has initiated).</li>
-          <li>Digital downloads and local-first AI models.</li>
-          <li>Compute-time allocations and API usage metrics (upon activation or access).</li>
-          <li>
-            Custom legal/architectural deliverables (e.g., custom evaluation matrices, custom hardware arrays).
-          </li>
-        </ul>
-        <ItalicLead><Strong>Legal Reference:</Strong> As per applicable commercial law governing the provision of custom computational
-          goods and bespoke compliance infrastructure, refunds cannot be honored for non-recoverable compute expenditure.</ItalicLead>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>3. HARDWARE RETURNS (IF APPLICABLE)</SectionH2>
-        <DocP>
-          For any physical components or peripheral devices provisioned by the FYNYGRYF GROUP ecosystem, returns must be
-          initiated within <Strong>thirty (30) days</Strong> of the purchase date. All returned hardware items must be in new
-          and unused condition, with all original tags, labels, and packaging intact.
-        </DocP>
-        <DocP>
-          <Strong>Hardware Specifics:</Strong>
-        </DocP>
-        <ul className="list-disc space-y-2 pl-6">
-          <li>
-            <Strong>Restocking Fee:</Strong> All eligible hardware returns are subject to a <Strong>15% restocking fee</Strong>
-            .
-          </li>
-          <li>
-            <Strong>Sovereign Data Exclusion:</Strong> Hardware returns do not include the refund or credit of
-            locally-trained AI weights or sovereign data stored within the device&apos;s encrypted &apos;black box&apos;
-            layer. You are solely responsible for ensuring your data is extracted prior to hardware return.
-          </li>
-          <li>
-            <Strong>FTC Compliance &amp; Jailbreaking:</Strong> We reserve the right to deny returns for items showing any
-            signs of &quot;jailbreaking,&quot; unauthorized hardware modification, or violations of our Acceptable Use Policy
-            (AUP).
-          </li>
-        </ul>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>4. RETURN PROCESS</SectionH2>
-        <DocP>
-          To return an eligible physical item, please email customer service at{" "}
-          <a className={linkClass} href="mailto:legal@fynygryfgroup.com">
-            <Strong>legal@fynygryfgroup.com</Strong>
-          </a>{" "}
-          to obtain a Return Merchandise Authorization (RMA) number. Returns will not be accepted without an RMA.
-        </DocP>
-        <DocP>
-          After receiving an RMA number, place the item securely in its original packaging along with your{" "}
-          <Strong>Proof of Purchase and Return Form</Strong>, and mail your return to the following address:
-        </DocP>
-        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS GROUP LLC</p>
-          <p>Attn: Returns (RMA #_____)</p>
-          <p>1501 Tulane St</p>
-          <p>Houston, TX 77008</p>
-          <p>United States</p></AddressBlock>
-        <DocP>
-          Please note, you will be responsible for all return shipping charges. We strongly recommend that you use a
-          trackable method to mail your return.
-        </DocP>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>5. REFUND PROCESSING</SectionH2>
-        <DocP>
-          After receiving your return and inspecting the condition of your item, we will process your return or exchange.
-          Please allow at least <Strong>fourteen (14) days</Strong> from the receipt of your item to process your return or
-          exchange. Refunds may take 1-2 billing cycles to appear on your credit card or bank statement, depending on your
-          financial institution. We will notify you by email when your return has been processed.
-        </DocP>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>6. EU &amp; UK CONSUMER RIGHTS</SectionH2>
-        <DocP>
-          If you are a consumer based in the European Union or the United Kingdom, you possess statutory rights regarding
-          the cancellation of online purchases. If you wish to cancel an order, return physical goods, or report damaged
-          goods in accordance with your statutory rights, please contact our Data Protection Officer directly at{" "}
-          <a className={linkClass} href="mailto:legal@fynygryfgroup.com">
-            <Strong>legal@fynygryfgroup.com</Strong>
-          </a>{" "}
-          for immediate accommodation.
-        </DocP>
-        <ItalicLead>(Note: B2B/Enterprise contracts are exempt from standard consumer cooling-off periods).</ItalicLead>
-      </section>
-
-      <section className="mt-12 space-y-4">
-        <SectionH2>7. CONTACT US</SectionH2>
-        <DocP>If you have any questions concerning our return or cancellation policy, please contact us at:</DocP>
-        <AddressBlock><p className="font-normal text-prague-bone">CIVITAS GROUP LLC</p>
-          <p>
-            Phone:{" "}
-            <a className={linkClass} href="tel:+17205466367">
-              <Strong>(+1) 720-546-6367</Strong>
-            </a>
-          </p>
-          <p>
-            Email:{" "}
-            <a className={linkClass} href="mailto:legal@fynygryfgroup.com">legal@fynygryfgroup.com</a>
-          </p></AddressBlock>
+        </AddressBlock>
       </section>
     </>
-  );
+  )
 }

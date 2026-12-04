@@ -142,16 +142,20 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
  * bone type, and a single gold rule.
  */
 export function LegalArticle({
+  eyebrow = "Legal",
   title,
   lastUpdated,
+  tagline,
   children,
 }: {
+  eyebrow?: string
   title: string
   lastUpdated: string
+  tagline?: string
   children: ReactNode
 }): JSX.Element {
   return (
-    <InfoPage eyebrow="Legal" title={title} tagline={`Last updated ${lastUpdated}`}>
+    <InfoPage eyebrow={eyebrow} title={title} tagline={tagline ?? `Last updated ${lastUpdated}`}>
       <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
     </InfoPage>
   )
