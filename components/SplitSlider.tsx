@@ -20,10 +20,11 @@ const SLIDES: Slide[] = [
   {
     id: 1,
     contentType: 'image-first',
-    headline: 'THE FALSE SUMMER',
-    subhead: 'Organizations think they have time. Regulators are not waiting.',
+    headline: 'THE SUMMER ENDED',
+    subhead: 'The grace period you were promised is over. Enforcement is already on the record.',
+    // TODO: regenerate slide-01.webp — it still shows the storm gathering, not arrived.
     image: '/assets/slides/slide-01.webp',
-    imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
+    imageAlt: 'The storm that gathered over a summer sea has arrived, rain sweeping the shoreline under a dark sky.',
     cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {

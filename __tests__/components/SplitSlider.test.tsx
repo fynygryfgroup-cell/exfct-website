@@ -19,7 +19,7 @@ jest.mock('next/navigation', () => ({
 // destination.
 
 const HEADLINES = [
-  'THE FALSE SUMMER',
+  'THE SUMMER ENDED',
   'THE COMPLIANCE STORM',
   '1,095 DAYS',
   'COLORADO SB 26-189 — JANUARY 1, 2027',
@@ -93,7 +93,7 @@ describe('SplitSlider (Global Patchwork hero)', () => {
   it('alternates copy sides: slide 1 copy right, slide 2 copy left', () => {
     const { container } = renderHome()
     const slides = container.querySelectorAll('.rfth-slide')
-    expect(slides[0].querySelector('.rfth-half-right')?.textContent).toContain('THE FALSE SUMMER')
+    expect(slides[0].querySelector('.rfth-half-right')?.textContent).toContain('THE SUMMER ENDED')
     expect(slides[1].querySelector('.rfth-half-left')?.textContent).toContain('THE COMPLIANCE STORM')
   })
 
@@ -184,7 +184,7 @@ describe('SplitSlider executive view', () => {
     const { container } = renderHome({ view: 'executive' })
     const firstTile = container.querySelector('a.rfth-exec-card')
     const glass = firstTile?.querySelector('.rfth-exec-glass')
-    expect(glass?.textContent).toContain('Organizations think they have time.')
+    expect(glass?.textContent).toContain('The grace period you were promised is over.')
     expect(glass?.querySelector('.rfth-exec-go')?.textContent).toBe('REVIEW MATRIX')
     const css = container.querySelector('.rfth-brief style')?.innerHTML ?? ''
     // Panel is inset from the card edge and blurs the imagery behind it.
