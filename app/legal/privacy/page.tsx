@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function LegalPrivacyPage(): JSX.Element {
   return (
-    <LegalArticle title="Privacy Policy" lastUpdated="May 15, 2026">
-      <PrivacyPolicySections primitives={createLegalPrimitives("May 15, 2026")} />
+    <LegalArticle eyebrow="Legal" title="Privacy Policy" lastUpdated="December 4, 2026">
+      <PrivacyPolicySections primitives={createLegalPrimitives("December 4, 2026")} />
     </LegalArticle>
   )
 }

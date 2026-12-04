@@ -47,6 +47,14 @@ const ROUTES = [
   "/terms",
   "/cancellation",
   "/safe-harbor",
+  "/legal/acceptable-use",
+  "/legal/msa",
+  "/legal/partner-agreement",
+  "/legal/dpa",
+  "/legal/sla",
+  "/trust/security",
+  "/trust/subprocessors",
+  "/governance/our-ai",
   "/founder-pass",
 ]
 

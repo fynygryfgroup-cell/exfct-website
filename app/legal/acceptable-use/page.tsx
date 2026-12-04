@@ -1,24 +1,21 @@
 import type { Metadata } from "next"
-import { InfoPage } from "@/components/templates"
+import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc"
+import { AcceptableUseSections } from "@/components/legal/documents/acceptable-use-sections"
 
 export const metadata: Metadata = {
-  title: "Acceptable Use Policy — EXFCT",
-  description: "What the service may and may not be used for.",
+  title: "Acceptable Use Policy (AUP) — EXFCT",
+  description: "Permitted use, security boundaries, and prohibited conduct for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function LegalAcceptableUsePage(): JSX.Element {
   return (
-    <InfoPage eyebrow="Legal" title="Acceptable Use Policy" tagline="What the service may and may not be used for" status="In preparation">
-      <div className="mx-auto max-w-3xl space-y-5 text-base font-normal leading-relaxed text-white/70">
-        <p>The Acceptable Use Policy lists prohibited uses of EXFCT services and how violations are handled.</p>
-        <p>This document is in preparation.</p>
-        <p className="pt-6">
-          <a href="/contact" className="prague-btn">
-            <span className="a-btn-line" />
-            QUESTIONS? CONTACT US →
-          </a>
-        </p>
-      </div>
-    </InfoPage>
+    <LegalArticle
+      eyebrow="Legal"
+      title="Acceptable Use Policy (AUP)"
+      lastUpdated="December 4, 2026"
+      tagline="Permitted Use, Security Boundaries & Prohibited Conduct · Last updated December 4, 2026"
+    >
+      <AcceptableUseSections primitives={createLegalPrimitives("December 4, 2026")} />
+    </LegalArticle>
   )
 }

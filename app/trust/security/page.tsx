@@ -1,24 +1,21 @@
 import type { Metadata } from "next"
-import { InfoPage } from "@/components/templates"
+import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc"
+import { SecurityTrustSections } from "@/components/legal/documents/security-trust-sections"
 
 export const metadata: Metadata = {
   title: "Security & Trust — EXFCT",
-  description: "How evidence is protected.",
+  description: "Cryptographic integrity and operational security safeguards for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function TrustSecurityPage(): JSX.Element {
   return (
-    <InfoPage eyebrow="Governance" title="Security & Trust" tagline="How evidence is protected" status="In preparation">
-      <div className="mx-auto max-w-3xl space-y-5 text-base font-normal leading-relaxed text-white/70">
-        <p>This page will describe how EXFCT seals evidence (SHA3-256 hashing, Ed25519 signatures, and a per-tenant hash chain), who can access what, and how to report a vulnerability.</p>
-        <p>This document is in preparation. To report a security issue now, use Contact.</p>
-        <p className="pt-6">
-          <a href="/contact" className="prague-btn">
-            <span className="a-btn-line" />
-            REPORT A SECURITY ISSUE →
-          </a>
-        </p>
-      </div>
-    </InfoPage>
+    <LegalArticle
+      eyebrow="Governance"
+      title="Security & Trust"
+      lastUpdated="December 4, 2026"
+      tagline="Cryptographic Integrity & Operational Security · Last updated December 4, 2026"
+    >
+      <SecurityTrustSections primitives={createLegalPrimitives("December 4, 2026")} />
+    </LegalArticle>
   )
 }

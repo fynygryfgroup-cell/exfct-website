@@ -1,24 +1,21 @@
 import type { Metadata } from "next"
-import { InfoPage } from "@/components/templates"
+import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc"
+import { SlaSections } from "@/components/legal/documents/sla-sections"
 
 export const metadata: Metadata = {
-  title: "Service Levels — EXFCT",
-  description: "Availability and support commitments.",
+  title: "Service Levels (SLA) — EXFCT",
+  description: "Availability, support, and service credit commitments for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function LegalSlaPage(): JSX.Element {
   return (
-    <InfoPage eyebrow="Agreements" title="Service Levels" tagline="Availability and support commitments" status="In preparation">
-      <div className="mx-auto max-w-3xl space-y-5 text-base font-normal leading-relaxed text-white/70">
-        <p>Service levels describe availability targets, support response times, and how service credits work for each tier.</p>
-        <p>This document is in preparation. Tier-specific commitments are confirmed in your MSA schedule.</p>
-        <p className="pt-6">
-          <a href="/contact" className="prague-btn">
-            <span className="a-btn-line" />
-            TALK TO US →
-          </a>
-        </p>
-      </div>
-    </InfoPage>
+    <LegalArticle
+      eyebrow="Agreements"
+      title="Service Levels (SLA)"
+      lastUpdated="December 4, 2026"
+      tagline="Availability, Support & Service Credit Commitments · Last updated December 4, 2026"
+    >
+      <SlaSections primitives={createLegalPrimitives("December 4, 2026")} />
+    </LegalArticle>
   )
 }
