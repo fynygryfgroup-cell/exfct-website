@@ -22,9 +22,8 @@ const SLIDES: Slide[] = [
     contentType: 'image-first',
     headline: 'THE SUMMER ENDED',
     subhead: 'The grace period you were promised is over. Enforcement is already on the record.',
-    // TODO: regenerate slide-01.webp — it still shows the storm gathering, not arrived.
     image: '/assets/slides/slide-01.webp',
-    imageAlt: 'The storm that gathered over a summer sea has arrived, rain sweeping the shoreline under a dark sky.',
+    imageAlt: 'A man in a dark suit stands in a hedge maze as winter arrives, a light dusting of snow on wilted orange flowers giving way to heavy snowfall across the maze behind him.',
     cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {
