@@ -20,10 +20,10 @@ const SLIDES: Slide[] = [
   {
     id: 1,
     contentType: 'image-first',
-    headline: 'THE FALSE SUMMER',
-    subhead: 'Organizations think they have time. Regulators are not waiting.',
+    headline: 'THE SUMMER ENDED',
+    subhead: 'The grace period you were promised is over. Enforcement is already on the record.',
     image: '/assets/slides/slide-01.webp',
-    imageAlt: 'A calm ocean at sunset with a distant storm gathering on the horizon.',
+    imageAlt: 'A man in a dark suit stands in a hedge maze as winter arrives, a light dusting of snow on wilted orange flowers giving way to heavy snowfall across the maze behind him.',
     cta: { label: 'REVIEW MATRIX', href: '/exposure' },
   },
   {
