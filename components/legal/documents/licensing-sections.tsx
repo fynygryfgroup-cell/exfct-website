@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { LegalPrimitives } from "@/components/legal/LegalDoc"
 
 export function LicensingSections(props: { primitives: LegalPrimitives }): JSX.Element {
@@ -192,7 +193,13 @@ export function LicensingSections(props: { primitives: LegalPrimitives }): JSX.E
 
       <section className="space-y-4">
         <LeadH2>Lift as we climb.</LeadH2>
-        <DocP>Standard Partner is open by application. Founding Partner and Global Partner are by invitation.</DocP>
+        <DocP>
+          Standard Partner is open{" "}
+          <Link href="/contact?interest=partner" className={linkClass}>
+            by application
+          </Link>
+          . Founding Partner and Global Partner are by invitation.
+        </DocP>
         <DocP>
           Contact: CIVITAS GROUP LLC d/b/a EXFCT · 1501 Tulane Street, Houston, TX 77008 ·{" "}
           <a href="mailto:legal@exfct.com" className={linkClass}>
