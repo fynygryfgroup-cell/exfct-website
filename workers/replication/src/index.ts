@@ -1,4 +1,5 @@
 import { AwsClient } from "aws4fetch";
+import { runGapCheck } from "./gap";
 
 interface Env {
   DB: D1Database;
@@ -9,6 +10,13 @@ interface Env {
   B2_OFFSITE_BUCKET: string;
   B2_OFFSITE_KEY_ID: string;
   B2_OFFSITE_APPLICATION_KEY: string;
+  /** CIVITAS LLC token that can list D1 and query the tenant D1s (gap check). */
+  CF_API_TOKEN?: string;
+  CF_ACCOUNT_ID: string;
+  /** ntfy topic shared with rtfct-watchdog: alerts land on Anthony's phone. */
+  NTFY_TOPIC?: string;
+  /** Records younger than this are still in flight and not yet a gap. */
+  GAP_GRACE_MINUTES?: string;
 }
 
 interface ReplicationPayload {
@@ -23,6 +31,8 @@ interface ReplicationPayload {
 const CF_ALPHA_ACCOUNT_ID = "a13e8262791cb271621a1ef75e036f78";
 const CF_ALPHA_R2_ENDPOINT = `https://${CF_ALPHA_ACCOUNT_ID}.r2.cloudflarestorage.com`;
 const CF_ALPHA_BUCKET = "rtfct-backup-alpha";
+
+const MAX_BATCH = 100;
 
 const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
@@ -110,54 +120,20 @@ async function logReplicationStatus(
     .run();
 }
 
-export default {
-  async fetch(
-    request: Request,
-    env: Env
-  ): Promise<Response> {
-    if (request.method !== "POST") {
-      return new Response(
-        JSON.stringify({ error: "POST required" }),
-        { status: 405, headers: { "Content-Type": "application/json" } }
-      );
-    }
 
-    const authHeader = request.headers.get("Authorization");
-    if (
-      !env.REPLICATION_AUTH_TOKEN ||
-      !authHeader ||
-      authHeader !== `Bearer ${env.REPLICATION_AUTH_TOKEN}`
-    ) {
-      return new Response(
-        JSON.stringify({ error: "Unauthorized" }),
-        { status: 401, headers: { "Content-Type": "application/json" } }
-      );
-    }
+type Outcome = { status: number; body: Record<string, unknown> };
 
-    let payload: ReplicationPayload;
-    try {
-      payload = await request.json() as ReplicationPayload;
-    } catch {
-      return new Response(
-        JSON.stringify({ error: "Invalid JSON" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
+const jsonResponse = (body: unknown, status: number) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
+async function replicateOne(env: Env, payload: ReplicationPayload): Promise<Outcome> {
     if (!payload || typeof payload !== 'object' || !payload.record_id || !payload.customer_id) {
-      return new Response(
-        JSON.stringify({ error: "record_id and customer_id required" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
+      return { status: 400, body: { error: "record_id and customer_id required" } };
     }
 
     if (!ID_PATTERN.test(payload.record_id) || !ID_PATTERN.test(payload.customer_id)) {
-      return new Response(
-        JSON.stringify({ error: "record_id and customer_id must be alphanumeric with hyphens/underscores" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
+      return { status: 400, body: { error: "record_id and customer_id must be alphanumeric with hyphens/underscores" } };
     }
-
     const replicationId = `repl-${generateId()}`;
     const objectKey = `records/${payload.customer_id}/${payload.record_id}.json`;
     const serialized = JSON.stringify(payload);
@@ -197,16 +173,49 @@ export default {
     }
 
     const status = cfAlphaOk && b2OffsiteOk ? 200 : (cfAlphaOk || b2OffsiteOk ? 207 : 502);
-    return new Response(
-      JSON.stringify({
+    return { status, body: {
         replication_id: replicationId,
         record_id: payload.record_id,
         mirror_cf_alpha: cfAlphaOk ? 1 : 0,
         mirror_b2_offsite: b2OffsiteOk ? 1 : 0,
         object_key: objectKey,
         errors: errors.length > 0 ? errors : undefined,
-      }),
-      { status, headers: { "Content-Type": "application/json" } }
-    );
+      } };
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    if (request.method !== "POST") return jsonResponse({ error: "POST required" }, 405);
+
+    const authHeader = request.headers.get("Authorization");
+    if (!env.REPLICATION_AUTH_TOKEN || !authHeader || authHeader !== `Bearer ${env.REPLICATION_AUTH_TOKEN}`) {
+      return jsonResponse({ error: "Unauthorized" }, 401);
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = await request.json();
+    } catch {
+      return jsonResponse({ error: "Invalid JSON" }, 400);
+    }
+
+    const path = new URL(request.url).pathname;
+    if (path === "/batch") {
+      const records = (parsed as { records?: unknown })?.records;
+      if (!Array.isArray(records) || records.length === 0 || records.length > MAX_BATCH) {
+        return jsonResponse({ error: `records must be an array of 1-${MAX_BATCH}` }, 400);
+      }
+      const results: Outcome[] = [];
+      for (const r of records) results.push(await replicateOne(env, r as ReplicationPayload));
+      const ok = results.filter((r) => r.status === 200).length;
+      return jsonResponse({ ok, failed: results.length - ok, results: results.map((r) => r.body) }, ok === results.length ? 200 : 207);
+    }
+
+    const out = await replicateOne(env, parsed as ReplicationPayload);
+    return jsonResponse(out.body, out.status);
+  },
+
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runGapCheck(env));
   },
 };
