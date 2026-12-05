@@ -12,6 +12,7 @@ database_id = "503cab42-40f2-4bdd-b170-663742c5f62e"
 CF_ACCOUNT_ID = "a68c761a76c1510d93e855b68a989f9f"
 GAP_GRACE_MINUTES = "30"
 GAP_WINDOW_HOURS = "48"
+WATCHTOWER_URL = "https://sovereign-watchtower.anthony-5ed.workers.dev"
 
 # Daily replication gap check (src/gap.ts). Secrets: CF_API_TOKEN (CIVITAS LLC,
 # D1 read/query), NTFY_TOPIC (same topic as rtfct-watchdog).
