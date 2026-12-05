@@ -64,6 +64,11 @@ async function putToR2Alpha(
   return response.ok;
 }
 
+/** B2 signs per region; it is part of the S3 endpoint host (s3.<region>.backblazeb2.com). */
+export function b2Region(endpoint: string): string {
+  return /s3\.([a-z0-9-]+)\.backblazeb2\.com/.exec(endpoint)?.[1] ?? "us-west-004";
+}
+
 async function putToB2Offsite(
   env: Env,
   key: string,
@@ -73,7 +78,7 @@ async function putToB2Offsite(
     accessKeyId: env.B2_OFFSITE_KEY_ID,
     secretAccessKey: env.B2_OFFSITE_APPLICATION_KEY,
     service: "s3",
-    region: "us-west-004",
+    region: b2Region(env.B2_OFFSITE_ENDPOINT),
   });
 
   const url = `${env.B2_OFFSITE_ENDPOINT}/${env.B2_OFFSITE_BUCKET}/${key}`;
