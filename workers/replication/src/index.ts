@@ -28,9 +28,9 @@ interface ReplicationPayload {
   data: Record<string, unknown>;
 }
 
-const CF_ALPHA_ACCOUNT_ID = "a13e8262791cb271621a1ef75e036f78";
+const CF_ALPHA_ACCOUNT_ID = "01032b00174191cded5367bf84276922";
 const CF_ALPHA_R2_ENDPOINT = `https://${CF_ALPHA_ACCOUNT_ID}.r2.cloudflarestorage.com`;
-const CF_ALPHA_BUCKET = "rtfct-backup-alpha";
+const CF_ALPHA_BUCKET = "bur2-civitascity-v1";
 
 const MAX_BATCH = 100;
 
