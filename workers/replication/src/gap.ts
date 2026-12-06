@@ -3,7 +3,9 @@
  * is indexed in that tenant's D1 (`rtfct-tnt-*`, table `records`). It counts as
  * replicated only when rtfct-core `replication_status` has a row for it with both
  * mirrors written and no error. Anything else in the window is a gap and is pushed
- * to the ntfy topic rtfct-watchdog uses, so it reaches Anthony's phone.
+ * to the ntfy topic rtfct-watchdog uses, so it reaches Anthony's phone, and reported
+ * to sovereign-watchtower (monitor rtfct-replication-gap), whose EXFCT BACKUPS chain
+ * glows the replication hop when a tenant has gaps or the check stops running.
  */
 const CF_API = "https://api.cloudflare.com/client/v4";
 const TENANT_DB = /^rtfct-tnt-[a-z0-9-]+$/;
@@ -16,6 +18,8 @@ export interface GapEnv {
   NTFY_TOPIC?: string;
   GAP_GRACE_MINUTES?: string;
   GAP_WINDOW_HOURS?: string;
+  WATCHTOWER_URL?: string;
+  WATCHTOWER_REPORT_TOKEN?: string;
 }
 
 export type Gap = { tenantDb: string; missing: string[]; errored: string[] };
@@ -93,10 +97,13 @@ export async function runGapCheck(env: GapEnv): Promise<Gap[]> {
     if (!env.CF_API_TOKEN) throw new Error("CF_API_TOKEN not set");
     gaps = await findGaps(env);
   } catch (e) {
-    await notify(env, "RTFCT replication gap check FAILED", e instanceof Error ? e.message : String(e));
+    const msg = e instanceof Error ? e.message : String(e);
+    await notify(env, "RTFCT replication gap check FAILED", msg);
+    await report(env, "failure", [{ name: "check-ran", ok: false, value: msg.slice(0, 300) }]);
     throw e;
   }
   if (gaps.length) await notify(env, "RTFCT replication gap", alertText(gaps));
+  await report(env, gaps.length ? "failure" : "success", reportAssertions(gaps));
   console.log("gap check", JSON.stringify(gaps.map((g) => ({ db: g.tenantDb, missing: g.missing.length, errored: g.errored.length }))));
   return gaps;
 }
@@ -111,4 +118,29 @@ async function notify(env: GapEnv, title: string, text: string): Promise<void> {
     headers: { Title: title, Priority: "high", Tags: "warning" },
     body: text.slice(0, 3800),
   });
+}
+
+type Assertion = { name: string; ok: boolean; value?: unknown };
+
+/** `replicated` proves the hop as a whole; one `replicated:<tenant db>` per tenant with gaps says where. */
+export function reportAssertions(gaps: Gap[]): Assertion[] {
+  return [
+    { name: "check-ran", ok: true },
+    { name: "replicated", ok: gaps.length === 0, value: gaps.length ? "gaps" : "none" },
+    ...gaps.map((g) => ({ name: `replicated:${g.tenantDb}`, ok: false, value: { missing: g.missing.length, errored: g.errored.length } })),
+  ];
+}
+
+async function report(env: GapEnv, outcome: "success" | "failure", assertions: Assertion[]): Promise<void> {
+  if (!env.WATCHTOWER_URL || !env.WATCHTOWER_REPORT_TOKEN) return;
+  try {
+    const res = await fetch(`${env.WATCHTOWER_URL.replace(/\/$/, "")}/api/v1/report`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-watchtower-token": env.WATCHTOWER_REPORT_TOKEN },
+      body: JSON.stringify({ monitor: "rtfct-replication-gap", outcome, assertions }),
+    });
+    if (!res.ok) console.error("watchtower report", res.status, await res.text());
+  } catch (e) {
+    console.error("watchtower report failed", e);
+  }
 }
