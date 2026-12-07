@@ -1,6 +1,7 @@
 "use client"
 import { PageBanner } from '@/components/templates'
 import OmnibusSource from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export default function InterceptorPage() {
   return (
@@ -271,7 +272,7 @@ export default function InterceptorPage() {
       {/* SECTION 5: CTA */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
+          <ContextRule className="mb-16" />
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             ACTIVATE
           </p>

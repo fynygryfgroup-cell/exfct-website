@@ -2,6 +2,7 @@ import { PageBanner } from '@/components/templates'
 import Link from "next/link"
 import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from "@/lib/plans"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export interface CoverageItem {
   title: string
@@ -280,6 +281,7 @@ export default function EnforcementDossierPage({
       </section>
 
       <section className="px-8 py-20 lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-4xl" />
         <div className="mx-auto max-w-4xl border border-white/50 p-8 text-center lg:p-12">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.vanguard.heading}

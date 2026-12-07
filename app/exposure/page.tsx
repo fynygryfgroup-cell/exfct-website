@@ -2,6 +2,7 @@
 import { PageBanner } from '@/components/templates'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 import ExposureAssessment from '@/components/exposure/ExposureAssessment';
+import { ContextRule } from '@/components/standard'
 
 export default function ExposurePage() {
   return (
@@ -163,7 +164,7 @@ export default function ExposurePage() {
       {/* SECTION 5: CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <ContextRule className="mb-16" />
           <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4">
             UNDERSTAND YOUR EXPOSURE
           </p>

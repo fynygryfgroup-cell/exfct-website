@@ -367,11 +367,17 @@ export function Table({ columns, rows, caption }: { columns: string[]; rows: Rea
 }
 
 /** Closing call to action, centred. */
+/** Double gold rule: marks the context switch into a page's closing call to action. */
+export function ContextRule({ className = '' }: { className?: string }) {
+  return <div className={`h-[5px] w-full border-y ${className}`} style={{ borderColor: GOLD }} aria-hidden="true" />
+}
+
 export function Closing({ eyebrow, title, lede, actions }: { eyebrow: string; title: string; lede?: string; actions: ReactNode }) {
   return (
-    <Band>
+    <section className="pb-28">
+      <ContextRule className="mb-28" />
       <Heading eyebrow={eyebrow} title={title} lede={lede} center />
       <Actions center>{actions}</Actions>
-    </Band>
+    </section>
   )
 }

@@ -1,4 +1,5 @@
 "use client"
+import { ContextRule } from '@/components/standard'
 
 import Link from "next/link"
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
@@ -157,7 +158,7 @@ export default function WhyExfctPage() {
       {/* CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
+          <ContextRule className="mb-16" />
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             THE CHOICE
           </p>

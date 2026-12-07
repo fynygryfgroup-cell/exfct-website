@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import FutureOfExfct from '@/components/marketing/FutureOfExfct'
+import { ContextRule } from '@/components/standard'
 
 // Static Product page surface below the hero: a discovery index of the six
 // canonical products. Pricing lives on /plans; this page is discovery only.
@@ -105,7 +106,7 @@ export default function ProductSections() {
       {/* CLOSING CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <ContextRule className="mb-16" />
           <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
             Select your tier. Commit when ready.
           </h2>

@@ -1,5 +1,6 @@
 "use client"
 import { PageBanner } from '@/components/templates'
+import { ContextRule } from '@/components/standard'
 
 import { useRef, useState } from "react"
 
@@ -524,7 +525,7 @@ export default function VanguardPage() {
       {/* SECTION 7: CTA */}
       <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
+          <ContextRule className="mb-16" />
           <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
             JOIN THE CONSORTIUM
           </p>

@@ -1,5 +1,6 @@
 "use client"
 import { PageBanner } from '@/components/templates'
+import { ContextRule } from '@/components/standard'
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -134,7 +135,8 @@ export default function PlansPage() {
 
       {track === "tribunal" && <TribunalZone />}
 
-      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
+      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center">
+        <ContextRule className="mb-16" />
         <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
         <h2 className="uppercase font-light text-2xl mb-4">Do you want to offer EXFCT to your own clients?</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">

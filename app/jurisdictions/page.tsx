@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import JurisdictionsHero from '@/components/JurisdictionsHero'
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: 'Jurisdictions — EXFCT',
@@ -163,7 +164,8 @@ export default function JurisdictionsPage() {
 
       {/* CTA */}
       <section className="px-8 lg:px-20 pb-32 text-center">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto">
+          <ContextRule className="mb-16" />
           <h2 className="uppercase font-light text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mb-8">
             Map your exposure across every jurisdiction
           </h2>

@@ -1,4 +1,5 @@
 import { PageBanner } from '@/components/templates'
+import { ContextRule } from '@/components/standard'
 const horizons = [
   {
     name: "NOW",
@@ -197,7 +198,7 @@ export default function RoadmapPage() {
       {/* SECTION 5: CLOSING CTA */}
       <section className="py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#C9A227] mb-12" />
+          <ContextRule className="mb-16" />
           <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
             WAVE 2 APPROACHES
           </p>

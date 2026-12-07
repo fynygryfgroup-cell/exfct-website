@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
 import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "European Union — The EU AI Act: Global Standard-Setter | EXFCT",
@@ -189,6 +190,7 @@ export default function JurisdictionsEuropeanUnionPage() {
       {/* EXFCT Solution */}
       <section className="px-8 lg:px-20 py-24">
         <div className="max-w-4xl mx-auto text-center">
+          <ContextRule className="mb-16" />
           <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
             The Only Structural Solution
           </p>
