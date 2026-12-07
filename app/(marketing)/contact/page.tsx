@@ -93,7 +93,7 @@ export default function ContactPage() {
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <PageBanner size="section" eyebrow={"Contact"} title={"Begin the conversation."} />
+      <PageBanner size="sub" eyebrow={"Contact"} title={"Begin the conversation."} />
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
@@ -129,7 +129,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
                     required
                     value={formData.org}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -168,7 +168,7 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
                   />
                 </div>
                 <button
@@ -186,7 +186,7 @@ export default function ContactPage() {
                   </p>
                 )}
                 {status === "error" && (
-                  <div className="border-l border-prague-gold pl-3 space-y-1">
+                  <div className="border-l border-white/50 pl-3 space-y-1">
                     <p className="font-montserrat text-sm text-prague-bone">
                       Relay unreachable — your message was not sent automatically.
                     </p>
@@ -204,7 +204,7 @@ export default function ContactPage() {
 
             <div className="space-y-8">
               {/* SOVEREIGN VAULT ONBOARDING */}
-              <div className="border border-prague-gold p-8">
+              <div className="border border-white/50 p-8">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
@@ -219,7 +219,7 @@ export default function ContactPage() {
               </div>
 
               {/* VANGUARD APPLICATION */}
-              <div className="border border-prague-slate p-8">
+              <div className="border border-white/50 p-8">
                 <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
                   VANGUARD PROGRAM
                 </p>
@@ -240,7 +240,7 @@ export default function ContactPage() {
                   { label: "PARTNERSHIPS", email: "partners@exfct.com" },
                   { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
-                  <div key={i} className="border border-prague-slate/40 p-4 flex items-center justify-between">
+                  <div key={i} className="border border-white/50 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">
                       {item.label}
                     </span>

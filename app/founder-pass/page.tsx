@@ -13,7 +13,7 @@ const JURISDICTIONS = ["United States", "European Union", "United Kingdom", "Glo
 const REVENUE = ["Pre-revenue", "<$1M ARR", "$1M-$5M ARR", "$5M+"]
 
 const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-const inputStyle = { border: "1px solid #1A1A1A" }
+const inputStyle = { border: "1px solid rgba(255,255,255,0.5)" }
 const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
 
 function FounderPassForm() {
@@ -81,7 +81,7 @@ function FounderPassForm() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
-      <PageBanner size="info" eyebrow={"Express"} title={"Founder Pass"} />
+      <PageBanner size="sub" eyebrow={"Express"} title={"Founder Pass"} />
       <section className="px-6 lg:px-20 pt-16 pb-8 max-w-3xl mx-auto">
         
         <p className="mx-auto text-center text-[#F0F0F0] mb-2">
@@ -93,7 +93,7 @@ function FounderPassForm() {
         </p>
 
         {done ? (
-          <div className="p-8" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+          <div className="p-8" style={{ background: "#050505", border: `1px solid ${GOLD}` }}>
             <p className="text-lg" style={{ color: GOLD }}>Founder Pass activated.</p>
             <p className="text-sm text-[#F0F0F0]/80 mt-3">
               Clearance access will unlock when the Sovereign Gate opens (5 Sovereign Vault clients).

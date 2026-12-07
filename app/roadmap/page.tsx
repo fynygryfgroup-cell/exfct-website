@@ -62,7 +62,7 @@ export default function RoadmapPage() {
             {horizons.map((horizon) => (
               <article
                 key={horizon.name}
-                className="border border-[#1A1A1A] bg-[#050505] p-8"
+                className="border border-white/50 bg-[#050505] p-8"
               >
                 <p className="text-[#C9A227] text-xs font-light tracking-[0.18em] uppercase">
                   {horizon.name}
@@ -70,7 +70,7 @@ export default function RoadmapPage() {
                 <h2 className="mt-3 text-2xl font-light text-white">
                   {horizon.period}
                 </h2>
-                <ul className="mt-8 space-y-4 border-t border-[#1A1A1A]/50 pt-6">
+                <ul className="mt-8 space-y-4 border-t border-white/50 pt-6">
                   {horizon.items.map((item) => (
                     <li
                       key={item}
@@ -100,44 +100,44 @@ export default function RoadmapPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/10">
+                <tr className="border-b border-white/50">
                   <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">REGULATORY WAVE</th>
                   <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">EXFCT COVERAGE</th>
                   <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">STATUS</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
                   <td className="p-4 text-white">VLT + Clearance Core</td>
                   <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
                   <td className="p-4 text-white">Clearance Core</td>
                   <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
                   <td className="p-4 text-white">Clearance EU</td>
                   <td className="p-4 text-[#C9A227] font-light">Early Access Q4 2026</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">EU AI Act - Safety Critical (Aug 2028)</td>
                   <td className="p-4 text-white">Clearance EU (full)</td>
                   <td className="p-4 text-white/60">On Roadmap</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">HIPAA AI Enforcement</td>
                   <td className="p-4 text-white">EXFCT HIPAA</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">SEC/FINRA AI Coverage</td>
                   <td className="p-4 text-white">EXFCT FINANCE</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
                 </tr>
-                <tr className="border-b border-white/5">
+                <tr className="border-b border-white/50">
                   <td className="p-4 text-white/80">ABA AI Rules - Legal</td>
                   <td className="p-4 text-white">EXFCT LEGAL</td>
                   <td className="p-4 text-white/60">Coming Soon</td>
@@ -184,7 +184,7 @@ export default function RoadmapPage() {
                 desc: 'Existing customers automatically inherit new coverage. No migration required. No disruption to your evidentiary chain.'
               }
             ].map((item, i) => (
-              <div key={i} className="border border-[#1A1A1A] p-6 text-center">
+              <div key={i} className="border border-white/50 p-6 text-center">
                 <p className="text-[#C9A227] text-2xl font-light mb-4">{item.num}</p>
                 <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
                 <p className="text-sm text-[#FFFFFF]/60">{item.desc}</p>

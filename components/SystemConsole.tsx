@@ -10,7 +10,7 @@ type ConsoleArea = { title: string; columns: ConsoleColumn[] }
 // Three primary buttons, as the console was originally architected. ABOUT
 // carries the whole site in a 3-column / 2-row grid; the other two areas stay
 // exactly where counsel expects to find them.
-const AREAS: ConsoleArea[] = [
+export const AREAS: ConsoleArea[] = [
   {
     title: 'ABOUT',
     columns: [

@@ -68,11 +68,11 @@ export default function PlansPage() {
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
-      <PageBanner size="info" eyebrow={"Pricing"} title={"Plans"} tagline={"Select your tier. Commit when ready."} />
+      <PageBanner size="sub" eyebrow={"Pricing"} title={"Plans"} tagline={"Select your tier. Commit when ready."} />
 
       {/* PRODUCT + BILLING SELECTORS */}
       <div className="px-6 lg:px-20 max-w-6xl mx-auto pt-10 flex flex-col items-center gap-4">
-        <div className="flex flex-col sm:flex-row" style={{ border: "1px solid #1A1A1A" }}>
+        <div className="flex flex-col sm:flex-row" style={{ border: "1px solid rgba(255,255,255,0.5)" }}>
           {TRACKS.map((t) => {
             const active = track === t.id
             return (
@@ -134,7 +134,7 @@ export default function PlansPage() {
 
       {track === "tribunal" && <TribunalZone />}
 
-      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
+      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
         <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
         <h2 className="uppercase font-light text-2xl mb-4">Do you want to offer EXFCT to your own clients?</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
@@ -192,7 +192,7 @@ function TierZone({
               key={tier.base}
               data-plan-code={code}
               className="p-6 flex flex-col"
-              style={{ background: "#0A0A1A", border: `1px solid ${isStored ? GOLD : "#1A1A1A"}` }}
+              style={{ background: "#050505", border: `1px solid ${isStored ? GOLD : "rgba(255,255,255,0.5)"}` }}
             >
               <div className="flex flex-col items-center gap-1 mb-4">
                 <h2 className="text-lg uppercase tracking-[0.05em]">{tier.name}</h2>
@@ -295,7 +295,7 @@ function TribunalZone() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Work email"
             className="flex-1 px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-            style={{ border: "1px solid #1A1A1A" }}
+            style={{ border: "1px solid rgba(255,255,255,0.5)" }}
           />
           <button type="submit" className="prague-btn" disabled={sending}>
             <span className="a-btn-line" />

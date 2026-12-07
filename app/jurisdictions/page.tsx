@@ -98,6 +98,12 @@ export default function JurisdictionsPage() {
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
       {/* HERO — split composition (seamless hand-off from the opening slider). */}
       <JurisdictionsHero />
+      <section className="px-8 pt-20 pb-20 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-base leading-relaxed text-white/70">
+          No two are the same — and none of them wait. This is the regulatory landscape, and how
+          EXFCT unifies compliance across it.
+        </p>
+      </section>
 
       {/* JURISDICTION GRID */}
       <section className="px-8 lg:px-20 pb-24">
@@ -107,7 +113,7 @@ export default function JurisdictionsPage() {
               key={j.region}
               href={j.href}
               className={`border p-8 flex flex-col h-full transition-colors hover:border-[#C9A227] ${
-                j.accent ? 'border-[#CC5500]' : 'border-[#1A1A1A]'
+                j.accent ? 'border-[#CC5500]' : 'border-white/50'
               }`}
               style={{ backgroundColor: 'rgba(26,26,26,0.12)' }}
             >

@@ -106,7 +106,7 @@ export default function JurisdictionsUnitedStatesPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {STATE_LAWS.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {law.status}
                 </p>
@@ -117,7 +117,7 @@ export default function JurisdictionsUnitedStatesPage() {
                 <p className="text-sm font-normal text-white/70 leading-relaxed mb-4">
                   {law.description}
                 </p>
-                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/5 pt-4">
+                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/50 pt-4">
                   {law.impact}
                 </p>
               </article>
@@ -137,7 +137,7 @@ export default function JurisdictionsUnitedStatesPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEDERAL_LAWS.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {law.status}
                 </p>
@@ -148,7 +148,7 @@ export default function JurisdictionsUnitedStatesPage() {
                 <p className="text-sm font-normal text-white/70 leading-relaxed mb-4">
                   {law.description}
                 </p>
-                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/5 pt-4">
+                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/50 pt-4">
                   {law.impact}
                 </p>
               </article>

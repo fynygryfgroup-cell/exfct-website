@@ -45,12 +45,12 @@ function UsResidentsTable(): JSX.Element {
     ["K. Inferences", "Inferences drawn from collected personal information", "YES"],
     ["L. Sensitive info", "Account login info, financial info, precise geolocation", "YES"],
   ]
-  const cell = "border border-prague-slate/50 px-3 py-2 align-top"
+  const cell = "border border-white/50 px-3 py-2 align-top"
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse border border-prague-slate/50 text-left text-sm">
+      <table className="w-full border-collapse border border-white/50 text-left text-sm">
         <thead>
-          <tr className="border-b border-prague-slate/50 bg-prague-slate/20">
+          <tr className="border-b border-white/50 bg-prague-slate/20">
             <th className={`${cell} text-prague-bone`}>Category</th>
             <th className={`${cell} text-prague-bone`}>Examples</th>
             <th className={`${cell} text-prague-bone`}>Collected</th>
@@ -76,23 +76,23 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
   const LastUpdatedLine = (): JSX.Element => <></>
 
   const RadicalWrap = ({ children }: { children: ReactNode }): JSX.Element => (
-    <section className="mt-10 space-y-5 border-l-2 border-prague-gold pl-5">{children}</section>
+    <section className="mt-10 space-y-5 border-l border-white/50 pl-5">{children}</section>
   )
 
   const RadicalH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const LeadH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-lg font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const SectionH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
+    <h2 className="text-center font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const EmphasisH2 = ({ children }: { children: ReactNode }): JSX.Element => (
-    <h2 className="font-montserrat text-xl font-light uppercase tracking-wide text-prague-gold">{children}</h2>
+    <h2 className="text-center font-montserrat text-xl font-light uppercase tracking-wide text-prague-bone">{children}</h2>
   )
 
   const ItalicLead = ({ children }: { children: ReactNode }): JSX.Element => (
@@ -115,7 +115,7 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
     <strong className="font-normal text-prague-bone">{children}</strong>
   )
 
-  const Hr = (): JSX.Element => <hr className="my-10 border-prague-slate/40" />
+  const Hr = (): JSX.Element => <hr className="my-10 border-white/50" />
 
   return {
     DocTitle,

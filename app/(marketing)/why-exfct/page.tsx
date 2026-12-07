@@ -31,15 +31,15 @@ export default function WhyExfctPage() {
               </p>
             </div>
             <div className="space-y-6">
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CRYPTOGRAPHIC SIGNING</p>
                 <p className="text-prague-bone/60 text-sm">SHA3-256 hash of every inference request, response, and policy evaluation. Independently verifiable. Zero-trust architecture.</p>
               </div>
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">IMMUTABLE STORAGE</p>
                 <p className="text-prague-bone/60 text-sm">1,095-day (3-year) retention in append-only R2 vault. Exceeds the EU AI Act six-month minimum and meets Colorado SB 26-189's three-year requirement.</p>
               </div>
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CHAIN OF CUSTODY</p>
                 <p className="text-prague-bone/60 text-sm">Complete provenance from inference request to signed artifact. Every step documented, every hand-off recorded.</p>
               </div>
@@ -53,15 +53,15 @@ export default function WhyExfctPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-6 order-2 lg:order-1">
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">CLEARANCE GATEWAY</p>
                 <p className="text-prague-bone/60 text-sm">Real-time policy enforcement at inference time. Every request evaluated against your coverage matrix before it reaches the AI system.</p>
               </div>
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">COMPLETE LOGGING</p>
                 <p className="text-prague-bone/60 text-sm">Every interaction is logged to the VLT with a cryptographic signature, whether it is allowed or held for review. The record is created regardless of the outcome.</p>
               </div>
-              <div className="border border-prague-slate/30 p-6">
+              <div className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">DATA RESIDENCY</p>
                 <p className="text-prague-bone/60 text-sm">Sovereign tier provides single-tenant infrastructure with full data residency control. Your data never leaves your jurisdiction.</p>
               </div>
@@ -135,11 +135,11 @@ export default function WhyExfctPage() {
                 status: "EMERGING",
               },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/30 p-6 flex flex-col md:flex-row gap-6">
+              <div key={i} className="border border-white/50 p-6 flex flex-col md:flex-row gap-6">
                 <div className="md:w-48 flex-shrink-0">
                   <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase">{item.wave}</p>
                   <p className="font-montserrat text-xl font-light mt-1">{item.date}</p>
-                  <span className="inline-block mt-2 px-2 py-1 font-montserrat text-[9px] tracking-wider uppercase border border-prague-gold text-prague-gold">
+                  <span className="inline-block mt-2 px-2 py-1 font-montserrat text-[9px] tracking-wider uppercase border border-white/50 text-prague-gold">
                     {item.status}
                   </span>
                 </div>

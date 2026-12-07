@@ -50,7 +50,7 @@ export default function VerticalsPage() {
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. EXFCT meets them structurally with purpose-built enforcement layers."}</p>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             INTELLIGENCE LIBRARY
@@ -84,7 +84,7 @@ export default function VerticalsPage() {
               <Link
                 key={resource.label}
                 href={resource.href}
-                className="border border-prague-slate/40 p-6 transition-colors hover:border-prague-gold"
+                className="border border-white/50 p-6 transition-colors hover:border-prague-gold"
               >
                 <p className="font-montserrat text-xs font-light uppercase tracking-[0.15em] text-prague-gold">
                   {resource.label}
@@ -103,7 +103,7 @@ export default function VerticalsPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
-              <div key={v.name} className="border border-prague-slate/30 p-8 flex flex-col">
+              <div key={v.name} className="border border-white/50 p-8 flex flex-col">
                 <h2 className="font-montserrat text-2xl font-light mb-3">{v.name}</h2>
 
                 <p className="text-sm text-prague-bone/60 mb-6 flex-grow">

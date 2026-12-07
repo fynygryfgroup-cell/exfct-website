@@ -4,7 +4,7 @@ import { useState, useRef } from "react"
 
 function ComingSoonBadge() {
   return (
-    <span className="inline-flex items-center gap-2 border border-prague-slate/60 px-2 py-1 font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/50">
+    <span className="inline-flex items-center gap-2 border border-white/50 px-2 py-1 font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/50">
       <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
       Coming Soon
     </span>
@@ -81,7 +81,7 @@ export default function ResourcesPageBody() {
 
   return (
     <div className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             COMPETITIVE COMPARISON
@@ -98,7 +98,7 @@ export default function ResourcesPageBody() {
           <div className="mt-12 overflow-x-auto">
             <table className="min-w-[1000px] w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-prague-gold/40">
+                <tr className="border-b border-white/50">
                   {[
                     "CAPABILITY",
                     "EXFCT",
@@ -120,12 +120,12 @@ export default function ResourcesPageBody() {
                 {comparisonRows.map((row) => (
                   <tr
                     key={row.capability}
-                    className="border-b border-prague-slate/30"
+                    className="border-b border-white/50"
                   >
                     <th className="p-4 font-montserrat text-sm font-light text-white">
                       {row.capability}
                     </th>
-                    <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
+                    <td className="border-x border-white/50 p-4 font-montserrat text-sm font-light text-prague-gold">
                       {row.exfct}
                     </td>
                     <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
@@ -186,7 +186,7 @@ export default function ResourcesPageBody() {
               },
             ].map((item, i) => {
               const cardClass =
-                "border border-prague-slate/40 p-6 flex flex-col"
+                "border border-white/50 p-6 flex flex-col"
               const body = (
                 <>
                   <p className="text-prague-bronze font-montserrat text-xs tracking-wider uppercase mb-3">
@@ -194,7 +194,7 @@ export default function ResourcesPageBody() {
                   </p>
                   <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
                   <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
-                  <div className="flex items-center justify-between gap-3 border-t border-prague-slate/20 pt-4">
+                  <div className="flex items-center justify-between gap-3 border-t border-white/50 pt-4">
                     <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
                       {item.type}
                     </span>
@@ -261,10 +261,10 @@ export default function ResourcesPageBody() {
               },
             ].map((item, i) => {
               const cardClass =
-                "border border-prague-slate/40 p-4 flex items-start gap-4"
+                "border border-white/50 p-4 flex items-start gap-4"
               const body = (
                 <>
-                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
+                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-white/50 px-2 py-1">
                     {item.label}
                   </span>
                   <div className="flex-1">
@@ -330,16 +330,16 @@ export default function ResourcesPageBody() {
                 metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 coverage"],
               },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
+              <div key={i} className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
                 <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
                 <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
-                <div className="border-t border-prague-slate/20 pt-4">
+                <div className="border-t border-white/50 pt-4">
                   <div className="flex flex-wrap gap-3">
                     {item.metrics.map((metric, j) => (
-                      <span key={j} className="font-montserrat text-[10px] text-prague-bone/50 tracking-wider uppercase border border-prague-slate/30 px-2 py-1">
+                      <span key={j} className="font-montserrat text-[10px] text-prague-bone/50 tracking-wider uppercase border border-white/50 px-2 py-1">
                         {metric}
                       </span>
                     ))}
@@ -371,7 +371,7 @@ export default function ResourcesPageBody() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+              className="w-full flex-1 px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
             />
             <button
               type="submit"
@@ -388,7 +388,7 @@ export default function ResourcesPageBody() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="mt-4 border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
+            <p className="mt-4 border-l border-white/50 pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>

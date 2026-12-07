@@ -54,7 +54,7 @@ export default function ProductDossier({
       </Row>
       {callout && (
         <Row label={callout.heading}>
-          <div className="bg-[#0A0A1A] p-8" style={{ border: `1px solid ${HAIRLINE}`, borderLeft: `2px solid ${GOLD}` }}>
+          <div className="p-10 text-center" style={{ border: `1px solid ${HAIRLINE}` }}>
             <div className="text-sm font-normal text-white/70 leading-relaxed space-y-3">{callout.body}</div>
           </div>
         </Row>
@@ -76,7 +76,7 @@ function TermList({ items, white }: { items: DossierFeature[]; white?: boolean }
   return (
     <dl>
       {items.map((f, i) => (
-        <div key={f.term} className={`${i ? 'border-t' : ''} py-5 first:pt-0`} style={{ borderColor: HAIRLINE }}>
+        <div key={f.term} className={`${i ? 'border-t' : ''} py-6 text-center first:pt-0`} style={{ borderColor: HAIRLINE }}>
           <dt className={`text-[13px] uppercase tracking-[0.12em] mb-2 ${white ? 'text-white' : ''}`} style={white ? undefined : { color: GOLD }}>
             {f.term}
           </dt>

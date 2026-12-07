@@ -119,7 +119,7 @@ export default function JurisdictionsUnitedKingdomPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {UK_REGULATORS.map((regulator) => (
-              <article key={regulator.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={regulator.name} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{regulator.name}</h3>
                 <p className="text-sm font-bold text-white/90 mb-2">{regulator.domain}</p>
                 <p className="text-sm text-white/70 leading-relaxed mb-4">
@@ -145,7 +145,7 @@ export default function JurisdictionsUnitedKingdomPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {UK_AI_PRINCIPLES.map((principle) => (
-              <article key={principle.principle} className="border border-white/10 p-8 flex flex-col">
+              <article key={principle.principle} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-lg font-light uppercase mb-4 leading-tight">{principle.principle}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {principle.description}
@@ -167,7 +167,7 @@ export default function JurisdictionsUnitedKingdomPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
             {KEY_LEGISLATION.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{law.name}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {law.description}

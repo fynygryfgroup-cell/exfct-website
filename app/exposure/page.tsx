@@ -75,7 +75,7 @@ export default function ExposurePage() {
                 urgencyColor: '#C9A227'
               }
             ].map((item, i) => (
-              <div key={i} className="border border-[#1A1A1A] p-6">
+              <div key={i} className="border border-white/50 p-6">
                 <div className="flex items-start gap-6">
                   <div className="flex-shrink-0">
                     <p className="text-[#C9A227] text-2xl font-light">{item.wave}</p>
@@ -116,19 +116,19 @@ export default function ExposurePage() {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-max border border-[#1A1A1A]">
+            <table className="w-full min-w-max border border-white/50">
               <thead>
                 <tr>
-                  <th className="border border-[#1A1A1A] p-4 text-left text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-white/50 p-4 text-left text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     INDUSTRY / JURISDICTION
                   </th>
-                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     EU
                   </th>
-                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     US
                   </th>
-                  <th className="border border-[#1A1A1A] p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
+                  <th className="border border-white/50 p-4 text-center text-[#C9A227] text-sm font-light tracking-wider uppercase">
                     GLOBAL
                   </th>
                 </tr>
@@ -145,10 +145,10 @@ export default function ExposurePage() {
                   { industry: 'Media/Entertainment', eu: 'LOW (EU AI Act transparency)', us: 'LOW (State AI laws)', global: 'LOW-MEDIUM' }
                 ].map((row, i) => (
                   <tr key={i}>
-                    <td className="border border-[#1A1A1A] p-4 text-[#FFFFFF]/60 font-light">{row.industry}</td>
-                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.eu}</td>
-                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.us}</td>
-                    <td className="border border-[#1A1A1A] p-4 text-center text-[#FFFFFF]/60">{row.global}</td>
+                    <td className="border border-white/50 p-4 text-[#FFFFFF]/60 font-light">{row.industry}</td>
+                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.eu}</td>
+                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.us}</td>
+                    <td className="border border-white/50 p-4 text-center text-[#FFFFFF]/60">{row.global}</td>
                   </tr>
                 ))}
               </tbody>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { RECORD_TIERS, RECORD_PLUS_TIERS, formatUSD } from '@/lib/plans'
 
 const GOLD = '#C9A227'
-const HAIRLINE = 'rgba(255,255,255,0.15)'
+const HAIRLINE = 'rgba(255,255,255,0.5)'
 
 const PILLARS: { name: string; term: string; body: string }[] = [
   {

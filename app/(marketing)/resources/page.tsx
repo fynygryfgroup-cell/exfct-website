@@ -79,7 +79,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="white-papers" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="white-papers" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Whitepapers</p>
           <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Regulatory intelligence</h2>
@@ -98,7 +98,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="sector-briefs" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="sector-briefs" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Sector briefs</p>
           <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">
@@ -120,7 +120,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="webinars" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="webinars" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Webinars</p>
           <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Recorded briefings</h2>
@@ -139,7 +139,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="latest" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="latest" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Latest analysis</p>
           <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">From the blog</h2>

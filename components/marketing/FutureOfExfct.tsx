@@ -1,5 +1,5 @@
 const GOLD = '#C9A227'
-const HAIRLINE = 'rgba(255,255,255,0.15)'
+const HAIRLINE = 'rgba(255,255,255,0.5)'
 
 export interface HorizonEntry {
   year: string

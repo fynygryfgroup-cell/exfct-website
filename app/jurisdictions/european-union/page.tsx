@@ -127,7 +127,7 @@ export default function JurisdictionsEuropeanUnionPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
             {IMPLEMENTATION_TIMELINE.map((phase) => (
-              <article key={phase.phase} className="border border-white/10 p-8 flex flex-col">
+              <article key={phase.phase} className="border border-white/50 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {phase.date}
                 </p>
@@ -153,7 +153,7 @@ export default function JurisdictionsEuropeanUnionPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {HIGH_RISK_SYSTEMS.map((system) => (
-              <article key={system.category} className="border border-white/10 p-8 flex flex-col">
+              <article key={system.category} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-xl font-light uppercase mb-4 leading-tight">{system.category}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {system.description}
@@ -175,7 +175,7 @@ export default function JurisdictionsEuropeanUnionPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COMPLIANCE_REQUIREMENTS.map((req) => (
-              <article key={req.requirement} className="border border-white/10 p-8 flex flex-col">
+              <article key={req.requirement} className="border border-white/50 p-8 flex flex-col">
                 <h3 className="text-lg font-light uppercase mb-4 leading-tight">{req.requirement}</h3>
                 <p className="text-sm text-white/70 leading-relaxed mt-auto">
                   {req.description}

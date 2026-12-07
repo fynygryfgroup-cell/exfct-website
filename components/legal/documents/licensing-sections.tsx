@@ -84,8 +84,8 @@ export function LicensingSections(props: { primitives: LegalPrimitives }): JSX.E
         <LeadH2>One governing portal. Isolated client records.</LeadH2>
         <ItalicLead>Illustrative mockup — sample data, not live client vaults.</ItalicLead>
 
-        <div className="space-y-4 border border-prague-slate/40 p-5">
-          <div className="space-y-1 border-b border-prague-slate/40 pb-4">
+        <div className="space-y-4 border border-white/50 p-5">
+          <div className="space-y-1 border-b border-white/50 pb-4">
             <DocP>
               <Strong>PARENT PORTAL</Strong>
             </DocP>

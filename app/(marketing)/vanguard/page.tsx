@@ -30,7 +30,7 @@ const VERTICALS = [
 const RETENTIONS = ["3 years", "7 years", "11 years/Permanent"]
 
 const inputClass =
-  "w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+  "w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
 const labelClass =
   "block font-montserrat text-xs text-prague-gold tracking-wider uppercase mb-2"
 const selectClass = `${inputClass} appearance-none cursor-pointer`
@@ -136,7 +136,7 @@ export default function VanguardPage() {
 
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <PageBanner size="section" eyebrow={"The Vanguard"} title={"Seven seats. Direct influence. Closed application."} />
+      <PageBanner size="sub" eyebrow={"The Vanguard"} title={"Seven seats. Direct influence. Closed application."} />
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
@@ -204,7 +204,7 @@ export default function VanguardPage() {
               { num: "SV", label: "SOVEREIGN VAULT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
               { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign. There are no additional fees, no premium pricing, no upsells." },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
+              <div key={i} className="border border-white/50 p-6">
                 <p className="text-prague-gold font-montserrat text-4xl font-light mb-4">{item.num}</p>
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-2">
                   {item.label}
@@ -234,7 +234,7 @@ export default function VanguardPage() {
               { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Clearance verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
               { num: "05", title: "DESIGN PARTNERSHIP OPPORTUNITIES", desc: "Eligibility for paid design partnerships to co-develop custom Clearance capabilities that benefit your specific use case." },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
+              <div key={i} className="border border-white/50 p-6">
                 <div className="flex items-start gap-6">
                   <span className="text-prague-gold font-montserrat text-2xl font-light flex-shrink-0">{item.num}</span>
                   <div>
@@ -304,7 +304,7 @@ export default function VanguardPage() {
           </p>
 
           {status === "success" ? (
-            <div className="border border-prague-gold p-10 text-center">
+            <div className="border border-white/50 p-10 text-center">
               <p className="text-prague-gold font-montserrat text-2xl font-light tracking-wider uppercase mb-4">
                 APPLICATION RECEIVED.
               </p>
@@ -391,7 +391,7 @@ export default function VanguardPage() {
                         key={fw}
                         className={`flex items-center gap-3 px-4 py-3 border cursor-pointer transition-colors font-montserrat text-sm tracking-wider uppercase ${checked
                           ? "border-prague-gold text-prague-gold"
-                          : "border-prague-slate/40 text-prague-bone/70 hover:border-prague-slate"
+                          : "border-white/50 text-prague-bone/70 hover:border-white/50"
                           }`}
                       >
                         <input
@@ -490,7 +490,7 @@ export default function VanguardPage() {
                 </button>
 
                 {status === "error" && errorMsg && (
-                  <div className="mt-4 border-l border-prague-gold pl-3 space-y-2">
+                  <div className="mt-4 border-l border-white/50 pl-3 space-y-2">
                     <p className="text-center font-montserrat text-sm uppercase tracking-[0.15em] text-prague-bone">
                       ERROR · {errorMsg}
                     </p>

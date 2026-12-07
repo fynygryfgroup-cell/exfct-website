@@ -71,14 +71,14 @@ export default function ProductSections() {
               <Link
                 key={p.name}
                 href={p.href}
-                className="group border border-[#1A1A1A] p-8 flex flex-col transition-colors duration-300 hover:border-[#C9A227]/50"
+                className="group border border-white/50 p-8 flex flex-col transition-colors duration-300 hover:border-[#C9A227]/50"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <p className="text-[#C9A227] text-xs font-light tracking-[0.18em] uppercase">
                     {p.subtitle}
                   </p>
                   {p.status && (
-                    <span className="px-2 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#C9A227]/30 text-[#C9A227]">
+                    <span className="px-2 py-1 text-[10px] tracking-[0.14em] uppercase border border-white/500 text-[#C9A227]">
                       {p.status}
                     </span>
                   )}

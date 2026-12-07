@@ -170,12 +170,12 @@ export default function JurisdictionsGlobalPatchworkPage() {
           </h2>
           <div className="space-y-24">
             {REGULATION_LEVELS.map((level) => (
-              <div key={level.level} className="border-t border-white/10 pt-12">
+              <div key={level.level} className="border-t border-white/50 pt-12">
                 <h3 className="text-2xl font-light uppercase mb-6">{level.level}</h3>
                 <p className="text-lg text-white/70 mb-8">{level.description}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {level.examples.map((example) => (
-                    <article key={example.name} className="border border-white/10 p-6">
+                    <article key={example.name} className="border border-white/50 p-6">
                       <h4 className="text-lg font-light uppercase mb-3">{example.name}</h4>
                       <p className="text-sm text-white/70 mb-4">{example.description}</p>
                       <p className="text-xs text-[#C9A227] tracking-[0.06em] uppercase">
@@ -201,7 +201,7 @@ export default function JurisdictionsGlobalPatchworkPage() {
           </h2>
           <div className="space-y-8">
             {COMPLIANCE_ACTION_PLAN.map((step) => (
-              <div key={step.step} className="border border-white/10 p-8">
+              <div key={step.step} className="border border-white/50 p-8">
                 <h3 className="text-xl font-light uppercase mb-4">{step.step}</h3>
                 <p className="text-white/70">{step.description}</p>
               </div>
