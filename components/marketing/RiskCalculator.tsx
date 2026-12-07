@@ -57,12 +57,12 @@ export default function RiskCalculator() {
   const isSovereign = plan.base === "sovereign"
 
   return (
-    <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+    <section className="std-band">
       <div className="max-w-4xl mx-auto">
-        <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+        <p className="std-eyebrow mb-8">
           CONFIGURATION TOOL
         </p>
-        <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+        <h2 className="std-h2 mb-14 text-center">
           Risk / Pricing Calculator
         </h2>
         <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">

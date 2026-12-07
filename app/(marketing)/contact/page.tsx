@@ -105,14 +105,14 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 2: CONTACT FORM */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 SEND A MESSAGE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 Direct transmission
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -255,13 +255,13 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 3: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             READY TO BEGIN
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             The conversation starts here.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

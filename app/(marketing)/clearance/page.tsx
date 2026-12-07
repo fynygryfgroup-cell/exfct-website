@@ -27,7 +27,7 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 1.5: EVOLUTION NARRATIVE */}
-      <section className="py-20 px-8 lg:px-20 border-t border-white/50">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto">
           <p className="text-prague-bone/80 text-lg lg:text-xl leading-relaxed mb-8">
             The competitors are selling Governance as a static state. We are selling Wave Survival.
@@ -56,14 +56,14 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 2: WHAT IS CLEARANCE */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 WHAT IS CLEARANCE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 The enforcement gateway
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -108,10 +108,10 @@ export default function InterceptorPage() {
       {/* SECTION 3: GATEWAY ARCHITECTURE */}
       <section id="gateway-architecture" className="py-20 px-8 lg:px-20 bg-prague-obsidian">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             ARCHITECTURE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             How Clearance works
           </h2>
 
@@ -186,12 +186,12 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 3.5: COMPETITIVE INTERCEPT */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             WHY CLEARANCE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             Not parity. Intercept.
           </h2>
 
@@ -243,12 +243,12 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 4: CLEARANCE AVAILABILITY */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             AVAILABLE · STARTS IN WATCH MODE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Clearance availability
           </h2>
           <p className="text-prague-bone/60 max-w-3xl mx-auto">
@@ -270,13 +270,13 @@ export default function InterceptorPage() {
       </section>
 
       {/* SECTION 5: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             ACTIVATE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Deploy inference-time enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

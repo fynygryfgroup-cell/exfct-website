@@ -51,12 +51,12 @@ export default function VerticalsPage() {
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Each industry carries specific evidentiary and coverage requirements. EXFCT meets them structurally with purpose-built enforcement layers."}</p>
       </section>
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             INTELLIGENCE LIBRARY
           </p>
-          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             Evidence, analysis, and architecture for each sector.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -100,7 +100,7 @@ export default function VerticalsPage() {
       </section>
 
       {/* VERTICAL CARDS */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {verticals.map((v) => (
@@ -136,13 +136,13 @@ export default function VerticalsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             FIND YOUR VERTICAL
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Your sector. Your coverage. Structurally covered.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

@@ -148,14 +148,14 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 2: WHAT IS THE VANGUARD */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 WHAT IS THE VANGUARD
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 A governing consortium, not an early access program.
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -190,12 +190,12 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 3: VANGUARD STRUCTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             CONSORTIUM STRUCTURE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             How the Vanguard operates.
           </h2>
 
@@ -218,12 +218,12 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 4: MEMBER BENEFITS */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             MEMBER BENEFITS
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+          <h2 className="std-h2 mb-14">
             What Vanguard members receive.
           </h2>
 
@@ -250,14 +250,14 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 5: CURRENT STATUS */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 CURRENT STATUS
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 Five seats remaining.
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -292,12 +292,12 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 6: APPLICATION FORM */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-3xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             APPLICATION
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             Apply for the Vanguard cohort
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-2xl mx-auto text-center">
@@ -523,13 +523,13 @@ export default function VanguardPage() {
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             JOIN THE CONSORTIUM
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Shape the future of AI coverage.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

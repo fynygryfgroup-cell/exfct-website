@@ -82,12 +82,12 @@ export default function ResourcesPageBody() {
 
   return (
     <div className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             COMPETITIVE COMPARISON
           </p>
-          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             Evidence infrastructure compared with governance platforms.
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
@@ -152,10 +152,10 @@ export default function ResourcesPageBody() {
       {/* SECTION 2: DOCUMENTATION */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             DOCUMENTATION
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+          <h2 className="std-h2 mb-14">
             Architecture and implementation
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -222,12 +222,12 @@ export default function ResourcesPageBody() {
       </section>
 
       {/* SECTION 3: API REFERENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             API REFERENCE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+          <h2 className="std-h2 mb-14">
             Build with structural coverage
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -300,10 +300,10 @@ export default function ResourcesPageBody() {
       {/* SECTION 4: CASE STUDIES */}
       <section id="case-studies" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             CASE STUDIES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
+          <h2 className="std-h2 mb-14">
             Structural coverage in practice
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
@@ -353,12 +353,12 @@ export default function ResourcesPageBody() {
       </section>
 
       {/* SECTION 6: NEWSLETTER SIGNUP */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Stay ahead of enforcement
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
@@ -398,13 +398,13 @@ export default function ResourcesPageBody() {
       </section>
 
       {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             GET STARTED
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Ready to build structural coverage?
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

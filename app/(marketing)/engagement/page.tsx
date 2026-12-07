@@ -101,7 +101,7 @@ export default function EngagementPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             THE EXFCT ENGAGEMENT MODEL
@@ -125,10 +125,10 @@ export default function EngagementPage(): JSX.Element {
           }`}
         >
           <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            <p className="std-eyebrow mb-8">
               {model.eyebrow}
             </p>
-            <h2 className="mt-4 text-4xl font-light leading-tight text-white lg:text-5xl">
+            <h2 className="std-h2 mb-14">
               {model.title}
             </h2>
             <p className="mt-6 max-w-4xl text-base font-light leading-relaxed text-prague-bone/60">
@@ -187,12 +187,12 @@ export default function EngagementPage(): JSX.Element {
         </section>
       ))}
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-5xl">
-          <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             THE VANGUARD COHORT
           </p>
-          <h2 className="mt-4 text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             A co-development partnership.
           </h2>
           <p className="mt-6 text-base font-light leading-relaxed text-prague-bone/60">
@@ -233,7 +233,7 @@ export default function EngagementPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             WHICH PATH IS RIGHT FOR YOU?

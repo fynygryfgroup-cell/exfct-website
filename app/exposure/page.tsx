@@ -21,12 +21,12 @@ export default function ExposurePage() {
       <ExposureAssessment />
 
       {/* SECTION 3: REGULATORY TIMELINE */}
-      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             REGULATORY TIMELINE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             When do these regulations take effect?
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -104,12 +104,12 @@ export default function ExposurePage() {
       </section>
 
       {/* SECTION 4: EXPOSURE MATRIX */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             EXPOSURE MATRIX
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             Your industry + jurisdiction = your exposure.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -162,13 +162,13 @@ export default function ExposurePage() {
       </section>
 
       {/* SECTION 5: CTA */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             UNDERSTAND YOUR EXPOSURE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Knowledge is the first step. Action is the next.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-12 max-w-2xl mx-auto">

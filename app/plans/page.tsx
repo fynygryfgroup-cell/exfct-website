@@ -137,8 +137,8 @@ export default function PlansPage() {
 
       <section className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center">
         <ContextRule className="mb-16" />
-        <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>White label</p>
-        <h2 className="uppercase font-light text-2xl mb-4">Do you want to offer EXFCT to your own clients?</h2>
+        <p className="std-eyebrow mb-6">White label</p>
+        <h2 className="std-h2 mb-8">Do you want to offer EXFCT to your own clients?</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
           Partner terms are set privately, based on your client base and delivery model.
         </p>
@@ -179,8 +179,8 @@ function TierZone({
   onSelect: (base: string) => void
 }) {
   return (
-    <section id={id} className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
-      <p className="text-[13px] uppercase tracking-[0.2em] mb-2" style={{ color: GOLD }}>
+    <section id={id} className="std-band mx-auto max-w-6xl text-center">
+      <p className="std-eyebrow mb-6">
         {label} — Available now
       </p>
       <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mx-auto">{intro}</p>
@@ -239,9 +239,9 @@ function TribunalZone() {
   const priced = tribunalPrice("yearly")
   if (priced) {
     return (
-      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
-        <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Add-on</p>
-        <h2 className="uppercase font-light text-2xl mb-4">{TRIBUNAL_ADDON.name}</h2>
+      <section className="std-band mx-auto max-w-6xl text-center">
+        <p className="std-eyebrow mb-6">Add-on</p>
+        <h2 className="std-h2 mb-8">{TRIBUNAL_ADDON.name}</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-6">{TRIBUNAL_ADDON.fit}</p>
         <p className="text-2xl mb-2" style={{ color: GOLD }}>
           From {formatUSD(tribunalPrice("monthly")!.amount)}<span className="text-sm text-[#F0F0F0]/60 ml-1">/mo</span>
@@ -278,9 +278,9 @@ function TribunalZone() {
   }
 
   return (
-    <section className="px-6 lg:px-20 max-w-6xl mx-auto py-10 text-center">
-      <p className="text-[13px] uppercase tracking-[0.2em] mb-3" style={{ color: GOLD }}>Tribunal — Private preview</p>
-      <h2 className="uppercase font-light text-2xl mb-4">Clearance + Record + Tribunal</h2>
+    <section className="std-band mx-auto max-w-6xl text-center">
+      <p className="std-eyebrow mb-6">Tribunal — Private preview</p>
+      <h2 className="std-h2 mb-8">Clearance + Record + Tribunal</h2>
       <p className="text-sm text-[#F0F0F0]/70 max-w-2xl mx-auto mb-8">
         Tribunal governs what your AI agents do: it checks each tool call, data access and autonomous action
         before it runs, and approves, holds for review or denies it. It is in private preview with design

@@ -687,10 +687,11 @@ nav button {
 }
 
 .rft-brief-label {
-  color: var(--brief-gold);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  color: #E6CE7E;
+  font-family: var(--font-just-outline), var(--font-montserrat), sans-serif;
+  font-size: 16pt;
+  line-height: 1;
+  letter-spacing: 0.14em;
   margin-bottom: 1.5rem;
   text-transform: uppercase;
 }
@@ -1339,4 +1340,46 @@ nav button {
 /* EXFCT standard: every heading below the banner is centred, on every template. */
 .rft-content :is(h2, h3, h4, h5, h6) {
   text-align: center;
+}
+
+/* ---------------------------------------------------- standard body modules */
+.std-band {
+  position: relative;
+  padding: 7rem 2rem;
+  background: #050505;
+}
+@media (min-width: 1024px) {
+  .std-band { padding-left: 5rem; padding-right: 5rem; }
+}
+.std-band + .std-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 4rem), 62rem);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+@media (min-width: 1024px) {
+  .std-band + .std-band::before { width: min(calc(100% - 10rem), 62rem); }
+}
+.std-band:has(.std-context-rule)::before { display: none; }
+.std-eyebrow {
+  font-family: var(--font-just-outline), var(--font-montserrat), sans-serif;
+  font-size: 16pt;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  color: #E6CE7E;
+}
+.std-h2 {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
 }

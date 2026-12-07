@@ -161,12 +161,12 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* Regulation Levels */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Five Layers of AI Governance
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             From Local Ordinances to Global Treaties
           </h2>
           <div className="space-y-24">
@@ -192,12 +192,12 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* Compliance Action Plan */}
-      <section className="px-8 lg:px-20 py-24 bg-black/20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Your Roadmap to Compliance
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             Global AI Compliance Action Plan
           </h2>
           <div className="space-y-8">
@@ -212,13 +212,13 @@ export default function JurisdictionsGlobalPatchworkPage() {
       </section>
 
       {/* EXFCT Solution */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             The Only Structural Solution
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
+          <h2 className="std-h2 mb-14">
             EXFCT Covers Every Jurisdiction, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">

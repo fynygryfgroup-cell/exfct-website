@@ -154,10 +154,10 @@ export default function ExposureAssessment() {
     setA((p) => ({ ...p, [key]: (p[key] as string[]).includes(id) ? (p[key] as string[]).filter((x) => x !== id) : [...(p[key] as string[]), id] }))
 
   return (
-    <section className="py-20 px-8 lg:px-20" id="assessment">
+    <section className="std-band" id="assessment">
       <div className="max-w-6xl mx-auto">
-        <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-4 text-center">EXPOSURE ASSESSMENT</p>
-        <h2 className="text-4xl lg:text-5xl font-light mb-4 text-center leading-tight">WHICH AI LAWS APPLY TO YOU?</h2>
+        <p className="std-eyebrow mb-8">EXPOSURE ASSESSMENT</p>
+        <h2 className="std-h2 mb-14 text-center">WHICH AI LAWS APPLY TO YOU?</h2>
         <p className="text-[#FFFFFF]/60 mb-12 max-w-3xl mx-auto text-center">Pick everything that fits. Results update as you click. Your answers never leave this browser.</p>
         <div className="grid lg:grid-cols-[1fr_420px] gap-8 items-start">
           <div className="space-y-6">

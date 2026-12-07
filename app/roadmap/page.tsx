@@ -45,12 +45,12 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 2: THREE HORIZONS */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             THREE HORIZONS
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             Build what enforcement requires, when it requires it.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-8 max-w-3xl mx-auto text-center">
@@ -89,12 +89,12 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 3: EXFCT COVERAGE POSTURE */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             EXFCT COVERAGE POSTURE
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             Coverage against each wave.
           </h2>
 
@@ -150,12 +150,12 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 4: BUILD PRINCIPLES */}
-      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             BUILD PRINCIPLES
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             How we build.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
@@ -196,13 +196,13 @@ export default function RoadmapPage() {
       </section>
 
       {/* SECTION 5: CLOSING CTA */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             WAVE 2 APPROACHES
           </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Wave 2 enforcement begins August 2, 2026.
           </h2>
           <a href="/plans" className="prague-btn">

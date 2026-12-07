@@ -51,13 +51,13 @@ export default function ProductSections() {
   return (
     <>
       {/* THE SUITE — discovery index */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
+            <p className="std-eyebrow mb-8">
               The Suite
             </p>
-            <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+            <h2 className="std-h2 mb-14">
               One standard. Capture, store, enforce.
             </h2>
             <p className="text-lg text-white/60 max-w-3xl mx-auto leading-relaxed">
@@ -104,10 +104,10 @@ export default function ProductSections() {
       </section>
 
       {/* CLOSING CTA */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Select your tier. Commit when ready.
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

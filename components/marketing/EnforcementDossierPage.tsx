@@ -70,7 +70,7 @@ export default function EnforcementDossierPage({
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-prague-bone/70">{dossier.subtitle}</p>
       </section>
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -121,12 +121,12 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             {dossier.coverageHeading}
           </p>
-          <h2 className="max-w-4xl text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14 max-w-4xl">
             {dossier.coverageIntro}
           </h2>
 
@@ -166,12 +166,12 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             ADDITIONAL FEATURES
           </p>
-          <h2 className="text-4xl font-light leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             Structural capabilities for the full evidentiary chain.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -192,7 +192,7 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
           <div className="border border-white/50 p-8 lg:p-10">
             <p className="text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
@@ -265,7 +265,7 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="border-y border-white/50 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             {dossier.compliance.heading}
@@ -280,7 +280,7 @@ export default function EnforcementDossierPage({
         </div>
       </section>
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <ContextRule className="mx-auto mb-16 max-w-4xl" />
         <div className="mx-auto max-w-4xl border border-white/50 p-8 text-center lg:p-12">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">

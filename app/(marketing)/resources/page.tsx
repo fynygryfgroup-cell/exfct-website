@@ -55,7 +55,7 @@ export default function ResourcesPage() {
   return (
     <main className="min-h-full bg-prague-obsidian font-montserrat text-prague-bone">
       <PageBanner size="section" eyebrow={"Resources"} title={"Intelligence archive"} />
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
           
           
@@ -81,8 +81,8 @@ export default function ResourcesPage() {
 
       <section id="white-papers" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Whitepapers</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Regulatory intelligence</h2>
+          <p className="std-eyebrow mb-8">Whitepapers</p>
+          <h2 className="std-h2 mb-14">Regulatory intelligence</h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
             {whitepapers.map((paper) => (
               <ResourceCard
@@ -100,8 +100,8 @@ export default function ResourcesPage() {
 
       <section id="sector-briefs" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Sector briefs</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">
+          <p className="std-eyebrow mb-8">Sector briefs</p>
+          <h2 className="std-h2 mb-14">
             Enforcement intelligence by operating sector.
           </h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-3">
@@ -122,8 +122,8 @@ export default function ResourcesPage() {
 
       <section id="webinars" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Webinars</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Recorded briefings</h2>
+          <p className="std-eyebrow mb-8">Webinars</p>
+          <h2 className="std-h2 mb-14">Recorded briefings</h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
             {webinars.map((webinar) => (
               <ResourceCard
@@ -141,8 +141,8 @@ export default function ResourcesPage() {
 
       <section id="latest" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Latest analysis</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">From the blog</h2>
+          <p className="std-eyebrow mb-8">Latest analysis</p>
+          <h2 className="std-h2 mb-14">From the blog</h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3">
             {posts.map((post) => (
               <ResourceCard

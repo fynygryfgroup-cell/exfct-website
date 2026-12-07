@@ -97,12 +97,12 @@ export default function JurisdictionsUnitedStatesPage() {
       </section>
 
       {/* Wave 2: State Laws */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             State Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             The State Patchwork: No Two Are The Same
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
@@ -128,12 +128,12 @@ export default function JurisdictionsUnitedStatesPage() {
       </section>
 
       {/* Federal Laws */}
-      <section className="px-8 lg:px-20 py-24 bg-black/20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Federal Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             The Federal Framework
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -159,13 +159,13 @@ export default function JurisdictionsUnitedStatesPage() {
       </section>
 
       {/* EXFCT Solution */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             The Only Structural Solution
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
+          <h2 className="std-h2 mb-14">
             EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">

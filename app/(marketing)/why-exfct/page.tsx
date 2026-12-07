@@ -14,14 +14,14 @@ export default function WhyExfctPage() {
       </section>
 
       {/* SECTION 1: IMMUTABLE RECORDS */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 IMMUTABLE RECORDS
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 1,095-day evidentiary chain
               </h2>
               <p className="text-prague-bone/60 mb-6">
@@ -50,7 +50,7 @@ export default function WhyExfctPage() {
       </section>
 
       {/* SECTION 2: SOVEREIGN INFRASTRUCTURE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-6 order-2 lg:order-1">
@@ -68,10 +68,10 @@ export default function WhyExfctPage() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 SOVEREIGN INFRASTRUCTURE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 Infrastructure-level enforcement
               </h2>
               <p className="text-prague-bone/60 mb-6">
@@ -86,12 +86,12 @@ export default function WhyExfctPage() {
       </section>
 
       {/* SECTION 3: REGULATORY WAVES */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             REGULATORY WAVES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 text-center leading-tight">
+          <h2 className="std-h2 mb-14 text-center">
             The enforcement timeline is not theoretical
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
@@ -156,13 +156,13 @@ export default function WhyExfctPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <ContextRule className="mb-16" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             THE CHOICE
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             Structural coverage before enforcement begins.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

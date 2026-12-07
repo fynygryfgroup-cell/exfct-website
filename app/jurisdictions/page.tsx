@@ -143,10 +143,10 @@ export default function JurisdictionsPage() {
       {/* HOW EXFCT UNIFIES */}
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             One Structural Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-center mb-16 max-w-4xl mx-auto">
+          <h2 className="std-h2 mb-14 text-center max-w-4xl mx-auto">
             EXFCT unifies the patchwork
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -166,7 +166,7 @@ export default function JurisdictionsPage() {
       <section className="px-8 lg:px-20 pb-32 text-center">
         <div className="max-w-5xl mx-auto">
           <ContextRule className="mb-16" />
-          <h2 className="uppercase font-light text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mb-8">
+          <h2 className="std-h2 mb-14">
             Map your exposure across every jurisdiction
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
