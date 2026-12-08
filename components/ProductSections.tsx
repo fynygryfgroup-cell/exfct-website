@@ -120,7 +120,7 @@ export default function ProductSections() {
               Get Started
               <span className="opacity-50">&rarr;</span>
             </Link>
-            <Link href="/founder-pass" className="prague-btn-bone">
+            <Link href="/founders-pass" className="prague-btn-bone">
               <span className="a-btn-line" />
               Apply for Founder Pass
               <span className="opacity-50">&rarr;</span>

@@ -55,7 +55,7 @@ const ROUTES = [
   "/trust/security",
   "/trust/subprocessors",
   "/governance/our-ai",
-  "/founder-pass",
+  "/founders-pass",
 ]
 
 // Resource routes are derived from the canonical markdown under /content.

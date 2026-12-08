@@ -152,6 +152,18 @@ export const SANDBOX_PLAN = {
 
 export const planCode = (base: string, interval: BillingInterval) => `${base}-${interval}`
 
+/** EXFCT Connect: the order page (contract, signing, invoice) and the self-serve entry points. */
+export const CONNECT_URL = 'https://connect.exfct.com'
+export const BUILDER_CHECKOUT_URL = `${CONNECT_URL}/builder`
+export const SANDBOX_SIGNUP_URL = `${CONNECT_URL}/sandbox`
+
+/** Connect order page with a plan code and add-on bases preselected. */
+export function orderHref(code: string, addons: readonly string[] = []): string {
+  const q = new URLSearchParams({ plan: code })
+  if (addons.length) q.set('addons', addons.join(','))
+  return `${CONNECT_URL}/order?${q.toString()}`
+}
+
 // Valid /commit plan codes (spec §II State Rules / §XIII.6).
 export const VALID_COMMIT_CODES = new Set<string>(
   ALL_TIERS.flatMap((t) => [planCode(t.base, 'monthly'), planCode(t.base, 'yearly')])
