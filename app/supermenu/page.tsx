@@ -85,7 +85,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
       { label: 'Master Services Agreement', href: '/legal/msa' },
       { label: 'Partner Agreement', href: '/legal/partner-agreement' },
       { label: 'Data Processing Addendum', href: '/legal/dpa' },
-      { label: 'Licensing', href: '/licensing' },
+      { label: 'Partners', href: '/partners' },
       { label: 'Service Levels', href: '/legal/sla' },
       { label: 'Cryptographic Warranty', href: '/safe-harbor' },
       { label: 'Security & Trust', href: '/trust/security' },

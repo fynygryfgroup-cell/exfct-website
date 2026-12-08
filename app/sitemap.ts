@@ -10,7 +10,7 @@ const ROUTES = [
   "/product",
   "/vision",
   "/plans",
-  "/licensing",
+  "/partners",
   "/engagement",
   "/verticals",
   "/verticals/finance",

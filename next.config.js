@@ -38,8 +38,13 @@ const nextConfig = {
       },
       {
         source: '/white-label',
-        destination: '/licensing',
+        destination: '/partners',
         permanent: false,
+      },
+      {
+        source: '/licensing',
+        destination: '/partners',
+        permanent: true,
       },
       {
         source: '/legal',
