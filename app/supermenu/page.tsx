@@ -17,9 +17,10 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
       { label: 'Vision — Today & Tomorrow', href: '/vision' },
       { label: 'EXFCT', href: '/product/exfct' },
       { label: 'VLT', href: '/product/vlt' },
+      { label: 'Record', href: '/product/record' },
       { label: 'Clearance', href: '/product/clearance' },
-      { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
-      { label: 'White Label', href: '/product/white-label' },
+      { label: 'Tribunal', href: '/product/tribunal' },
+      { label: 'Platform Evolution', href: '/product#evolution' },
     ],
   },
   {

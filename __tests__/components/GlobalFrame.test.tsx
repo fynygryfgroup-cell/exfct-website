@@ -64,11 +64,11 @@ describe('GlobalFrame', () => {
   });
 
   it('highlights the active section and opens its flyout on click', () => {
-    renderAt('/product/interceptor');
+    renderAt('/product/clearance');
     const product = screen.getByRole('button', { name: 'Product', hidden: true });
     expect(product).toHaveAttribute('data-active', 'true');
     // Sub-pages are hidden until the flyout is opened.
-    expect(screen.queryByText('White Label')).not.toBeInTheDocument();
+    expect(screen.queryByText('Tribunal')).not.toBeInTheDocument();
 
     fireEvent.click(product);
     // The button dulls while its flyout is open, and the flyout is headed by
@@ -76,7 +76,7 @@ describe('GlobalFrame', () => {
     expect(product).toHaveAttribute('data-dulled', 'true');
     const flyout = screen.getByRole('menu', { name: 'Product', hidden: true });
     expect(within(flyout).getByRole('link', { name: 'Product', hidden: true })).toHaveAttribute('href', '/product');
-    expect(within(flyout).getByText('White Label').closest('a')).toHaveAttribute('href', '/product/white-label');
+    expect(within(flyout).getByText('Tribunal').closest('a')).toHaveAttribute('href', '/product/tribunal');
 
     fireEvent.click(product);
     expect(screen.queryByRole('menu', { name: 'Product', hidden: true })).not.toBeInTheDocument();
