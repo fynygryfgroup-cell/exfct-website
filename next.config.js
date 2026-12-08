@@ -21,6 +21,8 @@ const nextConfig = {
         destination: '/coverage',
         permanent: true,
       },
+      { source: '/founder-pass', destination: '/founders-pass', permanent: true },
+      { source: '/vanguard', destination: '/plans', permanent: true },
       {
         source: '/pricing',
         destination: '/plans',

@@ -70,7 +70,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
       { label: 'Plans', href: '/plans' },
       { label: 'Pricing', href: '/plans' },
       { label: 'Vanguard Cohort', href: '/vanguard' },
-      { label: 'Founder Pass', href: '/founder-pass' },
+      { label: "Founder's Pass", href: '/founders-pass' },
       { label: 'Contact', href: '/contact' },
     ],
   },
