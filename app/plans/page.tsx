@@ -233,11 +233,11 @@ function PlansPageInner() {
           </div>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/licensing?track=referral" className="prague-btn inline-flex">
+          <Link href="/partners" className="prague-btn inline-flex">
             <span className="a-btn-line" />
             Apply for referral track
           </Link>
-          <Link href="/licensing?track=reseller" className="prague-btn inline-flex">
+          <Link href="/partners" className="prague-btn inline-flex">
             <span className="a-btn-line" />
             Request reseller schedule
           </Link>
