@@ -12,10 +12,10 @@ export default function TrustSecurityPage(): JSX.Element {
     <LegalArticle
       eyebrow="Governance"
       title="Security & Trust"
-      lastUpdated="December 4, 2026"
-      tagline="Cryptographic Integrity & Operational Security · Last updated December 4, 2026"
+      lastUpdated="December 8, 2026"
+      tagline="Cryptographic Integrity & Operational Security · Last updated December 8, 2026"
     >
-      <SecurityTrustSections primitives={createLegalPrimitives("December 4, 2026")} />
+      <SecurityTrustSections primitives={createLegalPrimitives("December 8, 2026")} />
     </LegalArticle>
   )
 }
