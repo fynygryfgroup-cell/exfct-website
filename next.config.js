@@ -65,6 +65,16 @@ const nextConfig = {
       { source: '/roadmap/boundary-protocols', destination: '/product#evolution', permanent: true },
       { source: '/eu-coverage', destination: '/coverage/eu', permanent: true },
       // End Package 5
+      // Package 6 — Item 11 redirects
+      { source: '/how-to/civitas-gaas-vs-saas', destination: '/how-to/architecture', permanent: true },
+      { source: '/how-to/gaas-vs-saas', destination: '/how-to/architecture', permanent: true },
+      { source: '/how-to/integration-path', destination: '/how-to/architecture', permanent: true },
+      { source: '/zero-contact', destination: '/how-to/architecture', permanent: true },
+      { source: '/how-to/zero-contact', destination: '/how-to/architecture', permanent: true },
+      { source: '/how-to/onboarding', destination: '/how-to/quickstart', permanent: true },
+      { source: '/how-to/provisioning', destination: '/how-to/quickstart', permanent: true },
+      { source: '/how-to/portal', destination: '/portal', permanent: true },
+      // End Package 6
       { source: '/founder-pass', destination: '/founders-pass', permanent: true },
       {
         source: '/pricing',
