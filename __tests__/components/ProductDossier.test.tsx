@@ -11,7 +11,9 @@ describe('Product dossier', () => {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
     }
     expect(screen.getByText('Self-Verifying Structure')).toBeInTheDocument()
-    expect(container.querySelectorAll('a')).toHaveLength(0)
+    const links = Array.from(container.querySelectorAll('a'))
+    expect(links.filter((a) => !a.closest('.replay-container'))).toHaveLength(0)
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/contact', '/plans'])
   })
 })
 

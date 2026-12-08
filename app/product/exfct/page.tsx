@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import ProductDossier from '@/components/ProductDossier'
+import ExfctSimulationReplay from '@/components/ExfctSimulationReplay'
+import { Wide } from '@/components/templates'
 
 export const metadata: Metadata = {
   title: "exfct — Machine-Readable Artifact — EXFCT",
@@ -62,6 +64,10 @@ export default function ProductExfctPage() {
           },
         ],
       }}
-    />
+    >
+      <Wide heading="Simulation Replay">
+        <ExfctSimulationReplay />
+      </Wide>
+    </ProductDossier>
   )
 }
