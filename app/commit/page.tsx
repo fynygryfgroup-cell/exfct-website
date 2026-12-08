@@ -159,7 +159,7 @@ function CommitFlow() {
             </span>
           </div>
           <p className="mx-auto text-center text-sm text-[#F0F0F0]/70">{plan.fit}</p>
-          <p className="text-xs text-[#F0F0F0]/50 mt-1">Lago plan code: {plan.code}</p>
+          <p className="text-xs text-[#F0F0F0]/50 mt-1">Plan code: {plan.code}</p>
           <Link href="/plans" className="inline-block mt-4 text-sm underline" style={{ color: GOLD }}>
             Change plan
           </Link>
@@ -177,7 +177,7 @@ function CommitFlow() {
                 </span>
               </span>
               <span className="block text-sm text-[#F0F0F0]/70 mt-2">{TRIBUNAL_ADDON.fit}</span>
-              <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Lago plan code: {addon.code}</span>
+              <span className="block text-xs text-[#F0F0F0]/50 mt-1">Billed separately. Plan code: {addon.code}</span>
             </span>
           </label>
         ) : plan && tribunalIncluded(plan.base) ? (
