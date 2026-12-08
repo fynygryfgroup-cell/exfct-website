@@ -168,15 +168,35 @@ export function SecurityTrustSections(props: { primitives: LegalPrimitives }): J
           Sentinel, or Datadog.
         </DocP>
         <DocP>
-          <Strong>5.2 Backups &amp; Disaster Recovery.</Strong> Continuous encrypted cross-availability-zone replication
-          and annual Business Continuity / Disaster Recovery (BCDR) testing target an RPO of &lt;= 1 hour and an RTO of
-          &lt;= 4 hours for core control-plane services.
+          <Strong>5.2 Backups &amp; Disaster Recovery.</Strong> Every tenant vault is copied off-platform each night
+          to the backup targets described in Section 6. Every backup run reports to a monitoring service, and a failed or
+          missed run raises an operator alert.
         </DocP>
         <DocP>
           <Strong>5.3 48-Hour Security Incident Notification &amp; Vulnerability Reporting.</Strong> Upon confirming a
           Security Incident affecting unencrypted Client Data, CIVITAS notifies Client&apos;s designated security
           contact within forty-eight (48) hours, contains and remediates the issue, and delivers a written root-cause
           report within ten (10) business days.
+        </DocP>
+      </section>
+
+      <section className="space-y-4">
+        <SectionH2>6. TRUST &amp; EVIDENTIARY ARCHITECTURE</SectionH2>
+        <DocP>
+          <Strong>6.1 Evidence Sealing.</Strong> Record captures each AI interaction asynchronously, without runtime
+          inference latency impact. Every record is hashed with SHA3-256, signed with Ed25519 and appended to a
+          per-tenant hash chain, so any later change, deletion or reordering is detectable. Default retention is 1,095
+          days; employment-related records are retained for 1,460 days.
+        </DocP>
+        <DocP>
+          <Strong>6.2 Tenant Isolation.</Strong> Each tenant has its own evidence vault, its own signing chain and its
+          own scoped credentials. No tenant&apos;s evidence is stored in, or readable from, another tenant&apos;s vault.
+        </DocP>
+        <DocP>
+          <Strong>6.3 Backup Topology.</Strong> Evidence is held in the tenant&apos;s primary vault and copied to four
+          backup targets outside the production account: an isolated evidentiary depot in a separate cloud account, where
+          tenant evidence is held under a 1,095-day object-lock retention rule, two operational mirrors on independent
+          bare-metal hosts, and an off-site copy with a separate storage provider.
         </DocP>
       </section>
 
