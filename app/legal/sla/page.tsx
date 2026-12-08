@@ -14,6 +14,7 @@ export default function LegalSlaPage(): JSX.Element {
       title="Service Levels (SLA)"
       lastUpdated="December 4, 2026"
       tagline="Availability, Support & Service Credit Commitments · Last updated December 4, 2026"
+      referenceOnly
     >
       <SlaSections primitives={createLegalPrimitives("December 4, 2026")} />
     </LegalArticle>

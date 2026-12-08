@@ -42,7 +42,7 @@ const SLIDES: Slide[] = [
     subhead: 'The retention anchor. In court, history is evidence. Its absence is liability.',
     image: '/assets/slides/slide-03.webp',
     imageAlt: 'A minimalist clock face reading 1,095 against a radial glow.',
-    cta: { label: 'SEE ARCHITECTURE', href: '/clearance' },
+    cta: { label: 'SEE ARCHITECTURE', href: '/product' },
   },
   {
     id: 4,
@@ -57,7 +57,7 @@ const SLIDES: Slide[] = [
     id: 5,
     contentType: 'text-first',
     headline: 'A POLICY IS NOT A CONTROL',
-    subhead: 'Enforcement turns on the controls you can prove. JPMorgan. Capital One. Memorial Healthcare.',
+    subhead: 'Enforcement turns on the controls you can prove. Financial institutions. Healthcare systems. Federal contractors.',
     image: '/assets/slides/slide-05.webp',
     imageAlt: 'A gavel coming down on a stack of papers labelled Policy.',
     cta: { label: 'REGULATORY FEED', href: '/coverage' },
@@ -104,7 +104,7 @@ const SLIDES: Slide[] = [
     headline: 'THE EXFCT DIFFERENCE',
     subhead: 'Structural compliance as infrastructure. No more "reasonable effort."',
     image: '/assets/slides/slide-10.webp',
-    imageAlt: 'A 3D render of the EXFCT architecture: Sovereign Vault, Clearance, Forge, Gateway.',
+    imageAlt: 'A 3D render of the EXFCT architecture: VLT, Record, Clearance, Tribunal.',
     cta: { label: 'SEE PLANS', href: '/plans' },
   },
   {

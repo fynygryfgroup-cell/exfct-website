@@ -25,8 +25,27 @@ const nextConfig = {
         destination: '/coverage',
         permanent: true,
       },
-      { source: '/founder-pass', destination: '/founders-pass', permanent: true },
+      // Package 4 — Items 06/12.A/14/15 redirects
       { source: '/vanguard', destination: '/plans', permanent: true },
+      { source: '/legal/cancellation', destination: '/legal/msa', permanent: true },
+      { source: '/cancellation', destination: '/legal/msa', permanent: true },
+      { source: '/legal/licensing', destination: '/legal/msa', permanent: true },
+      { source: '/governance/cryptographic-warranty', destination: '/trust/security', permanent: true },
+      { source: '/safe-harbor', destination: '/trust/security', permanent: true },
+      { source: '/governance/how-we-govern-our-ai', destination: '/product', permanent: true },
+      { source: '/governance/our-ai', destination: '/product', permanent: true },
+      { source: '/legal/service-levels', destination: '/legal/sla', permanent: true },
+      { source: '/sla', destination: '/legal/sla', permanent: true },
+      { source: '/governance/subprocessors', destination: '/trust/subprocessors', permanent: true },
+      { source: '/terms', destination: '/legal/terms', permanent: true },
+      { source: '/privacy', destination: '/legal/privacy', permanent: true },
+      { source: '/msa', destination: '/legal/msa', permanent: true },
+      { source: '/wla', destination: '/legal/partner-agreement', permanent: true },
+      { source: '/legal/acceptable-use', destination: '/legal/aup', permanent: true },
+      { source: '/legal', destination: '/legal/terms', permanent: true },
+      { source: '/white-label', destination: '/plans#partners', permanent: true },
+      // End Package 4
+      { source: '/founder-pass', destination: '/founders-pass', permanent: true },
       {
         source: '/pricing',
         destination: '/plans',
@@ -43,36 +62,9 @@ const nextConfig = {
         permanent: false,
       },
       {
-        source: '/white-label',
-        destination: '/partners',
-        permanent: false,
-      },
-      {
         source: '/licensing',
         destination: '/partners',
         permanent: true,
-      },
-      {
-        source: '/legal',
-        destination: '/terms',
-        permanent: false,
-      },
-      // Contract documents are not published. Anything that used to serve the
-      // MSA, SLA, or WLA lands on the plans page instead of a 404.
-      {
-        source: '/msa',
-        destination: '/plans',
-        permanent: false,
-      },
-      {
-        source: '/sla',
-        destination: '/plans',
-        permanent: false,
-      },
-      {
-        source: '/wla',
-        destination: '/plans',
-        permanent: false,
       },
       {
         source: '/checkout/msa',

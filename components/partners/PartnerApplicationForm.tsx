@@ -44,7 +44,7 @@ export function PartnerApplicationForm(): JSX.Element {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          path: "rtfct-vanguard",
+          path: "exfct-contact",
           source: "/partners",
           interest: "partner",
           track,

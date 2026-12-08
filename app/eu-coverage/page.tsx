@@ -167,11 +167,11 @@ const dossier: EnforcementDossier = {
     body:
       "The EU AI Act is not a future problem. August 2026 enforcement is a reality for transparency obligations. December 2027 brings high-risk enforcement. The EXFCT EU Standard supports structural, Article-by-Article compliance. Every system is classified. Every inference is documented. Every human oversight record is preserved. The evidence your conformity assessment needs is ready before the auditor arrives.",
   },
-  vanguard: {
-    heading: "THE EU VANGUARD COHORT",
+  deployment: {
+    heading: "DEPLOY EU STRUCTURAL CONTROLS",
     body:
-      "Be among the first 20 organizations to deploy EU structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
-    ctaLabel: "JOIN THE EU VANGUARD",
+      "Deploy VLT, Record, Clearance (+), and Tribunal configured for EU AI Act Article 12, Article 50, and Annex III obligations. Review tiers and add-ons directly on Licensing & Plans.",
+    ctaLabel: "LICENSING & PLANS",
   },
   customPolicy: {
     body:

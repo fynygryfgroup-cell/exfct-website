@@ -140,8 +140,8 @@ export default function PartnersPage(): JSX.Element {
       </Row>
 
       <Row label="OPERATOR">
-        <p>Operated by Civitas Group, LLC, a FYNYGRYF GROUP, LLC enterprise.</p>
-        <p>© 2026 Anthony Leavitt &amp; FYNYGRYF GROUP, LLC. All Rights Reserved.</p>
+        <p>Operated by CIVITAS GROUP LLC d/b/a EXFCT · 1501 Tulane Street, Houston, TX 77008.</p>
+        <p>© 2026 CIVITAS GROUP LLC d/b/a EXFCT. Licensed from FYNYGRYF GROUP LLC. All Rights Reserved.</p>
       </Row>
     </SubSection>
   )

@@ -61,7 +61,7 @@ export const slides: Slide[] = [
     id: 4,
     label: "BUILT IN SEQUENCE",
     headline: "The roadmap is not a wish list. It is a build order.",
-    body: "Clearance Core enforces US state AI laws beginning July 2026. Vertical Interceptors for Legal, HIPAA, Financial, and HR ship next. Clearance Federal and Clearance EU are on the 12-18 month horizon. As new state laws pass, Core updates. Your price does not.",
+    body: "Clearance Core enforces US state AI laws beginning July 2026. Vertical Clearance packs for Legal, HIPAA, Financial, and HR ship next. Clearance Federal and Clearance EU are on the 12-18 month horizon. As new state laws pass, Core updates. Your price does not.",
     cta: {
       text: "See the Full Roadmap",
       href: "/roadmap",
@@ -105,8 +105,8 @@ export const slides: Slide[] = [
     headline: "Join the Compliance Revolution.",
     body: "Be among the first to deploy EXFCT - and shape the future of AI governance.",
     cta: {
-      text: "Apply for Vanguard Access",
-      href: "/vanguard",
+      text: "Licensing & Plans",
+      href: "/plans",
     },
     panel: {
       type: "image",

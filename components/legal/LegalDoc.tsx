@@ -136,6 +136,9 @@ export function createLegalPrimitives(lastUpdated: string): LegalPrimitives {
   }
 }
 
+const REFERENCE_SUPREMACY_BANNER =
+  "REFERENCE COPY ONLY: This public reference copy is provided for procurement review under the EXFCT Website Terms of Use. Commercial subscriptions and partner authorizations become binding solely upon execution of a formal Order Form and Agreement signed by authorized representatives of CIVITAS GROUP LLC d/b/a EXFCT."
+
 /**
  * Outer article shell for a legal document. Sits inside GlobalFrame's content
  * area (which supplies the 4-frame chrome) and provides the obsidian field,
@@ -146,17 +149,42 @@ export function LegalArticle({
   title,
   lastUpdated,
   tagline,
+  referenceOnly = false,
   children,
 }: {
   eyebrow?: string
   title: string
   lastUpdated: string
   tagline?: string
+  referenceOnly?: boolean
   children: ReactNode
 }): JSX.Element {
   return (
     <InfoPage eyebrow={eyebrow} title={title} tagline={tagline ?? `Last updated ${lastUpdated}`}>
-      <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">{children}</article>
+      <article className="mx-auto max-w-3xl space-y-5 text-[0.9375rem] font-normal leading-relaxed text-prague-bone/90">
+        {referenceOnly && (
+          <div
+            role="note"
+            className="border border-prague-gold bg-[#0A0A1A] p-5 text-xs uppercase tracking-[0.08em] leading-relaxed text-prague-bone"
+          >
+            {REFERENCE_SUPREMACY_BANNER}
+          </div>
+        )}
+        {children}
+        <hr className="my-10 border-prague-slate/40" />
+        <section className="space-y-2 text-xs leading-relaxed text-prague-bone/70">
+          <p className="uppercase tracking-[0.12em] text-prague-gold">
+            Contracting Entity &amp; Governing Venue
+          </p>
+          <p>
+            Operated by CIVITAS GROUP LLC, a Delaware limited liability company doing business as EXFCT, 1501 Tulane
+            Street, Houston, TX 77008, United States. Intellectual property is licensed from FYNYGRYF GROUP LLC, which
+            may also act solely as parent licensor and authorized payment collection agent. Governed by the laws of the
+            State of Texas, with exclusive venue in the state courts located in Harris County, Texas or the United
+            States District Court for the Southern District of Texas (Houston Division).
+          </p>
+        </section>
+      </article>
     </InfoPage>
   )
 }

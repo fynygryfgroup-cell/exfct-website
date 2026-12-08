@@ -11,87 +11,82 @@ const GOLD = '#C9A227'
 
 const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = [
   {
-    heading: 'Product',
+    heading: 'Platform',
     links: [
-      { label: 'Product Overview', href: '/product' },
-      { label: 'Vision — Today & Tomorrow', href: '/vision' },
-      { label: 'EXFCT', href: '/product/exfct' },
-      { label: 'VLT', href: '/product/vlt' },
-      { label: 'Record', href: '/product/record' },
-      { label: 'Clearance', href: '/product/clearance' },
-      { label: 'Tribunal', href: '/product/tribunal' },
+      { label: 'Suite Overview', href: '/product' },
+      { label: 'VLT Ledger', href: '/product/vlt' },
+      { label: 'Record Capture', href: '/product/record' },
+      { label: 'Clearance Gateway', href: '/product/clearance' },
+      { label: 'Tribunal Guard', href: '/product/tribunal' },
+      { label: 'EXFCT: The Attestation', href: '/product/exfct' },
       { label: 'Platform Evolution', href: '/product#evolution' },
     ],
   },
   {
-    heading: 'Jurisdictions',
+    heading: 'Verticals',
     links: [
-      { label: 'All Jurisdictions', href: '/jurisdictions' },
-      { label: 'United States', href: '/jurisdictions/united-states' },
-      { label: 'European Union', href: '/jurisdictions/european-union' },
-      { label: 'United Kingdom', href: '/jurisdictions/united-kingdom' },
-      { label: 'Global Patchwork', href: '/jurisdictions/global-patchwork' },
-    ],
-  },
-  {
-    heading: 'Roadmap',
-    links: [
-      { label: 'Roadmap', href: '/roadmap' },
-      { label: '2026', href: '/roadmap/2026' },
-      { label: '2027', href: '/roadmap/2027' },
-      { label: 'Past Milestones', href: '/roadmap/past-milestones' },
-    ],
-  },
-  {
-    heading: 'Resources',
-    links: [
-      { label: 'Resources', href: '/resources' },
-      { label: 'Whitepapers', href: '/resources/whitepapers' },
-      { label: 'Industry', href: '/resources/industry' },
-      { label: 'Blog', href: '/resources/blog' },
-      { label: 'Webinars', href: '/resources/webinars' },
-      { label: 'Evidence Docket', href: '/evidence-docket' },
-      { label: "What's New", href: '/changelog' },
+      { label: 'All Verticals', href: '/verticals' },
+      { label: 'Healthcare', href: '/verticals/healthcare' },
+      { label: 'Finance', href: '/verticals/finance' },
+      { label: 'Legal', href: '/verticals/legal' },
+      { label: 'Government', href: '/verticals/government' },
+      { label: 'Human Resources', href: '/verticals/human-resources' },
     ],
   },
   {
     heading: 'How To',
     links: [
-      { label: 'Zero-Contact', href: '/zero-contact' },
-      { label: 'Onboarding', href: '/how-to/onboarding' },
-      { label: 'Portal', href: '/how-to/portal' },
-      { label: 'Integration Path', href: '/how-to/integration-path' },
-      { label: 'Civitas GaaS vs SaaS', href: '/how-to/civitas-gaas-vs-saas' },
-      { label: 'Provisioning', href: '/how-to/provisioning' },
+      { label: 'Deployment Architecture', href: '/how-to/architecture' },
+      { label: 'Interactive Quickstart', href: '/how-to/quickstart' },
+      { label: 'Client Portal', href: '/portal' },
+    ],
+  },
+  {
+    heading: 'Enforcement',
+    links: [
+      { label: 'Enforcement Calendar', href: '/roadmap' },
+      { label: 'US Coverage', href: '/coverage/us' },
+      { label: 'EU & UK Coverage', href: '/coverage/eu' },
+      { label: 'Regulatory Feed', href: '/regulatory-feed' },
+    ],
+  },
+  {
+    heading: 'Intelligence',
+    links: [
+      { label: 'White Papers & Briefings', href: '/resources/whitepapers' },
+      { label: 'Enforcement Docket', href: '/resources/docket' },
+      { label: 'Engineering & Analysis', href: '/resources/blog' },
     ],
   },
   {
     heading: 'Commercial',
     links: [
-      { label: 'Plans', href: '/plans' },
-      { label: 'Pricing', href: '/plans' },
-      { label: 'Vanguard Cohort', href: '/vanguard' },
+      { label: 'Exposure Calculator', href: '/exposure' },
+      { label: 'Licensing & Plans', href: '/plans' },
       { label: "Founder's Pass", href: '/founders-pass' },
+      { label: 'Partners', href: '/partners' },
       { label: 'Contact', href: '/contact' },
     ],
   },
   {
-    heading: 'Account & Legal',
+    heading: 'Legal & Agreements',
     links: [
-      { label: 'Account', href: '/login' },
-      { label: 'Terms', href: '/terms' },
-      { label: 'Privacy', href: '/privacy' },
-      { label: 'Cancellation', href: '/cancellation' },
-      { label: 'Acceptable Use', href: '/legal/acceptable-use' },
+      { label: 'Website Terms of Use', href: '/legal/terms' },
+      { label: 'Privacy & Cookie Notice', href: '/legal/privacy' },
+      { label: 'Acceptable Use Policy', href: '/legal/aup' },
       { label: 'Master Services Agreement', href: '/legal/msa' },
+      { label: 'Service Level Addendum', href: '/legal/sla' },
       { label: 'Partner Agreement', href: '/legal/partner-agreement' },
+    ],
+  },
+  {
+    heading: 'Organization & Trust',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Security & Cryptographic Architecture', href: '/trust/security' },
       { label: 'Data Processing Addendum', href: '/legal/dpa' },
-      { label: 'Partners', href: '/partners' },
-      { label: 'Service Levels', href: '/legal/sla' },
-      { label: 'Cryptographic Warranty', href: '/safe-harbor' },
-      { label: 'Security & Trust', href: '/trust/security' },
       { label: 'Subprocessors', href: '/trust/subprocessors' },
-      { label: 'How We Govern Our AI', href: '/governance/our-ai' },
+      { label: 'Account', href: '/login' },
     ],
   },
 ]
@@ -101,8 +96,6 @@ export default function SuperMenuPage() {
     <main className="bg-[#050505] text-white font-['Montserrat',sans-serif] min-h-full">
       <PageBanner size="info" eyebrow={"System Index"} title={"SuperMenu"} />
       <section className="px-8 lg:px-20 pt-16 pb-12 max-w-5xl">
-        
-        
         <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
           Every surface on exfct.com, in one place. No anchors, no hidden routes.
         </p>
@@ -117,7 +110,7 @@ export default function SuperMenuPage() {
               </h2>
               <ul className="flex flex-col gap-3">
                 {g.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.href + l.label}>
                     <Link
                       href={l.href}
                       className="text-[11px] uppercase tracking-[0.14em] text-white hover:text-[#CC5500]"

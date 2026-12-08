@@ -61,7 +61,7 @@ export function SecurityTrustSections(props: { primitives: LegalPrimitives }): J
             </DocP>
             <DocP>
               <PlainEm>Plain English:</PlainEm> Continuous intrusion detection, annual independent penetration testing,
-              strict CVSS patch SLAs, and guaranteed notification within 48 hours of confirming a security incident.
+              strict CVSS patch SLAs, and contractual notification within 48 hours of confirming a security incident.
             </DocP>
           </div>
         </div>
@@ -177,6 +177,25 @@ export function SecurityTrustSections(props: { primitives: LegalPrimitives }): J
           Security Incident affecting unencrypted Client Data, CIVITAS notifies Client&apos;s designated security
           contact within forty-eight (48) hours, contains and remediates the issue, and delivers a written root-cause
           report within ten (10) business days.
+        </DocP>
+      </section>
+
+      <Hr />
+
+      <section className="space-y-4">
+        <SectionH2>6. TECHNICAL SPECIFICATIONS &amp; MSA § 7.4 DISCLAIMER</SectionH2>
+        <DocP>
+          <Strong>6.1 Technical Specifications Only (No Express Warranty).</Strong> The cryptographic controls described
+          on this page—including SHA3-256 append-only hashing, Merkle tree attestation, AES-256-GCM encryption at rest,
+          TLS 1.3 in transit, and BYOK/HSM key custody—are technical specifications of the EXFCT platform and do not
+          constitute an express warranty of regulatory compliance, legal sufficiency, or judicial admissibility.
+        </DocP>
+        <DocP>
+          <Strong>6.2 No Legal Advice; No Warranty of Judicial Admissibility (MSA § 7.4).</Strong> CIVITAS GROUP LLC
+          d/b/a EXFCT is a technology infrastructure provider and does not provide legal, regulatory, or audit advice.
+          The admissibility, authentication, and evidentiary weight of any Machine-Readable Artifact (MRA) or VLT record
+          in any judicial, arbitral, or administrative proceeding are determined solely by the presiding tribunal under
+          applicable rules of evidence.
         </DocP>
       </section>
 

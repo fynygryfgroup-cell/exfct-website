@@ -178,9 +178,9 @@ export default function RiskCalculator() {
                   CONTACT SALES
                 </a>
               ) : (
-                <a href="/vanguard" className="prague-btn w-full">
+                <a href="/plans" className="prague-btn w-full">
                   <span className="a-btn-line" />
-                  DEPLOY THIS CONFIGURATION
+                  LICENSING &amp; PLANS
                 </a>
               )}
             </div>

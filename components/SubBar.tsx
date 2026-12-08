@@ -80,8 +80,8 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
             </>
           ) : (
             <>
-              <a href="/" className="rft-view-button">DECK</a>
-              <a href="/" className="rft-view-button">EXECUTIVE</a>
+              <a href="/?view=deck" className="rft-view-button">HOME</a>
+              <a href="/?view=executive" className="rft-view-button">OVERVIEW</a>
             </>
           )}
           <a
