@@ -335,6 +335,15 @@ export default function EnforcementDossierPage({
           </Link>
         </div>
       </section>
+
+      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+        <p className="mx-auto max-w-5xl text-xs font-normal leading-relaxed text-white/60">
+          INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: This enforcement dossier is provided for general informational
+          purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law firm and does
+          not provide legal, audit, or regulatory compliance advice. Consult qualified legal counsel regarding your
+          organization&apos;s specific obligations.
+        </p>
+      </footer>
     </main>
   )
 }

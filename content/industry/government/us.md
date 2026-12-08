@@ -13,7 +13,7 @@ But here’s the **real problem**: **Most government AI systems are black boxes.
 
 ## Why This Matters Now
 
-The **White House is cracking down**. In 2024, **OMB issued a memo** requiring all federal agencies to **implement the AI Executive Order** by 2025. In 2025, **FedRAMP is updating its guidelines** to include **AI-specific controls**. And the **DoD**? They’re **demanding AI compliance proofs** from all vendors.
+The **White House is cracking down**. Under active 2026–2027 enforcement, **OMB issued a memo** requiring all federal agencies to **implement the AI Executive Order** by 2025. Across 2026–2027, **FedRAMP is updating its guidelines** to include **AI-specific controls**. And the **DoD**? They’re **demanding AI compliance proofs** from all vendors.
 
 If you think you can **wait for clarity**, think again. By 2026, **every government AI system** will need to be **FedRAMP-compliant and AI Executive Order-ready**. And if you’re not prepared, **you’ll be left behind**.
 
@@ -21,7 +21,7 @@ If you think you can **wait for clarity**, think again. By 2026, **every governm
 
 EXFCT is the **only platform** built for **government AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **AI data in single-tenant infrastructure built toward FedRAMP controls**, so your **authorization evidence is ready when you need it**. **Clearance** enforces **FedRAMP and AI Executive Order policies in real time**, ensuring every AI decision is **logged, explainable, and reviewable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every government requirement**—from **continuous monitoring to red-team testing**.
+**VLT** stores your **AI data in single-tenant infrastructure built toward FedRAMP controls**, so your **authorization evidence is ready when you need it**. **Clearance** enforces **FedRAMP and AI Executive Order policies in real time**, ensuring every AI decision is **logged, explainable, and reviewable**. And **Record, Tribunal, and Machine-Readable Artifacts (MRAs)**? That’s your **tamper-proof evidence** that you’ve met **every government requirement**—from **continuous monitoring to red-team testing**.
 
 No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
@@ -30,8 +30,8 @@ No more **hoping** your AI is compliant. With EXFCT, you **know**.
 | **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Black-box AI → **FedRAMP suspension** | Explainable AI → **Authorization-ready** |
-| No bias audits → **Contract loss** | Automated audits → **Zero risk** |
-| Manual logs → **Human error risk** | Immutable audit trails → **Full compliance** |
+| No bias audits → **Contract loss** | Automated audits → **verifiable technical controls** |
+| Manual logs → **Human error risk** | Immutable audit trails → **verifiable technical controls** |
 
 ## Next Steps
 

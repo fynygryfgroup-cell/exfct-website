@@ -31,7 +31,7 @@ No more hoping your AI is compliant. With EXFCT, you **know**.
 |-------------------|----------------|
 | Black-box AI → **Regulatory violations** | Explainable AI → **Audit-ready** |
 | Manual logs → **Human error + fraud risk** | Automated enforcement → **Zero gaps** |
-| Third-party blind spots → **Fines + clawbacks** | Vendor oversight via VLT → **Full compliance** |
+| Third-party blind spots → **Fines + clawbacks** | Vendor oversight via VLT → **verifiable technical controls** |
 
 ## Next Steps
 

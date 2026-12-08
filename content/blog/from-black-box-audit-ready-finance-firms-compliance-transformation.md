@@ -2,7 +2,7 @@
 title: "FROM BLACK BOX TO AUDIT-READY: A FINANCE FIRM'S COMPLIANCE TRANSFORMATION"
 date: 2026-07-22
 category: "Return on Investment"
-excerpt: "A global finance firm (anonymized as 'Firm Y') used black-box AI systems for credit scoring, fraud detection, and trading. Under GLBA (15 U.S."
+excerpt: "How an institutional financial firm replaced opaque AI credit, fraud, and trading logs with cryptographically verifiable GLBA and SEC audit trails."
 ---
 ## THE REGULATORY EXPOSURE
 

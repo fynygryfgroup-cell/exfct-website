@@ -2,7 +2,7 @@
 title: "2026 IN REVIEW: THE BIGGEST AI COMPLIANCE LESSONS"
 date: 2026-11-11
 category: "Thought Leadership"
-excerpt: "2026 was a pivotal year for AI compliance, with regulators ramping up enforcement and organizations facing higher stakes. Key developments included:"
+excerpt: "2026 marked the transition from voluntary AI principles to active statutory enforcement, exposing the limits of policy-only governance."
 ---
 ## THE REGULATORY EXPOSURE
 

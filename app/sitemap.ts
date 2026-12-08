@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { getBlogPageCount, getBlogPosts, getDocketEntries, getVerticals, getWebinars, getWhitepapers } from "@/lib/content"
+import { getBlogPageCount, getBlogPosts, getDocketEntries, getWebinars, getWhitepapers } from "@/lib/content"
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://exfct.com").replace(/\/$/, "")
 
@@ -18,13 +18,16 @@ const ROUTES = [
   "/verticals/healthcare",
   "/verticals/legal",
   "/verticals/government",
-  "/verticals/hr",
+  "/verticals/human-resources",
   "/roadmap",
   "/coverage",
-  "/eu-coverage",
+  "/coverage/us",
+  "/coverage/eu",
+  "/regulatory-feed",
   "/exposure",
   "/clearance",
   "/resources",
+  "/resources/docket",
   "/why-exfct",
   "/contact",
   "/product/exfct",
@@ -38,8 +41,6 @@ const ROUTES = [
   "/how-to/integration-path",
   "/how-to/civitas-gaas-vs-saas",
   "/how-to/provisioning",
-  "/evidence-docket",
-  "/docket",
   "/changelog",
   "/supermenu",
   "/login",
@@ -57,13 +58,12 @@ const ROUTES = [
 
 // Resource routes are derived from the canonical markdown under /content.
 function resourceRoutes(): string[] {
-  const routes = ["/resources/whitepapers", "/resources/industry", "/resources/webinars", "/resources/blog"]
+  const routes = ["/resources/whitepapers", "/resources/blog"]
   routes.push(...getWhitepapers().map((paper) => `/resources/whitepapers/${paper.slug}`))
-  routes.push(...getVerticals().map((vertical) => `/resources/industry/${vertical.slug}`))
   routes.push(...getWebinars().map((webinar) => `/resources/webinars/${webinar.slug}`))
   routes.push(...getBlogPosts().map((post) => `/resources/blog/${post.slug}`))
   for (let page = 2; page <= getBlogPageCount(); page += 1) routes.push(`/resources/blog/page/${page}`)
-  routes.push(...getDocketEntries().map((entry) => `/docket/${entry.slug}`))
+  routes.push(...getDocketEntries().map((entry) => `/resources/docket/${entry.slug}`))
   return routes
 }
 

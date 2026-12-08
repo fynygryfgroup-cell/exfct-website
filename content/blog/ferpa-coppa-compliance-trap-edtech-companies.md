@@ -2,7 +2,7 @@
 title: "FERPA AND COPPA: THE COMPLIANCE TRAP FOR EDTECH COMPANIES"
 date: 2026-09-30
 category: "Thought Leadership"
-excerpt: "The Family Educational Rights and Privacy Act (FERPA) and Children’s Online Privacy Protection Act (COPPA) impose strict requirements on edtech companies using AI. Non-compliance can result in:"
+excerpt: "Education technology providers deploying AI face strict FERPA and COPPA obligations where unlogged student-data inference creates severe regulatory exposure."
 ---
 ## THE REGULATORY EXPOSURE
 

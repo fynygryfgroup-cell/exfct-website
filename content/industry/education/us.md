@@ -13,7 +13,7 @@ But here’s the **real problem**: **Most education AI systems are not FERPA/COP
 
 ## Why This Matters Now
 
-The **FTC is cracking down**. In 2024, they **fined an edtech company $20M** for COPPA violations. In 2025, the **Department of Education is expected to update FERPA guidelines** to include **AI-specific requirements**. And **state legislatures**? They’re **passing new AI laws** every month.
+The **FTC is cracking down**. Under active 2026–2027 enforcement, they **fined an edtech company $20M** for COPPA violations. Across 2026–2027, the **Department of Education is expected to update FERPA guidelines** to include **AI-specific requirements**. And **state legislatures**? They’re **passing new AI laws** every month.
 
 If you think you can **fly under the radar**, think again. By 2027, **every education AI system** will need to be **FERPA/COPPA-compliant and state-law-ready**. And if you’re not prepared, **you’ll be left behind**.
 
@@ -21,7 +21,7 @@ If you think you can **fly under the radar**, think again. By 2027, **every educ
 
 EXFCT is the **only platform** built for **education AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores **student data in single-tenant, encrypted infrastructure**, so you reduce your exposure to **violation fines**. **Clearance** enforces **FERPA, COPPA, and state law policies in real time**, ensuring every AI interaction is **logged, consented, and compliant**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every education requirement**—from **parental consent to data deletion requests**.
+**VLT** stores **student data in single-tenant, encrypted infrastructure**, so you reduce your exposure to **violation fines**. **Clearance** enforces **FERPA, COPPA, and state law policies in real time**, ensuring every AI interaction is **logged, consented, and compliant**. And **Record, Tribunal, and Machine-Readable Artifacts (MRAs)**? That’s your **tamper-proof evidence** that you’ve met **every education requirement**—from **parental consent to data deletion requests**.
 
 No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
@@ -29,7 +29,7 @@ No more **hoping** your AI is compliant. With EXFCT, you **know**.
 
 | **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
-| No parental consent → **FERPA/COPPA fines** | Automated consent tracking → **Full compliance** |
+| No parental consent → **FERPA/COPPA fines** | Automated consent tracking → **verifiable technical controls** |
 | Black-box AI → **Audit failures** | Explainable AI → **Audit-ready** |
 | Manual logs → **Human error risk** | Immutable audit trails → **Zero gaps** |
 

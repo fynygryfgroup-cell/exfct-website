@@ -15,7 +15,7 @@ And the worst part? **You probably don't even know it's happening.** Most health
 
 ## Why This Matters Now
 
-The HHS is **doubling down**. In 2024, they **expanded HIPAA audits** to include AI systems. From January 1, 2027, **Colorado's SB 26-189 (ADMT)** starts enforcing **up to $20K per violation**. And the **FTC**? They're **cracking down** on AI bias in healthcare diagnostics.
+The HHS is **doubling down**. Under active 2026–2027 enforcement, they **expanded HIPAA audits** to include AI systems. From January 1, 2027, **Colorado's SB 26-189 (ADMT)** starts enforcing **up to $20K per violation**. And the **FTC**? They're **cracking down** on AI bias in healthcare diagnostics.
 
 If you think you can **wait for clarity**, think again. By 2027, the **patchwork of state and federal laws** will be **even more complex**—and the penalties **even steeper**.
 

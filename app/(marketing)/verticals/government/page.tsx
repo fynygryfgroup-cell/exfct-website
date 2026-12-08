@@ -7,22 +7,23 @@ import {
 export const metadata: Metadata = {
   title: "Government Enforcement — EXFCT Verticals",
   description:
-    "FedRAMP path, EO 14409, and public-sector AI governance.",
+    "Trump EO 14409 (June 2, 2026), NIST AI RMF, and Commercial Sovereign single-tenant isolation (FedRAMP authorization in progress).",
 }
 
 const dossier: EnforcementDossier = {
   eyebrow: "VERTICAL ENFORCEMENT · GOVERNMENT",
-  title: "GOVERNMENT ENFORCEMENT. STRUCTURALLY ENFORCED.",
-  subtitle: "FedRAMP path, EO 14409, and public-sector AI governance.",
+  title: "GOVERNMENT ENFORCEMENT. STRUCTURAL TECHNICAL CONTROLS.",
+  subtitle:
+    "Trump EO 14409 (June 2, 2026), NIST AI RMF, and Commercial Sovereign single-tenant isolation (FedRAMP authorization in progress).",
   context:
-    "Government AI is not a procurement preference. It is a national security and public trust issue. Every federal agency AI system must meet FedRAMP authorization. Every state agency must comply with a patchwork of procurement standards, ADMT laws, and executive orders. The penalty for failure is not a fine. It is contract termination, loss of authorization, and public scandal.",
+    "Public-sector AI governance requires verifiable technical controls, inline policy enforcement, and tamper-evident cryptographic audit trails across federal, state, and municipal systems. Under Trump EO 14409 (June 2, 2026), NIST AI RMF, and state AI procurement statutes, agencies and federal contractors must preserve defensible operational records.",
   dates: [
-    "NOW: EO 14409 establishes a voluntary framework for covered frontier model review and prioritizes cyber defense for federal AI systems",
-    "NOW: State AI procurement laws are active in Colorado, California, Texas, and Illinois",
-    "AUGUST 2, 2026: EU AI Act Article 50 applies to government AI chatbots and public-facing tools",
-    "JAN 1, 2027: Colorado SB 26-189 applies to government AI decision-making",
-    "Projected 2027: FedRAMP authorization expected for AI systems in new federal contracts (not yet required)",
-    "2027: StateRAMP adoption requirements for state-level AI procurement",
+    "JUNE 2, 2026 (IN FORCE): Trump EO 14409 establishes covered frontier model review and federal AI cyber defense standards",
+    "IN FORCE: State AI procurement laws are active in Colorado, California, Texas, and Illinois",
+    "AUGUST 2, 2026 (IN FORCE): EU AI Act Article 50 applies to public-facing AI systems",
+    "JANUARY 1, 2027 (IMMINENT): Colorado SB 26-189 applies to covered ADMT decision-making",
+    "COMMERCIAL SOVEREIGN GA: Single-tenant isolation available today; FedRAMP authorization in progress",
+    "2027: StateRAMP adoption milestones for state-level AI procurement",
   ],
   scope:
     "Applies to all federal agencies, state agencies, municipal governments, public universities, law enforcement, public health departments, and government contractors using AI for constituent services, permitting, public safety, administration, or decision-making.",
