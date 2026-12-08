@@ -22,7 +22,7 @@ export default function SubBarBottom() {
     <div className="rft-subbar-bottom-wrap">
       <nav className="rft-subbar-bottom" aria-label="Deck exits">
         <span className="rft-subbar-bottom-copy">
-          ©2026. FYNYGRYF GROUP LLC. All Rights Reserved.
+          © 2026 CIVITAS GROUP LLC d/b/a EXFCT. Licensed from FYNYGRYF GROUP LLC. All Rights Reserved.
         </span>
 
         {actionsVisible && (

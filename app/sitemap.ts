@@ -7,6 +7,7 @@ const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://exfct.com").repla
 // internal test pages are intentionally excluded.
 const ROUTES = [
   "/",
+  "/about",
   "/product",
   "/vision",
   "/plans",
@@ -26,7 +27,6 @@ const ROUTES = [
   "/resources",
   "/why-exfct",
   "/contact",
-  "/vanguard",
   "/product/exfct",
   "/product/vlt",
   "/product/clearance",
@@ -43,18 +43,15 @@ const ROUTES = [
   "/changelog",
   "/supermenu",
   "/login",
-  "/privacy",
-  "/terms",
-  "/cancellation",
-  "/safe-harbor",
-  "/legal/acceptable-use",
+  "/legal/terms",
+  "/legal/privacy",
+  "/legal/aup",
   "/legal/msa",
   "/legal/partner-agreement",
   "/legal/dpa",
   "/legal/sla",
   "/trust/security",
   "/trust/subprocessors",
-  "/governance/our-ai",
   "/founders-pass",
 ]
 

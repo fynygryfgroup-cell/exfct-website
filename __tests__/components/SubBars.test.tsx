@@ -88,7 +88,9 @@ describe('lower sub-nav bar', () => {
   it('carries the copyright at every width — it lives nowhere else now', () => {
     const { container } = renderBars()
     expect(
-      screen.getByText('©2026. FYNYGRYF GROUP LLC. All Rights Reserved.'),
+      screen.getByText(
+        '© 2026 CIVITAS GROUP LLC d/b/a EXFCT. Licensed from FYNYGRYF GROUP LLC. All Rights Reserved.',
+      ),
     ).toBeInTheDocument()
     const css = container.querySelector('.rft-subbar-bottom-wrap style')?.innerHTML ?? ''
     expect(css).not.toContain('.rft-subbar-bottom-copy{display:none;}')
@@ -136,50 +138,58 @@ describe('lower sub-nav bar', () => {
     pathname = '/plans'
     renderBars()
     expect(
-      screen.getByText('©2026. FYNYGRYF GROUP LLC. All Rights Reserved.'),
+      screen.getByText(
+        '© 2026 CIVITAS GROUP LLC d/b/a EXFCT. Licensed from FYNYGRYF GROUP LLC. All Rights Reserved.',
+      ),
     ).toBeInTheDocument()
-    expect(screen.queryByText('OVERVIEW')).not.toBeInTheDocument()
+    expect(screen.queryByText('OVERVIEW')).toBeInTheDocument()
+    expect(screen.queryByText('CONTINUE')).not.toBeInTheDocument()
   })
 })
 
 describe('mega menu', () => {
   const openConsole = () => render(<SystemConsole onClose={() => undefined} />)
 
-  it('has three primary buttons', () => {
-    openConsole()
-    const tabs = screen.getAllByRole('tab')
-    expect(tabs.map((t) => t.textContent)).toEqual([
-      'ABOUT',
-      'LEGAL & GOVERNANCE',
-      'EXPRESS',
-    ])
-  })
-
-  it('lays ABOUT out as three columns by two rows, with Legal absent', () => {
+  it('renders the 6-group primary mega-console', () => {
     const { container } = openConsole()
-    const labels = Array.from(container.querySelectorAll('.rft-console-section-label')).map(
+    const primaryNav = container.querySelector('nav[aria-label="Primary navigation"]')
+    const labels = Array.from(primaryNav?.querySelectorAll('.rft-console-section-label') ?? []).map(
       (n) => n.textContent,
     )
     expect(labels).toEqual([
-      'JURISDICTIONS',
       'PLATFORM',
-      'ROADMAP',
-      'RESOURCES',
-      'HOW TO',
       'VERTICALS',
+      'HOW TO',
+      'ENFORCEMENT',
+      'INTELLIGENCE',
+      'COMMERCIAL',
     ])
     const css = container.querySelector('style')?.innerHTML ?? ''
     expect(css).toContain('grid-template-columns:repeat(3,minmax(0,1fr))')
   })
 
-  it('keeps legal under LEGAL & GOVERNANCE only', () => {
+  it('renders the 2-column legal and trust footer', () => {
     const { container } = openConsole()
-    fireEvent.click(screen.getByRole('tab', { name: 'LEGAL & GOVERNANCE' }))
-    const labels = Array.from(container.querySelectorAll('.rft-console-section-label')).map(
+    const legalNav = container.querySelector('nav[aria-label="Legal and trust"]')
+    const labels = Array.from(legalNav?.querySelectorAll('.rft-console-section-label') ?? []).map(
       (n) => n.textContent,
     )
-    expect(labels).toEqual(['LEGAL', 'AGREEMENTS', 'GOVERNANCE'])
-    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
+    expect(labels).toEqual(['LEGAL & AGREEMENTS', 'SECURITY & TRUST'])
+    expect(screen.getByRole('link', { name: 'Privacy & Cookie Notice' })).toHaveAttribute(
+      'href',
+      '/legal/privacy',
+    )
+  })
+
+  it('renders the conversion rail with EXPRESS, DIRECT, and ORGANIZATION & TRUST', () => {
+    const { container } = openConsole()
+    const rail = container.querySelector('aside[aria-label="Express and direct actions"]')
+    const labels = Array.from(rail?.querySelectorAll('.rft-console-section-label') ?? []).map(
+      (n) => n.textContent,
+    )
+    expect(labels).toEqual(['EXPRESS', 'DIRECT', 'ORGANIZATION & TRUST'])
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    expect(screen.queryByRole('link', { name: /Vanguard/i })).not.toBeInTheDocument()
   })
 
   it('hangs off the left edge of the MENU button', () => {

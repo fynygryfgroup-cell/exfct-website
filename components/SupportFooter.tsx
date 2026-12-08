@@ -20,7 +20,7 @@ export default function SupportFooter({ source }: { source: string }) {
       const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: "rtfct-vanguard", source, email, message }),
+        body: JSON.stringify({ path: "exfct-contact", source, email, message }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       setStatus("success")

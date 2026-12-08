@@ -44,7 +44,7 @@ export interface EnforcementDossier {
     heading: string
     body: string
   }
-  vanguard: {
+  deployment: {
     heading: string
     body: string
     ctaLabel: string
@@ -272,9 +272,9 @@ export default function EnforcementDossierPage({
           <p className="mt-6 text-xl font-light leading-relaxed text-prague-bone/70">
             {dossier.compliance.body}
           </p>
-          <Link href="/vanguard" className={`${ctaClass} mt-10`}>
+          <Link href="/plans" className={`${ctaClass} mt-10`}>
             <span className="a-btn-line" />
-            BEGIN ONBOARDING
+            LICENSING &amp; PLANS
           </Link>
         </div>
       </section>
@@ -282,14 +282,14 @@ export default function EnforcementDossierPage({
       <section className="px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-4xl border border-prague-gold/50 p-8 text-center lg:p-12">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            {dossier.vanguard.heading}
+            {dossier.deployment.heading}
           </p>
           <p className="mx-auto mt-5 max-w-3xl text-base font-light leading-relaxed text-prague-bone/60">
-            {dossier.vanguard.body}
+            {dossier.deployment.body}
           </p>
-          <Link href="/vanguard" className={`${ctaClass} mt-8`}>
+          <Link href="/plans" className={`${ctaClass} mt-8`}>
             <span className="a-btn-line" />
-            {dossier.vanguard.ctaLabel}
+            {dossier.deployment.ctaLabel}
           </Link>
         </div>
       </section>

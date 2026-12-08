@@ -131,11 +131,11 @@ const dossier: EnforcementDossier = {
     body:
       "HR AI is not a productivity tool. It is a civil rights exposure. The EXFCT HR Vertical provides structural compliance for hiring, evaluation, and workforce management AI. Every candidate is protected. Every decision is defensible. Every audit is ready.",
   },
-  vanguard: {
-    heading: "THE HR VANGUARD COHORT",
+  deployment: {
+    heading: "DEPLOY HR STRUCTURAL CONTROLS",
     body:
-      "Be among the first 20 employers to deploy structural HR compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
-    ctaLabel: "JOIN THE HR VANGUARD",
+      "Deploy Record, VLT (1,460-day employment retention option), Clearance (+), and Tribunal across hiring and workforce AI systems. Select your tier and add-ons directly on Licensing & Plans.",
+    ctaLabel: "LICENSING & PLANS",
   },
   customPolicy: {
     body:

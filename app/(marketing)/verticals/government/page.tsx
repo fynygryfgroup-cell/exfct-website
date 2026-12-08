@@ -129,11 +129,11 @@ const dossier: EnforcementDossier = {
     body:
       "Government AI is a public trust. The EXFCT Government Vertical provides structural compliance for federal, state, and municipal AI systems. Every decision is auditable. Every record is producible. Every citizen is protected.",
   },
-  vanguard: {
-    heading: "THE GOVERNMENT VANGUARD COHORT",
+  deployment: {
+    heading: "DEPLOY GOVERNMENT STRUCTURAL CONTROLS",
     body:
-      "Be among the first 20 government agencies to deploy structural compliance. Vanguard members receive a discount against the record tier, priority regulatory updates, and direct implementation support.",
-    ctaLabel: "JOIN THE GOVERNMENT VANGUARD",
+      "Deploy VLT, Record, Clearance (+), and Tribunal with Sovereign single-tenant isolation for federal, state, and municipal AI systems. Review tiers and add-ons on Licensing & Plans.",
+    ctaLabel: "LICENSING & PLANS",
   },
   customPolicy: {
     body:

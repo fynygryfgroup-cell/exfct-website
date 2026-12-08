@@ -46,6 +46,11 @@ export function HomeViewProvider({ children }: { children: ReactNode }) {
     const seen = hasVisited()
     setReturning(seen)
     if (!seen) markVisited()
+    const params = new URLSearchParams(window.location.search)
+    const requested = params.get('view')
+    if (requested === 'executive' || requested === 'deck') {
+      setView(requested)
+    }
   }, [])
 
   const goToSlide = useCallback((i: number) => {

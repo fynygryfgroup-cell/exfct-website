@@ -24,7 +24,7 @@ export default function ComingSoon({
   description,
   tags,
   status = "PENDING",
-  primaryCta = { label: "Apply for Vanguard", href: "/vanguard" },
+  primaryCta = { label: "Licensing & Plans", href: "/plans" },
   secondaryCta = { label: "Contact Us", href: "/contact" },
 }: ComingSoonProps): JSX.Element {
   return (

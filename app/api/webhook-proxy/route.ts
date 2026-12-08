@@ -10,10 +10,18 @@ import { forwardToN8n } from "@/lib/provisioning"
 export const runtime = "edge"
 
 // Allowlist so the route cannot be abused as an open relay to arbitrary n8n
-// paths. /vanguard and /contact use rtfct-vanguard; the /plans Tribunal pilot
-// form uses rtfct-tribunal-pilot; /early-access uses rtfct-early-access.
-const ALLOWED_PATHS = new Set(["rtfct-vanguard", "rtfct-tribunal-pilot", "rtfct-early-access"])
-const DEFAULT_PATH = "rtfct-vanguard"
+// paths. /contact, /partners, and SupportFooter use exfct-contact; the /plans
+// Tribunal pilot form uses rtfct-tribunal-pilot; /early-access uses
+// rtfct-early-access.
+const ALLOWED_PATHS = new Set(["exfct-contact", "rtfct-tribunal-pilot", "rtfct-early-access"])
+const DEFAULT_PATH = "exfct-contact"
+
+const ROUTING_DESKS: Record<string, string> = {
+  "enterprise-sovereign-licensing": "sales@exfct.com",
+  "partner-inquiry": "partners@exfct.com",
+  "security-legal-subpoena": "legal@exfct.com",
+  "general-inquiry": "info@exfct.com",
+}
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>
@@ -30,9 +38,13 @@ export async function POST(request: Request) {
   }
 
   const { path: _ignored, ...payload } = body
+  const routingKey = typeof payload.routing === "string" ? payload.routing : ""
+  const mappedDesk = ROUTING_DESKS[routingKey]
+
   const relay = await forwardToN8n(path, {
     timestamp: new Date().toISOString(),
     ...payload,
+    ...(mappedDesk ? { desk: mappedDesk } : {}),
   })
 
   // Surface a non-2xx to the client so it can show the fallback UX.

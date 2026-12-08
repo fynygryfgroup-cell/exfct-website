@@ -14,6 +14,7 @@ export default function LegalMsaPage(): JSX.Element {
       title="Master Services Agreement"
       lastUpdated="December 4, 2026"
       tagline="Version 3.0 · Last updated December 4, 2026"
+      referenceOnly
     >
       <MasterServicesAgreementSections primitives={createLegalPrimitives("December 4, 2026")} />
     </LegalArticle>

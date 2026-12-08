@@ -14,6 +14,7 @@ export default function PartnerAgreementPage(): JSX.Element {
       title="Partner Agreement"
       lastUpdated="December 8, 2026"
       tagline="Referral & Co-Sell · Authorized Resellers · CIVITAS GROUP LLC d/b/a EXFCT · Last updated December 8, 2026"
+      referenceOnly
     >
       <PartnerAgreementSections primitives={createLegalPrimitives("December 8, 2026")} />
     </LegalArticle>

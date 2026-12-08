@@ -37,11 +37,12 @@ export function SlaSections(props: { primitives: LegalPrimitives }): JSX.Element
         <div className="space-y-5">
           <div className="space-y-2">
             <DocP>
-              <Strong>1. TIERED MONTHLY UPTIME GUARANTEES:</Strong>
+              <Strong>1. TIERED CONTRACTUAL SLA COMMITMENTS:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> 99.5% uptime for Emergent and Practice tiers, 99.9% uptime for Firm and
-              Enterprise tiers, and 99.95% uptime for Sovereign (and Dedicated Infrastructure) deployments.
+              <PlainEm>Plain English:</PlainEm> Contractual SLA availability commitments apply across Emergent,
+              Practice, Firm, Enterprise, and Sovereign (and Dedicated Infrastructure) deployments as specified in your
+              executed Order Form and SLA Schedule.
             </DocP>
           </div>
           <div className="space-y-2">
@@ -79,19 +80,22 @@ export function SlaSections(props: { primitives: LegalPrimitives }): JSX.Element
       <section className="space-y-4">
         <SectionH2>1. MONTHLY UPTIME COMMITMENTS</SectionH2>
         <DocP>
-          <Strong>1.1 Target Availability.</Strong> CIVITAS commits to the following Monthly Uptime Percentage for the
-          production VLT ingestion API, Clearance inline reverse-proxy gateway, and Tribunal runtime control plane
-          during each calendar month:
+          <Strong>1.1 Target Availability.</Strong> CIVITAS commits to the Contractual SLA availability tier specified
+          in Client&apos;s executed Order Form for the production VLT ingestion API, Clearance inline reverse-proxy
+          gateway, and Tribunal runtime control plane during each calendar month:
         </DocP>
         <ul className="list-disc space-y-2 pl-6 text-prague-bone/80">
           <li>
-            <Strong>Emergent &amp; Practice Tiers:</Strong> 99.5% Monthly Uptime Percentage
+            <Strong>Emergent &amp; Practice Tiers:</Strong> Standard Contractual SLA (as specified in the executed Order
+            Form)
           </li>
           <li>
-            <Strong>Firm &amp; Enterprise Tiers:</Strong> 99.9% Monthly Uptime Percentage
+            <Strong>Firm &amp; Enterprise Tiers:</Strong> Priority Contractual SLA (as specified in the executed Order
+            Form)
           </li>
           <li>
-            <Strong>Sovereign Tier (and Dedicated Infrastructure Add-On):</Strong> 99.95% Monthly Uptime Percentage
+            <Strong>Sovereign Tier (and Dedicated Infrastructure Add-On):</Strong> Sovereign Contractual SLA (as
+            specified in the executed Order Form)
           </li>
         </ul>
         <DocP>
@@ -184,19 +188,15 @@ export function SlaSections(props: { primitives: LegalPrimitives }): JSX.Element
         </DocP>
         <ul className="list-disc space-y-2 pl-6 text-prague-bone/80">
           <li>
-            <Strong>99.90% – 99.94% Uptime:</Strong> 10% credit (for 99.95% Sovereign/Dedicated tier)
+            <Strong>Band 1 Shortfall (Below Contractual SLA Target):</Strong> 10% monthly service credit
           </li>
           <li>
-            <Strong>99.50% – 99.89% Uptime:</Strong> 10% credit (for 99.9% Firm/Enterprise) | 15% credit (for 99.95%
-            Sovereign)
+            <Strong>Band 2 Shortfall (Material Availability Miss):</Strong> 15%–25% monthly service credit per executed
+            SLA Schedule
           </li>
           <li>
-            <Strong>99.00% – 99.49% Uptime:</Strong> 10% credit (for 99.5% Emergent/Practice) | 15% credit (for 99.9%
-            Firm/Enterprise) | 25% credit (for 99.95% Sovereign)
-          </li>
-          <li>
-            <Strong>Below 99.00% Uptime:</Strong> 20% credit (for 99.5% Emergent/Practice) | 25% credit (for 99.9%
-            Firm/Enterprise) | 35% credit (for 99.95% Sovereign)
+            <Strong>Band 3 Shortfall (Extended Unscheduled Downtime):</Strong> Up to 35% monthly service credit per
+            executed SLA Schedule
           </li>
         </ul>
         <DocP>
