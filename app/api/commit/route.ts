@@ -5,7 +5,7 @@ import { connectFetch, onboardingConfig } from "@/lib/onboarding"
 // Same-origin checkout endpoint for the /commit funnel.
 //
 // Contract-first: this only opens an onboarding record and sends the customer
-// the MSA + Order Form to sign. Billing (Lago) and tenant provisioning happen
+// the MSA + Order Form to sign. Billing (Stripe) and tenant provisioning happen
 // in Connect, and only after the signature is verified complete — nothing is
 // invoiced here.
 export const runtime = "edge"
