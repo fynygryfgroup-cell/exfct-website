@@ -4,9 +4,13 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // Package 04/05/12.B.1 — product suite route retirement
+      { source: '/product/roadmap-2-boundary', destination: '/product#evolution', permanent: true },
+      { source: '/product/white-label', destination: '/plans#partners', permanent: true },
       { source: '/product/interceptor', destination: '/product/clearance', permanent: true },
-      { source: '/interceptor', destination: '/clearance', permanent: true },
       { source: '/product/rtfct', destination: '/product/exfct', permanent: true },
+      // End Package 04/05/12.B.1
+      { source: '/interceptor', destination: '/clearance', permanent: true },
       { source: '/why-rtfct', destination: '/why-exfct', permanent: true },
       { source: '/resources/blog/rtfct-saves-you-10x-4000x-its-cost', destination: '/resources/blog/exfct-saves-you-10x-4000x-its-cost', permanent: true },
       { source: '/resources/blog/real-time-policy-enforcement-rtfcts-interceptor-works', destination: '/resources/blog/real-time-policy-enforcement-exfcts-interceptor-works', permanent: true },

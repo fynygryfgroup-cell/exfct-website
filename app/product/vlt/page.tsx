@@ -2,24 +2,31 @@ import type { Metadata } from 'next'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "VLT — The Vault — EXFCT",
-  description: "Hash-chained, time-locked, geographically distributed preservation with jurisdiction-aware retention.",
+  title: "VLT — Verified Ledger Technology — EXFCT",
+  description: "The evidentiary storage substrate. Append-only, SHA3-256 sealed storage with jurisdiction-aware retention, included on every tier.",
 }
 
 export default function ProductVltPage() {
   return (
     <ProductDossier
-      subtitle="The Vault"
+      subtitle="Verified Ledger Technology — The Evidentiary Storage Substrate"
       title="VLT: Security Through Immutable Preservation"
-      whatItIs="Hash-chained storage with jurisdiction-aware retention."
+      statusLabel="Included on every tier"
+      breadcrumb={[
+        { label: 'Product', href: '/product' },
+        { label: 'The Suite', href: '/product#suite' },
+        { label: 'VLT' },
+      ]}
+      whatItIs="Append-only, SHA3-256 cryptographically sealed storage and Merkle attestation engine. Included standard across all tiers (Emergent through Sovereign)."
       overview={
         <p>
-          Records are only as good as the vault that holds them. VLT is a hash-chained, time-locked,
-          and geographically distributed preservation substrate. Every exfct filed into VLT is
-          cryptographically linked to the entry preceding it, creating an unbroken chain of custody.
-          Every retention window is jurisdiction-aware and dynamically calculated: 1,095 days meets or
-          exceeds most current AI-specific retention floors and extends where longer windows apply. Self-signed attestations are generated automatically
-          upon demand, making tamper-evident evidentiary exports accessible in a single click.
+          Records are only as good as the vault that holds them. VLT is the evidentiary storage substrate
+          beneath Record, Clearance, and Tribunal: every Machine-Readable Artifact (MRA) they produce is sealed
+          into VLT and cryptographically linked to the entry preceding it, creating an unbroken chain of custody.
+          Jurisdiction-aware retention defaults to 1,095 days (3 years) across all tiers and extends to 1,460
+          days (4 years) for California ADMT employment rules, or scales to HIPAA, SOX, and DORA statutory
+          windows. Self-signed attestations are generated automatically upon demand, making tamper-evident
+          evidentiary exports accessible in a single click.
         </p>
       }
       features={[
@@ -61,6 +68,7 @@ export default function ProductVltPage() {
           },
         ],
       }}
+      ctaStrip={{ current: '/product/vlt' }}
     />
   )
 }

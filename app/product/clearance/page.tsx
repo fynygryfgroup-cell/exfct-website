@@ -3,8 +3,8 @@ import Link from 'next/link'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "Clearance — Inference-Time Enforcement — EXFCT",
-  description: "The go/no-go engine. Clearance evaluates every AI interaction at inference time. Block, quarantine, or alert.",
+  title: "Clearance (+) — Inline Perimeter Policy Gateway — EXFCT",
+  description: "Inline reverse-proxy gateway that evaluates prompts and completions against live jurisdictional policy packs prior to delivery. Sold as the Clearance (+) add-on on every tier.",
 }
 
 const EU_BADGE = {
@@ -12,17 +12,22 @@ const EU_BADGE = {
   color: '#FFFFFF',
 }
 
-export default function ProductInterceptorPage() {
+export default function ProductClearancePage() {
   return (
     <ProductDossier
-      subtitle="Inference-Time Enforcement"
-      title="EXFCT Clearance"
-      statusLabel="Available"
-      whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
+      subtitle="Inline Perimeter Policy Gateway"
+      title="EXFCT Clearance (+)"
+      statusLabel="Inline Perimeter Gateway · Generally Available"
+      breadcrumb={[
+        { label: 'Product', href: '/product' },
+        { label: 'The Suite', href: '/product#suite' },
+        { label: 'Clearance' },
+      ]}
+      whatItIs="The go/no-go engine. An inline reverse-proxy gateway that evaluates inbound prompts and outbound completions against live jurisdictional policy packs prior to delivery. Sold as the Clearance (+) add-on across all five tiers."
       overview={
         <p>
-          Policy is not documentation — policy is architecture. Clearance evaluates every AI
-          interaction in real time at inference. Bring Your Own Policy (BYOP) engine. Ingest custom
+          Policy is not documentation — policy is architecture. Clearance sits inline at the perimeter and
+          evaluates every AI interaction before delivery. Bring Your Own Policy (BYOP) engine. Ingest custom
           corporate policies, statutory frameworks, or ethical rules formatted in standard YAML/JSON
           without vendor lock-in. Block, quarantine, or alert. Risk-scored. Automated.
           Hosted at the edge: point your existing OpenAI-compatible client at the Clearance URL. Every new deployment starts in watch-only mode so you can see what it would catch, then switch on blocking when you’re ready.
@@ -30,7 +35,7 @@ export default function ProductInterceptorPage() {
       }
       features={[
         {
-          term: 'Inference-Time Policy Interception',
+          term: 'Inline Policy Gating',
           body: 'Evaluates prompts before they reach the model and completions before they reach the user.',
         },
         {
@@ -90,9 +95,10 @@ export default function ProductInterceptorPage() {
       actions={
         <a href="/plans" className="prague-btn">
           <span className="a-btn-line" />
-          See plans
+          Licensing &amp; Plans
         </a>
       }
+      ctaStrip={{ current: '/product/clearance' }}
     >
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
         <div className="relative border p-8 lg:p-10" style={{ borderColor: 'rgba(255,255,255,0.15)', backgroundColor: '#0A0A1A' }}>
@@ -111,7 +117,7 @@ export default function ProductInterceptorPage() {
           </h2>
 
           <p className="text-sm font-normal text-white/70 leading-relaxed mb-6">
-            Clearance checks EU AI Act transparency and disclosure rules (Article 50) at inference time
+            Clearance checks EU AI Act transparency and disclosure rules (Article 50) inline, before delivery,
             and flags gaps. Load the EU policy packs to:
           </p>
 

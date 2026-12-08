@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import LatticePanel from '@/components/LatticePanel'
 
 const EASE = 'cubic-bezier(0.77,0,0.175,1)'
@@ -48,17 +49,22 @@ export default function ProductHeroSlide() {
               <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#C9A227] uppercase mb-6">
                 THE EXFCT PLATFORM
               </p>
-              <h1 className="font-montserrat text-[clamp(1.75rem,3.4vw,3.25rem)] font-light text-white leading-[1.12] mb-6">
-                The infrastructure that makes AI accountability real.
+              <h1 className="font-montserrat text-[clamp(1.75rem,3.4vw,3.25rem)] font-light uppercase text-white leading-[1.12] mb-6">
+                The infrastructure that makes AI accountability verifiable.
               </h1>
               <p className="text-white/60 text-base lg:text-lg leading-relaxed font-light mb-9">
-                Gateway Capture. Verified Ledger. Tamper-evident artifacts.
+                Asynchronous capture. Perimeter policy enforcement. Autonomous agent gating. Sealed in an append-only cryptographic ledger.
               </p>
-              <button onClick={scrollToNext} className="prague-btn">
-                <span className="a-btn-line" />
-                REVIEW THE FULL SUITE
-                
-              </button>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button onClick={scrollToNext} className="prague-btn">
+                  <span className="a-btn-line" />
+                  REVIEW THE FOUR PRODUCTS
+                </button>
+                <Link href="/plans" className="prague-btn-bone">
+                  <span className="a-btn-line" />
+                  LICENSING &amp; PLANS
+                </Link>
+              </div>
             </div>
           </div>
         </div>
