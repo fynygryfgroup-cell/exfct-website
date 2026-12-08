@@ -168,7 +168,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
         <DocP>
           <Strong>2.2 Use Restrictions.</Strong> Client shall not, and shall not permit any third party to: (a) resell,
           sublicense, rent, lease, white-label, or provide sub-tenant access to the Services except under a separately
-          executed EXFCT White-Label Partner Agreement; (b) reverse engineer, decompile, disassemble, or attempt to
+          executed EXFCT Channel &amp; Reseller Partner Agreement; (b) reverse engineer, decompile, disassemble, or attempt to
           derive source code, cryptographic schemas, MRA formats, or enforcement algorithms; (c) circumvent security
           controls, tenant isolation boundaries, or usage limits; (d) use the Services to build, train, or benchmark a
           competing product or conduct unauthorized penetration testing; (e) transmit malware or harmful code; or (f)
@@ -324,7 +324,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
         <DocP>
           <Strong>11.1 Managed Infrastructure &amp; Attribution.</Strong> All Products are delivered as managed services;
           Client receives outputs and attestations but acquires no right to inspect source code or MRA internals. Resale
-          or white-label sub-tenant provisioning requires a separate EXFCT White-Label Partner Agreement and mandatory
+          or white-label sub-tenant provisioning requires a separate EXFCT Channel &amp; Reseller Partner Agreement and mandatory
           display of the canonical &quot;Powered by EXFCT&quot; attribution mark.
         </DocP>
       </section>

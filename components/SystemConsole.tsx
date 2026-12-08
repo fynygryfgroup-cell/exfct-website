@@ -100,7 +100,7 @@ const AREAS: ConsoleArea[] = [
           { label: 'Master Services Agreement', href: '/legal/msa' },
           { label: 'Partner Agreement', href: '/legal/partner-agreement' },
           { label: 'Data Processing Addendum', href: '/legal/dpa' },
-          { label: 'Licensing', href: '/licensing' },
+          { label: 'Partners', href: '/partners' },
           { label: 'Service Levels', href: '/legal/sla' },
         ],
       },

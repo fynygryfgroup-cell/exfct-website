@@ -79,8 +79,8 @@ const models = [
     bestFor:
       "Law firms, consultancies, compliance providers, and enterprise channel partners who want to resell structural compliance under their own authority.",
     cta: {
-      label: "EXPLORE SOVEREIGN VAULT",
-      href: "/licensing",
+      label: "EXPLORE PARTNER TRACKS",
+      href: "/partners",
     },
   },
 ]

@@ -78,7 +78,7 @@ export default function ContactPage() {
       clearTimeout(timeout)
       setStatus("success")
       setFormData({ name: "", email: "", org: "", message: "" })
-      setTimeout(() => router.push(interest === "partner" ? "/licensing" : "/plans"), REDIRECT_DELAY_MS)
+      setTimeout(() => router.push(interest === "partner" ? "/partners" : "/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")

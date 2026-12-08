@@ -22,26 +22,28 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
         <LastUpdatedLine />
         <ItalicLead>
           The following summary highlights key operational boundaries for convenience only. The binding legal terms
-          follow below; for contracted white-label partners, your executed White-Label Partner Agreement and Partner
-          Order Form control.
+          follow below; for contracted partners, your executed Channel &amp; Reseller Partner Agreement, Partner Order
+          Form and Partner Pricing Schedule (Schedule A) control.
         </ItalicLead>
       </header>
 
       <RadicalWrap>
         <RadicalH2>Your core protections</RadicalH2>
         <DocP>
-          This guide sets forth the operative terms governing white-label distribution, sublicensing, downstream
-          customer protections, attribution, and wholesale billing across the EXFCT partner channel.
+          This guide sets forth the operative terms governing the two EXFCT partner tracks — Referral &amp; Co-Sell
+          Partners and Authorized Resellers — including sublicensing, downstream customer protections, attribution,
+          deal registration, and wholesale billing.
         </DocP>
         <div className="space-y-5">
           <div className="space-y-2">
             <DocP>
-              <Strong>1. CLEAR WHITE-LABEL &amp; SUBLICENSING AUTHORITY:</Strong>
+              <Strong>1. TWO TRACKS, CLEAR AUTHORITY:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> Grants authorized partners the non-exclusive right to brand, bundle, and
-              resell VLT, Record, Clearance, and Tribunal to downstream business clients under the partner&apos;s own
-              domain and visual identity.
+              <PlainEm>Plain English:</PlainEm> Referral &amp; Co-Sell Partners introduce clients who contract with
+              CIVITAS directly and earn recurring origination credit. Authorized Resellers get the non-exclusive right to
+              bundle and resell VLT, Record, Clearance (+), and Tribunal to their own clients, under their own domain and
+              visual identity.
             </DocP>
           </div>
           <div className="space-y-2">
@@ -56,12 +58,12 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
           </div>
           <div className="space-y-2">
             <DocP>
-              <Strong>3. CLEAN WHOLESALE BILLING &amp; NO GOVERNANCE ENTANGLEMENTS:</Strong>
+              <Strong>3. REGISTERED DEALS, CLEAN BILLING &amp; NO GOVERNANCE ENTANGLEMENTS:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> Every sub-client is billed or drawn down at your flat wholesale discount
-              off direct retail list price, you set your own resale pricing, and partner tiers grant commercial rights
-              without equity or corporate governance obligations.
+              <PlainEm>Plain English:</PlainEm> Registered deals are protected, referral credit and reseller wholesale
+              rates are set in the confidential Partner Pricing Schedule, resellers set their own resale pricing, and
+              partner status grants commercial rights without equity or corporate governance obligations.
             </DocP>
           </div>
         </div>
@@ -70,23 +72,36 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
       <Hr />
 
       <section className="space-y-4">
-        <SectionH2>EXFCT WHITE-LABEL PARTNER AGREEMENT</SectionH2>
+        <SectionH2>EXFCT CHANNEL &amp; RESELLER PARTNER AGREEMENT</SectionH2>
       </section>
 
       <section className="space-y-4">
-        <SectionH2>1. Parties &amp; Cooperative Distribution</SectionH2>
+        <SectionH2>1. Parties, Partner Tracks &amp; Grant</SectionH2>
         <DocP>
-          This White-Label Partner Agreement (&quot;Agreement&quot;) is entered into as of the Partner Order Form
-          Effective Date between CIVITAS GROUP LLC, a Delaware limited liability company doing business as EXFCT
+          This Channel &amp; Reseller Partner Agreement (&quot;Agreement&quot;) is entered into as of the Partner Order
+          Form Effective Date between CIVITAS GROUP LLC, a Delaware limited liability company doing business as EXFCT
           (&quot;CIVITAS&quot;), with offices at 1501 Tulane Street, Houston, TX 77008, and the counterparty identified
-          on the applicable Partner Order Form (&quot;Partner&quot;). Subject to Partner&apos;s payment of fees and
-          compliance with this Agreement, CIVITAS grants Partner a non-exclusive, non-transferable, revocable right to
-          market, re-brand, bundle, and resell the EXFCT Products identified on the Partner Order Form (VLT, Record,
-          Clearance, and/or Tribunal) to Partner&apos;s downstream business clients (&quot;End Customers&quot;),
-          provision isolated Sub-Tenant Environments, and grant non-exclusive end-user sublicenses solely for each End
-          Customer&apos;s internal business operations. Every End Customer interface — Portal, reports, and dashboards —
-          may carry Partner&apos;s logo, color palette, and custom domain (CNAME), while CIVITAS operates the underlying
-          cryptographic and enforcement infrastructure.
+          on the applicable Partner Order Form (&quot;Partner&quot;). The Partner Order Form designates Partner on one of
+          two tracks:
+        </DocP>
+        <DocP>
+          <Strong>Track 1 — Referral &amp; Co-Sell Partner.</Strong> CIVITAS grants Partner a non-exclusive,
+          non-transferable, revocable right to market the EXFCT Products and introduce prospective clients. Each
+          referred client contracts with, is billed by, and is supported by CIVITAS directly under the EXFCT Master
+          Services Agreement at published rates. Partner earns the origination credit set out in the Partner Pricing
+          Schedule on fees CIVITAS actually collects from registered referrals. Partner has no authority to bind CIVITAS
+          or to resell, re-brand, or sublicense the EXFCT Products.
+        </DocP>
+        <DocP>
+          <Strong>Track 2 — Authorized Reseller &amp; Managed Compliance Provider.</Strong> Subject to Partner&apos;s
+          payment of fees and compliance with this Agreement, CIVITAS grants Partner a non-exclusive, non-transferable,
+          revocable right to market, re-brand, bundle, and resell the EXFCT Products identified on the Partner Order
+          Form (VLT, Record, Clearance (+), and/or Tribunal) to Partner&apos;s downstream business clients (&quot;End
+          Customers&quot;), provision isolated Sub-Tenant Environments, and grant non-exclusive end-user sublicenses
+          solely for each End Customer&apos;s internal business operations. Every End Customer interface — Portal,
+          reports, and dashboards — may carry Partner&apos;s logo, color palette, and custom domain (CNAME), while
+          CIVITAS operates the underlying cryptographic and enforcement infrastructure. Each Sub-Tenant Environment is a
+          logically isolated tenant with its own vault bucket, gateway key, and signing chain.
         </DocP>
       </section>
 
@@ -113,9 +128,9 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
       </section>
 
       <section className="space-y-4">
-        <SectionH2>4. Downstream Customer Terms &amp; Partner Responsibilities</SectionH2>
+        <SectionH2>4. Downstream Customer Terms &amp; Reseller Responsibilities</SectionH2>
         <DocP>
-          Before provisioning any Sub-Tenant Environment, Partner must bind each End Customer to a written Downstream
+          This Section 4 applies to Track 2 Authorized Resellers. Before provisioning any Sub-Tenant Environment, Partner must bind each End Customer to a written Downstream
           Customer Agreement at least as protective of CIVITAS and its licensors (including FYNYGRYF GROUP LLC) as the
           EXFCT Master Services Agreement, including use restrictions, non-legal-advice disclaimers, limitations of
           liability, exclusion of personal liability, and an Acceptable Use Policy. Partner is the sole administrator of
@@ -126,28 +141,38 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
       </section>
 
       <section className="space-y-4">
-        <SectionH2>5. Invoicing, Payment Agent &amp; Resale Pricing Freedom</SectionH2>
+        <SectionH2>5. Invoicing, Origination Credit, Payment Agent &amp; Resale Pricing Freedom</SectionH2>
         <DocP>
-          Partner invoices End Customers directly, and CIVITAS invoices Partner (directly or through its authorized
-          payment processing and treasury collection agent, FYNYGRYF GROUP LLC). Partner pays an annual Platform Access
-          Fee (Standard Partner) or a Prepaid Annual Wholesale Drawdown Commitment (Founding Partner / Global Partner),
-          and every End Customer subscription, add-on, and overage is billed or debited at Partner&apos;s flat wholesale
-          discount off direct retail price per the Partner Pricing Schedule. Partner&apos;s payment obligations to
-          CIVITAS are independent of Partner&apos;s collections from End Customers. Partner is free to determine its own
-          resale prices and service bundles (subject to applicable competition law, including EEA/UK rules prohibiting
-          resale price maintenance).
+          <Strong>Track 1.</Strong> CIVITAS invoices referred clients directly. Origination credit accrues only on fees
+          CIVITAS actually collects from a registered referral, is calculated and paid as set out in the Partner Pricing
+          Schedule, and is reversed for any amount CIVITAS refunds or credits to the client.
+        </DocP>
+        <DocP>
+          <Strong>Track 2.</Strong> Partner invoices End Customers directly, and CIVITAS invoices Partner (directly or
+          through its authorized payment processing and treasury collection agent, FYNYGRYF GROUP LLC). Partner pays the
+          annual Platform Access commitment stated on the Partner Order Form, and every End Customer subscription,
+          add-on, and overage is billed or debited at Partner&apos;s wholesale rate for its current margin tier per the
+          Partner Pricing Schedule. Partner&apos;s payment obligations to CIVITAS are independent of Partner&apos;s
+          collections from End Customers. Partner is free to determine its own resale prices and service bundles
+          (subject to applicable competition law, including EEA/UK rules prohibiting resale price maintenance).
+        </DocP>
+        <DocP>
+          The Partner Pricing Schedule (Schedule A) is CIVITAS Confidential Information under the EXFCT Master Services
+          Agreement.
         </DocP>
       </section>
 
       <section className="space-y-4">
-        <SectionH2>6. Lift As We Climb &amp; No Governance Rights</SectionH2>
+        <SectionH2>6. Deal Registration, Client Graduation &amp; No Governance Rights</SectionH2>
         <DocP>
-          Partner participation spans three tracks: Standard Partner (by application), Founding Partner (by invitation),
-          and Global Partner (by invitation). End Customers are provisioned at matching Direct Tiers (Emergent through
-          Sovereign) with no capacity pools or automatic graduation triggers. Invitation-only designation as a Founding
-          Partner or Global Partner grants commercial wholesale and dedicated infrastructure privileges only and confers
-          no voting, equity, management, fiduciary, or corporate governance rights in CIVITAS GROUP LLC or FYNYGRYF
-          GROUP LLC.
+          Partner registers each opportunity with CIVITAS before introduction or provisioning. A registration CIVITAS
+          accepts protects that opportunity for Partner for the period stated in the Partner Pricing Schedule; where two
+          partners register the same organization, the first accepted registration controls. End Customers are
+          provisioned at matching Direct Tiers (Emergent through Sovereign) with no capacity pools. When a client
+          graduates into a dedicated Sovereign deployment, it is routed either as a Track 1 direct referral or as capped
+          wholesale under Track 2, as set out in the Partner Pricing Schedule, so Partner&apos;s recurring economics on
+          that client are preserved. Partner status grants commercial rights only and confers no voting, equity,
+          management, fiduciary, or corporate governance rights in CIVITAS GROUP LLC or FYNYGRYF GROUP LLC.
         </DocP>
       </section>
 
@@ -155,7 +180,7 @@ export function PartnerAgreementSections(props: { primitives: LegalPrimitives })
         <SectionH2>7. Term, Termination &amp; VLT Legal Escrow</SectionH2>
         <DocP>
           This Agreement continues for the term stated on the Partner Order Form. Upon termination, Partner&apos;s right
-          to provision new End Customers immediately ends, and active Sub-Tenant records remain subject to their
+          to register opportunities and to provision new End Customers immediately ends, and active Sub-Tenant records remain subject to their
           contracted retention floor (1,095 or 1,460 days), 90-day data portability rights, and optional
           post-termination VLT Legal Escrow preservation.
         </DocP>

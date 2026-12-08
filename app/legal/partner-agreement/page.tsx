@@ -3,8 +3,8 @@ import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc
 import { PartnerAgreementSections } from "@/components/legal/documents/partner-agreement-sections"
 
 export const metadata: Metadata = {
-  title: "Partner Agreement — EXFCT White-Label",
-  description: "White-label distribution terms for CIVITAS GROUP LLC (d/b/a EXFCT).",
+  title: "Channel & Reseller Partner Agreement — EXFCT",
+  description: "Referral & Co-Sell and Authorized Reseller terms for CIVITAS GROUP LLC (d/b/a EXFCT).",
 }
 
 export default function PartnerAgreementPage(): JSX.Element {
@@ -12,10 +12,10 @@ export default function PartnerAgreementPage(): JSX.Element {
     <LegalArticle
       eyebrow="Agreements"
       title="Partner Agreement"
-      lastUpdated="December 4, 2026"
-      tagline="White-Label Distribution · CIVITAS GROUP LLC d/b/a EXFCT · Last updated December 4, 2026"
+      lastUpdated="December 8, 2026"
+      tagline="Referral & Co-Sell · Authorized Resellers · CIVITAS GROUP LLC d/b/a EXFCT · Last updated December 8, 2026"
     >
-      <PartnerAgreementSections primitives={createLegalPrimitives("December 4, 2026")} />
+      <PartnerAgreementSections primitives={createLegalPrimitives("December 8, 2026")} />
     </LegalArticle>
   )
 }
