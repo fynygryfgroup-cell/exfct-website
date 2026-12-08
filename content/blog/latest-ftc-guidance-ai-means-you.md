@@ -2,7 +2,7 @@
 title: "THE LATEST FTC GUIDANCE ON AI: WHAT IT MEANS FOR YOU"
 date: 2026-10-28
 category: "Thought Leadership"
-excerpt: "The Federal Trade Commission (FTC) has issued new guidance on AI, warning organizations that unfair or deceptive practices in AI systems may violate Section 5 of the FTC Act. Non-compliance can result in:"
+excerpt: "Federal Trade Commission Section 5 guidance signals active enforcement against unsubstantiated AI claims, deceptive practices, and missing audit records."
 ---
 ## THE REGULATORY EXPOSURE
 

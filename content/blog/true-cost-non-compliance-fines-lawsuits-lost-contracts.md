@@ -2,7 +2,7 @@
 title: "THE TRUE COST OF NON-COMPLIANCE: FINES, LAWSUITS, AND LOST CONTRACTS"
 date: 2026-03-04
 category: "Foundation"
-excerpt: "Non-compliance with AI regulations carries direct and indirect costs that extend far beyond fines. Organizations face the following penalties:"
+excerpt: "Non-compliance with AI regulations carries direct and indirect costs ranging from statutory fines to litigation exposure and lost enterprise contracts."
 ---
 ## THE REGULATORY EXPOSURE
 

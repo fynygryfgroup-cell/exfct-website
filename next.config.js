@@ -45,6 +45,26 @@ const nextConfig = {
       { source: '/legal', destination: '/legal/terms', permanent: true },
       { source: '/white-label', destination: '/plans#partners', permanent: true },
       // End Package 4
+      // Package 5 — Items 07/08/09/10/13 redirects
+      { source: '/resources/evidence-docket', destination: '/resources/docket', permanent: true },
+      { source: '/evidence-docket', destination: '/resources/docket', permanent: true },
+      { source: '/docket', destination: '/resources/docket', permanent: true },
+      { source: '/docket/:slug', destination: '/resources/docket/:slug', permanent: true },
+      { source: '/resources/industry', destination: '/verticals', permanent: true },
+      { source: '/resources/industry/healthcare', destination: '/verticals/healthcare', permanent: true },
+      { source: '/resources/industry/finance', destination: '/verticals/finance', permanent: true },
+      { source: '/resources/industry/legal', destination: '/verticals/legal', permanent: true },
+      { source: '/resources/industry/government', destination: '/verticals/government', permanent: true },
+      { source: '/resources/industry/enterprise', destination: '/verticals?vertical=enterprise-ai', permanent: true },
+      { source: '/resources/industry/education', destination: '/verticals?vertical=enterprise-ai', permanent: true },
+      { source: '/resources/industry/ai', destination: '/verticals?vertical=enterprise-ai', permanent: true },
+      { source: '/verticals/hr', destination: '/verticals/human-resources', permanent: true },
+      { source: '/roadmap/clearance-us', destination: '/coverage/us', permanent: true },
+      { source: '/roadmap/clearance-eu', destination: '/coverage/eu', permanent: true },
+      { source: '/roadmap/regulatory-feed', destination: '/regulatory-feed', permanent: true },
+      { source: '/roadmap/boundary-protocols', destination: '/product#evolution', permanent: true },
+      { source: '/eu-coverage', destination: '/coverage/eu', permanent: true },
+      // End Package 5
       { source: '/founder-pass', destination: '/founders-pass', permanent: true },
       {
         source: '/pricing',
@@ -94,7 +114,7 @@ const nextConfig = {
       },
       {
         source: '/resources/case-studies',
-        destination: '/resources/industry',
+        destination: '/resources#reference-architectures',
         permanent: true,
       },
       {

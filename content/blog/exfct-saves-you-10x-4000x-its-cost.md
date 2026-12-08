@@ -2,7 +2,7 @@
 title: "HOW EXFCT SAVES YOU 10X-4,000X ITS COST"
 date: 2026-06-24
 category: "Return on Investment"
-excerpt: "Non-compliance with AI regulations carries direct and indirect costs that far exceed the price of structural compliance solutions. Organizations face the following penalties:"
+excerpt: "Comparing the predictable cost of structural AI accountability infrastructure against statutory fines, discovery expenses, and enforcement disruption."
 ---
 ## THE REGULATORY EXPOSURE
 

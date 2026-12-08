@@ -2,7 +2,7 @@
 title: "2027 AI COMPLIANCE PREDICTIONS: WHAT IS NEXT FOR YOUR INDUSTRY"
 date: 2026-11-25
 category: "Thought Leadership"
-excerpt: "2027 will bring even greater compliance challenges, with regulators expanding enforcement and organizations facing higher stakes. Key predictions include:"
+excerpt: "Colorado SB 26-189, EU AI Act Annex III, and sector-specific mandates are converging in 2027 across healthcare, finance, legal, and employment AI."
 ---
 ## THE REGULATORY EXPOSURE
 

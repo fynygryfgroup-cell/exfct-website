@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import CoverageMatrix from "@/components/marketing/CoverageMatrix"
 import CoverageTable from "@/components/marketing/CoverageTable"
 import { PageBanner } from '@/components/templates'
 
@@ -8,9 +9,11 @@ export default function CoveragePage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
       <PageBanner size="section" eyebrow={"Coverage"} title={"Coverage architecture"} />
-      <section className="px-8 lg:px-20 pt-16 text-center">
+      <section className="px-8 lg:px-20 pt-16 pb-12 text-center">
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Structural coverage mapped to every framework that matters. Not aspirational policy documents. Infrastructure-level enforcement with cryptographic proof."}</p>
       </section>
+
+      <CoverageMatrix scope="all" />
 
       {/* THE COVERAGE DIVIDE */}
       <section className="py-20 px-8 lg:px-20">
@@ -57,7 +60,7 @@ export default function CoveragePage() {
             headers={["Requirement", "SEC Rule", "EXFCT Coverage"]}
             rows={[
               ["AI-assisted investment advice documentation", "Investment Advisers Act Sec. 204", "Automated: Every AI interaction logged with SHA3-256 signature"],
-              ["Algorithmic trading oversight", "Reg SCI / Reg ATS", "Automated: Inference-time policy evaluation and blocking"],
+              ["Algorithmic trading oversight", "Reg SCI / Reg ATS", "Automated: Clearance inline policy evaluation + Tribunal runtime execution gating + VLT audit trail"],
               ["Client communication records", "Rule 17a-4", "Automated: 1,095-day immutable retention exceeds 3-year requirement"],
               ["Market abuse detection", "Reg SHO / Rule 10b-5", "Automated: Real-time pattern detection in AI-generated content"],
               ["Supervisory procedures for AI tools", "FINRA Rule 3110", "Automated: Policy matrix enforcement at system layer"],
@@ -109,7 +112,7 @@ export default function CoveragePage() {
             headers={["Requirement", "Regulation", "EXFCT Coverage"]}
             rows={[
               ["AI transparency to clients", "State Uniform Securities Act", "Automated: Art. 50-equivalent disclosure at system layer"],
-              ["Automated decision-making disclosure", "Colorado SB 26-189", "Automated: Policy enforcement with mandatory disclosure appending"],
+              ["Automated decision-making disclosure", "Colorado SB 26-189", "Automated: Clearance inline disclosure appending + Tribunal causal execution gating + VLT ledger"],
               ["AI governance documentation", "California AB 2013", "Automated: Complete evidentiary chain of all AI interactions"],
               ["AI risk assessment", "Texas TRAIGA", "Automated: Real-time risk evaluation at inference time"],
               ["Multi-state coverage", "Various state AI laws", "Automated: Jurisdiction detection and state-specific policy enforcement"],
@@ -138,7 +141,7 @@ export default function CoveragePage() {
               ["Constituent rights and AI transparency", "Local AI ordinances", "Automated: Disclosure appending and decision audit trails"],
               ["Procurement AI coverage", "FedRAMP / StateRAMP", "Roadmap: FedRAMP authorization (not yet authorized)"],
               ["Bias and equity auditing", "EO 14409 / State EOs", "Automated: Policy matrix evaluation against equity standards"],
-              ["Public safety AI oversight", "NIST AI RMF", "Automated: Real-time monitoring with blocking for safety violations"],
+              ["Public safety AI oversight", "NIST AI RMF", "Automated: Clearance inline perimeter monitoring + Tribunal runtime execution gating + VLT audit chain"],
             ]}
           />
         </div>
@@ -174,14 +177,23 @@ export default function CoveragePage() {
             Stop writing policy documents. Start enforcing them.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            The era of aspirational governance is over. EXFCT Clearance provides the infrastructure-level enforcement that regulators require and your organization needs.
+            EXFCT Record, Clearance, and Tribunal provide the infrastructure-level capture, perimeter gating, and runtime execution controls that regulators require and your organization needs.
           </p>
           <Link href="/plans" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING
+            LICENSING &amp; PLANS →
           </Link>
         </div>
       </section>
+
+      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+        <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/60">
+          INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: Regulatory mappings on this page are provided for general
+          informational purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law
+          firm and does not provide legal, audit, or regulatory compliance advice. Consult qualified legal counsel
+          regarding your organization&apos;s specific obligations.
+        </p>
+      </footer>
     </main>
   )
 }

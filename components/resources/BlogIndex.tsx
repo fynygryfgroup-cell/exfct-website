@@ -13,12 +13,14 @@ export default function BlogIndex({ page }: { page: number }) {
     <main className="min-h-full bg-[#050505] font-['Montserrat',sans-serif] text-white">
       <ResourceHeader
         trail={[
-          { label: 'Resources', href: '/resources' },
-          ...(page === 1 ? [{ label: 'Blog' }] : [{ label: 'Blog', href: '/resources/blog' }, { label: `Page ${page}` }]),
+          { label: 'Intelligence', href: '/resources' },
+          ...(page === 1
+            ? [{ label: 'Engineering & Analysis' }]
+            : [{ label: 'Engineering & Analysis', href: '/resources/blog' }, { label: `Page ${page}` }]),
         ]}
-        kicker="Intelligence Archive"
-        title="Blog"
-        intro="Regulatory analysis, engineering notes, and field perspectives on structural compliance."
+        kicker="Intelligence"
+        title="Engineering & Analysis"
+        intro="Regulatory analysis, engineering notes, and field perspectives on structural AI accountability."
         meta={[`PAGE ${page} OF ${pageCount}`]}
       />
 
@@ -74,9 +76,9 @@ export default function BlogIndex({ page }: { page: number }) {
       )}
 
       <PricingCta
-        heading="The archive is free. The coverage it describes starts here."
-        label="See Pricing"
-        secondary={{ label: 'Get Started', href: '/plans' }}
+        heading="The intelligence archive is open. Structural coverage starts here."
+        label="Licensing & Plans"
+        secondary={{ label: 'Map Your Exposure', href: '/exposure' }}
       />
     </main>
   )

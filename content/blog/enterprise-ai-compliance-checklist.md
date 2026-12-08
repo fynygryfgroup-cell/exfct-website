@@ -2,7 +2,7 @@
 title: "THE ENTERPRISE AI COMPLIANCE CHECKLIST"
 date: 2026-08-05
 category: "Return on Investment"
-excerpt: "Enterprises using AI across multiple industries and jurisdictions face a patchwork of compliance requirements. Non-compliance can result in:"
+excerpt: "A practical architectural checklist for multi-jurisdiction enterprises deploying verifiable AI capture, inline policy gating, and statutory retention."
 ---
 ## THE REGULATORY EXPOSURE
 

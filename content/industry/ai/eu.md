@@ -25,7 +25,7 @@ Fail on **any** of these, and you’re looking at **fines up to €15M or 3%—o
 
 EXFCT is the **only platform** built for **EU AI Act compliance**. Here’s how we protect you:
 
-**Sovereign Vault** ensures your **AI data stays in EU-based infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces **EU AI Act policies in real time**, so every AI decision is **logged, explainable, and reviewable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU AI Act requirement**.
+**VLT** ensures your **AI data stays in EU-based infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces **EU AI Act policies in real time**, so every AI decision is **logged, explainable, and reviewable**. And **Record, Tribunal, and Machine-Readable Artifacts (MRAs)**? That’s your **tamper-proof evidence** that you’ve met **every EU AI Act requirement**.
 
 No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 
@@ -35,7 +35,7 @@ No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 |-------------------|----------------|
 | No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual logs → **Human error risk** | Immutable audit trails → **Zero gaps** |
-| Cross-border data → **Regulatory violations** | EU data residency → **Full compliance** |
+| Cross-border data → **Regulatory violations** | EU data residency → **verifiable technical controls** |
 
 ## Next Steps
 
