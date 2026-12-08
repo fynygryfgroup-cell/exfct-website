@@ -2,9 +2,19 @@
 
 import { useMemo, useRef, useState } from 'react'
 import {
-  EMPTY_ANSWERS, INDUSTRY_OPTIONS, REGION_OPTIONS, ROLE_OPTIONS, USE_CASE_OPTIONS,
-  assess, demoJurisdiction, type Answers, type Exposure,
+  EMPTY_ANSWERS,
+  INDUSTRY_OPTIONS,
+  POSTURE_OPTIONS,
+  REGION_OPTIONS,
+  ROLE_OPTIONS,
+  USE_CASE_OPTIONS,
+  VOLUME_OPTIONS,
+  assess,
+  demoJurisdiction,
+  type Answers,
+  type Exposure,
 } from '@/lib/exposure'
+import { formatUSD } from '@/lib/plans'
 
 type Key = 'regions' | 'industries' | 'useCases' | 'roles'
 const GROUPS: { key: Key; title: string; hint: string; options: { id: string; label: string }[] }[] = [
@@ -22,7 +32,6 @@ const SAMPLES = [
   'Patient Jane Doe, DOB 03/14/1961, MRN 448812: summarise her chart for the insurer.',
   'Customer card 4111 1111 1111 1111 — check it against our fraud list.',
 ]
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 const date = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase()
 
 async function downloadPdf(a: Answers, e: Exposure) {
@@ -57,7 +66,8 @@ async function downloadPdf(a: Answers, e: Exposure) {
     line(`Source: ${l.source}`, 8)
     y -= 6
   }
-  line(`Suggested plan: ${e.plan.name} (${usd(e.plan.yearly)}/year).`, 10, bold)
+  line(`Recommended Architecture: ${e.recommendation.label} — ${formatUSD(e.recommendation.monthly)}/mo (${formatUSD(e.recommendation.yearly)}/yr)`, 10, bold)
+  line(`Trigger Basis: ${e.recommendation.triggerBasis}`, 9)
   const url = URL.createObjectURL(new Blob([(await pdf.save()).slice().buffer as ArrayBuffer], { type: 'application/pdf' }))
   const link = document.createElement('a')
   link.href = url; link.download = 'exfct-exposure-assessment.pdf'; link.click()
@@ -177,6 +187,46 @@ export default function ExposureAssessment() {
               </fieldset>
             ))}
             <fieldset className="border border-[#1A1A1A] p-5">
+              <legend className="text-[#C9A227] text-sm tracking-wider px-2">MONTHLY AI INTERACTIONS</legend>
+              <p className="text-xs text-[#F0F0F0]/50 mb-3">Volume determines throughput allowances and retention capacity.</p>
+              <div className="flex flex-wrap gap-2">
+                {VOLUME_OPTIONS.map((o) => {
+                  const on = a.monthlyVolume === o.id
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setA((p) => ({ ...p, monthlyVolume: o.id }))}
+                      className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#0A0A1A]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}
+                    >
+                      {o.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+            <fieldset className="border border-[#1A1A1A] p-5">
+              <legend className="text-[#C9A227] text-sm tracking-wider px-2">ENFORCEMENT POSTURE</legend>
+              <p className="text-xs text-[#F0F0F0]/50 mb-3">How do you need to govern prompts, outputs, and agent actions?</p>
+              <div className="flex flex-wrap gap-2">
+                {POSTURE_OPTIONS.map((o) => {
+                  const on = a.posture === o.id
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setA((p) => ({ ...p, posture: o.id }))}
+                      className={`text-sm px-3 py-2 border font-light ${on ? 'border-[#C9A227] text-[#C9A227] bg-[#0A0A1A]' : 'border-[#1A1A1A] text-[#F0F0F0]/70 hover:border-[#C9A227]/60'}`}
+                    >
+                      {o.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+            <fieldset className="border border-[#1A1A1A] p-5">
               <legend className="text-[#C9A227] text-sm tracking-wider px-2">AI SYSTEMS IN PRODUCTION</legend>
               <div className="flex flex-wrap gap-2 mt-2">
                 {SYSTEMS.map((n) => (
@@ -213,13 +263,18 @@ export default function ExposureAssessment() {
               </>
             )}
             <div className="border-t border-[#1A1A1A] mt-5 pt-4">
-              <p className="text-xs text-[#F0F0F0]/60">Suggested plan</p>
-              <p className="text-lg font-light">{e.plan.name} · {usd(e.plan.monthly)}/mo</p>
+              <p className="text-xs uppercase tracking-wider text-[#C9A227]">Recommended Architecture</p>
+              <p className="text-base font-light mt-1" data-testid="recommended-architecture">
+                Recommended Architecture: {e.recommendation.label} — {formatUSD(e.recommendation.monthly)}/mo ({formatUSD(e.recommendation.yearly)}/yr)
+              </p>
+              <p className="text-xs text-[#F0F0F0]/70 mt-2 leading-relaxed" data-testid="trigger-basis">
+                <span className="text-[#C9A227] uppercase tracking-wider">Trigger Basis:</span> {e.recommendation.triggerBasis}
+              </p>
               <div className="flex flex-wrap gap-3 mt-4">
-                <a href="/plans" className="prague-btn">SEE PLAN</a>
-                <button type="button" disabled={!e.laws.length} onClick={() => downloadPdf(a, e)} className="prague-btn disabled:opacity-40">DOWNLOAD PDF</button>
+                <a href={e.recommendation.plansHref} className="prague-btn">Licensing &amp; Plans →</a>
+                <button type="button" onClick={() => downloadPdf(a, e)} className="prague-btn">Download Exposure Summary PDF</button>
               </div>
-              <p className="text-[10px] text-[#F0F0F0]/40 mt-4">Indicative only, not legal advice. Score weighs each applicable law by severity and whether it is already in force.</p>
+              <p className="text-[10px] text-[#F0F0F0]/40 mt-4">Indicative only, not legal advice. Score weighs each applicable law by severity and whether it is already in force. Checked against the Regulation Registry.</p>
             </div>
           </aside>
         </div>
