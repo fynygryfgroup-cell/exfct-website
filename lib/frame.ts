@@ -1,13 +1,14 @@
-// Canonical Prague frame dimensions (px). Every fixed chrome surface derives
-// its geometry from these constants so the frame can never drift out of spec.
+// Website frame geometry (px), copied from the Brand Center feed (frames.standard) by
+// scripts/sync-frame.mjs. Do not edit by hand: change brand-center src/data/frames.ts,
+// publish the feed, then run npm run frame:sync.
 export const FRAME = {
   top: 96,
   bottom: 120,
   /** Bottom bar collapses below the desktop breakpoint. */
   bottomMobile: 64,
-  /** Rails and sub-bar are the spec dimensions reduced by 25%. */
   left: 54,
   right: 54,
+  /** Navigation bar under the top bar. */
   subBar: 36,
   /** Rail buttons are identical on both sides: seven slots of equal height. */
   railSlots: 7,
