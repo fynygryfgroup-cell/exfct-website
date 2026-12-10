@@ -101,7 +101,7 @@ export default function EngagementPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             THE EXFCT ENGAGEMENT MODEL
@@ -121,14 +121,14 @@ export default function EngagementPage(): JSX.Element {
         <section
           key={model.eyebrow}
           className={`px-8 py-20 lg:px-20 ${
-            index !== 0 ? "border-t border-prague-slate/30" : ""
+            index !== 0 ? "border-t border-white/50" : ""
           }`}
         >
           <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            <p className="std-eyebrow mb-8">
               {model.eyebrow}
             </p>
-            <h2 className="mt-4 text-4xl font-light leading-tight text-white lg:text-5xl">
+            <h2 className="std-h2 mb-14">
               {model.title}
             </h2>
             <p className="mt-6 max-w-4xl text-base font-light leading-relaxed text-prague-bone/60">
@@ -146,7 +146,7 @@ export default function EngagementPage(): JSX.Element {
                     {model.details.map((detail) => (
                       <p
                         key={detail}
-                        className="border-l border-prague-slate/70 pl-4 text-sm font-light leading-relaxed text-prague-bone/60"
+                        className="border-l border-white/50 pl-4 text-sm font-light leading-relaxed text-prague-bone/60"
                       >
                         {detail}
                       </p>
@@ -172,7 +172,7 @@ export default function EngagementPage(): JSX.Element {
               </div>
             </div>
 
-            <div className="mt-12 border-t border-prague-slate/30 pt-8">
+            <div className="mt-12 border-t border-white/50 pt-8">
               <p className="text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
                 BEST FOR
               </p>
@@ -187,7 +187,7 @@ export default function EngagementPage(): JSX.Element {
         </section>
       ))}
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             WHICH PATH IS RIGHT FOR YOU?
@@ -201,13 +201,13 @@ export default function EngagementPage(): JSX.Element {
             ].map((path) => (
               <p
                 key={path}
-                className="border border-prague-slate/50 p-6 text-sm font-light leading-relaxed text-prague-bone/60"
+                className="border border-white/50 p-6 text-sm font-light leading-relaxed text-prague-bone/60"
               >
                 {path}
               </p>
             ))}
           </div>
-          <p className="mt-10 border-l border-prague-gold pl-6 text-base font-light leading-relaxed text-prague-bone/70">
+          <p className="mt-10 border-l border-white/50 pl-6 text-base font-light leading-relaxed text-prague-bone/70">
             All paths share the same foundation: Record capture, append-only VLT
             logging, and 1,095-day evidentiary retention. The difference is how
             you engage.

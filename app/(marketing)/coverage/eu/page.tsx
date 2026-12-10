@@ -49,7 +49,7 @@ export default function EuCoveragePage(): JSX.Element {
         </div>
       </section>
 
-      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
         <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/60">
           INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: EU and UK regulatory mappings are provided for general
           informational purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law

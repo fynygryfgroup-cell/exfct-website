@@ -22,7 +22,7 @@ const USE_CASES = ["AI Governance", "Regulatory Compliance", "Risk Management", 
 const JURISDICTIONS = ["United States", "European Union", "United Kingdom", "Global"]
 
 const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-const inputStyle = { border: "1px solid #1A1A1A" }
+const inputStyle = { border: "1px solid rgba(255,255,255,0.5)" }
 const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
 
 function commitErrorMessage(reason: string | null): string {
@@ -150,7 +150,7 @@ function CommitFlow() {
         
 
         {/* Plan summary card (locked at top). */}
-        <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
+        <div className="p-6 mb-12" style={{ background: "#050505", border: "1px solid rgba(255,255,255,0.5)" }}>
           <div className="flex items-baseline justify-between mb-3">
             <span className="text-xl uppercase tracking-[0.05em]">{plan.name}</span>
             <span className="text-2xl" style={{ color: GOLD }}>
@@ -166,7 +166,7 @@ function CommitFlow() {
         </div>
 
         {addon ? (
-          <label className="flex items-start gap-4 p-6 mb-12 cursor-pointer" style={{ background: "#0A0A1A", border: `1px solid ${tribunal ? GOLD : "#1A1A1A"}` }}>
+          <label className="flex items-start gap-4 p-6 mb-12 cursor-pointer" style={{ background: "#050505", border: `1px solid ${tribunal ? GOLD : "rgba(255,255,255,0.5)"}` }}>
             <input type="checkbox" className="mt-1" checked={tribunal} onChange={(e) => setTribunal(e.target.checked)} />
             <span className="flex-1">
               <span className="flex items-baseline justify-between">
@@ -181,7 +181,7 @@ function CommitFlow() {
             </span>
           </label>
         ) : plan && tribunalIncluded(plan.base) ? (
-          <div className="p-6 mb-12" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+          <div className="p-6 mb-12" style={{ background: "#050505", border: `1px solid ${GOLD}` }}>
             <span className="flex items-baseline justify-between">
               <span className="uppercase tracking-[0.05em]">Tribunal</span>
               <span className="uppercase text-sm" style={{ color: GOLD }}>Included</span>
@@ -274,7 +274,7 @@ function CommitSkeleton() {
         <div className="flex items-center gap-4 mb-10">
           <span
             className="inline-block w-6 h-6 rounded-full animate-spin"
-            style={{ border: "2px solid #1A1A1A", borderTopColor: GOLD }}
+            style={{ border: "2px solid rgba(255,255,255,0.5)", borderTopColor: GOLD }}
           />
           <span className="exfct-display uppercase tracking-[0.35em] text-2xl" style={{ color: GOLD }}>
             EXFCT
@@ -282,7 +282,7 @@ function CommitSkeleton() {
         </div>
 
         {/* Plan summary placeholder */}
-        <div className="p-6 mb-12 animate-pulse" style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}>
+        <div className="p-6 mb-12 animate-pulse" style={{ background: "#050505", border: "1px solid rgba(255,255,255,0.5)" }}>
           <div className="flex items-baseline justify-between mb-3">
             <span className="h-5 w-40 inline-block" style={{ background: "#1A1A1A" }} />
             <span className="h-6 w-28 inline-block" style={{ background: "#1A1A1A" }} />
@@ -295,7 +295,7 @@ function CommitSkeleton() {
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i}>
               <span className="h-3 w-24 inline-block mb-2" style={{ background: "#1A1A1A" }} />
-              <div className="h-11 w-full" style={{ border: "1px solid #1A1A1A" }} />
+              <div className="h-11 w-full" style={{ border: "1px solid rgba(255,255,255,0.5)" }} />
             </div>
           ))}
         </div>

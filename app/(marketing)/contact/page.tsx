@@ -142,14 +142,14 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 2: CONTACT FORM */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+              <p className="std-eyebrow mb-8">
                 SEND A MESSAGE
               </p>
-              <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+              <h2 className="std-h2 mb-14">
                 Direct transmission
               </h2>
               <p className="text-prague-bone/60 mb-8">
@@ -169,7 +169,7 @@ export default function ContactPage() {
                     name="routing"
                     value={formData.routing}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-[#050505] border border-prague-slate/40 text-prague-bone font-montserrat text-sm focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-[#050505] border border-white/50 text-prague-bone font-montserrat text-sm focus:border-prague-gold focus:outline-none transition-colors"
                   >
                     {ROUTING_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value} className="bg-[#050505] text-prague-bone">
@@ -188,7 +188,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -201,7 +201,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -214,7 +214,7 @@ export default function ContactPage() {
                     required
                     value={formData.org}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -227,7 +227,7 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors resize-none"
                   />
                 </div>
                 <button
@@ -245,7 +245,7 @@ export default function ContactPage() {
                   </p>
                 )}
                 {status === "error" && (
-                  <div className="border-l border-prague-gold pl-3 space-y-1">
+                  <div className="border-l border-white/50 pl-3 space-y-1">
                     <p className="font-montserrat text-sm text-prague-bone">
                       Relay unreachable — your message was not sent automatically.
                     </p>
@@ -263,7 +263,7 @@ export default function ContactPage() {
 
             <div className="space-y-8">
               {/* COMMERCIAL LICENSING */}
-              <div className="border border-prague-gold p-8">
+              <div className="border border-white/50 p-8">
                 <p className="text-prague-gold font-montserrat text-sm tracking-wider uppercase mb-4">
                   PRIMARY CONTACT
                 </p>
@@ -286,7 +286,7 @@ export default function ContactPage() {
                   { label: "PRESS", email: "press@exfct.com" },
                   { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
-                  <div key={i} className="border border-prague-slate/40 p-4 flex items-center justify-between">
+                  <div key={i} className="border border-white/50 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">
                       {item.label}
                     </span>
@@ -300,13 +300,13 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 3: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             READY TO BEGIN
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             The conversation starts here.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">

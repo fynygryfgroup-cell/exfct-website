@@ -29,7 +29,7 @@ export default function HowToQuickstartPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/portal"
-            className="border border-[#C9A227] bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
+            className="border border-white/50 bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
           >
             CLIENT PORTAL PREVIEW →
           </Link>

@@ -267,14 +267,14 @@ function VerticalsWorkbench() {
   return (
     <>
       {/* INTERACTIVE WORKBENCH */}
-      <section className="border-y border-white/15 px-8 py-16 lg:px-20">
+      <section className="border-y border-white/50 px-8 py-16 lg:px-20">
         <div className="mx-auto max-w-6xl space-y-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
                 INTERACTIVE VERTICAL &amp; JURISDICTION WORKBENCH
               </p>
-              <h2 className="text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+              <h2 className="std-h2 mb-14">
                 MAP YOUR SECTOR TO LIVE CONTROLS
               </h2>
             </div>
@@ -311,8 +311,8 @@ function VerticalsWorkbench() {
                   onClick={() => setSelectedVertical(v.id)}
                   className={`border px-4 py-2.5 text-xs font-light uppercase tracking-[0.16em] transition-colors ${
                     isSelected
-                      ? "border-[#C9A227] bg-[#0A0A1A] text-[#C9A227]"
-                      : "border-white/15 bg-[#050505] text-white/70 hover:border-white/40 hover:text-white"
+                      ? "border-[#C9A227] bg-[#050505] text-[#C9A227]"
+                      : "border-white/50 bg-[#050505] text-white/70 hover:border-white/40 hover:text-white"
                   }`}
                 >
                   {v.label}
@@ -322,8 +322,8 @@ function VerticalsWorkbench() {
           </div>
 
           {/* Workbench Output Panel */}
-          <div className="border border-white/15 bg-[#0A0A1A] p-8 space-y-8">
-            <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="border border-white/50 bg-[#050505] p-8 space-y-8">
+            <div className="flex flex-col gap-4 border-b border-white/50 pb-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2">
                 <p className="text-[10px] font-light uppercase tracking-[0.2em] text-[#C9A227]">
                   {active.label.toUpperCase()} · {selectedRegion.toUpperCase()} POSTURE
@@ -332,7 +332,7 @@ function VerticalsWorkbench() {
                   {active.summary}
                 </p>
               </div>
-              <div className="border border-[#C9A227]/40 bg-[#050505] px-4 py-3 text-left lg:text-right shrink-0">
+              <div className="border border-white/50 bg-[#050505] px-4 py-3 text-left lg:text-right shrink-0">
                 <p className="text-[10px] font-light uppercase tracking-[0.18em] text-[#C9A227]">
                   RETENTION FLOOR
                 </p>
@@ -349,7 +349,7 @@ function VerticalsWorkbench() {
                   {active.triggers[selectedRegion].map((trigger) => (
                     <li
                       key={trigger}
-                      className="border-l border-[#C9A227] pl-4 text-sm font-normal leading-relaxed text-white/80"
+                      className="border-l border-white/50 pl-4 text-sm font-normal leading-relaxed text-white/80"
                     >
                       {trigger}
                     </li>
@@ -379,7 +379,7 @@ function VerticalsWorkbench() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-4 border-t border-white/50 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-normal text-white/75">
                 <span className="uppercase tracking-[0.14em] text-[#C9A227]">Suggested Configuration: </span>
                 {active.recommendedTier}
@@ -400,17 +400,17 @@ function VerticalsWorkbench() {
       </section>
 
       {/* ALL VERTICAL CARDS */}
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
             CANONICAL SECTORS
           </p>
-          <h2 className="mb-12 text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+          <h2 className="std-h2 mb-14">
             SECTOR ENFORCEMENT DOSSIERS
           </h2>
           <div className="grid gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-3">
             {VERTICALS.map((v) => (
-              <div key={v.id} className="bg-[#0A0A1A] p-8 flex flex-col">
+              <div key={v.id} className="bg-[#050505] p-8 flex flex-col">
                 <p className="text-[10px] font-light uppercase tracking-[0.2em] text-[#C9A227] mb-3">
                   VERTICAL
                 </p>
@@ -453,7 +453,7 @@ export default function VerticalsPage() {
         <VerticalsWorkbench />
       </Suspense>
 
-      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
         <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/60">
           INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: Sector summaries and regulatory mappings on this page are
           provided for general informational purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a

@@ -31,7 +31,7 @@ export default function AboutPage(): JSX.Element {
           </p>
         </section>
 
-        <section className="grid gap-6 border-y border-prague-slate/40 py-8 sm:grid-cols-2">
+        <section className="grid gap-6 border-y border-white/50 py-8 sm:grid-cols-2">
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.14em] text-prague-gold">PRINCIPAL OFFICE</p>
             <address className="not-italic text-prague-bone/90">
@@ -56,7 +56,7 @@ export default function AboutPage(): JSX.Element {
         {/* PLACEHOLDER — MAIN SESSION OWNS TRUST & EVIDENTIARY ARCHITECTURE SUMMARY COPY */}
         <section
           aria-label="Trust and Evidentiary Architecture"
-          className="border border-prague-slate/40 bg-[#0A0A1A] p-6 space-y-2"
+          className="border border-white/50 bg-[#050505] p-6 space-y-2"
         >
           <h2 className="font-montserrat text-xs font-normal uppercase tracking-[0.14em] text-prague-gold">
             TRUST &amp; EVIDENTIARY ARCHITECTURE

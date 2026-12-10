@@ -114,7 +114,7 @@ export default function ProductSections() {
             {PRODUCTS.map((p) => (
               <article
                 key={p.name}
-                className={`border border-[#1A1A1A] p-8 flex flex-col transition-colors duration-300 hover:border-[#C9A227]/50 ${
+                className={`border border-white/50 p-8 flex flex-col transition-colors duration-300 hover:border-[#C9A227]/50 ${
                   p.layers ? 'md:col-span-2' : ''
                 }`}
               >
@@ -122,14 +122,14 @@ export default function ProductSections() {
                   {p.index} · {p.subtitle}
                 </p>
                 <h3 className="text-2xl font-light uppercase mb-4">{p.name}</h3>
-                <p className="self-start mb-5 px-2 py-1 text-[10px] tracking-[0.14em] uppercase border border-[#C9A227]/30 text-[#C9A227]">
+                <p className="self-start mb-5 px-2 py-1 text-[10px] tracking-[0.14em] uppercase border border-white/500 text-[#C9A227]">
                   {p.status}
                 </p>
                 <p className="text-sm text-white/60 leading-relaxed">{p.body}</p>
                 {p.layers && (
-                  <div className="mt-6 grid grid-cols-1 md:grid-cols-3 border border-[#1A1A1A]">
+                  <div className="mt-6 grid grid-cols-1 md:grid-cols-3 border border-white/50">
                     {p.layers.map((l) => (
-                      <div key={l.name} className="p-5 border-b md:border-b-0 md:border-l first:md:border-l-0 border-[#1A1A1A]">
+                      <div key={l.name} className="p-5 border-b md:border-b-0 md:border-l first:md:border-l-0 border-white/50">
                         <p className="text-xs uppercase tracking-[0.14em] text-white mb-1">{l.name}</p>
                         <p className="text-[11px] uppercase tracking-[0.14em] text-[#C9A227] mb-3">{l.tier}</p>
                         <p className="text-sm text-white/60 leading-relaxed">{l.body}</p>
@@ -155,7 +155,7 @@ export default function ProductSections() {
       </section>
 
       {/* THE STACK — interactive 4-layer switcher */}
-      <section className="py-20 px-8 lg:px-20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto text-center mb-12">
             <p className={EYEBROW}>The Stack</p>
@@ -166,10 +166,10 @@ export default function ProductSections() {
       </section>
 
       {/* PARTNER DISTRIBUTION — replaces the legacy White-Label card */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-4xl mx-auto border border-[#1A1A1A] p-10 lg:p-14 text-center">
+      <section className="std-band">
+        <div className="max-w-4xl mx-auto border border-white/50 p-10 lg:p-14 text-center">
           <p className={EYEBROW}>Channel &amp; Ecosystem Distribution — Lift As We Climb</p>
-          <h2 className="text-2xl lg:text-3xl font-light uppercase mb-6">White-Label Partner Track</h2>
+          <h2 className="std-h2 mb-14">White-Label Partner Track</h2>
           <p className="text-base text-white/60 leading-relaxed mb-8">
             Consultancies, MSPs, and platforms embed EXFCT under their own brand and CNAME domain while CIVITAS GROUP LLC
             maintains independent cryptographic custody of the VLT ledger (Powered by EXFCT). Unlock full white-label portal
@@ -190,11 +190,11 @@ export default function ProductSections() {
             <p className={EYEBROW}>Platform Evolution &amp; Statutory Coverage</p>
             <h2 className={H2}>Engineered for incoming enforcement waves.</h2>
           </div>
-          <dl className="grid grid-cols-1 md:grid-cols-2 border border-[#1A1A1A]">
+          <dl className="grid grid-cols-1 md:grid-cols-2 border border-white/50">
             {EVOLUTION.map((e, i) => (
               <div
                 key={e.term}
-                className={`p-8 border-[#1A1A1A] ${i % 2 ? 'md:border-l' : ''} ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'md:border-t-0' : ''}`}
+                className={`p-8 border-white/50 ${i % 2 ? 'md:border-l' : ''} ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'md:border-t-0' : ''}`}
               >
                 <dt className="text-[13px] uppercase tracking-[0.12em] text-[#C9A227] mb-3">{e.term}</dt>
                 <dd className="text-sm text-white/60 leading-relaxed">{e.body}</dd>

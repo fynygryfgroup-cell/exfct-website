@@ -262,13 +262,13 @@ export default function CoverageMatrix({
         : CATEGORIES
 
   return (
-    <section className="border-y border-white/15 px-8 py-16 lg:px-20">
+    <section className="border-y border-white/50 px-8 py-16 lg:px-20">
       <div className="mx-auto max-w-6xl space-y-8">
         <div>
           <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
             INTERACTIVE REGULATORY COVERAGE MATRIX
           </p>
-          <h2 className="text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+          <h2 className="std-h2 mb-14">
             STATUTORY RULES MAPPED TO LIVE POLICY PACKS
           </h2>
           <p className="mt-3 max-w-3xl text-sm font-normal leading-relaxed text-white/65">
@@ -290,8 +290,8 @@ export default function CoverageMatrix({
                   onClick={() => setCategory(cat)}
                   className={`border px-3 py-2 text-[10px] font-light uppercase tracking-[0.16em] transition-colors ${
                     active
-                      ? "border-[#C9A227] bg-[#0A0A1A] text-[#C9A227]"
-                      : "border-white/15 bg-[#050505] text-white/65 hover:border-white/40 hover:text-white"
+                      ? "border-[#C9A227] bg-[#050505] text-[#C9A227]"
+                      : "border-white/50 bg-[#050505] text-white/65 hover:border-white/40 hover:text-white"
                   }`}
                 >
                   {cat}
@@ -306,12 +306,12 @@ export default function CoverageMatrix({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search citation, rule, or product..."
             aria-label="Search regulatory coverage matrix"
-            className="w-full lg:w-72 border border-white/15 bg-[#0A0A1A] px-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#C9A227] focus:outline-none"
+            className="w-full lg:w-72 border border-white/50 bg-[#050505] px-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#C9A227] focus:outline-none"
           />
         </div>
 
-        <div className="border border-white/15">
-          <div className="hidden md:grid md:grid-cols-12 border-b border-[#C9A227]/40 bg-[#0A0A1A] px-5 py-3 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
+        <div className="border border-white/50">
+          <div className="hidden md:grid md:grid-cols-12 border-b border-white/50 bg-[#050505] px-5 py-3 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
             <span className="md:col-span-3">FRAMEWORK</span>
             <span className="md:col-span-4">REQUIREMENT</span>
             <span className="md:col-span-3">EXFCT ARCHITECTURE</span>
@@ -326,12 +326,12 @@ export default function CoverageMatrix({
             filtered.map((rule) => {
               const isOpen = expandedId === rule.id
               return (
-                <div key={rule.id} className="border-b border-white/10 last:border-b-0">
+                <div key={rule.id} className="border-b border-white/50 last:border-b-0">
                   <button
                     type="button"
                     onClick={() => setExpandedId(isOpen ? null : rule.id)}
                     aria-expanded={isOpen}
-                    className="grid w-full grid-cols-1 gap-2 px-5 py-4 text-left transition-colors hover:bg-[#0A0A1A] md:grid-cols-12 md:items-center"
+                    className="grid w-full grid-cols-1 gap-2 px-5 py-4 text-left transition-colors hover:bg-[#050505] md:grid-cols-12 md:items-center"
                   >
                     <span className="md:col-span-3 text-xs font-normal uppercase tracking-[0.08em] text-[#C9A227]">
                       {rule.framework}
@@ -348,7 +348,7 @@ export default function CoverageMatrix({
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-white/10 bg-[#0A0A1A] px-5 py-6">
+                    <div className="border-t border-white/50 bg-[#050505] px-5 py-6">
                       <div className="grid gap-6 lg:grid-cols-12">
                         <div className="lg:col-span-5 space-y-3 text-xs">
                           <div>
@@ -368,7 +368,7 @@ export default function CoverageMatrix({
                           <p className="mb-2 text-[10px] uppercase tracking-[0.16em] text-[#C9A227]">
                             YAML POLICY-PACK RULE SNIPPET (CLEARANCE / TRIBUNAL)
                           </p>
-                          <pre className="overflow-x-auto border border-white/15 bg-[#050505] p-4 text-xs leading-relaxed text-white/85 font-montserrat">
+                          <pre className="overflow-x-auto border border-white/50 bg-[#050505] p-4 text-xs leading-relaxed text-white/85 font-montserrat">
                             <code>{rule.yamlSnippet}</code>
                           </pre>
                         </div>

@@ -31,7 +31,7 @@ export default function ClientPortalPage() {
             href="https://portal.exfct.com/account/login"
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-[#C9A227] bg-[#C9A227] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
+            className="border border-white/50 bg-[#C9A227] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
           >
             LAUNCH CLIENT PORTAL →
           </a>
@@ -45,7 +45,7 @@ export default function ClientPortalPage() {
 
         <PortalPreview />
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/50 pt-6 text-xs text-white/60">
           <span>
             Need deployment documentation or gateway configuration diffs before logging in?
           </span>

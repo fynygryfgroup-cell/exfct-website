@@ -103,7 +103,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
 
       <section className="px-8 py-14 lg:px-20">
         <div className="mx-auto max-w-5xl space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/50 pb-6">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter regulatory feed">
               {REGIONS.map((r) => (
                 <button
@@ -114,8 +114,8 @@ export default function RegulatoryFeedPage(): JSX.Element {
                   onClick={() => setRegion(r)}
                   className={`border px-3 py-2 text-[10px] font-light uppercase tracking-[0.16em] transition-colors ${
                     region === r
-                      ? "border-[#C9A227] bg-[#0A0A1A] text-[#C9A227]"
-                      : "border-white/15 bg-[#050505] text-white/65 hover:border-white/40 hover:text-white"
+                      ? "border-[#C9A227] bg-[#050505] text-[#C9A227]"
+                      : "border-white/50 bg-[#050505] text-white/65 hover:border-white/40 hover:text-white"
                   }`}
                 >
                   {r}
@@ -129,7 +129,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
 
           <div className="space-y-4">
             {visible.map((item) => (
-              <article key={item.id} className="border border-white/15 bg-[#0A0A1A] p-6 space-y-3">
+              <article key={item.id} className="border border-white/50 bg-[#050505] p-6 space-y-3">
                 <div className="flex flex-wrap items-center gap-4 text-[10px] font-light uppercase tracking-[0.18em]">
                   <span className="text-[#C9A227]">{item.status}</span>
                   <span className="text-white/50">{item.date}</span>
@@ -137,7 +137,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
                 </div>
                 <h2 className="text-lg font-light uppercase text-white">{item.title}</h2>
                 <p className="text-sm font-normal leading-relaxed text-white/75">{item.summary}</p>
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/50 pt-4">
                   <p className="text-xs text-white/65">
                     <span className="uppercase tracking-[0.14em] text-[#C9A227]">Controls: </span>
                     {item.controls}
@@ -150,7 +150,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
             ))}
           </div>
 
-          <div className="border border-white/15 bg-[#0A0A1A] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="border border-white/50 bg-[#050505] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[#C9A227]">
                 LOOKING FOR LIVE STATUTORY RULEBOOKS &amp; JURISDICTIONAL TRACKING?
@@ -172,7 +172,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
         </div>
       </section>
 
-      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
         <p className="mx-auto max-w-5xl text-xs font-normal leading-relaxed text-white/60">
           INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: Regulatory feed entries are provided for general informational
           purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law firm and does

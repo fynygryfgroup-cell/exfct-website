@@ -577,7 +577,7 @@ const REPLAY_CSS = `
 
 .replay-container .metric-card {
   background: #050505;
-  border: 1px solid #1A1A1A;
+  border: 1px solid rgba(255,255,255,0.5);
   padding: 10px;
   border-radius: 2px;
   margin: 0;

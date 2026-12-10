@@ -22,7 +22,7 @@ export default function CommitSuccessPage() {
 
         <div
           className="p-6 mb-12 text-left"
-          style={{ background: "#0A0A1A", border: "1px solid #1A1A1A" }}
+          style={{ background: "#050505", border: "1px solid rgba(255,255,255,0.5)" }}
         >
           <p className="text-[12px] uppercase tracking-[0.1em] mb-2" style={{ color: GOLD }}>
             What happens next

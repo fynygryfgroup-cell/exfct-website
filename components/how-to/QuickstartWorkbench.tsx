@@ -282,8 +282,8 @@ export default function QuickstartWorkbench() {
   return (
     <div className="space-y-12">
       {/* STAGE 1 */}
-      <div className="border border-white/15 bg-[#0A0A1A] p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/15 pb-4">
+      <div className="border border-white/50 bg-[#050505] p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/50 pb-4">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#C9A227]">
             STAGE 1 · SELECT YOUR STACK
           </p>
@@ -292,7 +292,7 @@ export default function QuickstartWorkbench() {
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3 border border-white/15">
+        <div className="mt-4 grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3 border border-white/50">
           {STACKS.map((item) => {
             const isSelected = item.id === stack
             return (
@@ -304,7 +304,7 @@ export default function QuickstartWorkbench() {
                 className={`p-4 text-left transition-colors ${
                   isSelected
                     ? 'bg-[#C9A227] text-[#050505]'
-                    : 'bg-[#050505] text-white/80 hover:bg-[#0A0A1A]'
+                    : 'bg-[#050505] text-white/80 hover:bg-[#050505]'
                 }`}
               >
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em]">
@@ -319,8 +319,8 @@ export default function QuickstartWorkbench() {
       </div>
 
       {/* STAGE 2 */}
-      <div className="border border-white/15 bg-[#0A0A1A] p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/15 pb-4">
+      <div className="border border-white/50 bg-[#050505] p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/50 pb-4">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#C9A227]">
             STAGE 2 · LIVE INTEGRATION SNIPPET
           </p>
@@ -330,7 +330,7 @@ export default function QuickstartWorkbench() {
         </div>
 
         {/* Mode toggle */}
-        <div className="mt-4 grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3 border border-white/15">
+        <div className="mt-4 grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3 border border-white/50">
           {MODES.map((item) => {
             const isSelected = item.id === mode
             return (
@@ -341,8 +341,8 @@ export default function QuickstartWorkbench() {
                 aria-pressed={isSelected}
                 className={`p-4 text-left transition-colors ${
                   isSelected
-                    ? 'bg-[#0A0A1A] text-white border-b-2 border-[#C9A227]'
-                    : 'bg-[#050505] text-white/70 hover:bg-[#0A0A1A]'
+                    ? 'bg-[#050505] text-white border-b border-white/50'
+                    : 'bg-[#050505] text-white/70 hover:bg-[#050505]'
                 }`}
               >
                 <p
@@ -361,8 +361,8 @@ export default function QuickstartWorkbench() {
         </div>
 
         {/* Code snippet + copy */}
-        <div className="mt-5 border border-white/15 bg-[#050505]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-4 py-2.5">
+        <div className="mt-5 border border-white/50 bg-[#050505]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/50 px-4 py-2.5">
             <span className="text-[11px] uppercase tracking-[0.14em] text-white/55">
               {activeStack.shortLabel} · {activeMode.label} DIFF
             </span>
@@ -385,7 +385,7 @@ export default function QuickstartWorkbench() {
           {['x-exfct-outcome', 'x-exfct-risk', 'x-exfct-flagged', 'x-exfct-enforced'].map((h) => (
             <span
               key={h}
-              className="border border-white/15 bg-[#0A0A1A] px-2 py-0.5 text-[#C9A227] normal-case tracking-[0.04em]"
+              className="border border-white/50 bg-[#050505] px-2 py-0.5 text-[#C9A227] normal-case tracking-[0.04em]"
             >
               {h}
             </span>
@@ -398,7 +398,7 @@ export default function QuickstartWorkbench() {
             type="button"
             onClick={handleTestCall}
             disabled={testing}
-            className="border border-[#C9A227] bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white disabled:opacity-60"
+            className="border border-white/50 bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white disabled:opacity-60"
           >
             {testing ? 'EXECUTING CALL...' : 'TEST LIVE CALL'}
           </button>
@@ -408,8 +408,8 @@ export default function QuickstartWorkbench() {
         </div>
 
         {receiptResult && (
-          <div className="mt-5 border border-[#C9A227]/60 bg-[#050505] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+          <div className="mt-5 border border-white/50 bg-[#050505] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/50 pb-2.5">
               <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C9A227]">
                 {receiptResult.source === 'live-clearance-demo'
                   ? 'LIVE CLEARANCE DEMO · SHA3-256 MRA RECEIPT'
@@ -429,8 +429,8 @@ export default function QuickstartWorkbench() {
       </div>
 
       {/* STAGE 3 */}
-      <div className="border border-white/15 bg-[#0A0A1A] p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/15 pb-4">
+      <div className="border border-white/50 bg-[#050505] p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/50 pb-4">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#C9A227]">
             STAGE 3 · 7-DAY AUTOMATED PROVISIONING TIMELINE
           </p>
@@ -439,7 +439,7 @@ export default function QuickstartWorkbench() {
           </span>
         </div>
 
-        <div className="mt-4 divide-y divide-white/15 border border-white/15">
+        <div className="mt-4 divide-y divide-white/15 border border-white/50">
           {MILESTONES.map((milestone) => {
             const isOpen = openMilestone === milestone.id
             return (
@@ -448,7 +448,7 @@ export default function QuickstartWorkbench() {
                   type="button"
                   onClick={() => setOpenMilestone(isOpen ? '' : milestone.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#0A0A1A]"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#050505]"
                 >
                   <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C9A227]">
@@ -463,7 +463,7 @@ export default function QuickstartWorkbench() {
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="border-t border-white/15 bg-[#0A0A1A] px-5 py-4">
+                  <div className="border-t border-white/50 bg-[#050505] px-5 py-4">
                     <p className="text-sm font-normal text-white/85">{milestone.summary}</p>
                     <ul className="mt-3 space-y-2 text-xs font-normal leading-relaxed text-white/70">
                       {milestone.deliverables.map((item) => (

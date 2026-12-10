@@ -51,8 +51,8 @@ export default function TribunalDepthSlider() {
   const active = layerIndex(steps, threads)
 
   return (
-    <div className="border border-[#1A1A1A]">
-      <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[#1A1A1A]">
+    <div className="border border-white/50">
+      <div className="grid grid-cols-1 md:grid-cols-2 border-b border-white/50">
         <Range id="tribunal-steps" label="Causal steps (P95)" value={steps} max={MAX_STEPS} onChange={setSteps} />
         <Range id="tribunal-threads" label="Concurrent agent threads" value={threads} max={MAX_THREADS} onChange={setThreads} border />
       </div>
@@ -64,8 +64,8 @@ export default function TribunalDepthSlider() {
             <div
               key={l.key}
               aria-current={on ? 'true' : undefined}
-              className={`p-6 border-b md:border-b-0 md:border-l first:md:border-l-0 border-[#1A1A1A] transition-colors ${
-                on ? 'bg-[#0A0A1A]' : 'opacity-50'
+              className={`p-6 border-b md:border-b-0 md:border-l first:md:border-l-0 border-white/50 transition-colors ${
+                on ? 'bg-[#050505]' : 'opacity-50'
               }`}
               style={{ borderTop: `2px solid ${on ? '#C9A227' : 'transparent'}` }}
             >
@@ -79,7 +79,7 @@ export default function TribunalDepthSlider() {
         })}
       </div>
 
-      <div className="border-t border-[#1A1A1A] p-6">
+      <div className="border-t border-white/50 p-6">
         <p className="text-[10px] tracking-[0.22em] uppercase text-white/40 mb-4">Mode · how Tribunal runs</p>
         <div role="radiogroup" aria-label="Tribunal mode" className="flex flex-wrap gap-2 mb-4">
           {MODES.map((m) => (
@@ -89,7 +89,7 @@ export default function TribunalDepthSlider() {
               aria-checked={mode === m.key}
               onClick={() => setMode(m.key)}
               className={`px-4 py-2 text-xs uppercase tracking-[0.15em] border transition-colors ${
-                mode === m.key ? 'border-[#C9A227] text-[#C9A227]' : 'border-[#1A1A1A] text-white/60 hover:text-white'
+                mode === m.key ? 'border-[#C9A227] text-[#C9A227]' : 'border-white/50 text-white/60 hover:text-white'
               }`}
             >
               {m.name}
@@ -118,7 +118,7 @@ function Range({
   border?: boolean
 }) {
   return (
-    <div className={`p-6 ${border ? 'border-t md:border-t-0 md:border-l border-[#1A1A1A]' : ''}`}>
+    <div className={`p-6 ${border ? 'border-t md:border-t-0 md:border-l border-white/50' : ''}`}>
       <div className="flex items-baseline justify-between mb-4">
         <label htmlFor={id} className="text-[10px] tracking-[0.22em] uppercase text-white/60">
           {text}

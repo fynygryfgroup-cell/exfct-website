@@ -30,7 +30,7 @@ import {
 import { FX_CURRENCIES, USD_ONLY_DISCLAIMER, currencyFor, estimate, formatMoney, type FxCurrency, type FxRates } from "@/lib/fx"
 
 const GOLD = "#C9A227"
-const CARD = { background: "#0A0A1A", border: "1px solid #1A1A1A" }
+const CARD = { background: "#050505", border: "1px solid rgba(255,255,255,0.5)" }
 
 type Track = "record" | "clearance"
 
@@ -129,7 +129,7 @@ function PlansPageInner() {
         <p className="text-sm text-[#F0F0F0]/70 text-center">
           Select Monthly Billing or Annual Commitment (Save 2 Months / 10× Multiplier).
         </p>
-        <div className="flex flex-col sm:flex-row" style={{ border: "1px solid #1A1A1A" }}>
+        <div className="flex flex-col sm:flex-row" style={{ border: "1px solid rgba(255,255,255,0.5)" }}>
           {([
             ["record", "Record"],
             ["clearance", "Record + Clearance (+)"],
@@ -165,7 +165,7 @@ function PlansPageInner() {
               type="button"
               onClick={() => setFx((f) => ({ ...f, currency: c }))}
               className="px-3 py-1 text-[11px] uppercase tracking-[0.1em]"
-              style={{ border: `1px solid ${fx.currency === c ? GOLD : "#1A1A1A"}`, color: fx.currency === c ? GOLD : "#F0F0F0" }}
+              style={{ border: `1px solid ${fx.currency === c ? GOLD : "rgba(255,255,255,0.5)"}`, color: fx.currency === c ? GOLD : "#F0F0F0" }}
             >
               {c}
             </button>
@@ -210,7 +210,7 @@ function PlansPageInner() {
         onOrder={remember}
       />
 
-      <section id="partners" className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
+      <section id="partners" className="px-6 lg:px-20 max-w-6xl mx-auto py-16 mt-8 text-center" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
         <h2 className="uppercase font-light text-2xl mb-4">Channel &amp; Ecosystem Partnerships — Lift As We Climb</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mx-auto mb-6">
           Extending EXFCT to your clients or embedding verifiable compliance into your advisory practice? CIVITAS GROUP
@@ -244,7 +244,7 @@ function PlansPageInner() {
         </div>
       </section>
 
-      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-12 text-center" style={{ borderTop: "1px solid #1A1A1A" }}>
+      <section className="px-6 lg:px-20 max-w-6xl mx-auto py-12 text-center" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
         <h2 className="uppercase font-light text-2xl mb-4">Building an Early-Stage AI Startup?</h2>
         <p className="text-sm text-[#F0F0F0]/70 max-w-3xl mx-auto mb-8">
           Qualifying pre-seed and seed startups (&lt; 24 months incorporated, under $1M in funding or revenue) can apply
@@ -292,7 +292,7 @@ function TierCard({
     ["Service level", "Contractual SLA"],
   ]
   return (
-    <div data-plan-code={code} className="p-6 flex flex-col" style={{ ...CARD, border: `1px solid ${selected ? GOLD : "#1A1A1A"}` }}>
+    <div data-plan-code={code} className="p-6 flex flex-col" style={{ ...CARD, border: `1px solid ${selected ? GOLD : "rgba(255,255,255,0.5)"}` }}>
       <h2 className="text-lg uppercase tracking-[0.05em] text-center mb-4">{tier.name}</h2>
       <p className="text-2xl text-center">
         {formatUSD(amount)}
@@ -307,7 +307,7 @@ function TierCard({
       <p className="text-sm text-[#F0F0F0]/70 my-5">{tier.fit}</p>
       <dl className="text-xs space-y-2 mb-6 flex-grow">
         {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-2" style={{ borderBottom: "1px solid #1A1A1A" }}>
+          <div key={k} className="flex justify-between gap-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.5)" }}>
             <dt className="text-[#F0F0F0]/50 pb-1">{k}</dt>
             <dd className="text-right pb-1">{v}</dd>
           </div>
@@ -324,7 +324,7 @@ function TierCard({
 function EntryBar({ fx }: { fx: Fx }) {
   return (
     <section className="px-6 lg:px-20 max-w-6xl mx-auto pb-10">
-      <div className="grid md:grid-cols-2 gap-px" style={{ background: "#1A1A1A", border: "1px solid #1A1A1A" }}>
+      <div className="grid md:grid-cols-2 gap-px" style={{ background: "#1A1A1A", border: "1px solid rgba(255,255,255,0.5)" }}>
         <div className="p-6 bg-[#050505]">
           <p className="uppercase tracking-[0.1em] text-sm" style={{ color: GOLD }}>
             {SANDBOX_PLAN.name} ($0 · {SANDBOX_PLAN.hours} Hours)
@@ -390,7 +390,7 @@ function Expansions({ interval, fx }: { interval: BillingInterval; fx: Fx }) {
     })),
   ]
   return (
-    <section id="add-ons" className="px-6 lg:px-20 max-w-6xl mx-auto py-10" style={{ borderTop: "1px solid #1A1A1A" }}>
+    <section id="add-ons" className="px-6 lg:px-20 max-w-6xl mx-auto py-10" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
       <h2 className="uppercase font-light text-2xl mb-6 text-center">Modular Capability Expansions</h2>
       <div className="grid md:grid-cols-2 gap-4">
         {rows.map((r) => (
@@ -476,7 +476,7 @@ function Configurator({
   const toggle = (key: string) => setAddons((a) => (a.includes(key) ? a.filter((x) => x !== key) : [...a, key]))
 
   return (
-    <section id="configure" className="px-6 lg:px-20 max-w-6xl mx-auto py-10" style={{ borderTop: "1px solid #1A1A1A" }}>
+    <section id="configure" className="px-6 lg:px-20 max-w-6xl mx-auto py-10" style={{ borderTop: "1px solid rgba(255,255,255,0.5)" }}>
       <h2 className="uppercase font-light text-2xl mb-6 text-center">Configure Your License</h2>
       <div className="grid lg:grid-cols-[2fr_1fr] gap-4">
         <div className="p-6 space-y-6" style={CARD}>
@@ -487,7 +487,7 @@ function Configurator({
                 type="button"
                 onClick={() => setTier(t.base)}
                 className="px-4 py-2 text-[12px] uppercase tracking-[0.1em]"
-                style={{ border: `1px solid ${tier === t.base ? GOLD : "#1A1A1A"}`, color: tier === t.base ? GOLD : "#F0F0F0" }}
+                style={{ border: `1px solid ${tier === t.base ? GOLD : "rgba(255,255,255,0.5)"}`, color: tier === t.base ? GOLD : "#F0F0F0" }}
               >
                 {t.name}
               </button>

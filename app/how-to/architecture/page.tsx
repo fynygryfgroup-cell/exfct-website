@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     'Zero-contact ingestion architecture across Client App / Agent, Clearance Gateway, Tribunal Runtime Guard, and the VLT SHA3-256 ledger, plus Structural Infrastructure vs. Conventional Governance SaaS.',
 }
 
-const HAIRLINE = 'rgba(255,255,255,0.15)'
+const HAIRLINE = 'rgba(255,255,255,0.5)'
 
 const COMPARISON_ROWS: {
   dimension: string
@@ -69,10 +69,10 @@ export default function HowToArchitecturePage() {
         <h2 className="mt-2 mb-6 text-sm font-light uppercase tracking-[0.2em] text-white">
           STRUCTURAL INFRASTRUCTURE VS. CONVENTIONAL GOVERNANCE SAAS
         </h2>
-        <div className="overflow-x-auto border border-white/15">
+        <div className="overflow-x-auto border border-white/50">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="bg-[#0A0A1A]">
+              <tr className="bg-[#050505]">
                 {[
                   'Architectural Dimension',
                   'Conventional Governance SaaS',
@@ -120,7 +120,7 @@ export default function HowToArchitecturePage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/how-to/quickstart"
-            className="border border-[#C9A227] bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
+            className="border border-white/50 bg-[#C9A227] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#050505] transition-colors hover:bg-white hover:border-white"
           >
             INTERACTIVE QUICKSTART →
           </Link>

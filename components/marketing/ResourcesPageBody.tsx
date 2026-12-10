@@ -134,12 +134,12 @@ export default function ResourcesPageBody() {
 
   return (
     <div className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             COMPETITIVE COMPARISON
           </p>
-          <h2 className="font-montserrat text-4xl font-light uppercase leading-tight text-white lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             EVIDENCE INFRASTRUCTURE VS. GOVERNANCE PLATFORMS
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
@@ -150,7 +150,7 @@ export default function ResourcesPageBody() {
           <div className="mt-12 overflow-x-auto">
             <table className="min-w-[1000px] w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-prague-gold/40">
+                <tr className="border-b border-white/50">
                   {[
                     "CAPABILITY",
                     "EXFCT",
@@ -172,12 +172,12 @@ export default function ResourcesPageBody() {
                 {comparisonRows.map((row) => (
                   <tr
                     key={row.capability}
-                    className="border-b border-prague-slate/30"
+                    className="border-b border-white/50"
                   >
                     <th className="p-4 font-montserrat text-sm font-light text-white">
                       {row.capability}
                     </th>
-                    <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
+                    <td className="border-x border-white/50 p-4 font-montserrat text-sm font-light text-prague-gold">
                       {row.exfct}
                     </td>
                     <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
@@ -203,10 +203,10 @@ export default function ResourcesPageBody() {
       {/* SECTION 2: V1 TECHNICAL REFERENCE DOCS (ZERO COMING SOON) */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-montserrat text-sm tracking-[0.18em] uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             TECHNICAL SPECIFICATIONS · V1
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light uppercase mb-6 leading-tight">
+          <h2 className="std-h2 mb-14">
             ARCHITECTURE AND IMPLEMENTATION
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-3xl text-sm leading-relaxed">
@@ -222,7 +222,7 @@ export default function ResourcesPageBody() {
                   type="button"
                   onClick={() => setOpenDocIndex(i)}
                   className={`text-left p-6 transition-colors ${
-                    active ? "bg-[#0A0A1A] border border-prague-gold" : "bg-[#050505] hover:bg-[#0A0A1A]"
+                    active ? "bg-[#050505] border border-white/50" : "bg-[#050505] hover:bg-[#050505]"
                   }`}
                 >
                   <p className="text-prague-gold font-montserrat text-[10px] tracking-[0.16em] uppercase mb-3">
@@ -237,8 +237,8 @@ export default function ResourcesPageBody() {
             })}
           </div>
 
-          <div className="border border-white/15 bg-[#0A0A1A] p-8 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="border border-white/50 bg-[#050505] p-8 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/50 pb-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.18em] text-prague-gold">
                   {v1ReferenceDocs[openDocIndex].category}
@@ -247,7 +247,7 @@ export default function ResourcesPageBody() {
                   {v1ReferenceDocs[openDocIndex].title}
                 </h3>
               </div>
-              <span className="border border-prague-gold/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-prague-gold">
+              <span className="border border-white/50 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-prague-gold">
                 PUBLISHED · V1
               </span>
             </div>
@@ -256,7 +256,7 @@ export default function ResourcesPageBody() {
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <pre className="overflow-x-auto border border-white/15 bg-[#050505] p-5 text-xs leading-relaxed text-prague-bone/85 font-montserrat">
+            <pre className="overflow-x-auto border border-white/50 bg-[#050505] p-5 text-xs leading-relaxed text-prague-bone/85 font-montserrat">
               <code>{v1ReferenceDocs[openDocIndex].code}</code>
             </pre>
           </div>
@@ -264,12 +264,12 @@ export default function ResourcesPageBody() {
       </section>
 
       {/* SECTION 3: REFERENCE DEPLOYMENT ARCHITECTURES */}
-      <section id="reference-architectures" className="border-t border-prague-slate/30 py-20 px-8 lg:px-20">
+      <section id="reference-architectures" className="border-t border-white/50 py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-gold font-montserrat text-sm tracking-[0.18em] uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             REFERENCE DEPLOYMENT ARCHITECTURES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light uppercase mb-6 leading-tight">
+          <h2 className="std-h2 mb-14">
             DEPLOYMENT BENCHMARKS
           </h2>
           <p className="text-prague-bone/60 mb-14 max-w-3xl text-sm leading-relaxed">
@@ -300,18 +300,18 @@ export default function ResourcesPageBody() {
                 metrics: ["1,095-day VLT floor", "Inline MNPI policy packs", "Tribunal execution guard"],
               },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 bg-[#0A0A1A] p-6 flex flex-col">
+              <div key={i} className="border border-white/50 bg-[#050505] p-6 flex flex-col">
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
                 <h3 className="font-montserrat text-lg font-light uppercase mb-3 text-white">{item.title}</h3>
                 <p className="text-sm text-prague-bone/65 mb-6 flex-grow leading-relaxed">{item.outcome}</p>
-                <div className="border-t border-prague-slate/20 pt-4">
+                <div className="border-t border-white/50 pt-4">
                   <div className="flex flex-wrap gap-2">
                     {item.metrics.map((metric, j) => (
                       <span
                         key={j}
-                        className="font-montserrat text-[10px] text-prague-bone/60 tracking-wider uppercase border border-prague-slate/30 px-2 py-1"
+                        className="font-montserrat text-[10px] text-prague-bone/60 tracking-wider uppercase border border-white/50 px-2 py-1"
                       >
                         {metric}
                       </span>
@@ -325,12 +325,12 @@ export default function ResourcesPageBody() {
       </section>
 
       {/* SECTION 4: NEWSLETTER SIGNUP */}
-      <section className="border-t border-prague-slate/30 py-20 px-8 lg:px-20">
+      <section className="border-t border-white/50 py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-gold font-montserrat text-sm tracking-[0.18em] uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light uppercase mb-8 leading-tight">
+          <h2 className="std-h2 mb-14">
             STAY AHEAD OF ENFORCEMENT
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto text-sm leading-relaxed">
@@ -344,7 +344,7 @@ export default function ResourcesPageBody() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+              className="w-full flex-1 px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
             />
             <button
               type="submit"
@@ -361,7 +361,7 @@ export default function ResourcesPageBody() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="mt-4 border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
+            <p className="mt-4 border-l border-white/50 pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>

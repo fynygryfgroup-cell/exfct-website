@@ -35,7 +35,7 @@ export const INTELLIGENCE_DISCLAIMER =
 
 export function IntelligenceDisclaimerBanner() {
   return (
-    <div className="border-y border-white/15 bg-[#0A0A1A] px-8 py-4 lg:px-20">
+    <div className="border-y border-white/50 bg-[#050505] px-8 py-4 lg:px-20">
       <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/70">
         {INTELLIGENCE_DISCLAIMER}
       </p>
@@ -45,7 +45,7 @@ export function IntelligenceDisclaimerBanner() {
 
 export function RegulationRegistryBanner() {
   return (
-    <section className="border-t border-white/15 bg-[#0A0A1A] px-8 py-14 lg:px-20">
+    <section className="border-t border-white/50 bg-[#050505] px-8 py-14 lg:px-20">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="space-y-2">
           <p className="text-[11px] font-light uppercase tracking-[0.18em] text-[#C9A227]">
@@ -104,7 +104,7 @@ export function ResourceHeader({
 /** Abstract / summary callout — gold left border, per the resources spec. */
 export function AbstractCallout({ children }: { children: ReactNode }) {
   return (
-    <aside className="border-l border-[#C9A227] bg-[#0A0A1A] px-6 py-5">
+    <aside className="border-l border-white/50 bg-[#050505] px-6 py-5">
       <p className="mb-3 text-[10px] font-light uppercase tracking-[0.25em] text-[#C9A227]">Abstract</p>
       <div className="text-sm font-normal leading-relaxed text-white/70">{children}</div>
     </aside>
@@ -129,12 +129,12 @@ export function ResourceCard({
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col border border-white/15 bg-[#0A0A1A] p-6 transition-colors hover:border-[#C9A227]"
+      className="group flex h-full flex-col border border-white/50 bg-[#050505] p-6 transition-colors hover:border-[#C9A227]"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         {kicker && <span className="text-[10px] font-light uppercase tracking-[0.2em] text-[#C9A227]">{kicker}</span>}
         {badge && (
-          <span className="border border-white/15 px-2 py-1 text-[9px] font-light uppercase tracking-[0.18em] text-white/50">
+          <span className="border border-white/50 px-2 py-1 text-[9px] font-light uppercase tracking-[0.18em] text-white/50">
             {badge}
           </span>
         )}
@@ -160,7 +160,7 @@ export function PrevNext({
 }) {
   if (!previous && !next) return null
   return (
-    <nav className="mt-16 grid grid-cols-1 gap-px border-t border-white/15 pt-8 md:grid-cols-2">
+    <nav className="mt-16 grid grid-cols-1 gap-px border-t border-white/50 pt-8 md:grid-cols-2">
       <div>
         {previous && (
           <Link href={previous.href} className="group block pr-6">

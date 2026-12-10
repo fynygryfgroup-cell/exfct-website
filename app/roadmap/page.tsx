@@ -92,20 +92,20 @@ export default function RoadmapPage(): JSX.Element {
         </p>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-16 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
         <div className="mx-auto max-w-6xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
               STATUTORY TIMELINE · 2026–2028
             </p>
-            <h2 className="text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+            <h2 className="std-h2 mb-14">
               ACTIVE &amp; UPCOMING ENFORCEMENT WAVES
             </h2>
           </div>
 
           <div className="space-y-4">
             {ENFORCEMENT_WAVES.map((item) => (
-              <article key={item.wave} className="border border-white/15 bg-[#0A0A1A] p-6 space-y-3">
+              <article key={item.wave} className="border border-white/50 bg-[#050505] p-6 space-y-3">
                 <p className="text-xs font-normal uppercase tracking-[0.18em] text-[#C9A227]">{item.wave}</p>
                 <p className="text-sm font-normal leading-relaxed text-white/85">
                   <span className="uppercase tracking-[0.12em] text-white/55">Mandates: </span>
@@ -121,21 +121,21 @@ export default function RoadmapPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-16 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
         <div className="mx-auto max-w-6xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
               COVERAGE POSTURE
             </p>
-            <h2 className="text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+            <h2 className="std-h2 mb-14">
               SECTOR &amp; FEDERAL COVERAGE POSTURE
             </h2>
           </div>
 
-          <div className="overflow-x-auto border border-white/15">
+          <div className="overflow-x-auto border border-white/50">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#C9A227]/40 bg-[#0A0A1A]">
+                <tr className="border-b border-white/50 bg-[#050505]">
                   <th className="p-4 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
                     REGULATORY DOMAIN
                   </th>
@@ -152,7 +152,7 @@ export default function RoadmapPage(): JSX.Element {
               </thead>
               <tbody>
                 {COVERAGE_POSTURE.map((row) => (
-                  <tr key={row.domain} className="border-b border-white/10 last:border-b-0">
+                  <tr key={row.domain} className="border-b border-white/50 last:border-b-0">
                     <td className="p-4 text-sm font-normal text-white">{row.domain}</td>
                     <td className="p-4 text-sm font-normal text-white/75">{row.frameworks}</td>
                     <td className="p-4 text-sm font-normal text-white/80">{row.architecture}</td>
@@ -167,10 +167,10 @@ export default function RoadmapPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-20 text-center lg:px-20">
+      <section className="border-t border-white/50 px-8 py-20 text-center lg:px-20">
         <div className="mx-auto max-w-4xl space-y-6">
           <p className="text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">NEXT MILESTONE</p>
-          <h2 className="text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+          <h2 className="std-h2 mb-14">
             WAVE 3 (COLORADO SB 26-189) TAKES EFFECT JANUARY 1, 2027.
           </h2>
           <div className="flex flex-wrap justify-center gap-4 pt-2">

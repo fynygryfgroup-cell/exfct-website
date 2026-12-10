@@ -6,7 +6,7 @@ import { FRAME, HAIRLINE } from '@/lib/frame'
 type ConsoleLink = { label: string; href: string }
 type ConsoleColumn = { label: string; links: ConsoleLink[] }
 
-const PRIMARY_GROUPS: ConsoleColumn[] = [
+export const PRIMARY_GROUPS: ConsoleColumn[] = [
   {
     label: 'PLATFORM',
     links: [
@@ -63,7 +63,7 @@ const PRIMARY_GROUPS: ConsoleColumn[] = [
   },
 ]
 
-const LEGAL_FOOTER_COLUMNS: ConsoleColumn[] = [
+export const LEGAL_FOOTER_COLUMNS: ConsoleColumn[] = [
   {
     label: 'LEGAL & AGREEMENTS',
     links: [
@@ -85,7 +85,7 @@ const LEGAL_FOOTER_COLUMNS: ConsoleColumn[] = [
   },
 ]
 
-const RAIL_SECTIONS: ConsoleColumn[] = [
+export const RAIL_SECTIONS: ConsoleColumn[] = [
   {
     label: 'EXPRESS',
     links: [

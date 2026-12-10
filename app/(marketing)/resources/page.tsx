@@ -58,7 +58,7 @@ export default function ResourcesPage() {
       <PageBanner size="section" eyebrow="Intelligence" title="Intelligence Archive" />
       <IntelligenceDisclaimerBanner />
 
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
           <p className="mx-auto mb-16 max-w-3xl text-center text-xl font-light leading-relaxed text-prague-bone/60 lg:text-2xl">
             Technical documentation, enforcement analysis, and reference architectures for organizations deploying
@@ -80,12 +80,12 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="white-papers" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="white-papers" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             WHITE PAPERS &amp; BRIEFINGS
           </p>
-          <h2 className="mb-12 text-4xl font-light uppercase leading-tight lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             REGULATORY INTELLIGENCE
           </h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
@@ -113,12 +113,12 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="latest" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="latest" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             ENGINEERING &amp; ANALYSIS
           </p>
-          <h2 className="mb-12 text-4xl font-light uppercase leading-tight lg:text-5xl">
+          <h2 className="std-h2 mb-14">
             LATEST DISPATCHES
           </h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3">
