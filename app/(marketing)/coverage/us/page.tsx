@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import CoverageMatrix from "@/components/marketing/CoverageMatrix"
 import { PageBanner } from "@/components/templates"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "US Coverage — Enforcement — EXFCT",
@@ -31,6 +32,7 @@ export default function UsCoveragePage(): JSX.Element {
       <CoverageMatrix scope="us" />
 
       <section className="px-8 py-16 text-center lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-3xl space-y-6">
           <p className="text-sm font-normal leading-relaxed text-white/70">
             EXFCT Record, Clearance, and Tribunal provide the infrastructure-level capture, perimeter gating, and

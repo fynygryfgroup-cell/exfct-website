@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ContextRule } from '@/components/standard'
 
 export const SUITE_LINKS = [
   { label: 'VLT', href: '/product/vlt' },
@@ -22,7 +23,7 @@ export default function ProductCtaStrip({
   return (
     <section className="py-20 px-8 lg:px-20">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="w-full h-px bg-[#C9A227] mb-12" />
+        <ContextRule className="mb-16" />
         <h2 className="text-3xl lg:text-4xl font-light uppercase mb-10 leading-tight">{heading}</h2>
         <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
           <Link href="/plans" className="prague-btn">

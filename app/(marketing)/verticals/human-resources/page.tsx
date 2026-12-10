@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { PageBanner } from "@/components/templates"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Human Resources & Employment AI — EXFCT Verticals",
@@ -141,7 +142,8 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
+      <section className="px-8 py-16 lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-5xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">

@@ -1,5 +1,6 @@
 "use client"
 import { PageBanner } from '@/components/templates'
+import { ContextRule } from '@/components/standard'
 
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -302,7 +303,7 @@ export default function ContactPage() {
       {/* SECTION 3: CTA */}
       <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
+          <ContextRule className="mb-16" />
           <p className="std-eyebrow mb-8">
             READY TO BEGIN
           </p>

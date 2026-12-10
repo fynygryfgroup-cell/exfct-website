@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { PageBanner } from "@/components/templates"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Enforcement Calendar — EXFCT",
@@ -167,7 +168,8 @@ export default function RoadmapPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/50 px-8 py-20 text-center lg:px-20">
+      <section className="px-8 py-20 text-center lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-4xl space-y-6">
           <p className="text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">NEXT MILESTONE</p>
           <h2 className="std-h2 mb-14">

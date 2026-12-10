@@ -1,6 +1,7 @@
 import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Engagement Models — EXFCT",
@@ -188,6 +189,7 @@ export default function EngagementPage(): JSX.Element {
       ))}
 
       <section className="std-band">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             WHICH PATH IS RIGHT FOR YOU?

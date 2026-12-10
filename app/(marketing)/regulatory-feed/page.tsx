@@ -1,4 +1,5 @@
 "use client"
+import { ContextRule } from '@/components/standard'
 
 import { useState } from "react"
 import Link from "next/link"
@@ -102,6 +103,7 @@ export default function RegulatoryFeedPage(): JSX.Element {
       />
 
       <section className="px-8 py-14 lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-5xl space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/50 pb-6">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter regulatory feed">
