@@ -20,18 +20,48 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
       <nav className="rft-subbar" aria-label="System control">
         {/* Left: the MegaMenu trigger alone, so the panel below can hang off its
             left edge. */}
-        <div className="rft-subbar-left flex items-center">
+        <div className="rft-subbar-left" style={{ display: 'flex', alignItems: 'center' }}>
           <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open menu">
             <span className="rft-console-hamburger" aria-hidden="true">☰</span>
             <span>MENU</span>
           </button>
           {pathname === '/plans' && (
-            <span className="ml-4 text-[9px] font-light tracking-[0.22em] text-[#c8a04e] uppercase hidden sm:inline-block">
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                height: '100%',
+                marginLeft: '16px',
+                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
+                fontSize: '9px',
+                fontWeight: 400,
+                letterSpacing: '0.18em',
+                color: '#C9A227',
+                textTransform: 'uppercase',
+                lineHeight: 1,
+              }}
+              className="hidden sm:inline-flex"
+            >
               STEP 01 OF 03 — BASE INFRASTRUCTURE & CAPACITY
             </span>
           )}
           {pathname === '/plans/capabilities' && (
-            <span className="ml-4 text-[9px] font-light tracking-[0.22em] text-[#c8a04e] uppercase hidden sm:inline-block">
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                height: '100%',
+                marginLeft: '16px',
+                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
+                fontSize: '9px',
+                fontWeight: 400,
+                letterSpacing: '0.18em',
+                color: '#C9A227',
+                textTransform: 'uppercase',
+                lineHeight: 1,
+              }}
+              className="hidden sm:inline-flex"
+            >
               STEP 02 OF 03 — RUNTIME ENFORCEMENT & EXPANSIONS
             </span>
           )}
