@@ -16,12 +16,23 @@ export default function PlansStepOnePage() {
   const router = useRouter();
   const [selectedTierId, setSelectedTierId] = useState<PlanTierId>('emergent');
   const [inspectedTierId, setInspectedTierId] = useState<PlanTierId>('emergent');
-  const [billing, setBilling] = useState<BillingCadence>('monthly');
+  const [billing, setBilling] = useState<BillingCadence | null>(null);
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
+  const [cadenceError, setCadenceError] = useState<boolean>(false);
 
+  const activeBilling: BillingCadence = billing ?? 'monthly';
   const activeTier = PLAN_TIERS.find((t) => t.id === inspectedTierId) || PLAN_TIERS[1];
 
+  const handleSelectBilling = (mode: BillingCadence) => {
+    setBilling(mode);
+    setCadenceError(false);
+  };
+
   const handleContinue = (tierId: PlanTierId) => {
+    if (!billing) {
+      setCadenceError(true);
+      return;
+    }
     const params = new URLSearchParams({
       tier: tierId,
       billing,
@@ -31,68 +42,49 @@ export default function PlansStepOnePage() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-between px-6 md:px-10 py-4 select-none overflow-hidden">
-      {/* Compact Header & Controls Bar */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-white/10">
-        <div>
-          <p className="text-[10px] tracking-[0.25em] text-[#c8a04e] uppercase mb-1">
-            STEP 01 OF 03 — BASE INFRASTRUCTURE & CAPACITY
-          </p>
-          <h1 className="text-xl md:text-2xl font-thin tracking-[0.18em] text-white uppercase">
-            SELECT YOUR RECORD FOUNDATION
-          </h1>
-        </div>
+    <div className="w-full px-6 md:px-12 pt-12 pb-16 md:pt-16 md:pb-24">
+      {/* Generous Landing Entry Header */}
+      <div className="max-w-7xl mx-auto pt-4 pb-12 md:pb-16 border-b border-white/10">
+        <p className="text-[11px] tracking-[0.25em] text-[#c8a04e] uppercase mb-3">
+          STEP 01 OF 03 — BASE INFRASTRUCTURE & CAPACITY
+        </p>
+        <h1 className="text-3xl md:text-5xl font-thin tracking-[0.16em] text-white uppercase leading-tight">
+          SELECT YOUR RECORD FOUNDATION
+        </h1>
+        <p className="mt-4 max-w-2xl text-sm md:text-base font-light text-white/65 leading-relaxed">
+          Choose your baseline metering and evidentiary retention envelope. Every tier can expand into
+          real-time Clearance edge enforcement, Tribunal runtime guards, and Forensic discovery.
+        </p>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          {/* Cadence Toggle */}
-          <div className="flex border border-white/20">
+      {/* Split Bar: Currency Controls */}
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 py-6 border-b border-white/10">
+        <span className="text-[11px] tracking-[0.22em] text-white/55 uppercase">
+          FOUNDATION TIERS · SIX CAPACITY LEVELS
+        </span>
+
+        {/* Currency Selector */}
+        <div className="flex flex-wrap border border-white/15">
+          {(Object.keys(CURRENCY_RATES) as CurrencyCode[]).map((code) => (
             <button
+              key={code}
               type="button"
-              onClick={() => setBilling('monthly')}
-              className={`px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase transition-colors ${
-                billing === 'monthly'
-                  ? 'bg-[#c8a04e] text-[#090909]'
-                  : 'bg-transparent text-white/70 hover:text-white'
+              onClick={() => setCurrency(code)}
+              className={`px-2.5 py-1.5 text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                currency === code
+                  ? 'border border-[#c8a04e] text-[#c8a04e]'
+                  : 'text-white/50 hover:text-white'
               }`}
             >
-              MONTHLY
+              {code}
             </button>
-            <button
-              type="button"
-              onClick={() => setBilling('annual')}
-              className={`px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase transition-colors ${
-                billing === 'annual'
-                  ? 'bg-[#c8a04e] text-[#090909]'
-                  : 'bg-transparent text-white/70 hover:text-white'
-              }`}
-            >
-              ANNUAL (10× · 2 MO FREE)
-            </button>
-          </div>
-
-          {/* Currency Selector */}
-          <div className="flex border border-white/15">
-            {(Object.keys(CURRENCY_RATES) as CurrencyCode[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setCurrency(code)}
-                className={`px-2 py-1.5 text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                  currency === code
-                    ? 'border border-[#c8a04e] text-[#c8a04e]'
-                    : 'text-white/50 hover:text-white'
-                }`}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Main 65% / 35% Split Layout with Floating Spec Rail */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-6 items-start">
-        {/* LEFT 65% (8 cols): 2x3 Tier Card Matrix */}
+      {/* Main Split Layout: Centered Card Matrix + Floating Spec Rail */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-start">
+        {/* LEFT 65% (8 cols): Centered 2x3 Tier Card Matrix */}
         <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
           {PLAN_TIERS.map((tier) => {
             const isSelected = selectedTierId === tier.id;
@@ -106,7 +98,7 @@ export default function PlansStepOnePage() {
                   setSelectedTierId(tier.id);
                   setInspectedTierId(tier.id);
                 }}
-                className={`cursor-pointer flex flex-col justify-between p-6 border transition-colors ${
+                className={`cursor-pointer flex flex-col justify-between text-center items-center pt-4 pb-6 px-6 border transition-colors ${
                   isSelected
                     ? 'border-[#c8a04e] bg-[#0f0e1c]'
                     : isInspected
@@ -114,40 +106,40 @@ export default function PlansStepOnePage() {
                     : 'border-white/10 bg-[#090909] hover:border-white/25'
                 }`}
               >
-                <div>
-                  {/* Scaled to ENTERPRISE height ceiling (~1.67x) for uniform row alignment */}
-                  <div className="min-h-[3.5rem] flex items-start">
-                    <span className="text-xl font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                <div className="w-full flex flex-col items-center">
+                  {/* Lifted Tier Name scaled to ENTERPRISE height ceiling */}
+                  <div className="min-h-[3.25rem] flex items-center justify-center">
+                    <span className="text-xl md:text-[21px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
                       {tier.name}
                     </span>
                   </div>
 
-                  {/* Price moved lower and scaled ~1.33x */}
-                  <div className="mt-3 mb-6">
-                    <span className="text-[32px] leading-none font-light text-white tracking-tight">
-                      {formatMoney(tier.monthlyUsd, currency, billing)}
+                  {/* Larger Price positioned lower below title */}
+                  <div className="mt-3 mb-6 flex items-baseline justify-center">
+                    <span className="text-[32px] md:text-[34px] leading-none font-light text-white tracking-tight">
+                      {formatMoney(tier.monthlyUsd, currency, activeBilling)}
                     </span>
                     <span className="text-xs text-white/50 ml-1.5">
-                      {billing === 'monthly' ? '/mo' : '/yr'}
+                      {activeBilling === 'monthly' ? '/mo' : '/yr'}
                     </span>
                   </div>
 
-                  {/* +2px descriptor aligned on a consistent baseline */}
-                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem]">
+                  {/* +2px descriptor aligned on one horizontal baseline */}
+                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[26ch]">
                     {tier.tagline}
                   </p>
                 </div>
 
-                <div className="mt-6">
+                <div className="w-full mt-6 flex flex-col items-center">
                   {tier.isSelfServe && (
-                    <div className="mb-3">
-                      <span className="inline-block text-[9px] tracking-[0.18em] text-[#c8a04e] uppercase border border-[#c8a04e]/45 px-2 py-1">
+                    <div className="mb-3.5">
+                      <span className="inline-block text-[9px] tracking-[0.18em] text-[#c8a04e] uppercase border border-[#c8a04e]/50 px-2.5 py-1">
                         SELF-SERVE
                       </span>
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-light text-white/60">
+                  <div className="w-full pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-light text-white/60">
                     <span>{tier.requestsPerMo} req/mo</span>
                     <span className="text-white/85">{tier.tokensPerMo} tokens</span>
                   </div>
@@ -157,56 +149,72 @@ export default function PlansStepOnePage() {
           })}
         </div>
 
-        {/* RIGHT 35% (4 cols): Floating Tier Specification & Fit Rail */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start border border-white/15 bg-[#0b0a12] p-6 flex flex-col justify-between space-y-5">
-          <div className="space-y-4 overflow-y-auto pr-1">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div>
-                <p className="text-[10px] tracking-[0.22em] text-[#c8a04e] uppercase">
-                  TIER SPECIFICATION & FIT
-                </p>
-                <h2 className="text-lg font-thin tracking-[0.2em] text-white uppercase mt-0.5">
-                  {activeTier.name}
-                </h2>
-              </div>
-              <div className="text-right">
-                <p className="text-sm font-light text-white">
-                  {formatMoney(activeTier.monthlyUsd, currency, billing)}
-                  <span className="text-[10px] text-white/50">
-                    {billing === 'monthly' ? '/mo' : '/yr'}
-                  </span>
-                </p>
-                <p className="text-[10px] text-white/45 uppercase tracking-wider">
-                  {activeTier.slaLevel}
-                </p>
+        {/* RIGHT 35% (4 cols): Sticky Floater + Freestanding Next Step & Contract Note */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
+          {/* Bordered Floater Card */}
+          <div className="border border-white/15 bg-[#0b0a12] p-6 space-y-6">
+            {/* Primary Selection First, Price Directly Underneath */}
+            <div className="border-b border-white/10 pb-5">
+              <p className="text-[10px] tracking-[0.22em] text-[#c8a04e] uppercase mb-1">
+                SELECTED FOUNDATION
+              </p>
+              <h2 className="text-2xl font-thin tracking-[0.2em] text-white uppercase">
+                {activeTier.name}
+              </h2>
+              <div className="mt-2.5 flex items-baseline">
+                <span className="text-[32px] leading-none font-light text-white tracking-tight">
+                  {formatMoney(activeTier.monthlyUsd, currency, activeBilling)}
+                </span>
+                <span className="text-xs text-white/50 ml-1.5">
+                  {activeBilling === 'monthly' ? '/mo' : '/yr'}
+                </span>
               </div>
             </div>
 
-            {/* Key Envelope Specs */}
-            <div className="grid grid-cols-2 gap-y-2 text-xs font-light border-b border-white/10 pb-3">
-              <span className="text-white/50">Requests / mo</span>
-              <span className="text-right text-white">{activeTier.requestsPerMo}</span>
-
-              <span className="text-white/50">Token volume / mo</span>
-              <span className="text-right text-white">{activeTier.tokensPerMo}</span>
-
-              <span className="text-white/50">Registry checks / mo</span>
-              <span className="text-right text-white">{activeTier.registryChecksPerMo}</span>
-
-              <span className="text-white/50">Evidentiary floor</span>
-              <span className="text-right text-white">{activeTier.retentionLabel}</span>
+            {/* Required Full-Width MONTHLY | ANNUAL (-17%) Band */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase">
+                <span className="text-white/60">BILLING CADENCE (REQUIRED)</span>
+                {cadenceError && (
+                  <span className="text-[#c8a04e]">SELECT MONTHLY OR ANNUAL</span>
+                )}
+              </div>
+              <div className="grid grid-cols-2 w-full gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectBilling('monthly')}
+                  className={`w-full py-2.5 px-3 border text-[11px] tracking-[0.18em] uppercase transition-colors ${
+                    billing === 'monthly'
+                      ? 'border-[#c8a04e] text-[#c8a04e] bg-[#c8a04e]/10'
+                      : 'border-white text-white bg-transparent hover:border-white/75'
+                  }`}
+                >
+                  MONTHLY
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectBilling('annual')}
+                  className={`w-full py-2.5 px-3 border text-[11px] tracking-[0.18em] uppercase transition-colors ${
+                    billing === 'annual'
+                      ? 'border-[#c8a04e] text-[#c8a04e] bg-[#c8a04e]/10'
+                      : 'border-white text-white bg-transparent hover:border-white/75'
+                  }`}
+                >
+                  ANNUAL (-17%)
+                </button>
+              </div>
             </div>
 
-            {/* Less Than / More Than Decision Guidance */}
-            <div className="space-y-2.5 text-xs font-light">
-              <div className="p-3 border border-white/10 bg-black/40">
+            {/* If You Do Less / More Than This */}
+            <div className="space-y-3 text-xs font-light">
+              <div className="p-3.5 border border-white/10 bg-black/40">
                 <p className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1">
                   IF YOU DO LESS THAN THIS
                 </p>
                 <p className="text-white/75 leading-relaxed">{activeTier.lessThanRule}</p>
               </div>
 
-              <div className="p-3 border border-white/10 bg-black/40">
+              <div className="p-3.5 border border-white/10 bg-black/40">
                 <p className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1">
                   IF YOU DO MORE THAN THIS
                 </p>
@@ -214,24 +222,50 @@ export default function PlansStepOnePage() {
               </div>
             </div>
 
-            <p className="text-[11px] font-light text-white/55 leading-relaxed">
+            {/* Reframed Prominent Tier Specifications */}
+            <div className="pt-2 border-t border-white/15">
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-[11px] tracking-[0.22em] text-[#c8a04e] uppercase font-medium">
+                  TIER SPECIFICATIONS
+                </p>
+                <span className="text-[10px] tracking-[0.16em] text-white/55 uppercase">
+                  {activeTier.slaLevel}
+                </span>
+              </div>
+              <dl className="grid grid-cols-2 gap-y-3 gap-x-3 text-xs">
+                <dt className="text-white/55 font-light">Requests / mo</dt>
+                <dd className="text-right text-white font-normal">{activeTier.requestsPerMo}</dd>
+
+                <dt className="text-white/55 font-light">Token volume / mo</dt>
+                <dd className="text-right text-white font-normal">{activeTier.tokensPerMo}</dd>
+
+                <dt className="text-white/55 font-light">Registry checks / mo</dt>
+                <dd className="text-right text-white font-normal">{activeTier.registryChecksPerMo}</dd>
+
+                <dt className="text-white/55 font-light">Evidentiary floor</dt>
+                <dd className="text-right text-white font-normal">{activeTier.retentionLabel}</dd>
+              </dl>
+            </div>
+          </div>
+
+          {/* Freestanding Below-Floater Next Step, Gold Action & Contract Note */}
+          <div className="space-y-4 px-1">
+            <p className="text-xs font-light text-white/65 leading-relaxed">
               Next step: configure real-time <span className="text-white">Clearance</span> edge
               enforcement, <span className="text-white">Tribunal</span> agent runtime guards (including
               Tribunal 2 & 3 late-stage beta), and <span className="text-white">Forensic</span>{' '}
               discovery modules.
             </p>
-          </div>
 
-          <div className="pt-4 border-t border-white/10 space-y-2.5">
             <button
               type="button"
               onClick={() => handleContinue(selectedTierId)}
-              className="w-full py-3 px-4 border border-[#c8a04e] bg-[#c8a04e] text-[#090909] text-xs tracking-[0.22em] uppercase hover:bg-transparent hover:text-[#c8a04e] transition-colors"
+              className="w-full py-3.5 px-4 border border-[#c8a04e] bg-[#c8a04e] text-[#090909] text-xs tracking-[0.22em] uppercase font-medium hover:bg-transparent hover:text-[#c8a04e] transition-colors"
             >
-              CONTINUE WITH {selectedTierId.toUpperCase()} →
+              CONTINUE TO CAPABILITIES · {selectedTierId.toUpperCase()} →
             </button>
 
-            <div className="flex items-center justify-between text-[10px] tracking-[0.16em] text-white/55 uppercase pt-1">
+            <div className="flex items-center justify-between text-[10px] tracking-[0.16em] text-white/55 uppercase">
               <Link href="/early-access" className="hover:text-[#c8a04e] transition-colors">
                 10-DAY SANDBOX ($0)
               </Link>
@@ -242,16 +276,13 @@ export default function PlansStepOnePage() {
                 PARTNER & RESELLER TRACKS →
               </Link>
             </div>
+
+            <p className="pt-3 border-t border-white/10 text-[10px] text-white/45 font-light leading-relaxed">
+              All contracts, invoices, and payments are denominated and settled in United States Dollars
+              (USD). Local currency figures are indicative estimates.
+            </p>
           </div>
         </div>
-      </div>
-
-      {/* Subtle Bottom Legal / FX Footnote */}
-      <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between text-[10px] text-white/45 font-light">
-        <span>
-          All contracts, invoices, and payments are denominated and settled in United States Dollars (USD). Local currency figures are indicative estimates.
-        </span>
-        <span>© 2026 CIVITAS GROUP LLC d/b/a EXFCT</span>
       </div>
     </div>
   );
