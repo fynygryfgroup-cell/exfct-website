@@ -29,7 +29,7 @@ const sidebarLinks: SidebarLink[] = [
   { label: "Vanguard", href: "/vanguard", icon: <Users size={18} strokeWidth={1.5} /> },
   { label: "Pricing", href: "/plans", icon: <BarChart3 size={18} strokeWidth={1.5} /> },
   { label: "Verticals", href: "/verticals", icon: <Building2 size={18} strokeWidth={1.5} /> },
-  { label: "Why RTFCT", href: "/why-rtfct", icon: <HelpCircle size={18} strokeWidth={1.5} /> },
+  { label: "Why EXFCT", href: "/why-exfct", icon: <HelpCircle size={18} strokeWidth={1.5} /> },
   { label: "Coverage", href: "/coverage", icon: <Shield size={18} strokeWidth={1.5} /> },
 ]
 

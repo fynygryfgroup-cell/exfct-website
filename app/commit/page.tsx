@@ -251,7 +251,7 @@ function CommitOrderContent() {
                     02 — MODULAR ADD-ONS
                   </p>
                   <label className="flex items-center justify-between text-xs font-light text-white/85 cursor-pointer">
-                    <span>Clearance (+) Perimeter Gateway</span>
+                    <span>Clearance (+) Perimeter Clearance Gateway</span>
                     <input
                       type="checkbox"
                       checked={clearance}
@@ -410,7 +410,7 @@ function CommitOrderContent() {
               <span className="text-white">{tier.vltLevel}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-white/50">Clearance (+) Gateway</span>
+              <span className="text-white/50">Clearance (+) Clearance Gateway</span>
               <span className="text-white">
                 {effectiveClearance
                   ? `Active (+$${tier.clearanceMonthlyUsd?.toLocaleString()}/mo)`

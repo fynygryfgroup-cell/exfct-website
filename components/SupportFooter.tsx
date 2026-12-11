@@ -32,7 +32,7 @@ export default function SupportFooter({ source }: { source: string }) {
   }
 
   const mailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "RTFCT — Technical Inquiry",
+    "EXFCT — Technical Inquiry",
   )}&body=${encodeURIComponent(`Email: ${email}\n\n${message}`)}`
 
   return (

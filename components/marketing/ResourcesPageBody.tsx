@@ -56,7 +56,7 @@ const v1ReferenceDocs = [
   },
   {
     category: "V1 REFERENCE SPEC · INTEGRATION",
-    title: "Base-URL Gateway Integration",
+    title: "Base-URL Clearance Gateway Integration",
     summary:
       "Drop-in reverse-proxy integration for OpenAI-compatible SDKs using the canonical EXFCT gateway endpoint and standard x-exfct-* response telemetry headers.",
     details: [
@@ -116,7 +116,7 @@ export default function ResourcesPageBody() {
     abortRef.current = new AbortController()
     const timeout = setTimeout(() => abortRef.current?.abort(), 10000)
     try {
-      const res = await fetch(`${webhookUrl}/rtfct-subscribe`, {
+      const res = await fetch(`${webhookUrl}/exfct-subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

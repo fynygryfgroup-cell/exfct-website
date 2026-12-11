@@ -3,8 +3,8 @@ import ProductDossier from '@/components/ProductDossier'
 import ProductDemandAction from '@/components/ProductDemandAction'
 
 export const metadata: Metadata = {
-  title: "Boundary — Universal Device Boundary Protocol — RTFCT",
-  description: "UDBP extends the rtfct standard to mobile, IoT, and edge devices. Offline-first. Queue and sync.",
+  title: "Boundary — Universal Device Boundary Protocol — EXFCT",
+  description: "UDBP extends the exfct standard to mobile, IoT, and edge devices. Offline-first. Queue and sync.",
 }
 
 export default function ProductBoundaryPage() {
@@ -13,12 +13,12 @@ export default function ProductBoundaryPage() {
       subtitle="Edge & Mobile Boundary Protocol"
       title="Universal Device Boundary Protocol"
       statusLabel="Roadmap"
-      whatItIs="Extend the rtfct standard to mobile, IoT, and edge devices. Offline-first. Queue and sync."
+      whatItIs="Extend the exfct standard to mobile, IoT, and edge devices. Offline-first. Queue and sync."
       overview={
         <p>
           AI execution is moving beyond centralized cloud data centers. It resides in mobile phones,
           connected automobiles, bedside medical equipment, and automated factory floors. UDBP
-          extends the rtfct standard to every edge node. Mobile applications, IoT sensor arrays, and
+          extends the exfct standard to every edge node. Mobile applications, IoT sensor arrays, and
           autonomous machines generate local rtfcts and file them to VLT. Built offline-first, UDBP
           queues records locally and synchronizes upon reconnection without degrading the
           cryptographic standard.
@@ -43,7 +43,7 @@ export default function ProductBoundaryPage() {
         },
         {
           term: 'Uncompromised Cryptographic Standard',
-          body: 'Identical rtfct structure and SHA3-256 hash-chaining used across both edge nodes and cloud data centers.',
+          body: 'Identical exfct structure and SHA3-256 hash-chaining used across both edge nodes and cloud data centers.',
         },
       ]}
       useCases={{

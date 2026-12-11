@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const webinar = getWebinar(slug)
   if (!webinar) return {}
   return {
-    title: `${webinar.title} — Webinars — RTFCT`,
+    title: `${webinar.title} — Webinars — EXFCT`,
     description: webinar.subtitle,
   }
 }

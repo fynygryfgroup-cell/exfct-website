@@ -2,9 +2,9 @@ import type { ReactNode } from "react"
 import { InfoPage } from '@/components/templates'
 
 /**
- * Prague Architecture legal document primitives for rtfct-website.
+ * Prague Architecture legal document primitives for exfct-website.
  *
- * Canonical legal copy is ported verbatim from the legacy rtfct-vlt site; these
+ * Canonical legal copy is ported verbatim from the legacy exfct-vlt site; these
  * primitives render it inside the site's 4-frame chrome using Montserrat only
  * (no Times New Roman / Courier New) per the July 6, 2026 typography canon.
  */

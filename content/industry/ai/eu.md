@@ -21,17 +21,17 @@ Here’s what you need to **prove compliance**:
 
 Fail on **any** of these, and you’re looking at **fines up to €15M or 3%—or being banned from the EU market entirely**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **EU AI Act compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **EU AI Act compliance**. Here’s how we protect you:
 
-**Sovereign Vault** ensures your **AI data stays in EU-based infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces **EU AI Act policies in real time**, so every AI decision is **logged, explainable, and reviewable**. And **Forge**? That’s your **tamper-proof evidence** that you’ve met **every EU AI Act requirement**.
+**VLT** ensures your **AI data stays in EU-based infrastructure**, so you reduce your exposure to **cross-border violations**. **Clearance** enforces **EU AI Act policies in real time**, so every AI decision is **logged, explainable, and reviewable**. And **VLT**? That’s your **tamper-proof evidence** that you’ve met **every EU AI Act requirement**.
 
-No more **hoping** your AI is compliant. With RTFCT, you **prove** it.
+No more **hoping** your AI is compliant. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | No risk assessments → **€15M fines** | Automated compliance → **Full coverage** |
 | Manual logs → **Human error risk** | Immutable audit trails → **Zero gaps** |

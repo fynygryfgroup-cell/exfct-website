@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-// RTFCT text wordmark, rendered as live Montserrat text (variable font) so the
+// EXFCT text wordmark, rendered as live Montserrat text (variable font) so the
 // letterforms are consistent everywhere the mark appears — chrome, slider, etc.
 //
 // The wordmark uses a canonical set of graduated per-letter weights that is
@@ -27,7 +27,7 @@ export default function Wordmark({ className = '', style, color = '#FFFFFF' }: W
   return (
     <span
       role="img"
-      aria-label="RTFCT"
+      aria-label="EXFCT"
       className={className}
       style={{
         display: 'inline-flex',

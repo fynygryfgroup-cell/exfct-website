@@ -21,7 +21,7 @@ Cryptography in AI compliance must provide:
 - Immutability: Records must be tamper-proof and unalterable after creation.
 - Timestamping: All interactions must be time-stamped using a trusted source (e.g., NIST time servers).
 - Hash-Chaining: Each event must be cryptographically linked to the previous event, creating a tamper-proof ledger.
-- Retention: Records must be retained for the legally required duration (e.g., 6 years for HIPAA compliance documentation; a 6-month minimum for EU AI Act logs under Articles 19 and 26(6), which RTFCT exceeds with 1,095-day retention).
+- Retention: Records must be retained for the legally required duration (e.g., 6 years for HIPAA compliance documentation; a 6-month minimum for EU AI Act logs under Articles 19 and 26(6), which EXFCT exceeds with 1,095-day retention).
 
 ## COMMON FAILURE MODES
 
@@ -32,9 +32,9 @@ Traditional logging systems fail due to:
 - Incomplete Records: Logs that do not capture all interactions (e.g., inputs, outputs, policy decisions) are insufficient.
 - Retention Gaps: Systems that purge logs before the legal retention period expires violate regulatory requirements.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Forge layer uses cryptography to ensure compliance:
+EXFCT’s VLT layer uses cryptography to ensure compliance:
 
 - Immutable Audit Trails: All AI interactions are cryptographically logged and hash-chained for 1,095 days.
 - Trusted Timestamping: Events are timestamped using NIST-approved time sources.

@@ -18,7 +18,7 @@ const toPlan = (t: RecordTier) => ({
   base: t.base,
   name: t.name,
   fit: t.fit,
-  clearance: t.interceptor,
+  clearance: t.clearance,
   yearly: { code: planCode(t.base, "yearly"), amount: t.yearly },
   monthly: { code: planCode(t.base, "monthly"), amount: t.monthly },
   quotas: { recordRequests: t.includedRequests, tokens: t.includedTokens, recordOveragePer1k: t.overagePer1k },

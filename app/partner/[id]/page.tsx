@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params
   const partner = PARTNERS[id]
   return {
-    title: partner ? `RTFCT × ${partner.name} — Founder Pass` : "RTFCT Founder Pass",
+    title: partner ? `EXFCT × ${partner.name} — Founder Pass` : "EXFCT Founder Pass",
     robots: { index: false, follow: false },
   }
 }
@@ -38,7 +38,7 @@ export default async function PartnerLandingPage({ params }: { params: Promise<{
 
   return (
     <main className="min-h-full bg-[#050505] text-white font-montserrat">
-      <PageBanner size="info" eyebrow={`RTFCT × ${partner.name}`} title={`The forensic layer for ${partner.name} builders.`} />
+      <PageBanner size="info" eyebrow={`EXFCT × ${partner.name}`} title={`The forensic layer for ${partner.name} builders.`} />
       <section className="px-6 lg:px-20 py-16 max-w-3xl mx-auto text-center">
         
         

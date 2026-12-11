@@ -9,7 +9,7 @@ export default function ProductPage() {
         size="section"
         eyebrow="The EXFCT Platform"
         title="The infrastructure that makes AI accountability real"
-        tagline="Gateway capture · Verified ledger · Tamper-evident artifacts"
+        tagline="Clearance Gateway capture · Verified ledger · Tamper-evident artifacts"
         actions={
           <>
             <Button href="#suite">Review the full suite</Button>

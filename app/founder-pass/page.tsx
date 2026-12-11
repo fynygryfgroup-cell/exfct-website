@@ -89,7 +89,7 @@ function FounderPassForm() {
           <div className="p-8" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
             <p className="text-lg" style={{ color: GOLD }}>Founder Pass activated.</p>
             <p className="text-sm text-[#F0F0F0]/80 mt-3">
-              Clearance access will unlock when the Sovereign Gate opens (5 Sovereign Vault clients).
+              Clearance access will unlock when the Sovereign Gate opens (5 VLT clients).
             </p>
           </div>
         ) : (

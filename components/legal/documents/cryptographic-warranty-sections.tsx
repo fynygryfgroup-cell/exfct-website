@@ -72,7 +72,7 @@ export function CryptographicWarrantySections(props: { primitives: LegalPrimitiv
         <LeadH2>Critical enterprise distinction: Scope of cryptographic warranty</LeadH2>
         <DocP>
           <Strong>Please Note:</Strong> This Cryptographic Integrity &amp; Verification Warranty applies to records
-          sealed within the EXFCT VLT (Verified Ledger Technology) across Record, Clearance, and Tribunal deployments
+          sealed within the EXFCT VLT (Verified Ledger Trail) across Record, Clearance, and Tribunal deployments
           governed by an executed EXFCT Master Services Agreement (&quot;MSA&quot;) and Order Form with CIVITAS GROUP
           LLC, a Delaware limited liability company doing business as EXFCT (&quot;CIVITAS&quot;).
         </DocP>

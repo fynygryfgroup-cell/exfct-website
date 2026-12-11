@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
-  title: "United Kingdom — A Multi-Regulator Approach | RTFCT",
-  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. RTFCT unifies compliance across all of them.",
+  title: "United Kingdom — A Multi-Regulator Approach | EXFCT",
+  description: "The UK's decentralized AI regulatory framework relies on existing regulators (ICO, FCA, CMA) to enforce sector-specific rules. EXFCT unifies compliance across all of them.",
 };
 
 const UK_REGULATORS = [
@@ -190,12 +190,12 @@ export default function JurisdictionsUnitedKingdomPage() {
             EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The UK’s multi-regulator approach is complex, but RTFCT simplifies compliance. Our structural layer
+            The UK’s multi-regulator approach is complex, but EXFCT simplifies compliance. Our structural layer
             automatically adapts to sector-specific rules—whether you’re dealing with the ICO, FCA, or CMA—so
             you can deploy AI with confidence.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re ahead of the curve.
+            With EXFCT, you’re not just compliant—you’re ahead of the curve.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

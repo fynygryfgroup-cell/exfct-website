@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'SuperMenu — RTFCT',
-  description: 'The complete RTFCT site index: every surface, in one place.',
+  title: 'SuperMenu — EXFCT',
+  description: 'The complete EXFCT site index: every surface, in one place.',
 }
 
 const GOLD = '#C9A227'
@@ -15,7 +15,7 @@ const GROUPS: { heading: string; links: { label: string; href: string }[] }[] = 
     links: [
       { label: 'Product Overview', href: '/product' },
       { label: 'Vision — Today & Tomorrow', href: '/vision' },
-      { label: 'RTFCT', href: '/product/rtfct' },
+      { label: 'EXFCT', href: '/product/exfct' },
       { label: 'VLT', href: '/product/vlt' },
       { label: 'Clearance', href: '/product/clearance' },
       { label: 'Roadmap 2 — Boundary', href: '/product/roadmap-2-boundary' },
@@ -93,7 +93,7 @@ export default function SuperMenuPage() {
         
         
         <p className="mx-auto text-center text-lg font-normal text-white/70 max-w-3xl leading-relaxed">
-          Every surface on rtfct.net, in one place. No anchors, no hidden routes.
+          Every surface on exfct.net, in one place. No anchors, no hidden routes.
         </p>
       </section>
 

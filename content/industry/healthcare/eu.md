@@ -13,21 +13,21 @@ And here is what most organizations miss: **It is not just about the fines.** It
 
 ## Why This Matters Now
 
-The EU AI Act is **already in force** for prohibited AI practices (since February 2025). **High-risk obligations**—including healthcare AI under Annex III—take effect **August 2, 2026**. The **EDPB** has designated healthcare AI as a **priority enforcement area**. And the **European Medicines Agency (EMA)** is developing **AI-specific pharmacovigilance requirements** that will layer on top of existing frameworks.
+The EU AI Act is **already in force** for prohibited AI practices (since February 2025). **High-risk obligations**—including healthcare AI under Annex III—take effect **December 2, 2027** ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)), with Annex I medical-device AI following on **August 2, 2028**. The **EDPB** has issued opinions on AI models and GDPR processing and coordinates member-state enforcement, while the **European Medicines Agency (EMA)** has published a reflection paper on AI in the medicinal product lifecycle.
 
 If you think you can **wait for clarity**, you are already behind. The EU does not offer grace periods for structural non-compliance.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the only platform architected for EU healthcare AI compliance from the ground up. Here is how:
+EXFCT is the only platform architected for EU healthcare AI compliance from the ground up. Here is how:
 
-**VLT** isolates your health data processing in **EU-based infrastructure**, ensuring technical and organizational measures that satisfy **Article 32 GDPR** and **Article 10 EU AI Act** data governance requirements. **Clearance** enforces your **GDPR purpose limitation and EU AI Act risk management policies at inference time**, blocking unauthorized processing before it occurs. And **rtfct** provides **immutable, cryptographic proof** of every conformity assessment, risk mitigation, and audit trail—**admissible before any EU national regulator or court**.
+**VLT** isolates your health data processing in **EU-based infrastructure**, ensuring technical and organizational measures that satisfy **Article 32 GDPR** and **Article 10 EU AI Act** data governance requirements. **Clearance** enforces your **GDPR purpose limitation and EU AI Act risk management policies at inference time**, blocking unauthorized processing before it occurs. And **exfct** provides **immutable, cryptographic proof** of every conformity assessment, risk mitigation, and audit trail—**admissible before any EU national regulator or court**.
 
-No more hoping your documentation is sufficient. With RTFCT, you **prove** it.
+No more hoping your documentation is sufficient. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Missing conformity documentation → **CE marking denial** | Immutable conformity logs → **Market access preserved** |
 | Reactive DPIA → **Deployment blocks** | Proactive Article 35 compliance → **Competitive advantage** |

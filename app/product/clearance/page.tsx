@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "Clearance — Inference-Time Enforcement — RTFCT",
+  title: "Clearance — Inference-Time Enforcement — EXFCT",
   description: "The go/no-go engine. Clearance evaluates every AI interaction at inference time. Block, quarantine, or alert.",
 }
 
@@ -16,7 +16,7 @@ export default function ProductInterceptorPage() {
   return (
     <ProductDossier
       subtitle="Inference-Time Enforcement"
-      title="RTFCT Clearance"
+      title="EXFCT Clearance"
       statusLabel="Available"
       whatItIs="The go/no-go engine. Evaluates every AI interaction at the point of generation before the response reaches the user."
       overview={
@@ -46,8 +46,8 @@ export default function ProductInterceptorPage() {
           body: 'Immediate automated execution — block payload, quarantine for review, or generate alert — without human intervention delays.',
         },
         {
-          term: 'Hosted Edge Gateway',
-          body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the RTFCT gateway on the way to your model provider.',
+          term: 'Hosted Edge Clearance Gateway',
+          body: 'Runs as an OpenAI-compatible gateway on Cloudflare’s edge network. Integration is a base-URL change; requests pass through the EXFCT gateway on the way to your model provider.',
         },
       ]}
       callout={{
@@ -64,7 +64,7 @@ export default function ProductInterceptorPage() {
             </div>
             <div>
               <dt className="uppercase tracking-[0.15em] text-white text-sm">Block</dt>
-              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on RTFCT’s own AI workforce.</dd>
+              <dd>Violations are stopped. A blocked prompt never reaches the model; a blocked answer never reaches the user. Sensitive data (SSNs, card numbers, medical record numbers, secrets) can be redacted instead of blocked. Running in blocking mode on EXFCT’s own AI workforce.</dd>
             </div>
             <p className="text-white/50 text-sm">Modes are set per rule, so one deployment can watch some policies, hold others for review, and block the rest. Every decision is sealed as evidence in all three.</p>
           </dl>
@@ -128,7 +128,7 @@ export default function ProductInterceptorPage() {
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-8">
             <li>
               <strong className="font-normal text-white">Pre-configured EU Policy Packs:</strong>{' '}
-              GDPR, AI Act Annex I/III, ePrivacy.
+              GDPR, AI Act Annex III, ePrivacy.
             </li>
             <li>
               <strong className="font-normal text-white">Jurisdiction-Aware Retention:</strong>{' '}
@@ -139,7 +139,7 @@ export default function ProductInterceptorPage() {
               Exports in EU-compliant formats (PDF/JSON with embedded hashes).
             </li>
             <li>
-              <strong className="font-normal text-white">Edge Gateway:</strong> Hosted on
+              <strong className="font-normal text-white">Edge Clearance Gateway:</strong> Hosted on
               Cloudflare’s network; no software to install in your infrastructure.
             </li>
           </ul>
@@ -150,11 +150,11 @@ export default function ProductInterceptorPage() {
           <ul className="text-sm font-normal text-white/70 leading-relaxed list-disc pl-5 space-y-2 mb-10">
             <li>
               <strong className="font-normal text-white">High-Risk AI Systems:</strong> Enforce
-              Article 6 (risk management) and Article 10 (data governance).
+              Article 9 (risk management) and Article 10 (data governance).
             </li>
             <li>
               <strong className="font-normal text-white">Transparency Obligations:</strong>{' '}
-              Automate Article 13 (transparency to users) and Article 50 (disclosure to
+              Automate Article 13 (transparency and information to deployers) and Article 50 (disclosure to persons interacting with AI
               authorities).
             </li>
             <li>

@@ -33,9 +33,9 @@ Organizations encounter the following gaps:
 - Gap Analyses: Without automated tools, organizations miss critical compliance gaps.
 - Training Gaps: Employees and vendors unaware of new requirements increase risk.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
+EXFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 
 - Regulatory Feed: Real-time updates on new laws, enforcement actions, and guidance.
 - Gap Analysis Tools: Automated assessments to identify missing controls.
@@ -45,7 +45,7 @@ RTFCT’s Monthly Regulatory Roundup helps organizations stay ahead through:
 July 2026 Updates:
 
 - Colorado SB 26-189 (ADMT): Effective January 1, 2027.
-- EU AI Act: Enforcement begins for high-risk AI systems.
+- EU AI Act: High-risk enforcement is scheduled for December 2, 2027 (deferred by Regulation (EU) 2026/1744).
 - FTC Guidance: New rules for AI transparency and bias mitigation.
 - HHS Audits: Expanded to include AI systems in healthcare.
 

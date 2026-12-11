@@ -29,9 +29,9 @@ Traditional logging systems fail due to:
 - Lack of Context: Logs that do not capture inputs, outputs, and decision rationale are insufficient for compliance.
 - Retention Gaps: Systems that purge logs before the legal retention period expires violate regulatory requirements.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Forge layer provides immutable audit trails through:
+EXFCT’s VLT layer provides immutable audit trails through:
 
 - Cryptographic Hashing: Each event is hash-chained to the previous event, creating a tamper-proof ledger.
 - Trusted Timestamping: All events are timestamped using NIST-approved time sources.

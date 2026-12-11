@@ -34,14 +34,14 @@ Enterprises encounter the following gaps:
 - Black-Box AI: Systems lacking explainability or audit trails cannot prove compliance.
 - Cross-Border Risks: Global operations expose enterprises to conflicting regulatory requirements.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s Enterprise AI Compliance Checklist is built on its four-layer architecture:
+EXFCT’s Enterprise AI Compliance Checklist is built on its four-layer architecture:
 
-- Forge: Immutable audit trails for all AI interactions.
+- VLT: Immutable audit trails for all AI interactions.
 - Clearance: Real-time policy enforcement to prevent violations.
-- Sovereign Vault: Jurisdiction-specific data storage to ensure compliance.
-- Gateway: Unified compliance dashboard for audits and reporting.
+- VLT: Jurisdiction-specific data storage to ensure compliance.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 Checklist Items:
 

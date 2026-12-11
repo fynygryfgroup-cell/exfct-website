@@ -126,7 +126,7 @@ export function MasterServicesAgreementSections(props: { primitives: LegalPrimit
         </DocP>
         <ul className="list-disc space-y-2 pl-6 text-prague-bone/80">
           <li>
-            <Strong>(a) &quot;VLT&quot; (Verified Ledger Technology):</Strong> CIVITAS&apos;s append-only, SHA3-256
+            <Strong>(a) &quot;VLT&quot; (Verified Ledger Trail):</Strong> CIVITAS&apos;s append-only, SHA3-256
             cryptographically sealed, Ed25519-signed evidentiary storage substrate and per-tenant Merkle attestation
             engine;
           </li>

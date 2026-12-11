@@ -3,20 +3,20 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Sign In — RTFCT",
-  description: "Sign in to the RTFCT control plane, or apply for a Founder Pass.",
+  title: "Sign In — EXFCT",
+  description: "Sign in to the EXFCT control plane, or apply for a Founder Pass.",
 }
 
 export default function LoginPage(): JSX.Element {
   return (
     <main className="bg-prague-obsidian font-montserrat text-prague-bone">
-      <PageBanner size="info" eyebrow={"Sign In"} title={"Sign in to RTFCT"} />
+      <PageBanner size="info" eyebrow={"Sign In"} title={"Sign in to EXFCT"} />
       <section className="min-h-[60vh] flex flex-col justify-center items-center px-8 lg:px-20 py-20 text-center">
         <div className="max-w-xl mx-auto">
           
           
           <p className="mx-auto text-center text-prague-bone/70 leading-[1.7] mb-4">
-            Single sign-on to the RTFCT control plane is provisioned for licensed operators to
+            Single sign-on to the EXFCT control plane is provisioned for licensed operators to
             manage vaults, policy waves, and evidentiary exports.
           </p>
           <p className="text-prague-bone/70 leading-[1.7] mb-10">

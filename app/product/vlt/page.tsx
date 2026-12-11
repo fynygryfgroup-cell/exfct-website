@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import ProductDossier from '@/components/ProductDossier'
 
 export const metadata: Metadata = {
-  title: "VLT — The Vault — RTFCT",
+  title: "VLT — The Vault — EXFCT",
   description: "Hash-chained, time-locked, geographically distributed preservation with jurisdiction-aware retention.",
 }
 
@@ -15,7 +15,7 @@ export default function ProductVltPage() {
       overview={
         <p>
           Records are only as good as the vault that holds them. VLT is a hash-chained, time-locked,
-          and geographically distributed preservation substrate. Every rtfct filed into VLT is
+          and geographically distributed preservation substrate. Every exfct filed into VLT is
           cryptographically linked to the entry preceding it, creating an unbroken chain of custody.
           Every retention window is jurisdiction-aware and dynamically calculated: 1,095 days meets or
           exceeds most current AI-specific retention floors and extends where longer windows apply. Self-signed attestations are generated automatically

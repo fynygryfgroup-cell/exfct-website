@@ -15,17 +15,17 @@ The EU is **not messing around**. In 2024, a **Dutch law firm was fined €1.2M*
 
 But here’s the **bigger risk**: **Legal professional privilege**. If your AI tools **process client data without proper safeguards**, you could **waive privilege**—meaning **your clients’ confidential information** could be **discoverable in litigation**. And once that happens, **your firm’s reputation is toast**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **EU legal compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **EU legal compliance**. Here’s how we protect you:
 
-**Sovereign Vault** ensures your **client data stays in EU-based infrastructure**, so you reduce your exposure to **GDPR violations or privilege waivers**. **Clearance** enforces **GDPR and privilege policies in real time**, so every AI interaction is **logged, encrypted, and protected**. And **Forge**? That’s your **tamper-proof evidence** that you’ve **preserved privilege**—no matter what.
+**VLT** ensures your **client data stays in EU-based infrastructure**, so you reduce your exposure to **GDPR violations or privilege waivers**. **Clearance** enforces **GDPR and privilege policies in real time**, so every AI interaction is **logged, encrypted, and protected**. And **VLT**? That’s your **tamper-proof evidence** that you’ve **preserved privilege**—no matter what.
 
-No more **hoping** your AI is GDPR-compliant. With RTFCT, you **prove** it.
+No more **hoping** your AI is GDPR-compliant. With EXFCT, you **prove** it.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | GDPR violations → **€20M fines** | EU data residency → **Full compliance** |
 | Privilege waivers → **Lost clients + cases** | Encrypted logs → **Privilege preserved** |

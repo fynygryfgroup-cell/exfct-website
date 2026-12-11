@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const vertical = getVertical(slug)
   if (!vertical) return {}
   return {
-    title: `${vertical.name} — Industry — RTFCT`,
+    title: `${vertical.name} — Industry — EXFCT`,
     description: vertical.summary,
   }
 }

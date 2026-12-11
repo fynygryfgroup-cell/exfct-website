@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
-  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | RTFCT",
-  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. RTFCT unifies compliance across all of them.",
+  title: "Global Patchwork — Navigating Multi-Layered AI Regulation | EXFCT",
+  description: "AI regulation operates across municipal, state, national, international, and multilateral levels. EXFCT unifies compliance across all of them.",
 };
 
 const REGULATION_LEVELS = [
@@ -19,14 +19,14 @@ const REGULATION_LEVELS = [
         penalty: "$500 first violation • $1,500 subsequent",
       },
       {
-        name: "Chicago Municipal Code",
+        name: "Illinois AI Video Interview Act (820 ILCS 42)",
         description: "Requires consent and disclosures for AI video interview analysis.",
         penalty: "Statutory damages + class-action exposure",
       },
       {
         name: "San Francisco Facial Recognition Ban",
         description: "Prohibits municipal use of facial recognition and imposes transparency requirements for commercial AI.",
-        penalty: "Up to $10,000 per violation",
+        penalty: "Prohibits municipal use; no commercial penalty provision",
       },
     ],
   },
@@ -47,7 +47,7 @@ const REGULATION_LEVELS = [
       {
         name: "Texas TRAIGA",
         description: "Prohibits AI models designed to induce self-harm, deceive voters, or systematically discriminate.",
-        penalty: "Up to $10,000 per infraction",
+        penalty: "Up to $10,000–$200,000 per violation (HB 149)",
       },
     ],
   },
@@ -58,15 +58,15 @@ const REGULATION_LEVELS = [
       {
         name: "Executive Order 14409",
         description: "Establishes a federal framework for AI safety, security, and trustworthiness, including a voluntary 30-day pre-release review for covered frontier models.",
-        penalty: "Loss of federal contracts + debarment",
+        penalty: "Voluntary framework; non-participation carries no direct penalty, though federal procurement standards apply separately",
       },
       {
         name: "FTC Act (Section 5)",
         description: "Prosecutes 'unfair or deceptive practices' related to AI, including bias, unauthorized data scraping, and deepfakes.",
-        penalty: "Up to $53,088 per violation (16 CFR 1.98) + algorithmic disgorgement",
+        penalty: "Up to $53,088 per violation for rule violations (16 CFR 1.98); Section 5 actions typically result in consent orders and consumer redress + algorithmic disgorgement",
       },
       {
-        name: "EEOC Algorithmic Accountability",
+        name: "EEOC Title VII AI Enforcement",
         description: "Enforces Title VII against employers using AI hiring tools that result in disparate impact.",
         penalty: "Back pay + compensatory/punitive damages",
       },
@@ -105,7 +105,7 @@ const REGULATION_LEVELS = [
       {
         name: "UN AI Resolution",
         description: "Global consensus resolution calling for safe, secure, and trustworthy AI development.",
-        penalty: "Diplomatic pressure + trade restrictions",
+        penalty: "Non-binding; shapes diplomatic expectations and future treaty work",
       },
       {
         name: "OECD AI Principles",
@@ -222,12 +222,12 @@ export default function JurisdictionsGlobalPatchworkPage() {
             EXFCT Covers Every Jurisdiction, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            The global AI patchwork is complex, but RTFCT simplifies compliance. Our structural layer
+            The global AI patchwork is complex, but EXFCT simplifies compliance. Our structural layer
             automatically enforces the strictest common denominator across all jurisdictions—so you
             can deploy AI anywhere, without fear of regulatory or social calamities.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            With RTFCT, you’re not just compliant—you’re future-proof.
+            With EXFCT, you’re not just compliant—you’re future-proof.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

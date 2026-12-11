@@ -4,9 +4,9 @@ import { ResourceCard, ResourceHeader } from '@/components/resources/ResourceChr
 import { formatDate, getWhitepapers, readingMinutes } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Whitepapers — Resources — RTFCT',
+  title: 'Whitepapers — Resources — EXFCT',
   description:
-    'RTFCT whitepapers on regulatory theatre, the cost of inaction, inference-time enforcement, and the structural compliance imperative.',
+    'EXFCT whitepapers on regulatory theatre, the cost of inaction, inference-time enforcement, and the structural compliance imperative.',
 }
 
 export default function WhitepapersIndexPage() {

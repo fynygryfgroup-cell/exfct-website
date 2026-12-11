@@ -32,13 +32,13 @@ Law firms and their clients encounter the following eDiscovery gaps:
 - Lack of Searchability: AI-generated data stored in unindexed formats (e.g., proprietary databases) cannot be efficiently searched.
 - Spoliation Risks: Organizations that purge AI logs before the legal retention period expires violate eDiscovery rules.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT ensures eDiscovery compliance through:
+EXFCT ensures eDiscovery compliance through:
 
-- Forge: Provides immutable, searchable audit trails for all AI interactions, meeting FRCP Rule 37(e) requirements.
-- Sovereign Vault: Stores AI-generated data in a litigation-ready format, ensuring chain of custody.
+- VLT: Provides immutable, searchable audit trails for all AI interactions, meeting FRCP Rule 37(e) requirements.
+- VLT: Stores AI-generated data in a litigation-ready format, ensuring chain of custody.
 - Clearance: Enforces real-time logging policies, ensuring all interactions are recorded for eDiscovery.
-- Gateway: Centralizes data collection and production for litigation holds.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)

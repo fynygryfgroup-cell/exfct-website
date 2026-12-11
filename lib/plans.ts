@@ -297,7 +297,7 @@ export interface RecordTier {
   base: string;
   name: string;
   fit: string;
-  interceptor: boolean;
+  clearance: boolean;
   yearly: number;
   monthly: number;
   includedRequests: number | null;
@@ -329,7 +329,7 @@ export const BUILDER_PLAN: RecordTier = {
   base: 'builder',
   name: 'Builder',
   fit: 'Self-serve card checkout. Record logging only, 30-day rolling retention.',
-  interceptor: false,
+  clearance: false,
   yearly: 2990,
   monthly: 299,
   includedRequests: 50000,
@@ -345,7 +345,7 @@ export const RECORD_TIERS: RecordTier[] = [
     base: 'emergent',
     name: 'Emergent',
     fit: 'Small organisations: a basic, tamper-evident audit trail.',
-    interceptor: false,
+    clearance: false,
     yearly: 24000,
     monthly: 2400,
     includedRequests: 250000,
@@ -359,7 +359,7 @@ export const RECORD_TIERS: RecordTier[] = [
     base: 'practice',
     name: 'Practice',
     fit: 'Growing organisations: full VLT access.',
-    interceptor: false,
+    clearance: false,
     yearly: 48000,
     monthly: 4800,
     includedRequests: 1000000,
@@ -373,7 +373,7 @@ export const RECORD_TIERS: RecordTier[] = [
     base: 'firm',
     name: 'Firm',
     fit: 'Mid-market: gap analysis for one regulation; forensic module available.',
-    interceptor: false,
+    clearance: false,
     yearly: 96000,
     monthly: 9600,
     includedRequests: 3500000,
@@ -387,7 +387,7 @@ export const RECORD_TIERS: RecordTier[] = [
     base: 'enterprise',
     name: 'Enterprise',
     fit: 'Enterprise security: custom rule corpus for one vertical; dedicated infrastructure option.',
-    interceptor: false,
+    clearance: false,
     yearly: 180000,
     monthly: 18000,
     includedRequests: 10000000,
@@ -401,7 +401,7 @@ export const RECORD_TIERS: RecordTier[] = [
     base: 'sovereign',
     name: 'Sovereign',
     fit: 'Maximum sovereignty: single-tenant isolation, air-gapped and on-premise options.',
-    interceptor: false,
+    clearance: false,
     yearly: 250000,
     monthly: 25000,
     includedRequests: null,
@@ -418,7 +418,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     base: 'emergent_clearance',
     name: 'Emergent + Clearance',
     fit: 'Small organisations with real-time perimeter gateway enforcement.',
-    interceptor: true,
+    clearance: true,
     yearly: 44000,
     monthly: 4400,
     includedRequests: 250000,
@@ -432,7 +432,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     base: 'practice_clearance',
     name: 'Practice + Clearance',
     fit: 'Growing organisations with full VLT and inline Clearance enforcement.',
-    interceptor: true,
+    clearance: true,
     yearly: 83000,
     monthly: 8300,
     includedRequests: 1000000,
@@ -446,7 +446,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     base: 'firm_clearance',
     name: 'Firm + Clearance',
     fit: 'Mid-market enforcement with gap analysis and forensic option.',
-    interceptor: true,
+    clearance: true,
     yearly: 161000,
     monthly: 16100,
     includedRequests: 3500000,
@@ -460,7 +460,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     base: 'enterprise_clearance',
     name: 'Enterprise + Clearance',
     fit: 'Enterprise enforcement with custom rule corpus and dedicated infrastructure option.',
-    interceptor: true,
+    clearance: true,
     yearly: 300000,
     monthly: 30000,
     includedRequests: 10000000,
@@ -474,7 +474,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     base: 'sovereign_clearance',
     name: 'Sovereign + Clearance',
     fit: 'Maximum sovereignty and real-time enforcement with Tribunal Orchestrate included.',
-    interceptor: true,
+    clearance: true,
     yearly: 400000,
     monthly: 40000,
     includedRequests: null,
@@ -536,7 +536,7 @@ export function resolvePlan(code: string): ResolvedPlan | null {
         name: t.name,
         amount: t.monthly,
         interval: 'monthly',
-        clearance: t.interceptor,
+        clearance: t.clearance,
       };
     }
     if (planCode(t.base, 'yearly') === code) {
@@ -546,7 +546,7 @@ export function resolvePlan(code: string): ResolvedPlan | null {
         name: t.name,
         amount: t.yearly,
         interval: 'yearly',
-        clearance: t.interceptor,
+        clearance: t.clearance,
       };
     }
   }

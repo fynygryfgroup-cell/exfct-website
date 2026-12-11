@@ -55,7 +55,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
               <Strong>1. COMPUTE IS FINAL SALE:</Strong>
             </DocP>
             <DocP>
-              <PlainEm>Plain English:</PlainEm> Because provisioning a Sovereign Vault requires massive,
+              <PlainEm>Plain English:</PlainEm> Because provisioning a VLT requires massive,
               non-recoverable computational resources and cryptographic locking, Vault provisioning fees are non-refundable once
               the Vault is built.
             </DocP>
@@ -85,12 +85,12 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
         <LeadH2>Critical enterprise distinction: MSA supremacy</LeadH2>
         <DocP>
           <Strong>Please Note:</Strong> This Cancellation Policy applies strictly to general software-as-a-service (SaaS)
-          subscriptions, physical hardware (if applicable), and public interactions managed through the RTFCT Connect
+          subscriptions, physical hardware (if applicable), and public interactions managed through the EXFCT Connect
           portal.
         </DocP>
         <DocP>
           For Enterprise, Mid-Market, and Sovereign-tier clients, the cancellation, termination, and data-extraction
-          procedures for the RTFCT Substrate (The Forge and The VLT) are strictly governed by your{" "}
+          procedures for the EXFCT Substrate (The VLT and The VLT) are strictly governed by your{" "}
           <Strong>Master Services Agreement (MSA)</Strong>. Due to the cryptographically sealed nature of dual-master
           encrypted cryptographic logs, Vault provisioning fees are generally non-refundable once the Vault architecture has
           been successfully instantiated. In the event of any conflict between this public policy and your executed MSA,
@@ -102,7 +102,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
 
       <section className="space-y-4">
         <DocP>
-          Thank you for utilizing <Strong>CIVITAS GROUP LLC</Strong> (doing business as <Strong>RTFCT</Strong>). We hope you are
+          Thank you for utilizing <Strong>CIVITAS GROUP LLC</Strong> (doing business as <Strong>EXFCT</Strong>). We hope you are
           satisfied with your enterprise infrastructure. Please review below for more information on our cancellation and
           return policies.
         </DocP>
@@ -111,7 +111,7 @@ export function CancellationPolicySections(props: { primitives: CancellationPrim
       <section className="mt-12 space-y-4">
         <SectionH2>1. SUBSCRIPTION CANCELLATIONS</SectionH2>
         <DocP>
-          You can cancel your standard monthly or annual SaaS subscription at any time by logging into your RTFCT Connect
+          You can cancel your standard monthly or annual SaaS subscription at any time by logging into your EXFCT Connect
           account. Your cancellation will take effect at the end of the current paid billing term.
         </DocP>
         <DocP>

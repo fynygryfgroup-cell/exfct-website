@@ -38,7 +38,7 @@ export default function ProductHeroSlide() {
     <section
       ref={rootRef}
       className="relative w-full min-h-screen overflow-hidden bg-[#050505]"
-      aria-label="RTFCT Platform"
+      aria-label="EXFCT Platform"
     >
       <div className="flex flex-col lg:flex-row w-full min-h-screen">
         {/* LEFT: narrative — arrives from above */}
@@ -46,13 +46,13 @@ export default function ProductHeroSlide() {
           <div className="w-full h-full flex items-center justify-center px-8 lg:px-20 py-20">
             <div className="w-full max-w-md">
               <p className="font-montserrat text-[10px] tracking-[0.22em] text-[#C9A227] uppercase mb-6">
-                THE RTFCT PLATFORM
+                THE EXFCT PLATFORM
               </p>
               <h1 className="font-montserrat text-[clamp(1.75rem,3.4vw,3.25rem)] font-light text-white leading-[1.12] mb-6">
                 The infrastructure that makes AI accountability real.
               </h1>
               <p className="text-white/60 text-base lg:text-lg leading-relaxed font-light mb-9">
-                Gateway Capture. Verified Ledger. Tamper-evident artifacts.
+                Clearance Gateway Capture. Verified Ledger. Tamper-evident artifacts.
               </p>
               <button onClick={scrollToNext} className="prague-btn">
                 <span className="a-btn-line" />

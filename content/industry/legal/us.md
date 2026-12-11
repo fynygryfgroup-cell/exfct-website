@@ -17,17 +17,17 @@ Courts are **cracking down**. In 2024, a **New York firm was sanctioned $1M** fo
 
 If you think **"We don’t use AI much"** is a defense, think again. **Every firm** uses AI—whether it’s **chatbots, contract analysis, or legal research tools**. And if you can’t **prove** how it’s being used, you’re **exposed**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the **only platform** built for **legal AI compliance**. Here’s how we protect you:
+EXFCT is the **only platform** built for **legal AI compliance**. Here’s how we protect you:
 
-**Sovereign Vault** stores your **AI interactions in a litigation-ready format**, so you’re never scrambling to respond to a **subpoena or eDiscovery request**. **Clearance** enforces **your firm’s AI policies in real time**, ensuring every query is **logged, searchable, and compliant** with **FRCP Rule 37(e)**. And **Forge**? That’s your **tamper-proof chain of custody**—proof that your AI logs are **admissible in court**.
+**VLT** stores your **AI interactions in a litigation-ready format**, so you’re never scrambling to respond to a **subpoena or eDiscovery request**. **Clearance** enforces **your firm’s AI policies in real time**, ensuring every query is **logged, searchable, and compliant** with **FRCP Rule 37(e)**. And **VLT**? That’s your **tamper-proof chain of custody**—proof that your AI logs are **admissible in court**.
 
-No more **hoping** your AI is eDiscovery-ready. With RTFCT, you **know**.
+No more **hoping** your AI is eDiscovery-ready. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | Missing logs → **Sanctions + dismissals** | Immutable records → **Litigation-ready** |
 | Manual tracking → **Human error risk** | Automated logging → **Zero gaps** |

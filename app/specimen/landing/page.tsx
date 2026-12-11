@@ -34,7 +34,7 @@ export default function SpecimenLanding() {
               { eyebrow: 'Product 01', title: 'Record', body: 'Captures every inference and writes it to the VLT with a cryptographic signature.', href: '/product/record', status: 'Available' },
               { eyebrow: 'Product 02', title: 'Clearance', body: 'The enforcement gateway between your applications and AI systems.', href: '/product/clearance', status: 'Available' },
               { eyebrow: 'Product 03', title: 'Tribunal', body: 'Human review of held requests, with every ruling written back to the record.', href: '/product/tribunal', status: 'Roadmap' },
-              { eyebrow: 'Product 04', title: 'VLT', body: 'Verified Ledger Technology: tamper-evident, 1,095-day evidence storage.', href: '/product/vlt' },
+              { eyebrow: 'Product 04', title: 'VLT', body: 'Verified Ledger Trail: tamper-evident, 1,095-day evidence storage.', href: '/product/vlt' },
               { eyebrow: 'Product 05', title: 'exfct', body: 'The policy packs: jurisdiction-specific rules pinned to statutory deadlines.', href: '/product/exfct' },
               { eyebrow: 'Product 06', title: 'Forensic relay', body: 'One-click export of the evidentiary chain to Splunk, Sentinel or Datadog.', href: '/product/forensic' },
             ]}

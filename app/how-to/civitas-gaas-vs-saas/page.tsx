@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import HowToPage, { HowToSection } from '@/components/HowToPage'
 
 export const metadata: Metadata = {
-  title: "Civitas GaaS vs SaaS — How To — RTFCT",
+  title: "Civitas GaaS vs SaaS — How To — EXFCT",
   description: "Governance-as-a-Service: data sovereignty by design. Hosted edge gateway, cryptographic attestations.",
 }
 

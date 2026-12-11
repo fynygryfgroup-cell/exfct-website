@@ -5,9 +5,9 @@ import PricingCta from '@/components/marketing/PricingCta'
 import WhatIsRtfct from '@/components/marketing/WhatIsRtfct'
 
 export const metadata: Metadata = {
-  title: 'Vision — What RTFCT Is and What It Will Become — RTFCT',
+  title: 'Vision — What EXFCT Is and What It Will Become — EXFCT',
   description:
-    'RTFCT today: the rtfct artifact, the VLT vault, policy packs for every jurisdiction, and tamper-evident attestations in every tier. RTFCT tomorrow: Clearance GA, unified compliance intelligence, and the edge.',
+    'EXFCT today: the exfct artifact, the VLT vault, policy packs for every jurisdiction, and tamper-evident attestations in every tier. EXFCT tomorrow: Clearance GA, unified compliance intelligence, and the edge.',
 }
 
 export default function VisionPage() {

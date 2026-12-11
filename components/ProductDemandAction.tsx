@@ -22,7 +22,7 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
       const webhook = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
       if (webhook) {
         try {
-          await fetch(`${webhook}/interceptor-preorder`, {
+          await fetch(`${webhook}/clearance-preorder`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ plan_code: code, amount: 0, timestamp: new Date().toISOString() }),

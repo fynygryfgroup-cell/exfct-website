@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const paper = getWhitepaper(slug)
   if (!paper) return {}
   return {
-    title: `${paper.title} — Whitepapers — RTFCT`,
+    title: `${paper.title} — Whitepapers — EXFCT`,
     description: paper.subtitle || paper.abstract.slice(0, 180),
   }
 }

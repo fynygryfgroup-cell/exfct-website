@@ -20,7 +20,7 @@ const PRODUCTS: ProductEntry[] = [
   {
     index: '01',
     name: 'VLT',
-    subtitle: 'Verified Ledger Technology — The Evidentiary Storage Substrate',
+    subtitle: 'Verified Ledger Trail — The Evidentiary Storage Substrate',
     status: 'Included on every tier',
     body: 'Append-only, SHA3-256 cryptographically sealed storage and Merkle attestation engine. Jurisdiction-aware retention defaults to 1,095 days (3 years) across all tiers and extends to 1,460 days (4 years) for California ADMT employment rules, or scales to HIPAA, SOX, and DORA statutory windows.',
     availability: 'Included standard across all tiers (Emergent through Sovereign).',
@@ -38,8 +38,8 @@ const PRODUCTS: ProductEntry[] = [
   {
     index: '03',
     name: 'Clearance',
-    subtitle: 'Inline Perimeter Policy Gateway',
-    status: 'Inline Perimeter Gateway · Generally Available',
+    subtitle: 'Inline Perimeter Policy Clearance Gateway',
+    status: 'Inline Perimeter Clearance Gateway · Generally Available',
     body: 'Active reverse-proxy perimeter gateway that evaluates inbound prompts and outbound completions against live jurisdictional policy packs prior to delivery. Supports real-time PII/PHI redaction, blocking rules, human-in-the-loop review holds, and automated provenance tagging — deployed via a simple base-URL change with custom YAML/JSON policy packs.',
     availability: 'Available as an integrated add-on (Clearance (+)) across all five tiers, +$2,000/mo to +$15,000/mo.',
     href: '/product/clearance',

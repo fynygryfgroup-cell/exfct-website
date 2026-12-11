@@ -19,17 +19,17 @@ Regulators are **sharing enforcement intelligence.** The **FSB** is developing *
 
 By 2027, global financial AI will need to satisfy **at least 8 distinct regulatory frameworks** with **mutually incompatible data handling requirements**. Most institutions have visibility into **one**.
 
-## How RTFCT Fixes This
+## How EXFCT Fixes This
 
-RTFCT is the only platform designed for **global financial compliance** without architectural fragmentation. Here is how:
+EXFCT is the only platform designed for **global financial compliance** without architectural fragmentation. Here is how:
 
-**VLT** provides **region-specific data residency** (US, EU, Singapore, Hong Kong, China) in a **single logical vault**, so you satisfy GLBA, GDPR, DORA, PIPL, and MAS requirements simultaneously—**without data duplication**. **Clearance** enforces **jurisdiction-specific financial policies at inference time**—SOX in the US, DORA in the EU, MAS TRM in Singapore—**without model retraining or code changes**. And **rtfct** creates a **unified global audit trail** with **jurisdiction-specific cryptographic proofs** that satisfy every regulator from the SEC to the HKMA.
+**VLT** provides **region-specific data residency** (US, EU, Singapore, Hong Kong, China) in a **single logical vault**, so you satisfy GLBA, GDPR, DORA, PIPL, and MAS requirements simultaneously—**without data duplication**. **Clearance** enforces **jurisdiction-specific financial policies at inference time**—SOX in the US, DORA in the EU, MAS TRM in Singapore—**without model retraining or code changes**. And **exfct** creates a **unified global audit trail** with **jurisdiction-specific cryptographic proofs** that satisfy every regulator from the SEC to the HKMA.
 
-No more juggling multiple compliance stacks. No more hoping your architecture works everywhere. With RTFCT, you **know**.
+No more juggling multiple compliance stacks. No more hoping your architecture works everywhere. With EXFCT, you **know**.
 
 ## The Stakes
 
-| **Without RTFCT** | **With RTFCT** |
+| **Without EXFCT** | **With EXFCT** |
 |-------------------|----------------|
 | CLOUD Act / Schrems II trap → **Illegal data residency** | Jurisdiction-specific VLT nodes → **Lawful everywhere** |
 | Manual framework mapping → **Missed obligations** | Automated policy enforcement → **Zero gaps** |

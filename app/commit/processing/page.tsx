@@ -157,7 +157,7 @@ function OnboardingStatus() {
       {state === "provisioned" ? (
         <div>
           <a href={CONNECT_URL} className="text-sm underline" style={{ color: GOLD }}>
-            Continue to RTFCT Connect
+            Continue to EXFCT Connect
           </a>
         </div>
       ) : null}

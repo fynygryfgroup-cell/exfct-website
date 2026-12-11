@@ -7,7 +7,7 @@ import { PageBanner } from '@/components/templates'
 export default function WhyRtfctPage() {
   return (
     <main className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <PageBanner size="section" eyebrow={"Why Rtfct"} title={"Why RTFCT?"} />
+      <PageBanner size="section" eyebrow={"Why EXFCT"} title={"Why EXFCT?"} />
       <section className="px-8 lg:px-20 pt-16 text-center">
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"Trust architecture for evidence-based governance. Not aspirational policy documents. Not dashboard exports. Structural proof that your AI systems operate within the bounds of law."}</p>
       </section>
@@ -27,7 +27,7 @@ export default function WhyRtfctPage() {
                 Every AI interaction is cryptographically signed with SHA3-256 at the moment it occurs. Once sealed, the record cannot be altered, deleted, or disputed. This is not logging. This is tamper-evident evidence, built to support authentication under FRE 902(13) and 902(14).
               </p>
               <p className="text-prague-bone/60">
-                When regulators or litigators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. RTFCT provides mathematical proof of coverage, not aspirational claims.
+                When regulators or litigators come calling, they do not want to see your policy documents. They want to see your evidentiary chain. EXFCT provides mathematical proof of coverage, not aspirational claims.
               </p>
             </div>
             <div className="space-y-6">
@@ -74,7 +74,7 @@ export default function WhyRtfctPage() {
                 Infrastructure-level enforcement
               </h2>
               <p className="text-prague-bone/60 mb-6">
-                RTFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Clearance gateway evaluates every inference request against your coverage policy matrix in real-time.
+                EXFCT is not a SaaS add-on. It is infrastructure that sits between your applications and AI systems. The Clearance gateway evaluates every inference request against your coverage policy matrix in real-time.
               </p>
               <p className="text-prague-bone/60">
                 Coverage is not a feature you enable. It is architecture you deploy. When enforcement is structural, violations become impossible rather than merely detectable.
@@ -94,7 +94,7 @@ export default function WhyRtfctPage() {
             The enforcement timeline is not theoretical
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl mx-auto text-center">
-            AI coverage enforcement is arriving in waves. Organizations without structural coverage will face regulatory exposure at each stage. RTFCT ensures you are enforcement-ready before each wave arrives.
+            AI coverage enforcement is arriving in waves. Organizations without structural coverage will face regulatory exposure at each stage. EXFCT ensures you are enforcement-ready before each wave arrives.
           </p>
 
           <div className="space-y-6">

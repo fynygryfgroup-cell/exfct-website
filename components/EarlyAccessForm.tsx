@@ -29,7 +29,7 @@ export function EarlyAccessForm(): JSX.Element {
       const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: "rtfct-early-access", ...form, source: "early-access" }),
+        body: JSON.stringify({ path: "exfct-early-access", ...form, source: "early-access" }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       setDone(true)

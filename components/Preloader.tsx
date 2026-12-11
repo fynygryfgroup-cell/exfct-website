@@ -26,7 +26,7 @@ export default function Preloader({ onComplete }: Props) {
   const cb = useRef(onComplete)
   useEffect(() => { cb.current = onComplete }, [onComplete])
 
-  // The RTFCT intro animation is the ONLY frameless surface. Hide the universal
+  // The EXFCT intro animation is the ONLY frameless surface. Hide the universal
   // Prague top/bottom bars while it holds the screen, then release them as the
   // intro lifts away so the frame locks in behind the SplitSlider.
   useEffect(() => {

@@ -1,4 +1,4 @@
-// Shared scaffold for the RTFCT sub-pages (real dedicated routes, no anchors).
+// Shared scaffold for the EXFCT sub-pages (real dedicated routes, no anchors).
 // Renders inside the universal frame; Prague/Void palette, Montserrat only.
 
 import type { ReactNode } from 'react'

@@ -27,13 +27,13 @@ Healthcare providers relying on traditional methods encounter the following gaps
 - Fragmented Tools: Disparate solutions for logging, access control, and encryption create compliance gaps.
 - Post-Hoc Audits: Retrospective reviews cannot prevent violations or provide real-time enforcement.
 
-## RTFCT MECHANISM
+## EXFCT MECHANISM
 
-RTFCT’s architecture ensures HIPAA compliance through:
+EXFCT’s architecture ensures HIPAA compliance through:
 
-- Forge: Provides immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
+- VLT: Provides immutable, cryptographic audit trails for all AI interactions involving PHI, stored for 1,095 days.
 - Clearance: Enforces real-time access controls and encryption policies at the API level.
-- Sovereign Vault: Stores PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
-- Gateway: Centralizes compliance reporting for HIPAA and other healthcare regulations.
+- VLT: Stores PHI in HIPAA-compliant infrastructure with NIST-approved encryption.
+- Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
 [CALCULATE YOUR RISK](/resources/whitepapers)

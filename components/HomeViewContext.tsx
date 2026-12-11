@@ -39,7 +39,7 @@ export function HomeViewProvider({ children }: { children: ReactNode }) {
   const [activeSlide, setActiveSlide] = useState(0)
 
   // Every arrival lands on the split slider. The visit marker only decides how
-  // long the RTFCT intro runs: full theatre once, a short curtain thereafter.
+  // long the EXFCT intro runs: full theatre once, a short curtain thereafter.
   // Resolved in a layout effect because reading the cookie during render of a
   // prerendered page would be a hydration mismatch.
   useLayoutEffect(() => {

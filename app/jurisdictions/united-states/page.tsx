@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
-  title: "United States — The US AI Regulatory Patchwork: State, Federal, and Sectoral | RTFCT",
-  description: "Wave 1 took effect January 1, 2026 (California AB 2013, Illinois HB 3773, CCPA updates). Wave 2 (August 2, 2026) brings EU Article 50 and California SB 942. Without federal preemption, CISOs and GCs face a 50-state patchwork. RTFCT unifies it all.",
+  title: "United States — The US AI Regulatory Patchwork: State, Federal, and Sectoral | EXFCT",
+  description: "Wave 1 took effect January 1, 2026 (California AB 2013, Illinois HB 3773, CCPA updates). Wave 2 (August 2, 2026) brings EU Article 50 and California SB 942. Without federal preemption, CISOs and GCs face a 50-state patchwork. EXFCT unifies it all.",
 };
 
 const STATE_LAWS = [
@@ -52,7 +52,7 @@ const FEDERAL_LAWS = [
     status: "SIGNED JUNE 2, 2026",
     penalty: "RULEMAKING TIMELINE TBD",
     description: "Federal AI policy review. Establishes a preemption defense framework; rulemaking timeline TBD.",
-    impact: "Absence of history reads as evidence of negligence. Your models are now in the permanent record.",
+    impact: "Absence of documented governance invites harder questions when regulators or procurement officers ask. If you submit to the voluntary review, your documentation becomes a federal record.",
   },
   {
     name: "FTC Act (Section 5 Enforcement)",
@@ -169,12 +169,12 @@ export default function JurisdictionsUnitedStatesPage() {
             EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
-            While regulators scramble and laws multiply, RTFCT provides a single structural
+            While regulators scramble and laws multiply, EXFCT provides a single structural
             compliance layer that satisfies the strictest common denominator across every
-            regime. One interceptor. One evidence ledger. One policy framework. Total coverage.
+            regime. One Clearance layer. One evidence ledger. One policy framework. Total coverage.
           </p>
           <p className="text-lg text-white/70 mb-12 leading-relaxed">
-            Your AI systems are already in the permanent record. Your compliance should be too.
+            Submitted AI documentation enters the federal record. Your compliance architecture should be documented before regulators ask.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/product" className="prague-btn">

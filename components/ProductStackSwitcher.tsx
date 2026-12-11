@@ -47,7 +47,7 @@ const LAYERS: StackLayer[] = [
     key: 'clearance',
     index: '03',
     name: 'Clearance',
-    role: 'Inline Perimeter Policy Gateway',
+    role: 'Inline Perimeter Policy Clearance Gateway',
     placement: 'Inline · reverse proxy between your app and the model provider',
     timing: 'Evaluated prior to delivery, on both prompt and completion',
     href: '/product/clearance',

@@ -3,8 +3,8 @@ import { LegalArticle, createLegalPrimitives } from "@/components/legal/LegalDoc
 import { CancellationPolicySections } from "@/components/legal/documents/cancellation-policy-sections"
 
 export const metadata: Metadata = {
-  title: "Return & Cancellation Policy — RTFCT",
-  description: "Return and cancellation policy for CIVITAS GROUP LLC (doing business as RTFCT).",
+  title: "Return & Cancellation Policy — EXFCT",
+  description: "Return and cancellation policy for CIVITAS GROUP LLC d/b/a EXFCT.",
 }
 
 export default function CancellationPage(): JSX.Element {

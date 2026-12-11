@@ -137,13 +137,13 @@ const VERTICALS: VerticalConfig[] = [
     label: "Government",
     href: "/verticals/government",
     summary:
-      "Commercial Sovereign single-tenant isolation aligned to Trump EO 14409 (June 2, 2026), NIST AI RMF, and public-records transparency (FedRAMP authorization in progress).",
+      "Commercial Sovereign single-tenant isolation aligned to Executive Order 14409 (June 2, 2026), NIST AI RMF, and public-records transparency (FedRAMP authorization in progress).",
     retentionDays: "1,095 days (3-yr VLT floor · agency retention schedules)",
     recommendedTier: "Sovereign + Clearance ($40,000/mo · Tribunal included)",
     plansQuery: "/plans?tier=sovereign&clearance=true",
     triggers: {
       us: [
-        "Trump EO 14409 (June 2, 2026) & NIST AI RMF governance controls",
+        "Executive Order 14409 (June 2, 2026) & NIST AI RMF governance controls",
         "FISMA / NIST SP 800-53 audit trails & FOIA producibility",
         "Commercial Sovereign single-tenant isolation (FedRAMP authorization in progress)",
       ],

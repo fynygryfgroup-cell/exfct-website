@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import ProductRtfctPage from '@/app/product/rtfct/page'
+import ProductRtfctPage from '@/app/product/exfct/page'
 import HowToPortalPage from '@/app/how-to/portal/page'
 
 describe('Product dossier', () => {

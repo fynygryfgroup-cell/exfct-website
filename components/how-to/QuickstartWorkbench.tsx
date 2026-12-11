@@ -149,7 +149,7 @@ const MILESTONES: {
     id: 'm2',
     day: 'DAY 3–5',
     code: 'M2',
-    title: 'Record Wiring & Clearance Sandbox Gateway Routing',
+    title: 'Record Wiring & Clearance Sandbox Clearance Gateway Routing',
     summary: 'Record webhook / SDK wiring and Clearance sandbox gateway routing.',
     deliverables: [
       'Base-URL routing to https://gateway.exfct.com/v1 verified in staging / sandbox',

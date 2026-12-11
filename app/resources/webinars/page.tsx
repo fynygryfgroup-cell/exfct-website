@@ -4,7 +4,7 @@ import { ResourceCard, ResourceHeader } from '@/components/resources/ResourceChr
 import { formatDate, getWebinars } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Webinars — Resources — RTFCT',
+  title: 'Webinars — Resources — EXFCT',
   description: 'Recorded briefings on AI compliance, enforcement timelines, and evidence architecture.',
 }
 

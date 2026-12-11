@@ -5,9 +5,9 @@ import OmnibusSource, { isOmnibusDate } from '@/components/OmnibusSource';
 import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
-  title: 'Jurisdictions — RTFCT',
+  title: 'Jurisdictions — EXFCT',
   description:
-    'The global regulatory patchwork: EU AI Act, US federal rules, and 50 state laws — and how RTFCT unifies structural compliance across all of them.',
+    'The global regulatory patchwork: EU AI Act, US federal rules, and 50 state laws — and how EXFCT unifies structural compliance across all of them.',
 }
 
 interface Jurisdiction {
@@ -35,9 +35,9 @@ const JURISDICTIONS: Jurisdiction[] = [
     region: 'UNITED STATES · FEDERAL',
     law: 'Executive Order 14409',
     status: 'REVIEW WINDOW: JUN 2, 2026',
-    penalty: 'PERMANENT FEDERAL RECORD',
+    penalty: 'FEDERAL RECORD ON SUBMISSION',
     detail:
-      'The "voluntary" 30-day federal review places model documentation into the permanent record. Absence of history becomes evidence of negligence.',
+      'The voluntary 30-day federal review, when undertaken, places model documentation into the federal record. Organizations that cannot evidence their AI governance may face harder questions in procurement and enforcement contexts.',
     href: '/jurisdictions/united-states',
   },
   {
@@ -82,7 +82,7 @@ const JURISDICTIONS: Jurisdiction[] = [
 const UNIFIERS = [
   {
     title: 'ONE STRUCTURAL ANCHOR',
-    body: 'RTFCT enforces controls at inference time, not on paper. A single interceptor layer satisfies the strictest common denominator across every regime.',
+    body: 'EXFCT enforces controls at inference time, not on paper. A single Clearance layer satisfies the strictest common denominator across every regime.',
   },
   {
     title: '1,095-DAY EVIDENCE LEDGER',
@@ -140,7 +140,7 @@ export default function JurisdictionsPage() {
         </div>
       </section>
 
-      {/* HOW RTFCT UNIFIES */}
+      {/* HOW EXFCT UNIFIES */}
       <section className="px-8 lg:px-20 pb-24">
         <div className="max-w-6xl mx-auto">
           <p className="std-eyebrow mb-8">

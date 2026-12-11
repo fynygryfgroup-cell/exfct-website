@@ -7,14 +7,14 @@ const NEXTCLOUD_FORM_URL =
   "https://cloud.rtfct.net/apps/forms/s/R8r7mc2rNiDTz3gwXPpAGodW"
 
 // Same-origin proxy — forwards server-side to the n8n Factory Relay
-// (rtfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
+// (exfct-vanguard). Avoids mixed-content / CSP `connect-src` blocking (RFT-95).
 const PROXY_URL = "/api/webhook-proxy"
 
 // Tertiary fallback inbox when both the proxy and the secure form are
 // unreachable. Configurable — see PR notes.
-const FALLBACK_EMAIL = "info@rtfct.io"
+const FALLBACK_EMAIL = "info@exfct.com"
 const FALLBACK_MAILTO = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-  "RTFCT Vanguard Application",
+  "EXFCT Vanguard Application",
 )}`
 
 const FRAMEWORKS = ["FINRA", "SEC", "FTC Safeguards", "HIPAA", "GDPR", "None/Other"]
@@ -201,7 +201,7 @@ export default function VanguardPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { num: "07", label: "FOUNDING SEATS", desc: "Maximum of seven General Counsels and CISOs. Each seat represents one organization. No more will be added." },
-              { num: "SV", label: "SOVEREIGN VAULT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
+              { num: "SV", label: "VLT REQUIRED", desc: "Vanguard membership requires the Sovereign tier. This ensures dedicated infrastructure and the highest level of isolation." },
               { num: "00", label: "NO ADDITIONAL COST", desc: "Vanguard membership is included with Sovereign. There are no additional fees, no premium pricing, no upsells." },
             ].map((item, i) => (
               <div key={i} className="border border-prague-slate/40 p-6">
@@ -228,7 +228,7 @@ export default function VanguardPage() {
 
           <div className="space-y-6">
             {[
-              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Clearance roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the RTFCT engineering team." },
+              { num: "01", title: "ROADMAP CO-DEVELOPMENT", desc: "Direct input into the Clearance roadmap. Your regulatory exposure becomes our development priority. Quarterly roadmap review sessions with the EXFCT engineering team." },
               { num: "02", title: "CUSTOM EVALUATION LOGIC", desc: "Co-develop proprietary evaluation criteria tailored to your industry, jurisdiction, and risk tolerance." },
               { num: "03", title: "INTELLIGENCE BRIEFINGS", desc: "Quarterly anonymized cross-industry threat briefings. Learn how other Vanguard members are addressing similar regulatory challenges." },
               { num: "04", title: "PRIORITY ACCESS", desc: "First access to new Clearance verticals, features, and enforcement capabilities. Priority support with 2-hour SLA for critical issues." },
@@ -309,7 +309,7 @@ export default function VanguardPage() {
                 APPLICATION RECEIVED.
               </p>
               <p className="text-prague-bone/60 mb-8">
-                Your application is in review. The RTFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
+                Your application is in review. The EXFCT team will respond within five business days at the email you provided with the next step for Vanguard evaluation. No further action is required from you now.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact" className="prague-btn">
@@ -466,7 +466,7 @@ export default function VanguardPage() {
                 </div>
                 <div>
                   <label htmlFor="referral" className={labelClass}>
-                    How did you hear about RTFCT?
+                    How did you hear about EXFCT?
                   </label>
                   <input
                     id="referral"
@@ -539,7 +539,7 @@ export default function VanguardPage() {
             SPEAK WITH THE TEAM
           </a>
           <p className="font-montserrat text-sm text-prague-bone/40 mt-6">
-            Vanguard seats are confirmed directly with the RTFCT team. Five seats remaining.
+            Vanguard seats are confirmed directly with the EXFCT team. Five seats remaining.
           </p>
         </div>
       </section>

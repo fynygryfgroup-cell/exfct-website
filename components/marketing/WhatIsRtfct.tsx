@@ -6,9 +6,9 @@ const HAIRLINE = 'rgba(255,255,255,0.15)'
 
 const PILLARS: { name: string; term: string; body: string }[] = [
   {
-    name: 'rtfct',
+    name: 'exfct',
     term: 'Machine-Readable Artifact',
-    body: 'The lead product: cryptographic proof of every interaction. The record is self-verifying, so it does not rely on the word of the party producing it. Sidecar is how rtfct operates \u2014 it runs alongside the AI system rather than inside it, so the model stack does not have to change.',
+    body: 'The lead product: cryptographic proof of every interaction. The record is self-verifying, so it does not rely on the word of the party producing it. Sidecar is how exfct operates \u2014 it runs alongside the AI system rather than inside it, so the model stack does not have to change.',
   },
   {
     name: 'VLT',
@@ -28,13 +28,13 @@ const PILLARS: { name: string; term: string; body: string }[] = [
 ]
 
 const INCLUDED = [
-  'rtfct — the machine-readable artifact',
+  'exfct — the machine-readable artifact',
   'VLT — jurisdiction-aware vault and retention',
   'Policy Packs for all jurisdictions',
   'Tamper-evident attestations',
 ]
 
-// "What RTFCT is today" — the four pillars, the tier ladder, and what every
+// "What EXFCT is today" — the four pillars, the tier ladder, and what every
 // tier carries. Tier figures are read from the canonical plan data so this
 // surface cannot drift from /plans or from the billing codes.
 export default function WhatIsRtfct() {
@@ -42,10 +42,10 @@ export default function WhatIsRtfct() {
     <>
       <section className="px-8 lg:px-20 pb-12 max-w-5xl">
         <h2 className="text-sm font-light uppercase tracking-[0.2em] mb-6 text-white">
-          What RTFCT is today
+          What EXFCT is today
         </h2>
         <p className="text-lg font-normal text-[#F0F0F0]/85 leading-relaxed max-w-3xl">
-          RTFCT is compliance infrastructure that runs alongside an AI system rather than inside
+          EXFCT is compliance infrastructure that runs alongside an AI system rather than inside
           it. Four pieces are live and in production today.
         </p>
         <dl className="max-w-3xl mt-10">
