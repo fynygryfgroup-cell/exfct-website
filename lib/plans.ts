@@ -300,9 +300,10 @@ export interface RecordTier {
   interceptor: boolean;
   yearly: number;
   monthly: number;
-  includedRequests: number;
-  includedTokens: number;
-  overagePer1k: number;
+  includedRequests: number | null;
+  includedTokens: number | null;
+  includedRegistryChecks: number | null;
+  overagePer1k: number | null;
   suggestedSystems: number;
   suggestedRecords: number;
 }
@@ -310,6 +311,32 @@ export interface RecordTier {
 export function planCode(base: string, interval: 'yearly' | 'monthly'): string {
   return `exfct_${base.toLowerCase()}_${interval}`;
 }
+
+export const SANDBOX_PLAN = {
+  base: 'sandbox',
+  name: '10-Day Isolated Sandbox',
+  fit: 'Corporate email required, no credit card upfront, 240 hours.',
+  yearly: 0,
+  monthly: 0,
+  includedRequests: 50000,
+  includedTokens: 5000000,
+  includedRegistryChecks: 10000,
+};
+
+export const BUILDER_PLAN: RecordTier = {
+  base: 'builder',
+  name: 'Builder',
+  fit: 'Self-serve card checkout. Record logging only, 30-day rolling retention.',
+  interceptor: false,
+  yearly: 2990,
+  monthly: 299,
+  includedRequests: 50000,
+  includedTokens: 5000000,
+  includedRegistryChecks: 5000,
+  overagePer1k: 0,
+  suggestedSystems: 1,
+  suggestedRecords: 50000,
+};
 
 export const RECORD_TIERS: RecordTier[] = [
   {
@@ -321,6 +348,7 @@ export const RECORD_TIERS: RecordTier[] = [
     monthly: 2400,
     includedRequests: 250000,
     includedTokens: 500000000,
+    includedRegistryChecks: 250000,
     overagePer1k: 0.35,
     suggestedSystems: 1,
     suggestedRecords: 250000,
@@ -334,6 +362,7 @@ export const RECORD_TIERS: RecordTier[] = [
     monthly: 4800,
     includedRequests: 1000000,
     includedTokens: 2000000000,
+    includedRegistryChecks: 1000000,
     overagePer1k: 0.25,
     suggestedSystems: 2,
     suggestedRecords: 1000000,
@@ -347,6 +376,7 @@ export const RECORD_TIERS: RecordTier[] = [
     monthly: 9600,
     includedRequests: 3500000,
     includedTokens: 7000000000,
+    includedRegistryChecks: 3500000,
     overagePer1k: 0.15,
     suggestedSystems: 5,
     suggestedRecords: 3500000,
@@ -360,6 +390,7 @@ export const RECORD_TIERS: RecordTier[] = [
     monthly: 18000,
     includedRequests: 10000000,
     includedTokens: 20000000000,
+    includedRegistryChecks: 10000000,
     overagePer1k: 0.08,
     suggestedSystems: 15,
     suggestedRecords: 10000000,
@@ -371,9 +402,10 @@ export const RECORD_TIERS: RecordTier[] = [
     interceptor: false,
     yearly: 250000,
     monthly: 25000,
-    includedRequests: 0,
-    includedTokens: 0,
-    overagePer1k: 0,
+    includedRequests: null,
+    includedTokens: null,
+    includedRegistryChecks: null,
+    overagePer1k: null,
     suggestedSystems: 999,
     suggestedRecords: Number.MAX_SAFE_INTEGER,
   },
@@ -389,6 +421,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     monthly: 4400,
     includedRequests: 250000,
     includedTokens: 500000000,
+    includedRegistryChecks: 250000,
     overagePer1k: 0.35,
     suggestedSystems: 1,
     suggestedRecords: 250000,
@@ -402,6 +435,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     monthly: 8300,
     includedRequests: 1000000,
     includedTokens: 2000000000,
+    includedRegistryChecks: 1000000,
     overagePer1k: 0.25,
     suggestedSystems: 2,
     suggestedRecords: 1000000,
@@ -415,6 +449,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     monthly: 16100,
     includedRequests: 3500000,
     includedTokens: 7000000000,
+    includedRegistryChecks: 3500000,
     overagePer1k: 0.15,
     suggestedSystems: 5,
     suggestedRecords: 3500000,
@@ -428,6 +463,7 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     monthly: 30000,
     includedRequests: 10000000,
     includedTokens: 20000000000,
+    includedRegistryChecks: 10000000,
     overagePer1k: 0.08,
     suggestedSystems: 15,
     suggestedRecords: 10000000,
@@ -439,12 +475,19 @@ export const RECORD_PLUS_TIERS: RecordTier[] = [
     interceptor: true,
     yearly: 400000,
     monthly: 40000,
-    includedRequests: 0,
-    includedTokens: 0,
-    overagePer1k: 0,
+    includedRequests: null,
+    includedTokens: null,
+    includedRegistryChecks: null,
+    overagePer1k: null,
     suggestedSystems: 999,
     suggestedRecords: Number.MAX_SAFE_INTEGER,
   },
+];
+
+export const ALL_TIERS: RecordTier[] = [
+  BUILDER_PLAN,
+  ...RECORD_TIERS,
+  ...RECORD_PLUS_TIERS,
 ];
 
 export const TRIBUNAL_ADDON = {
@@ -459,6 +502,11 @@ export const TRIBUNAL_ADDON = {
   eligible: ['firm', 'enterprise', 'sovereign'],
   included: ['sovereign'],
 };
+
+export function tribunalIncluded(base: string): boolean {
+  const normalizedBase = base.replace('_clearance', '');
+  return TRIBUNAL_ADDON.included.includes(normalizedBase);
+}
 
 export function tribunalPrice(interval: 'yearly' | 'monthly') {
   const multiplier = interval === 'yearly' ? 10 : 1;
@@ -478,25 +526,7 @@ export interface ResolvedPlan {
 }
 
 export function resolvePlan(code: string): ResolvedPlan | null {
-  const allTiers: RecordTier[] = [
-    {
-      base: 'builder',
-      name: 'Builder',
-      fit: 'Self-serve card checkout. Record logging only, 30-day rolling retention.',
-      interceptor: false,
-      yearly: 2990,
-      monthly: 299,
-      includedRequests: 50000,
-      includedTokens: 5000000,
-      overagePer1k: 0,
-      suggestedSystems: 1,
-      suggestedRecords: 50000,
-    },
-    ...RECORD_TIERS,
-    ...RECORD_PLUS_TIERS,
-  ];
-
-  for (const t of allTiers) {
+  for (const t of ALL_TIERS) {
     if (planCode(t.base, 'monthly') === code) {
       return {
         code,
@@ -540,22 +570,25 @@ export const MODULE_ADDONS = [
     base: 'forensic',
     name: 'Forensic Discovery Module',
     fit: 'Incident reconstruction and chain-of-custody tooling.',
+    monthly: 2000,
     yearly: 20000,
     eligible: ['firm', 'enterprise', 'sovereign'],
     included: ['enterprise', 'sovereign'],
   },
   {
-    base: 'dedicated',
+    base: 'dedicated-infra',
     name: 'Dedicated Single-Tenant Infrastructure',
     fit: 'Your Record service on infrastructure no other customer shares.',
+    monthly: 4500,
     yearly: 45000,
     eligible: ['enterprise', 'sovereign'],
     included: ['sovereign'],
   },
   {
-    base: 'branding',
+    base: 'internal-branding',
     name: 'Custom Internal Branding',
     fit: 'Your internal domain and logo on the EXFCT portal and exports. Not for resale.',
+    monthly: 2000,
     yearly: 20000,
     eligible: ['practice', 'firm', 'enterprise', 'sovereign'],
     included: [],
