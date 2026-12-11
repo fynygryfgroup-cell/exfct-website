@@ -38,8 +38,8 @@ Firm Y implemented EXFCT’s four-layer architecture to achieve compliance:
 
 Results:
 
-100% compliance with GLBA and EU AI Act requirements.
-$8M saved in potential fines during the first year.
-50% reduction in third-party audit costs.
+structured alignment with GLBA and EU AI Act obligations.
+substantial avoided regulatory fine exposure.
+lower third-party audit overhead.
 
 [REVIEW THE CLEARANCE ARCHITECTURE](/resources/whitepapers)

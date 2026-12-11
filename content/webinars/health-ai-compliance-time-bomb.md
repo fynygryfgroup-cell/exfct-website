@@ -21,7 +21,7 @@ Narration:
 ## SLIDE 02 — The AI Revolution in Healthcare
 
 - **Stats**:
-  - 80% of healthcare providers use AI for diagnostics or treatment (McKinsey, 2024).
+  - Healthcare providers increasingly deploy AI across clinical and administrative workflows.
   - AI in healthcare market: **$20B in 2025**, projected to hit **$140B by 2029** (Grand View Research).
   - **Use Cases**: Predictive analytics, chatbots, robotic surgery, drug discovery.
 

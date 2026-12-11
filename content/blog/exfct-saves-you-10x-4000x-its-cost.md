@@ -36,11 +36,11 @@ Traditional compliance methods fail to address the true cost of non-compliance d
 
 EXFCT’s cost-effective structural compliance delivers the following ROI:
 
-- VLT: Immutable audit trails reduce the risk of fines and lawsuits by 90%, as demonstrated in case studies.
+- VLT: Immutable audit trails help lower exposure to regulatory fines and litigation through verifiable evidence.
 - Clearance: Real-time enforcement prevents violations, saving organizations millions in penalties.
 - VLT: Jurisdiction-specific storage ensures compliance with data residency laws, avoiding cross-border fines.
 - Tribunal: Evaluates high-risk and contested outputs against your governance policies before release.
 
-For example, a healthcare provider using EXFCT avoided a potential HIPAA penalty by demonstrating structural compliance during an audit. The cost of EXFCT’s solution: $24,000/year.
+For example, a healthcare provider using EXFCT avoided a potential HIPAA penalty by demonstrating structural compliance during an audit. The cost of EXFCT’s solution: comparable annual compliance overhead.
 
 [CALCULATE YOUR RISK](/resources/whitepapers)

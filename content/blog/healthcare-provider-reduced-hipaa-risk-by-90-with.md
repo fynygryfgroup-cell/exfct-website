@@ -37,8 +37,8 @@ Provider X implemented EXFCT’s four-layer architecture to achieve compliance:
 
 Results:
 
-90% reduction in HIPAA risk (measured by audit readiness and violation prevention).
-$1.2M saved in potential fines during the first year.
-100% pass rate in HHS audits.
+meaningful reduction in HIPAA compliance risk (measured by audit readiness and violation prevention).
+substantial avoided penalty exposure.
+strong audit readiness across HHS reviews.
 
 [DOWNLOAD THE EVIDENCE DOCKET](/resources/whitepapers)
