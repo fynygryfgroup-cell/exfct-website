@@ -1,0 +1,55 @@
+import { PageBanner } from '@/components/templates'
+import Link from "next/link"
+
+interface ComingSoonProps {
+  eyebrow: string
+  title: string
+  description: string
+  /** Optional list of regulatory / scope tags shown as a meta line. */
+  tags?: string[]
+  /** Label for the non-live status badge (e.g. "PENDING", "PRE-ORDER"). */
+  status?: string
+  primaryCta?: { label: string; href: string }
+  secondaryCta?: { label: string; href: string }
+}
+
+/**
+ * Shared placeholder for routes that are linked from the institutional
+ * navigation but whose full build is pending a dedicated ticket. Keeps the
+ * void aesthetic and Bronze hierarchy so stub routes never 404.
+ */
+export default function ComingSoon({
+  eyebrow,
+  title,
+  description,
+  tags,
+  status = "PENDING",
+  primaryCta = { label: "Apply for Vanguard", href: "/vanguard" },
+  secondaryCta = { label: "Contact Us", href: "/contact" },
+}: ComingSoonProps): JSX.Element {
+  return (
+    <main className="bg-prague-obsidian font-montserrat text-prague-bone">
+      <PageBanner size="sub" eyebrow={eyebrow} title={title} status={status} />
+      <section className="px-8 lg:px-20 py-16 text-center">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-prague-bone/70 leading-[1.7] mb-8">{description}</p>
+          {tags && tags.length > 0 && (
+            <p className="text-white/80 text-xs uppercase tracking-[0.12em] mb-10" style={{ fontWeight: 300 }}>
+              {tags.join("  ·  ")}
+            </p>
+          )}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href={primaryCta.href} className="prague-btn">
+              <span className="a-btn-line" />
+              {primaryCta.label}
+            </Link>
+            <Link href={secondaryCta.href} className="prague-btn-bone">
+              <span className="a-btn-line" />
+              {secondaryCta.label}
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}

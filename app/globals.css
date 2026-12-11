@@ -1,0 +1,1324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* RTFCT.NET definitive palette (July 2026). Prague tokens remapped onto it. */
+  --prague-obsidian: 5 5 5;
+  --prague-slate: 26 26 26;
+  --prague-gold: 201 162 39;
+  --prague-bone: 255 255 255;
+  --prague-bronze: 201 162 39;
+  --prague-bronze-deep: 201 162 39;
+
+  /* Spec palette. */
+  --rtfct-void: 5 5 5;
+  --rtfct-gold: 201 162 39;
+  --rtfct-orange: 204 85 0;
+  --rtfct-lime: 138 255 0;
+  --rtfct-warm-white: 240 240 240;
+  --rtfct-white: 255 255 255;
+  --rtfct-hairline: 26 26 26;
+  --rtfct-card: 10 10 26;
+
+  /* Spacing scale. */
+  --rtfct-space-1: 4px;
+  --rtfct-space-2: 8px;
+  --rtfct-space-3: 16px;
+  --rtfct-space-4: 24px;
+  --rtfct-space-5: 40px;
+  --rtfct-space-6: 64px;
+  --rtfct-space-7: 96px;
+
+  /* Type scale. */
+  --rtfct-font: var(--font-montserrat), Montserrat, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --rtfct-header-xl-size: clamp(32px, 4vw, 52px);
+  --rtfct-header-lg-size: clamp(24px, 3vw, 36px);
+  --rtfct-header-md-size: clamp(18px, 2vw, 24px);
+  --rtfct-body-lg-size: 18px;
+  --rtfct-body-md-size: 15px;
+  --rtfct-body-sm-size: 13px;
+  --rtfct-eyebrow-size: 11px;
+
+  /* shadcn-compatible mappings */
+  --background: 5 5 5;
+  --foreground: 255 255 255;
+  --card: 10 10 26;
+  --card-foreground: 255 255 255;
+  --popover: 10 10 26;
+  --popover-foreground: 255 255 255;
+  --primary: 201 162 39;
+  --primary-foreground: 5 5 5;
+  --secondary: 26 26 26;
+  --secondary-foreground: 255 255 255;
+  --muted: 26 26 26;
+  --muted-foreground: 240 240 240;
+  --accent: 201 162 39;
+  --accent-foreground: 5 5 5;
+  --destructive: 204 85 0;
+  --destructive-foreground: 255 255 255;
+  --border: 26 26 26;
+  --input: 26 26 26;
+  --ring: 201 162 39;
+  --radius: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #050505;
+  color: #FFFFFF;
+  font-family: var(--rtfct-font);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Weight enforcement (spec XIII.8): no font-weight above 400 anywhere.
+   Clamp every banned Tailwind weight utility (500-900) back to 400. */
+.font-medium,
+.font-semibold,
+.font-bold,
+.font-extrabold,
+.font-black,
+b,
+strong {
+  font-weight: 400 !important;
+}
+
+/* Italics enforcement: no italic style anywhere. */
+i,
+em,
+.italic {
+  font-style: normal !important;
+}
+
+/* Underline enforcement: no decorative underlines except active hyperlinks. */
+u {
+  text-decoration: none !important;
+}
+
+/* Every header on the site is Montserrat, ALL CAPS. No mixed-case titles. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+/* Display / hero headlines: weight 300. */
+.rtfct-display {
+  font-weight: 300 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   RTFCT typography system — shared classes for eyebrows, headers, and body
+   copy so every surface pulls from the same scale instead of ad-hoc sizes.
+   Eyebrows are gold; display text is uppercase Montserrat weight 300.
+   --------------------------------------------------------------------------- */
+.rtfct-eyebrow {
+  color: #C9A227;
+  font-family: var(--rtfct-font);
+  font-size: var(--rtfct-eyebrow-size);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rtfct-header-xl,
+.rtfct-header-lg,
+.rtfct-header-md {
+  color: #FFFFFF;
+  font-family: var(--rtfct-font);
+  font-weight: 300;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.rtfct-header-xl {
+  font-size: var(--rtfct-header-xl-size);
+  letter-spacing: 0.04em;
+}
+
+.rtfct-header-lg {
+  font-size: var(--rtfct-header-lg-size);
+  letter-spacing: 0.05em;
+}
+
+.rtfct-header-md {
+  font-size: var(--rtfct-header-md-size);
+  letter-spacing: 0.06em;
+}
+
+.rtfct-body-lg,
+.rtfct-body-md,
+.rtfct-body-sm {
+  color: #F0F0F0;
+  font-family: var(--rtfct-font);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.rtfct-body-lg {
+  font-size: var(--rtfct-body-lg-size);
+}
+
+.rtfct-body-md {
+  font-size: var(--rtfct-body-md-size);
+}
+
+.rtfct-body-sm {
+  font-size: var(--rtfct-body-sm-size);
+}
+
+/* Brand marks always render uppercase. */
+.rtfct-brand {
+  text-transform: uppercase !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+}
+
+p,
+li {
+  line-height: 1.6 !important;
+}
+
+nav a,
+nav button {
+  font-weight: 400 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   CTA buttons — the Prague `.a-btn.creative` treatment, ported verbatim from
+   the theme (html/css/style.css, `.a-btn` block) with the palette swapped to
+   gold. At rest the outline is a zero-size transparent box; `.anima` is added
+   by components/CtaReveal.tsx once the button scrolls into range and the
+   rectangle draws itself in corner by corner starting at the upper-left, the
+   two 18px cross lines complete last.
+   Canon: the box is always white; the copy is white at rest; hover changes the
+   text to blood orange ONLY — the box stays white and the cross-rails hold.
+   --------------------------------------------------------------------------- */
+.prague-btn,
+.prague-btn-bone,
+.prague-btn-light {
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  display: inline-flex;
+  font-family: var(--rtfct-font);
+  font-size: 11px;
+  font-weight: 400;
+  height: 42px;
+  justify-content: center;
+  letter-spacing: 2px;
+  line-height: 18px;
+  min-width: 180px;
+  padding: 0 24px;
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .3s ease-in;
+}
+
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-bone::after,
+.prague-btn-bone::before,
+.prague-btn-light::after,
+.prague-btn-light::before {
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+.prague-btn::after,
+.prague-btn-bone::after,
+.prague-btn-light::after {
+  left: 0;
+  top: 0;
+  transition: border-color 0s ease-in 1.5s, width .3s ease-in 1.2s, height .3s ease-in .9s;
+}
+
+.prague-btn::before,
+.prague-btn-bone::before,
+.prague-btn-light::before {
+  bottom: 0;
+  right: 0;
+  transition: border-color 0s ease-in .9s, width .3s ease-in .6s, height .3s ease-in .3s;
+}
+
+.prague-btn .a-btn-line,
+.prague-btn-bone .a-btn-line,
+.prague-btn-light .a-btn-line {
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
+  background-color: #FFFFFF;
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  height: 1px;
+  position: absolute;
+  top: 50%;
+  transition: width .3s ease-in 0s, background-color .3s ease-in;
+  width: 0;
+}
+
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::before {
+  left: -9px;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-light .a-btn-line::after {
+  right: -9px;
+}
+
+/* Scroll-triggered entrance: the rectangle draws in, then the cross lines. */
+.prague-btn::after,
+.prague-btn::before,
+.prague-btn-bone::after,
+.prague-btn-bone::before,
+.prague-btn-light::after,
+.prague-btn-light::before {
+  height: 100%;
+  width: 100%;
+}
+
+.prague-btn::after,
+.prague-btn-light::after {
+  border-right-color: #FFFFFF;
+  border-top-color: #FFFFFF;
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn::before,
+.prague-btn-light::before {
+  border-bottom-color: #FFFFFF;
+  border-left-color: #FFFFFF;
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+.prague-btn .a-btn-line::after,
+.prague-btn .a-btn-line::before,
+.prague-btn-bone .a-btn-line::after,
+.prague-btn-bone .a-btn-line::before,
+.prague-btn-light .a-btn-line::after,
+.prague-btn-light .a-btn-line::before {
+  transition: width .3s ease-out 1.2s, background-color .3s ease-in;
+  width: 18px;
+}
+
+/* Hover: blood-orange copy ONLY. The white box and cross-rails hold. */
+.prague-btn:hover,
+.prague-btn-bone:hover,
+.prague-btn-light:hover {
+  background-color: transparent;
+  color: #CC5500;
+  text-decoration: none;
+}
+
+.prague-btn-bone::after {
+  border-right-color: #fff;
+  border-top-color: #fff;
+  transition: width .3s ease-out, height .3s ease-out .3s;
+}
+
+.prague-btn-bone::before {
+  border-bottom-color: #fff;
+  border-left-color: #fff;
+  transition: border-color 0s ease-out .4s, width .3s ease-out .6s, height .3s ease-out .9s;
+}
+
+/* Standard 20px spacing between prague buttons so the 18px cross lines do not touch or intersect. */
+[class^='prague-btn']+[class^='prague-btn'] {
+  margin-left: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+   RESOURCES — rendered markdown (RFT-127 Wave 02).
+   Whitepapers, industry verticals, webinars, and blog posts are rendered from
+   the canonical MD under /content. Weight stays at 400; emphasis is carried by
+   colour, not by boldness. Sharp corners only.
+   --------------------------------------------------------------------------- */
+.rft-prose {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.rft-prose>*:first-child {
+  margin-top: 0;
+}
+
+.rft-prose h2,
+.rft-prose h3,
+.rft-prose h4 {
+  color: #C9A227;
+  /* Clear the fixed top chrome when a table-of-contents anchor jumps here. */
+  scroll-margin-top: 120px;
+  font-weight: 300;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.rft-prose h2 {
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  margin: 3rem 0 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.rft-prose h3 {
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  margin: 2rem 0 0.75rem;
+}
+
+.rft-prose h4 {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.rft-prose h2 a,
+.rft-prose h3 a,
+.rft-prose h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rft-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.rft-prose strong {
+  color: #FFFFFF;
+  font-weight: 400;
+}
+
+.rft-prose em {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.rft-prose a {
+  color: #C9A227;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.rft-prose a:hover {
+  border-bottom-color: #C9A227;
+}
+
+.rft-prose ul,
+.rft-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+}
+
+.rft-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.rft-prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-prose ul>li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-prose ul>li::before {
+  background: #C9A227;
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+.rft-prose blockquote {
+  border-left: 1px solid rgba(201, 162, 39, 0.5);
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.rft-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 2.5rem 0;
+}
+
+.rft-prose code {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+}
+
+.rft-prose pre {
+  background: #0A0A1A;
+  border: 1px solid #1A1A1A;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.rft-prose pre code {
+  border: 0;
+  padding: 0;
+}
+
+/* Tables scroll horizontally on narrow viewports. */
+.rft-prose .rft-table-scroll,
+.rft-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rft-prose table {
+  border-collapse: collapse;
+  margin: 0 0 1.5rem;
+  white-space: nowrap;
+}
+
+.rft-prose th,
+.rft-prose td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 400;
+  padding: 0.65rem 1.25rem 0.65rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rft-prose th {
+  color: #C9A227;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Static page measure and section rhythm.
+
+   Every static surface is centred on a single ~900px column so the line length
+   stays readable inside the asymmetric rails, and consecutive sections are
+   separated by a centred white hairline at 60% width. Both rules live here
+   rather than on each page so a new page inherits the layout for free.
+--------------------------------------------------------------------------- */
+.rft-page {
+  margin-inline: auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.rft-page section+section::before,
+.rft-page main>section+section::before {
+  background: rgba(255, 255, 255, 0.6);
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 auto 3rem;
+  width: 60%;
+}
+
+/* Wide data tables keep their own measure and scroll rather than compress. */
+.rft-page table {
+  max-width: 100%;
+}
+
+/* Reduced motion: the outline still resolves, it just does not draw itself. */
+@media (prefers-reduced-motion: reduce) {
+
+  .prague-btn::after,
+  .prague-btn::before,
+  .prague-btn-bone::after,
+  .prague-btn-bone::before,
+  .prague-btn-light::after,
+  .prague-btn-light::before,
+  .prague-btn .a-btn-line::after,
+  .prague-btn .a-btn-line::before,
+  .prague-btn-bone .a-btn-line::after,
+  .prague-btn-bone .a-btn-line::before,
+  .prague-btn-light .a-btn-line::after,
+  .prague-btn-light .a-btn-line::before {
+    transition: none;
+  }
+}
+/* ---------------------------------------------------------------------------
+   PAGE BRIEF SYSTEM (RTFCT Page Component Style Guide, Aug 2026).
+
+   The vertical intelligence pages, the Docket, and the Cost of Inaction brief
+   share one set of primitives: hero, regulatory terrain tables, state matrices
+   with status pills, numbered architectural cards, three-column use cases, the
+   verified penalty exposure table, product mapping, and the closing CTA.
+   Tokens are declared once on .rft-brief so a new brief page inherits them.
+--------------------------------------------------------------------------- */
+.rft-brief {
+  --brief-void: #050505;
+  --brief-void-light: #0A0A0A;
+  --brief-void-lift: #111111;
+  --brief-gold: #C9A227;
+  --brief-gold-light: #E6CE7E;
+  --brief-gold-muted: #8A7020;
+  --brief-blue: #355663;
+  --brief-blue-light: #4A7A8A;
+  --brief-text: #E6E6E6;
+  --brief-muted: #999999;
+  --brief-dim: #666666;
+  --brief-red: #C94A4A;
+  --brief-green: #4A9A6A;
+  --brief-hairline: #1A1A1A;
+  --brief-measure: 1200px;
+  --brief-narrow: 800px;
+  background: var(--brief-void);
+  color: var(--brief-text);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.rft-brief-skip {
+  left: -9999px;
+  position: absolute;
+  top: 0;
+}
+
+.rft-brief-skip:focus {
+  background: var(--brief-gold);
+  color: var(--brief-void);
+  left: 1rem;
+  padding: 0.75rem 1.25rem;
+  top: 1rem;
+  z-index: 130;
+}
+
+.rft-brief :is(a, button):focus-visible {
+  outline: 2px solid var(--brief-gold-light);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- layout */
+.rft-brief-section {
+  padding: 7.5rem 2rem;
+}
+
+.rft-brief-section--lift {
+  background: var(--brief-void-light);
+}
+
+.rft-brief-inner {
+  margin-inline: auto;
+  max-width: var(--brief-measure);
+}
+
+.rft-brief-inner--narrow {
+  max-width: var(--brief-narrow);
+}
+
+@media (max-width: 767px) {
+  .rft-brief-section {
+    padding: 4rem 1.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------- hero */
+.rft-brief-hero {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(138, 112, 32, 0.14), transparent 62%),
+    var(--brief-void);
+  display: flex;
+  min-height: 70vh;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.rft-brief-hero-inner {
+  margin-inline: auto;
+  max-width: 900px;
+}
+
+.rft-brief-label {
+  color: var(--brief-gold);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.rft-brief-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.rft-brief-subtitle {
+  color: var(--brief-muted);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 300;
+  margin-top: 1rem;
+}
+
+.rft-brief-divider {
+  background: var(--brief-gold);
+  height: 2px;
+  margin: 2.5rem auto;
+  width: 80px;
+}
+
+.rft-brief-hero-body {
+  margin: 0 auto 1.25rem;
+  max-width: 700px;
+}
+
+/* ---------------------------------------------------------------- headings */
+.rft-brief h2 {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.rft-brief h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.rft-brief-h2--centered {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.rft-brief-intro {
+  margin: 0 auto 2rem;
+  max-width: var(--brief-narrow);
+}
+
+.rft-brief-intro--centered {
+  text-align: center;
+}
+
+.rft-brief-lede {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+/* ------------------------------------------------------------------- tables */
+.rft-brief-table-wrap {
+  margin-top: 2rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rft-brief-table {
+  border-collapse: collapse;
+  min-width: 900px;
+  width: 100%;
+}
+
+.rft-brief-table caption {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  padding-bottom: 0.75rem;
+  text-align: left;
+}
+
+.rft-brief-table th,
+.rft-brief-table td {
+  border-bottom: 1px solid var(--brief-hairline);
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rft-brief-table thead th {
+  background: var(--brief-void-lift);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.rft-brief-table tbody th,
+.rft-brief-table tbody td {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.rft-brief-table tbody tr:nth-child(odd) {
+  background: var(--brief-void-light);
+}
+
+.rft-brief-table tbody tr {
+  border-left: 2px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .rft-brief-table tbody tr:hover {
+    background: var(--brief-void-lift);
+    border-left-color: var(--brief-gold-muted);
+  }
+}
+
+.rft-brief-source {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  margin-top: 1rem;
+}
+
+.rft-brief-source a,
+.rft-brief-table a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-brief-source a:hover,
+.rft-brief-table a:hover {
+  text-decoration: underline;
+}
+
+/* Status pills on the state matrix. */
+.rft-brief-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+}
+
+.rft-brief-pill--active {
+  background: rgba(74, 154, 106, 0.15);
+  color: var(--brief-green);
+}
+
+.rft-brief-pill--delayed {
+  background: rgba(138, 112, 32, 0.15);
+  color: var(--brief-gold-light);
+}
+
+.rft-brief-pill--dated {
+  background: rgba(53, 86, 99, 0.28);
+  color: var(--brief-blue-light);
+}
+
+.rft-brief-penalty {
+  color: var(--brief-red);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------- architectural argument */
+.rft-brief-card {
+  background: var(--brief-void-lift);
+  border-left: 3px solid var(--brief-gold);
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 3rem;
+}
+
+.rft-brief-card-num {
+  color: rgba(138, 112, 32, 0.35);
+  flex: 0 0 auto;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rft-brief-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.rft-brief-card p {
+  margin-bottom: 1rem;
+}
+
+.rft-brief-card p:last-child,
+.rft-brief-card ul:last-child {
+  margin-bottom: 0;
+}
+
+.rft-brief-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-brief-card li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-card li::before {
+  background: var(--brief-gold);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+@media (max-width: 767px) {
+  .rft-brief-card {
+    display: block;
+    padding: 1.75rem;
+  }
+
+  .rft-brief-card-num {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ----------------------------------------------------------------- use case */
+.rft-brief-usecase {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+.rft-brief-usecase-col {
+  background: var(--brief-void-light);
+  border-top: 3px solid var(--brief-dim);
+  padding: 2rem;
+}
+
+.rft-brief-usecase-col--problem {
+  border-top-color: var(--brief-red);
+}
+
+.rft-brief-usecase-col--with {
+  border-top-color: var(--brief-green);
+  box-shadow: inset 3px 0 0 var(--brief-gold);
+}
+
+.rft-brief-usecase-head {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.rft-brief-usecase-col--problem .rft-brief-usecase-head {
+  color: var(--brief-red);
+}
+
+.rft-brief-usecase-col--without .rft-brief-usecase-head {
+  color: var(--brief-dim);
+}
+
+.rft-brief-usecase-col--with .rft-brief-usecase-head {
+  color: var(--brief-green);
+}
+
+.rft-brief-usecase-col p,
+.rft-brief-usecase-col li {
+  font-size: 0.9375rem;
+}
+
+.rft-brief-usecase-col ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rft-brief-usecase-col li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-usecase-col li::before {
+  background: var(--brief-green);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+@media (max-width: 1023px) {
+  .rft-brief-usecase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------- penalty exposure columns */
+.rft-brief-table td.rft-col-contaminated {
+  background: #1A0A0A;
+  color: rgba(201, 74, 74, 0.7);
+  text-decoration: line-through;
+}
+
+.rft-brief-table td.rft-col-verified {
+  background: #0A1A0A;
+}
+
+.rft-brief-table td.rft-col-mitigation {
+  background: #0A1A15;
+  color: rgba(74, 154, 106, 0.9);
+}
+
+/* Stacked cards replace the exposure table on phones. */
+@media (max-width: 767px) {
+  .rft-brief-table--stack {
+    min-width: 0;
+  }
+
+  .rft-brief-table--stack thead {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .rft-brief-table--stack tr {
+    border: 1px solid var(--brief-hairline);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .rft-brief-table--stack td {
+    display: block;
+    padding: 1rem 1.25rem;
+  }
+
+  .rft-brief-table--stack td::before {
+    color: var(--brief-muted);
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+}
+
+/* ---------------------------------------------------------- product mapping */
+.rft-brief-table--mapping thead th {
+  background: rgba(53, 86, 99, 0.3);
+}
+
+.rft-brief-table--mapping td.rft-col-component {
+  color: var(--brief-gold-light);
+  font-weight: 600;
+}
+
+.rft-brief-table--mapping td.rft-col-output {
+  color: var(--brief-green);
+  font-weight: 500;
+}
+
+.rft-brief-table--qa thead th {
+  background: rgba(53, 86, 99, 0.3);
+}
+
+.rft-brief-table--qa td.rft-col-question {
+  color: var(--brief-blue-light);
+}
+
+.rft-brief-table--qa td.rft-col-answer {
+  color: rgba(74, 154, 106, 0.9);
+}
+
+.rft-brief-table tr.rft-row-total {
+  background: rgba(138, 112, 32, 0.1);
+  border-top: 2px solid var(--brief-gold);
+}
+
+.rft-brief-table td.rft-col-expected {
+  color: var(--brief-gold);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------- cta */
+.rft-brief-cta {
+  background: linear-gradient(180deg, #0A0A0A 0%, #050505 100%);
+  text-align: center;
+}
+
+.rft-brief-cta p {
+  margin: 0 auto 3rem;
+  max-width: 600px;
+}
+
+.rft-brief-cta h2 {
+  margin-bottom: 1.5rem;
+}
+
+.rft-brief-cta-btn {
+  background: var(--brief-gold);
+  border-radius: 0;
+  color: var(--brief-void);
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rft-brief-cta-btn:hover {
+  background: var(--brief-gold-light);
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.2);
+  transform: translateY(-2px);
+}
+
+.rft-brief-cta-btn:active {
+  background: var(--brief-gold-muted);
+}
+
+.rft-brief-disclaimer {
+  border-top: 1px solid rgba(153, 153, 153, 0.2);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+.rft-brief-disclaimer p {
+  color: var(--brief-dim);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.rft-brief-classification {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+  padding: 0 2rem 4rem;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------- docket post */
+.rft-docket {
+  margin-inline: auto;
+  max-width: var(--brief-narrow);
+  padding: 5rem 1.5rem 6rem;
+}
+
+.rft-docket-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.rft-docket-number {
+  color: var(--brief-muted);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+.rft-docket-date {
+  color: var(--brief-muted);
+  font-size: 0.8125rem;
+}
+
+.rft-docket h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.rft-docket-enforcement {
+  border: 1px solid rgba(53, 86, 99, 0.3);
+  color: var(--brief-blue-light);
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.rft-docket-body {
+  margin-top: 3rem;
+}
+
+.rft-docket-body blockquote {
+  border-left: 3px solid var(--brief-gold);
+  color: var(--brief-gold-light);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 2.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.rft-docket-evidence {
+  background: var(--brief-void-light);
+  border: 1px solid var(--brief-hairline);
+  margin: 2.5rem 0;
+  padding: 2rem;
+}
+
+.rft-docket-footer {
+  border-top: 1px solid var(--brief-hairline);
+  margin-top: 5rem;
+  padding-top: 3rem;
+}
+
+.rft-docket-footer a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-docket-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------- body prose */
+.rft-brief-body p {
+  margin-bottom: 1.25rem;
+}
+
+.rft-brief-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rft-brief-body h2 {
+  margin: 3rem 0 1.5rem;
+}
+
+.rft-brief-body h3 {
+  margin: 2.5rem 0 1rem;
+}
+
+.rft-brief-body strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.rft-brief-body a {
+  color: var(--brief-gold-light);
+  text-decoration: none;
+}
+
+.rft-brief-body a:hover {
+  text-decoration: underline;
+}
+
+.rft-brief-body :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rft-brief-body ul {
+  list-style: none;
+  margin-bottom: 1.25rem;
+  padding-left: 0;
+}
+
+.rft-brief-body li {
+  margin-bottom: 0.65rem;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.rft-brief-body li::before {
+  background: var(--brief-gold);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0.85em;
+  width: 0.6rem;
+}
+
+.rft-brief-body hr {
+  border: 0;
+  border-top: 1px solid var(--brief-hairline);
+  margin: 2.5rem 0;
+}
+
+/* -------------------------------------------------------- scroll-in reveals */
+.rft-brief-reveal {
+  animation: rft-brief-rise 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes rft-brief-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rft-brief-reveal {
+    animation: none;
+  }
+
+  .rft-brief-cta-btn {
+    transition: none;
+  }
+}
