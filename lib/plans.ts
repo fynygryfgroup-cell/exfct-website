@@ -607,3 +607,20 @@ export const USAGE_TERMS = {
   gracePeriodDays: 30,
   zeroDeletionPolicy: true,
 };
+
+export const CLEARANCE_ADDON = {
+  base: 'clearance',
+  name: 'Clearance',
+  fit: 'Real-time perimeter gateway enforcement.',
+  monthlyByBase: {
+    emergent: 2000,
+    practice: 3500,
+    firm: 6500,
+    enterprise: 12000,
+    sovereign: 15000,
+  } as Record<string, number>,
+};
+
+export function yearlyOf(tier: RecordTier): number {
+  return tier.yearly;
+}
