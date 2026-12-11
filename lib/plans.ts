@@ -621,6 +621,6 @@ export const CLEARANCE_ADDON = {
   } as Record<string, number>,
 };
 
-export function yearlyOf(tier: RecordTier): number {
-  return tier.yearly;
+export function yearlyOf(monthly: number): number {
+  return monthly * 10;
 }
