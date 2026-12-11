@@ -30,6 +30,45 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   )
 }
 
+export const INTELLIGENCE_DISCLAIMER =
+  "INFORMATIONAL & ARCHITECTURAL GUIDANCE ONLY: All white papers, enforcement summaries, and reference architectures on this page are provided for general informational purposes under the EXFCT Website Terms of Use (Document 7E). CIVITAS GROUP LLC is not a law firm and does not provide legal, audit, or regulatory compliance advice. Consult qualified legal counsel regarding your organization's specific obligations."
+
+export function IntelligenceDisclaimerBanner() {
+  return (
+    <div className="border-y border-white/15 bg-[#0A0A1A] px-8 py-4 lg:px-20">
+      <p className="mx-auto max-w-6xl text-xs font-normal leading-relaxed text-white/70">
+        {INTELLIGENCE_DISCLAIMER}
+      </p>
+    </div>
+  )
+}
+
+export function RegulationRegistryBanner() {
+  return (
+    <section className="border-t border-white/15 bg-[#0A0A1A] px-8 py-14 lg:px-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="space-y-2">
+          <p className="text-[11px] font-light uppercase tracking-[0.18em] text-[#C9A227]">
+            LOOKING FOR LIVE STATUTORY RULEBOOKS &amp; JURISDICTIONAL TRACKING?
+          </p>
+          <p className="text-sm font-normal leading-relaxed text-white/75">
+            Explore 260+ active AI and data-governance jurisdictions in the Regulation Registry (regulation-registry.com).
+          </p>
+        </div>
+        <a
+          href="https://regulation-registry.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="prague-btn whitespace-nowrap"
+        >
+          <span className="a-btn-line" aria-hidden="true" />
+          OPEN REGULATION REGISTRY →
+        </a>
+      </div>
+    </section>
+  )
+}
+
 export function ResourceHeader({
   trail,
   kicker,
@@ -48,6 +87,7 @@ export function ResourceHeader({
   return (
     <>
       <PageBanner size="info" eyebrow={kicker} title={title} tagline={meta && meta.length > 0 ? meta.join('  ·  ') : undefined} />
+      <IntelligenceDisclaimerBanner />
       <div className="flex justify-center px-8 pt-8 lg:px-20">
         <Breadcrumbs trail={trail} />
       </div>
