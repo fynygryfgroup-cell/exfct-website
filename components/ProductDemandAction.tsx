@@ -86,7 +86,7 @@ export default function ProductDemandAction({ action }: { action: DemandAction }
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="flex-1 px-4 py-3 bg-transparent text-white text-sm"
-        style={{ border: "1px solid #1A1A1A" }}
+        style={{ border: "1px solid rgba(255,255,255,0.5)" }}
       />
       <button
         type="submit"

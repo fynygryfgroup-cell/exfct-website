@@ -81,13 +81,13 @@ export default function ResourcesPageBody() {
 
   return (
     <div className="bg-prague-obsidian text-prague-bone font-montserrat">
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 font-montserrat text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+          <p className="std-eyebrow mb-8">
             COMPETITIVE COMPARISON
           </p>
-          <h2 className="font-montserrat text-4xl font-light leading-tight text-white lg:text-5xl">
-            Evidence infrastructure compared with governance platforms.
+          <h2 className="std-h2 mb-14">
+            EVIDENCE INFRASTRUCTURE VS. GOVERNANCE PLATFORMS
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
             The distinction is architectural: RTFCT evaluates and records at
@@ -98,7 +98,7 @@ export default function ResourcesPageBody() {
           <div className="mt-12 overflow-x-auto">
             <table className="min-w-[1000px] w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-prague-gold/40">
+                <tr className="border-b border-white/50">
                   {[
                     "CAPABILITY",
                     "RTFCT",
@@ -120,13 +120,13 @@ export default function ResourcesPageBody() {
                 {comparisonRows.map((row) => (
                   <tr
                     key={row.capability}
-                    className="border-b border-prague-slate/30"
+                    className="border-b border-white/50"
                   >
                     <th className="p-4 font-montserrat text-sm font-light text-white">
                       {row.capability}
                     </th>
-                    <td className="border-x border-prague-gold/30 p-4 font-montserrat text-sm font-light text-prague-gold">
-                      {row.rtfct}
+                    <td className="border-x border-white/50 p-4 font-montserrat text-sm font-light text-prague-gold">
+                      {row.exfct}
                     </td>
                     <td className="p-4 font-montserrat text-sm font-light text-prague-bone/60">
                       {row.oneTrust}
@@ -151,46 +151,30 @@ export default function ResourcesPageBody() {
       {/* SECTION 2: DOCUMENTATION */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-            DOCUMENTATION
+          <p className="std-eyebrow mb-8">
+            TECHNICAL SPECIFICATIONS · V1
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
-            Architecture and implementation
+          <h2 className="std-h2 mb-14">
+            ARCHITECTURE AND IMPLEMENTATION
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
             Deep technical resources for understanding how RTFCT Clearance enforces coverage at the infrastructure level.
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                category: "ARCHITECTURE",
-                title: "Clearance technical architecture",
-                desc: "How inference-time enforcement works at the infrastructure level. Gateway topology, signing flow, and vault integration.",
-                type: "WHITEPAPER",
-                href: null,
-              },
-              {
-                category: "INTEGRATION",
-                title: "Deployment and Integration Guide",
-                desc: "Step-by-step technical guide for deploying Clearance alongside existing AI systems. Zero-downtime integration patterns.",
-                type: "TECHNICAL GUIDE",
-                href: null,
-              },
-              {
-                category: "CRYPTOGRAPHY",
-                title: "Evidentiary chain specification",
-                desc: "SHA3-256 signing methodology, chain of custody protocol, and cryptographic verification procedures for tamper-evident artifacts.",
-                type: "SPECIFICATION",
-                href: null,
-              },
-            ].map((item, i) => {
-              const cardClass =
-                "border border-prague-slate/40 p-6 flex flex-col"
-              const body = (
-                <>
-                  <p className="text-prague-bronze font-montserrat text-xs tracking-wider uppercase mb-3">
-                    {item.category}
+          <div className="grid md:grid-cols-3 gap-px bg-white/15 mb-8">
+            {v1ReferenceDocs.map((doc, i) => {
+              const active = openDocIndex === i
+              return (
+                <button
+                  key={doc.title}
+                  type="button"
+                  onClick={() => setOpenDocIndex(i)}
+                  className={`text-left p-6 transition-colors ${
+                    active ? "bg-[#050505] border border-white/50" : "bg-[#050505] hover:bg-[#050505]"
+                  }`}
+                >
+                  <p className="text-prague-gold font-montserrat text-[10px] tracking-[0.16em] uppercase mb-3">
+                    {doc.category}
                   </p>
                   <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
                   <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
@@ -217,17 +201,41 @@ export default function ResourcesPageBody() {
               )
             })}
           </div>
+
+          <div className="border border-white/50 bg-[#050505] p-8 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/50 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-prague-gold">
+                  {v1ReferenceDocs[openDocIndex].category}
+                </p>
+                <h3 className="text-xl font-light uppercase text-white mt-1">
+                  {v1ReferenceDocs[openDocIndex].title}
+                </h3>
+              </div>
+              <span className="border border-white/50 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-prague-gold">
+                PUBLISHED · V1
+              </span>
+            </div>
+            <ul className="space-y-2 text-sm text-prague-bone/80 list-disc pl-5">
+              {v1ReferenceDocs[openDocIndex].details.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <pre className="overflow-x-auto border border-white/50 bg-[#050505] p-5 text-xs leading-relaxed text-prague-bone/85 font-montserrat">
+              <code>{v1ReferenceDocs[openDocIndex].code}</code>
+            </pre>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 3: API REFERENCE */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
+      {/* SECTION 3: REFERENCE DEPLOYMENT ARCHITECTURES */}
+      <section id="reference-architectures" className="border-t border-white/50 py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-            API REFERENCE
+          <p className="std-eyebrow mb-8">
+            REFERENCE DEPLOYMENT ARCHITECTURES
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
-            Build with structural coverage
+          <h2 className="std-h2 mb-14">
+            DEPLOYMENT BENCHMARKS
           </h2>
           <p className="text-prague-bone/60 mb-16 max-w-3xl">
             Technical resources for engineering teams integrating RTFCT Clearance into existing AI infrastructure.
@@ -330,16 +338,19 @@ export default function ResourcesPageBody() {
                 metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 coverage"],
               },
             ].map((item, i) => (
-              <div key={i} className="border border-prague-slate/40 p-6">
+              <div key={i} className="border border-white/50 bg-[#050505] p-6 flex flex-col">
                 <p className="text-prague-gold font-montserrat text-xs tracking-wider uppercase mb-3">
                   {item.vertical}
                 </p>
-                <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
-                <p className="text-sm text-prague-bone/60 mb-6">{item.outcome}</p>
-                <div className="border-t border-prague-slate/20 pt-4">
-                  <div className="flex flex-wrap gap-3">
+                <h3 className="font-montserrat text-lg font-light uppercase mb-3 text-white">{item.title}</h3>
+                <p className="text-sm text-prague-bone/65 mb-6 flex-grow leading-relaxed">{item.outcome}</p>
+                <div className="border-t border-white/50 pt-4">
+                  <div className="flex flex-wrap gap-2">
                     {item.metrics.map((metric, j) => (
-                      <span key={j} className="font-montserrat text-[10px] text-prague-bone/50 tracking-wider uppercase border border-prague-slate/30 px-2 py-1">
+                      <span
+                        key={j}
+                        className="font-montserrat text-[10px] text-prague-bone/60 tracking-wider uppercase border border-white/50 px-2 py-1"
+                      >
                         {metric}
                       </span>
                     ))}
@@ -351,14 +362,14 @@ export default function ResourcesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 6: NEWSLETTER SIGNUP */}
-      <section className="py-20 px-8 lg:px-20">
+      {/* SECTION 4: NEWSLETTER SIGNUP */}
+      <section className="border-t border-white/50 py-20 px-8 lg:px-20">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
+          <p className="std-eyebrow mb-8">
             INTELLIGENCE DISPATCH
           </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Stay ahead of enforcement
+          <h2 className="std-h2 mb-14">
+            STAY AHEAD OF ENFORCEMENT
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
             Regulatory updates, technical briefings, and enforcement timeline analysis. Delivered when it matters.
@@ -371,7 +382,7 @@ export default function ResourcesPageBody() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full flex-1 px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+              className="w-full flex-1 px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
             />
             <button
               type="submit"
@@ -388,7 +399,7 @@ export default function ResourcesPageBody() {
             <p className="font-montserrat text-sm text-prague-gold mt-4">Encrypted to the wire.</p>
           )}
           {subscribeStatus === "error" && (
-            <p className="mt-4 border-l border-prague-gold pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
+            <p className="mt-4 border-l border-white/50 pl-3 font-montserrat text-sm text-prague-bone">ERROR · Relay offline. Try again.</p>
           )}
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>

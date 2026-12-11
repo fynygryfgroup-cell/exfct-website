@@ -14,7 +14,7 @@ type Track = (typeof TRACK_OPTIONS)[number]["value"]
 const EMPTY = { name: "", email: "", org: "", vertical: "", clientProfile: "", message: "" }
 
 const input =
-  "w-full px-4 py-3 bg-transparent border border-prague-slate/40 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
+  "w-full px-4 py-3 bg-transparent border border-white/50 text-prague-bone font-montserrat text-sm placeholder:text-prague-bone/30 focus:border-prague-gold focus:outline-none transition-colors"
 const label = "block font-montserrat text-xs text-prague-bone/50 tracking-wider uppercase mb-2"
 
 /** Partner intake: posts to the n8n lead relay with source /partners; mailto fallback if the relay is down. */

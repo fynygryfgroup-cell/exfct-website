@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/templates'
 import Link from 'next/link';
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "United States — The US AI Regulatory Patchwork: State, Federal, and Sectoral | RTFCT",
@@ -96,17 +97,17 @@ export default function JurisdictionsUnitedStatesPage() {
       </section>
 
       {/* Wave 2: State Laws */}
-      <section className="px-8 lg:px-20 py-24">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             State Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             The State Patchwork: No Two Are The Same
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {STATE_LAWS.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {law.status}
                 </p>
@@ -117,7 +118,7 @@ export default function JurisdictionsUnitedStatesPage() {
                 <p className="text-sm font-normal text-white/70 leading-relaxed mb-4">
                   {law.description}
                 </p>
-                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/5 pt-4">
+                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/50 pt-4">
                   {law.impact}
                 </p>
               </article>
@@ -127,17 +128,17 @@ export default function JurisdictionsUnitedStatesPage() {
       </section>
 
       {/* Federal Laws */}
-      <section className="px-8 lg:px-20 py-24 bg-black/20">
+      <section className="std-band">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4 text-center">
+          <p className="std-eyebrow mb-8">
             Federal Layer
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-center mb-16">
+          <h2 className="std-h2 mb-14 text-center">
             The Federal Framework
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEDERAL_LAWS.map((law) => (
-              <article key={law.name} className="border border-white/10 p-8 flex flex-col">
+              <article key={law.name} className="border border-white/50 p-8 flex flex-col">
                 <p className="text-xs font-light tracking-[0.18em] uppercase mb-4 text-white/60">
                   {law.status}
                 </p>
@@ -148,7 +149,7 @@ export default function JurisdictionsUnitedStatesPage() {
                 <p className="text-sm font-normal text-white/70 leading-relaxed mb-4">
                   {law.description}
                 </p>
-                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/5 pt-4">
+                <p className="text-xs text-white/50 leading-relaxed mt-auto border-t border-white/50 pt-4">
                   {law.impact}
                 </p>
               </article>
@@ -157,14 +158,15 @@ export default function JurisdictionsUnitedStatesPage() {
         </div>
       </section>
 
-      {/* RTFCT Solution */}
-      <section className="px-8 lg:px-20 py-24">
+      {/* EXFCT Solution */}
+      <section className="std-band">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#C9A227] text-sm font-light tracking-[0.2em] uppercase mb-4">
+          <ContextRule className="mb-16" />
+          <p className="std-eyebrow mb-8">
             The Only Structural Solution
           </p>
-          <h2 className="uppercase font-light text-[clamp(1.8rem,3.5vw,3rem)] leading-tight mb-8">
-            RTFCT Covers This Jurisdiction, And Every Other One, From Day One
+          <h2 className="std-h2 mb-14">
+            EXFCT Covers This Jurisdiction, And Every Other One, From Day One
           </h2>
           <p className="text-lg text-white/70 mb-8 leading-relaxed">
             While regulators scramble and laws multiply, RTFCT provides a single structural

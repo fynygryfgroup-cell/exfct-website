@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { PageBanner } from "@/components/templates"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Human Resources & Employment AI — EXFCT Verticals",
@@ -91,13 +92,13 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-16 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
         <div className="mx-auto max-w-5xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
               STATUTORY LANDSCAPE
             </p>
-            <h2 className="text-2xl font-light uppercase leading-tight text-white lg:text-3xl">
+            <h2 className="std-h2 mb-14">
               THE REGULATORY CONVERGENCE ON EMPLOYMENT AI
             </h2>
             <p className="mt-4 text-sm font-normal leading-relaxed text-white/65">
@@ -108,7 +109,7 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
 
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
             {STATUTORY_MANDATES.map((item) => (
-              <div key={item.name} className="bg-[#0A0A1A] p-6 space-y-3">
+              <div key={item.name} className="bg-[#050505] p-6 space-y-3">
                 <h3 className="text-sm font-normal uppercase tracking-[0.1em] text-[#C9A227]">{item.name}</h3>
                 <p className="text-sm font-normal leading-relaxed text-white/75">{item.detail}</p>
               </div>
@@ -117,20 +118,20 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-16 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
         <div className="mx-auto max-w-5xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
               ARCHITECTURE
             </p>
-            <h2 className="text-2xl font-light uppercase leading-tight text-white lg:text-3xl">
+            <h2 className="std-h2 mb-14">
               HOW EXFCT ENFORCES TECHNICAL CONTROLS
             </h2>
           </div>
 
           <div className="space-y-4">
             {TECHNICAL_CONTROLS.map((ctrl) => (
-              <div key={ctrl.product} className="border border-white/15 bg-[#0A0A1A] p-6 space-y-2">
+              <div key={ctrl.product} className="border border-white/50 bg-[#050505] p-6 space-y-2">
                 <h3 className="text-sm font-normal uppercase tracking-[0.12em] text-[#C9A227]">
                   {ctrl.product}
                 </h3>
@@ -141,21 +142,22 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-16 lg:px-20">
+      <section className="px-8 py-16 lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-5xl space-y-8">
           <div>
             <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
               OPERATIONAL COMPARISON
             </p>
-            <h2 className="text-2xl font-light uppercase leading-tight text-white lg:text-3xl">
+            <h2 className="std-h2 mb-14">
               THE STAKES
             </h2>
           </div>
 
-          <div className="overflow-x-auto border border-white/15">
+          <div className="overflow-x-auto border border-white/50">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#C9A227]/40 bg-[#0A0A1A]">
+                <tr className="border-b border-white/50 bg-[#050505]">
                   <th className="p-4 text-[11px] font-light uppercase tracking-[0.16em] text-white/70">
                     WITHOUT EXFCT
                   </th>
@@ -166,7 +168,7 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
               </thead>
               <tbody>
                 {STAKES_ROWS.map((row) => (
-                  <tr key={row.without} className="border-b border-white/10">
+                  <tr key={row.without} className="border-b border-white/50">
                     <td className="p-4 text-sm font-normal text-white/60">{row.without}</td>
                     <td className="p-4 text-sm font-normal text-white">{row.withExfct}</td>
                   </tr>
@@ -175,7 +177,7 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
             </table>
           </div>
 
-          <div className="border border-[#C9A227]/40 bg-[#0A0A1A] p-6 space-y-5">
+          <div className="border border-white/50 bg-[#050505] p-6 space-y-5">
             <p className="text-sm font-normal leading-relaxed text-white/85">
               <span className="uppercase tracking-[0.12em] text-[#C9A227]">Recommended Deployment:</span> Firm +
               Clearance ($16,100/mo) or Enterprise + Clearance + Tribunal ($35,000/mo) with 1,460-day VLT retention.
@@ -194,7 +196,7 @@ export default function HumanResourcesVerticalPage(): JSX.Element {
         </div>
       </section>
 
-      <footer className="border-t border-white/15 bg-[#0A0A1A] px-8 py-6 lg:px-20">
+      <footer className="border-t border-white/50 bg-[#050505] px-8 py-6 lg:px-20">
         <p className="mx-auto max-w-5xl text-xs font-normal leading-relaxed text-white/60">
           INFORMATIONAL ARCHITECTURAL GUIDANCE ONLY: This vertical brief is provided for general informational
           purposes under the EXFCT Website Terms of Use. CIVITAS GROUP LLC d/b/a EXFCT is not a law firm and does

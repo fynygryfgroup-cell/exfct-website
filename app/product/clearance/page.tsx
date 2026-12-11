@@ -95,7 +95,7 @@ export default function ProductInterceptorPage() {
       }
     >
       <section className="px-8 lg:px-20 pb-24 max-w-5xl">
-        <div className="relative border p-8 lg:p-10" style={{ borderColor: 'rgba(255,255,255,0.15)', backgroundColor: '#0A0A1A' }}>
+        <div className="relative border p-8 lg:p-10" style={{ borderColor: 'rgba(255,255,255,0.5)', backgroundColor: '#050505' }}>
           <div
             className="absolute top-0 right-0 px-3 py-1.5 text-[12px] font-light uppercase tracking-[0.15em]"
             style={{ backgroundColor: EU_BADGE.background, color: EU_BADGE.color }}

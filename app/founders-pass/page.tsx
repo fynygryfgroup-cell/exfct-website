@@ -10,7 +10,7 @@ import { ARR_BANDS, FOUNDER_USE_CASES, FUNDING_BANDS, GRANT_ADDENDUM, founderEli
 const GOLD = "#C9A227"
 
 const inputClass = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-const inputStyle = { border: "1px solid #1A1A1A" }
+const inputStyle = { border: "1px solid rgba(255,255,255,0.5)" }
 const labelClass = "block text-[12px] uppercase tracking-[0.1em] mb-2"
 
 const NOT_ELIGIBLE: Record<string, string> = {
@@ -105,7 +105,7 @@ function FoundersPassForm() {
         </p>
 
         {done ? (
-          <div className="p-8" style={{ background: "#0A0A1A", border: `1px solid ${GOLD}` }}>
+          <div className="p-8" style={{ background: "#050505", border: `1px solid ${GOLD}` }}>
             <p className="text-lg uppercase" style={{ color: GOLD }}>Application received</p>
             <p className="text-sm text-[#F0F0F0]/80 mt-3">
               We review every application against the Grant Addendum and reply by email.
@@ -142,7 +142,7 @@ function FoundersPassForm() {
               </div>
             </div>
 
-            <div className="p-6 text-sm text-[#F0F0F0]/80 space-y-3 max-h-80 overflow-y-auto" style={{ border: "1px solid #1A1A1A" }}>
+            <div className="p-6 text-sm text-[#F0F0F0]/80 space-y-3 max-h-80 overflow-y-auto" style={{ border: "1px solid rgba(255,255,255,0.5)" }}>
               <p className="uppercase tracking-[0.1em]" style={{ color: GOLD }}>{GRANT_ADDENDUM.title}</p>
               <p>{GRANT_ADDENDUM.intro}</p>
               {GRANT_ADDENDUM.clauses.map(([heading, text], i) => (

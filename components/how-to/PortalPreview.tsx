@@ -127,21 +127,21 @@ export default function PortalPreview() {
   const [exportFormat, setExportFormat] = useState<'pdf' | 'json-ld' | 'csv'>('pdf')
 
   return (
-    <div className="border border-white/15 bg-[#0A0A1A]">
+    <div className="border border-white/50 bg-[#050505]">
       {/* Portal mock top status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 bg-[#0A0A1A] px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/50 bg-[#050505] px-5 py-3">
         <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.16em]">
           <span className="text-[#C9A227]">EXFCT CLIENT PORTAL</span>
           <span className="text-white/30">·</span>
           <span className="text-white/65">ILLUSTRATIVE INTERACTIVE WORKBENCH</span>
         </div>
-        <span className="border border-white/15 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white/65">
+        <span className="border border-white/50 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white/65">
           AVAILABILITY: CONTRACTUAL SLA
         </span>
       </div>
 
       {/* 5 Tabs */}
-      <div className="grid grid-cols-1 gap-px bg-white/15 border-b border-white/15 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-px bg-white/15 border-b border-white/50 sm:grid-cols-2 lg:grid-cols-5">
         {TABS.map((tab) => {
           const isSelected = tab.id === activeTab
           return (
@@ -152,8 +152,8 @@ export default function PortalPreview() {
               aria-pressed={isSelected}
               className={`flex flex-col items-start justify-between p-4 text-left transition-colors ${
                 isSelected
-                  ? 'bg-[#0A0A1A] text-white border-b-2 border-[#C9A227]'
-                  : 'bg-[#050505] text-white/65 hover:bg-[#0A0A1A] hover:text-white'
+                  ? 'bg-[#050505] text-white border-b border-white/50'
+                  : 'bg-[#050505] text-white/65 hover:bg-[#050505] hover:text-white'
               }`}
             >
               <span className="text-[10px] uppercase tracking-[0.16em] text-[#C9A227]">
@@ -179,10 +179,10 @@ export default function PortalPreview() {
                 ZERO-KNOWLEDGE BYOK CUSTODY · APPEND-ONLY
               </span>
             </div>
-            <div className="overflow-x-auto border border-white/15">
+            <div className="overflow-x-auto border border-white/50">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/15 bg-[#0A0A1A] text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
+                  <tr className="border-b border-white/50 bg-[#050505] text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                     <th className="px-4 py-3 font-light">RECEIPT ID</th>
                     <th className="px-4 py-3 font-light">TIMESTAMP (UTC)</th>
                     <th className="px-4 py-3 font-light">JURISDICTION</th>
@@ -220,19 +220,19 @@ export default function PortalPreview() {
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {POLICY_PACKS.map((pack) => (
-                <div key={pack.packId} className="border border-white/15 bg-[#050505] p-4">
+                <div key={pack.packId} className="border border-white/50 bg-[#050505] p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-medium uppercase tracking-[0.14em] text-white">
                       {pack.packId}
                     </span>
-                    <span className="border border-[#C9A227]/60 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
+                    <span className="border border-white/50 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                       {pack.posture}
                     </span>
                   </div>
                   <p className="mt-2 text-xs text-white/70">
                     Jurisdiction: {pack.jurisdiction} · Retention Floor: {pack.retention}
                   </p>
-                  <p className="mt-2 border-t border-white/10 pt-2 text-[11px] text-white/55">
+                  <p className="mt-2 border-t border-white/50 pt-2 text-[11px] text-white/55">
                     Headers: {pack.headers}
                   </p>
                 </div>
@@ -251,10 +251,10 @@ export default function PortalPreview() {
                 OBSERVE · ENFORCE · ORCHESTRATE
               </span>
             </div>
-            <div className="overflow-x-auto border border-white/15">
+            <div className="overflow-x-auto border border-white/50">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/15 bg-[#0A0A1A] text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
+                  <tr className="border-b border-white/50 bg-[#050505] text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                     <th className="px-4 py-3 font-light">EVENT</th>
                     <th className="px-4 py-3 font-light">AGENT / TOOL</th>
                     <th className="px-4 py-3 font-light">LAYER</th>
@@ -306,7 +306,7 @@ export default function PortalPreview() {
                   className={`border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${
                     exportFormat === fmt.id
                       ? 'border-[#C9A227] bg-[#C9A227] text-[#050505] font-medium'
-                      : 'border-white/20 bg-[#050505] text-white/75 hover:border-[#C9A227]'
+                      : 'border-white/50 bg-[#050505] text-white/75 hover:border-[#C9A227]'
                   }`}
                 >
                   {fmt.label}
@@ -314,7 +314,7 @@ export default function PortalPreview() {
               ))}
             </div>
 
-            <div className="border border-white/15 bg-[#050505] p-5 text-xs leading-relaxed text-white/80">
+            <div className="border border-white/50 bg-[#050505] p-5 text-xs leading-relaxed text-white/80">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[#C9A227]">
                 BUNDLE PREVIEW · FORMAT: {exportFormat.toUpperCase()}
               </p>
@@ -323,7 +323,7 @@ export default function PortalPreview() {
                 policy decisions, and Tribunal tool-call verdicts for the selected date range into a
                 single tamper-evident export with an independent SHA3-256 verification manifest.
               </p>
-              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/50 pt-4 sm:grid-cols-3">
                 <div>
                   <span className="block text-[10px] uppercase tracking-[0.14em] text-white/50">
                     MERKLE ROOT
@@ -358,7 +358,7 @@ export default function PortalPreview() {
               </span>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="border border-white/15 bg-[#050505] p-4">
+              <div className="border border-white/50 bg-[#050505] p-4">
                 <p className="text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                   MONTHLY INFERENCE REQUESTS
                 </p>
@@ -370,7 +370,7 @@ export default function PortalPreview() {
                   100%.
                 </p>
               </div>
-              <div className="border border-white/15 bg-[#050505] p-4">
+              <div className="border border-white/50 bg-[#050505] p-4">
                 <p className="text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                   TOKENS &amp; REGISTRY CHECKS
                 </p>
@@ -382,7 +382,7 @@ export default function PortalPreview() {
                   contention.
                 </p>
               </div>
-              <div className="border border-white/15 bg-[#050505] p-4">
+              <div className="border border-white/50 bg-[#050505] p-4">
                 <p className="text-[10px] uppercase tracking-[0.14em] text-[#C9A227]">
                   SERVICE AVAILABILITY
                 </p>

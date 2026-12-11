@@ -1,22 +1,25 @@
-import ProductHeroSlide from '@/components/ProductHeroSlide'
 import ProductSections from '@/components/ProductSections'
-import ExfctSimulationReplay from '@/components/ExfctSimulationReplay'
+import { Button } from '@/components/standard'
+import { PageBanner } from '@/components/templates'
 
 export default function ProductPage() {
   return (
-    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      {/* SECTION 1: HERO — final split-screen slide, continues from the homepage slider */}
-      <ProductHeroSlide />
-
-      {/* Simulation replay: static enforcement scenarios, client-side only */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <ExfctSimulationReplay />
-        </div>
-      </section>
-
-      {/* Static product surface below the hero */}
-      <ProductSections />
+    <main className="bg-[#050505] font-montserrat text-white">
+      <PageBanner
+        size="section"
+        eyebrow="The EXFCT Platform"
+        title="The infrastructure that makes AI accountability real"
+        tagline="Gateway capture · Verified ledger · Tamper-evident artifacts"
+        actions={
+          <>
+            <Button href="#suite">Review the full suite</Button>
+            <Button href="/plans" secondary>See plans</Button>
+          </>
+        }
+      />
+      <div id="suite">
+        <ProductSections />
+      </div>
     </main>
   )
 }

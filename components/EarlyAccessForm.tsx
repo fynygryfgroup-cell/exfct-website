@@ -10,7 +10,7 @@ const PRODUCTS = [
 ]
 
 const field = "w-full px-4 py-3 bg-transparent text-white text-sm focus:outline-none"
-const border = { border: "1px solid #1A1A1A" }
+const border = { border: "1px solid rgba(255,255,255,0.5)" }
 
 export function EarlyAccessForm(): JSX.Element {
   const [form, setForm] = useState({ name: "", email: "", company: "", product: "record", message: "" })

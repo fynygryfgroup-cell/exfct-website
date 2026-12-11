@@ -77,7 +77,7 @@ export default function ArchitectureDiagram() {
       </div>
 
       {/* 4-node horizontal flow */}
-      <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-4 border border-white/15">
+      <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-4 border border-white/50">
         {NODES.map((node, idx) => {
           const isActive = node.id === active.id
           return (
@@ -89,7 +89,7 @@ export default function ArchitectureDiagram() {
               onClick={() => setActiveId(node.id)}
               aria-pressed={isActive}
               className={`relative flex flex-col justify-between p-5 text-left transition-colors ${
-                isActive ? 'bg-[#0A0A1A] text-white' : 'bg-[#050505] text-white/75 hover:bg-[#0A0A1A]'
+                isActive ? 'bg-[#050505] text-white' : 'bg-[#050505] text-white/75 hover:bg-[#050505]'
               }`}
             >
               <div>
@@ -118,8 +118,8 @@ export default function ArchitectureDiagram() {
       </div>
 
       {/* Live node telemetry panel */}
-      <div className="border border-white/15 bg-[#0A0A1A] p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/15 pb-4">
+      <div className="border border-white/50 bg-[#050505] p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/50 pb-4">
           <div>
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#C9A227]">
               NODE {active.step} · {active.subtitle}
@@ -128,14 +128,14 @@ export default function ArchitectureDiagram() {
               {active.label}
             </h3>
           </div>
-          <span className="border border-white/15 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-white/70">
+          <span className="border border-white/50 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-white/70">
             {active.placement}
           </span>
         </div>
 
         <p className="mt-4 text-sm font-normal leading-relaxed text-white/80">{active.detail}</p>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/15 pt-5 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/50 pt-5 md:grid-cols-2">
           <div>
             <p className="text-[11px] uppercase tracking-[0.16em] text-[#C9A227]">EXECUTION POSTURE</p>
             <p className="mt-1.5 text-sm font-normal leading-relaxed text-white/80">
@@ -152,7 +152,7 @@ export default function ArchitectureDiagram() {
           </div>
         </div>
 
-        <div className="mt-5 border-t border-white/15 pt-4">
+        <div className="mt-5 border-t border-white/50 pt-4">
           <p className="text-[11px] uppercase tracking-[0.16em] text-white/50">
             WIRE SIGNALS &amp; EVIDENCE MARKERS
           </p>
@@ -160,7 +160,7 @@ export default function ArchitectureDiagram() {
             {active.headers.map((header) => (
               <span
                 key={header}
-                className="border border-white/15 bg-[#0A0A1A] px-2.5 py-1 text-xs font-normal tracking-[0.06em] text-[#C9A227]"
+                className="border border-white/50 bg-[#050505] px-2.5 py-1 text-xs font-normal tracking-[0.06em] text-[#C9A227]"
               >
                 {header}
               </span>

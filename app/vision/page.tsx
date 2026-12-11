@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function VisionPage() {
   return (
     <main className="bg-[#050505] text-white font-montserrat min-h-full">
-      <PageBanner size="sub" eyebrow={"Vision"} title={"What RTFCT is, and what it will become"} />
+      <PageBanner size="section" eyebrow={"Vision"} title={"What EXFCT is, and what it will become"} />
       <section className="px-8 lg:px-20 pt-16 pb-10 max-w-5xl">
         
         

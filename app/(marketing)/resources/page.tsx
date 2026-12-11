@@ -54,8 +54,10 @@ export default function ResourcesPage() {
 
   return (
     <main className="min-h-full bg-prague-obsidian font-montserrat text-prague-bone">
-      <PageBanner size="section" eyebrow={"Resources"} title={"Intelligence archive"} />
-      <section className="px-8 py-20 lg:px-20">
+      <PageBanner size="section" eyebrow="Intelligence" title="Intelligence Archive" />
+      <IntelligenceDisclaimerBanner />
+
+      <section className="std-band">
         <div className="mx-auto max-w-6xl">
           
           
@@ -79,10 +81,14 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="white-papers" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="white-papers" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Whitepapers</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">Regulatory intelligence</h2>
+          <p className="std-eyebrow mb-8">
+            WHITE PAPERS &amp; BRIEFINGS
+          </p>
+          <h2 className="std-h2 mb-14">
+            REGULATORY INTELLIGENCE
+          </h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-2">
             {whitepapers.map((paper) => (
               <ResourceCard
@@ -139,10 +145,14 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="latest" className="border-t border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section id="latest" className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-light uppercase tracking-[0.18em] text-prague-gold">Latest analysis</p>
-          <h2 className="mb-12 text-4xl font-light leading-tight lg:text-5xl">From the blog</h2>
+          <p className="std-eyebrow mb-8">
+            ENGINEERING &amp; ANALYSIS
+          </p>
+          <h2 className="std-h2 mb-14">
+            LATEST DISPATCHES
+          </h2>
           <div className="grid grid-cols-1 gap-px bg-white/15 md:grid-cols-3">
             {posts.map((post) => (
               <ResourceCard

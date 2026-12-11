@@ -79,7 +79,7 @@ export default function ProductStackSwitcher() {
   const layer = LAYERS.find((l) => l.key === active) ?? LAYERS[0]
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#1A1A1A]">
+    <div className="grid grid-cols-1 lg:grid-cols-12 border border-white/50">
       <div role="tablist" aria-label="Product layers" className="lg:col-span-5 flex flex-col">
         {LAYERS.map((l) => {
           const on = l.key === active
@@ -89,8 +89,8 @@ export default function ProductStackSwitcher() {
               role="tab"
               aria-selected={on}
               onClick={() => setActive(l.key)}
-              className={`text-left px-6 py-5 border-b border-[#1A1A1A] last:border-b-0 transition-colors ${
-                on ? 'bg-[#0A0A1A] text-white' : 'text-white/60 hover:text-white'
+              className={`text-left px-6 py-5 border-b border-white/50 last:border-b-0 transition-colors ${
+                on ? 'bg-[#050505] text-white' : 'text-white/60 hover:text-white'
               }`}
               style={{ borderLeft: `2px solid ${on ? '#C9A227' : 'transparent'}` }}
             >
@@ -102,7 +102,7 @@ export default function ProductStackSwitcher() {
         })}
       </div>
 
-      <div role="tabpanel" className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-[#1A1A1A] p-6 lg:p-8">
+      <div role="tabpanel" className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/50 p-6 lg:p-8">
         <p className="text-[10px] tracking-[0.22em] uppercase text-[#C9A227] mb-4">Execution Telemetry</p>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
           <div>
@@ -115,7 +115,7 @@ export default function ProductStackSwitcher() {
           </div>
         </dl>
         <p className="text-[10px] tracking-[0.18em] uppercase text-white/40 mb-2">MRA Preview · JSON-LD</p>
-        <pre className="bg-[#050505] border border-[#1A1A1A] p-4 text-xs text-[#E6CE7E] overflow-x-auto leading-relaxed">
+        <pre className="bg-[#050505] border border-white/50 p-4 text-xs text-[#E6CE7E] overflow-x-auto leading-relaxed">
           {JSON.stringify(layer.mra, null, 2)}
         </pre>
         <Link href={layer.href} className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase text-[#C9A227]">

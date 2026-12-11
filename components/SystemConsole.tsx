@@ -7,10 +7,7 @@ type ConsoleLink = { label: string; href: string }
 type ConsoleColumn = { label: string; links: ConsoleLink[] }
 type ConsoleArea = { title: string; columns: ConsoleColumn[] }
 
-// Three primary buttons, as the console was originally architected. ABOUT
-// carries the whole site in a 3-column / 2-row grid; the other two areas stay
-// exactly where counsel expects to find them.
-const AREAS: ConsoleArea[] = [
+export const PRIMARY_GROUPS: ConsoleColumn[] = [
   {
     title: 'ABOUT',
     columns: [
@@ -116,17 +113,86 @@ const AREAS: ConsoleArea[] = [
     ],
   },
   {
-    title: 'EXPRESS',
-    columns: [
-      {
-        label: 'DIRECT',
-        links: [
-          { label: 'Plans', href: '/plans' },
-          { label: 'Start Onboarding', href: 'https://connect.rtfct.net' },
-          { label: 'Vanguard', href: '/vanguard' },
-          { label: 'Contact', href: '/contact' },
-        ],
-      },
+    label: 'HOW TO',
+    links: [
+      { label: 'Deployment Architecture', href: '/how-to/architecture' },
+      { label: 'Interactive Quickstart', href: '/how-to/quickstart' },
+      { label: 'Client Portal', href: '/portal' },
+    ],
+  },
+  {
+    label: 'ENFORCEMENT',
+    links: [
+      { label: 'Enforcement Calendar', href: '/roadmap' },
+      { label: 'US Coverage', href: '/coverage/us' },
+      { label: 'EU & UK Coverage', href: '/coverage/eu' },
+      { label: 'Regulatory Feed', href: '/regulatory-feed' },
+    ],
+  },
+  {
+    label: 'INTELLIGENCE',
+    links: [
+      { label: 'White Papers & Briefings', href: '/resources/whitepapers' },
+      { label: 'Enforcement Docket', href: '/resources/docket' },
+      { label: 'Engineering & Analysis', href: '/resources/blog' },
+    ],
+  },
+  {
+    label: 'COMMERCIAL',
+    links: [
+      { label: 'Exposure Calculator', href: '/exposure' },
+      { label: 'Licensing & Plans', href: '/plans' },
+      { label: "Founder's Pass", href: '/founders-pass' },
+    ],
+  },
+]
+
+export const LEGAL_FOOTER_COLUMNS: ConsoleColumn[] = [
+  {
+    label: 'LEGAL & AGREEMENTS',
+    links: [
+      { label: 'Website Terms of Use', href: '/legal/terms' },
+      { label: 'Privacy & Cookie Notice', href: '/legal/privacy' },
+      { label: 'Acceptable Use Policy', href: '/legal/aup' },
+      { label: 'Master Services Agreement', href: '/legal/msa' },
+      { label: 'Service Level Addendum', href: '/legal/sla' },
+      { label: 'Partner Agreement', href: '/legal/partner-agreement' },
+    ],
+  },
+  {
+    label: 'SECURITY & TRUST',
+    links: [
+      { label: 'Security & Cryptographic Architecture', href: '/trust/security' },
+      { label: 'Data Processing Addendum', href: '/legal/dpa' },
+      { label: 'Subprocessors', href: '/trust/subprocessors' },
+    ],
+  },
+]
+
+export const RAIL_SECTIONS: ConsoleColumn[] = [
+  {
+    label: 'EXPRESS',
+    links: [
+      { label: 'Exposure Calculator', href: '/exposure' },
+      { label: 'Interactive Quickstart', href: '/how-to/quickstart' },
+      { label: 'Client Portal', href: '/portal' },
+    ],
+  },
+  {
+    label: 'DIRECT',
+    links: [
+      { label: 'Licensing & Plans', href: '/plans' },
+      { label: 'Interactive Quickstart', href: '/how-to/quickstart' },
+      { label: "Founder's Pass", href: '/founders-pass' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    label: 'ORGANIZATION & TRUST',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Master Services Agreement', href: '/legal/msa' },
+      { label: 'Security & Trust', href: '/trust/security' },
     ],
   },
 ]

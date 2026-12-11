@@ -49,7 +49,7 @@ export default function EnforcementDocketPage() {
           <p className="mb-4 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
             STATUTORY AUTOPSIES
           </p>
-          <h2 className="mb-10 text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+          <h2 className="std-h2 mb-14">
             WHAT THE REGULATOR ASKED — AND WHAT THE RECORD SHOULD HAVE SHOWN
           </h2>
 
@@ -57,7 +57,7 @@ export default function EnforcementDocketPage() {
             {entries.map((entry) => (
               <article
                 key={entry.slug}
-                className="border border-white/15 bg-[#0A0A1A] p-8 transition-colors hover:border-[#C9A227]"
+                className="border border-white/50 bg-[#050505] p-8 transition-colors hover:border-[#C9A227]"
               >
                 <div className="mb-3 flex flex-wrap items-center gap-4 text-[10px] font-light uppercase tracking-[0.2em]">
                   <span className="text-[#C9A227]">DOCKET NO. {entry.docketNumber}</span>
@@ -82,18 +82,18 @@ export default function EnforcementDocketPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/15 px-8 py-20 lg:px-20">
+      <section className="border-t border-white/50 px-8 py-20 lg:px-20">
         <div className="mx-auto max-w-5xl">
           <p className="mb-4 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
             EVIDENCE DOCKET SPECIFICATIONS
           </p>
-          <h2 className="mb-12 text-3xl font-light uppercase leading-tight text-white lg:text-4xl">
+          <h2 className="std-h2 mb-14">
             PROOF PACK &amp; LEDGER STANDARDS
           </h2>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {PROOF_PACK_SPECS.map((spec) => (
-              <div key={spec.heading} className="border-t border-[#C9A227]/40 pt-6">
+              <div key={spec.heading} className="border-t border-white/50 pt-6">
                 <h3 className="mb-3 text-base font-light uppercase tracking-[0.12em] text-[#C9A227]">
                   {spec.heading}
                 </h3>
@@ -102,7 +102,7 @@ export default function EnforcementDocketPage() {
             ))}
           </div>
 
-          <div className="mt-12 border border-white/15 bg-[#0A0A1A] p-6 space-y-4">
+          <div className="mt-12 border border-white/50 bg-[#050505] p-6 space-y-4">
             <p className="text-xs font-light uppercase tracking-[0.16em] text-[#C9A227]">
               REFERENCE CONTRACT &amp; ARCHITECTURE LINKS
             </p>

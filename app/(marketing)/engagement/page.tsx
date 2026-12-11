@@ -1,6 +1,7 @@
 import { PageBanner } from '@/components/templates'
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ContextRule } from '@/components/standard'
 
 export const metadata: Metadata = {
   title: "Engagement Models — RTFCT",
@@ -101,7 +102,7 @@ export default function EngagementPage(): JSX.Element {
         </div>
       </section>
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
+      <section className="std-band">
         <div className="mx-auto max-w-4xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             THE RTFCT ENGAGEMENT MODEL
@@ -121,14 +122,14 @@ export default function EngagementPage(): JSX.Element {
         <section
           key={model.eyebrow}
           className={`px-8 py-20 lg:px-20 ${
-            index !== 0 ? "border-t border-prague-slate/30" : ""
+            index !== 0 ? "border-t border-white/50" : ""
           }`}
         >
           <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
+            <p className="std-eyebrow mb-8">
               {model.eyebrow}
             </p>
-            <h2 className="mt-4 text-4xl font-light leading-tight text-white lg:text-5xl">
+            <h2 className="std-h2 mb-14">
               {model.title}
             </h2>
             <p className="mt-6 max-w-4xl text-base font-light leading-relaxed text-prague-bone/60">
@@ -146,7 +147,7 @@ export default function EngagementPage(): JSX.Element {
                     {model.details.map((detail) => (
                       <p
                         key={detail}
-                        className="border-l border-prague-slate/70 pl-4 text-sm font-light leading-relaxed text-prague-bone/60"
+                        className="border-l border-white/50 pl-4 text-sm font-light leading-relaxed text-prague-bone/60"
                       >
                         {detail}
                       </p>
@@ -172,7 +173,7 @@ export default function EngagementPage(): JSX.Element {
               </div>
             </div>
 
-            <div className="mt-12 border-t border-prague-slate/30 pt-8">
+            <div className="mt-12 border-t border-white/50 pt-8">
               <p className="text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
                 BEST FOR
               </p>
@@ -187,53 +188,8 @@ export default function EngagementPage(): JSX.Element {
         </section>
       ))}
 
-      <section className="border-y border-prague-slate/30 px-8 py-20 lg:px-20">
-        <div className="mx-auto max-w-5xl">
-          <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
-            THE VANGUARD COHORT
-          </p>
-          <h2 className="mt-4 text-4xl font-light leading-tight text-white lg:text-5xl">
-            A co-development partnership.
-          </h2>
-          <p className="mt-6 text-base font-light leading-relaxed text-prague-bone/60">
-            Every vertical maintains a dedicated Vanguard cohort of early
-            adopters. Vanguard membership is limited to 20 organizations per
-            vertical. It is not a discount program. It is a co-development
-            partnership.
-          </p>
-
-          <p className="mt-10 text-xs font-light uppercase tracking-[0.18em] text-prague-gold">
-            Vanguard members receive:
-          </p>
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {[
-              "20% discounted base pricing for the first 12 months",
-              "Priority regulatory update pipelines",
-              "Direct implementation support",
-              "Quarterly feedback sessions with the product team",
-              "Early access to new vertical features and coverage expansions",
-            ].map((item) => (
-              <div key={item} className="flex items-start gap-3">
-                <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 bg-prague-gold" />
-                <p className="text-sm font-light leading-relaxed text-prague-bone/60">
-                  {item}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 text-sm font-light leading-relaxed text-prague-bone/50">
-            Vanguard cohorts are reviewed quarterly. Application does not
-            guarantee acceptance. Priority is given to organizations with
-            complex regulatory exposure who are willing to provide structured
-            feedback.
-          </p>
-          <Link href="/vanguard" className={`${ctaClass} mt-8`}>
-            APPLY FOR THE VANGUARD COHORT
-          </Link>
-        </div>
-      </section>
-
-      <section className="px-8 py-20 lg:px-20">
+      <section className="std-band">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-light uppercase tracking-[0.18em] text-prague-gold">
             WHICH PATH IS RIGHT FOR YOU?
@@ -247,14 +203,14 @@ export default function EngagementPage(): JSX.Element {
             ].map((path) => (
               <p
                 key={path}
-                className="border border-prague-slate/50 p-6 text-sm font-light leading-relaxed text-prague-bone/60"
+                className="border border-white/50 p-6 text-sm font-light leading-relaxed text-prague-bone/60"
               >
                 {path}
               </p>
             ))}
           </div>
-          <p className="mt-10 border-l border-prague-gold pl-6 text-base font-light leading-relaxed text-prague-bone/70">
-            All paths share the same foundation: Sidecar Capture, immutable VLT
+          <p className="mt-10 border-l border-white/50 pl-6 text-base font-light leading-relaxed text-prague-bone/70">
+            All paths share the same foundation: Record capture, append-only VLT
             logging, and 1,095-day evidentiary retention. The difference is how
             you engage.
           </p>

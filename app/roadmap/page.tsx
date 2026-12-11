@@ -1,5 +1,15 @@
-import { PageBanner } from '@/components/templates'
-const horizons = [
+import type { Metadata } from "next"
+import Link from "next/link"
+import { PageBanner } from "@/components/templates"
+import { ContextRule } from '@/components/standard'
+
+export const metadata: Metadata = {
+  title: "Enforcement Calendar — EXFCT",
+  description:
+    "Active and upcoming statutory AI enforcement waves (2026–2028) mapped directly to EXFCT VLT, Record, Clearance (+), and Tribunal.",
+}
+
+const ENFORCEMENT_WAVES = [
   {
     name: "NOW",
     period: "Q3 2026",
@@ -43,29 +53,28 @@ export default function RoadmapPage() {
         <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"These are not projections. These are statutory dates. Every organization deploying AI in these jurisdictions will face one or more of these waves."}</p>
       </section>
 
-      {/* SECTION 2: THREE HORIZONS */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
-            THREE HORIZONS
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Build what enforcement requires, when it requires it.
-          </h2>
-          <p className="text-[#FFFFFF]/60 mb-8 max-w-3xl mx-auto text-center">
-            Delivery is organized against statutory pressure: foundation now,
-            sector expansion near, and cross-jurisdictional coverage on the
-            horizon.
-          </p>
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <div>
+            <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
+              STATUTORY TIMELINE · 2026–2028
+            </p>
+            <h2 className="std-h2 mb-14">
+              ACTIVE &amp; UPCOMING ENFORCEMENT WAVES
+            </h2>
+          </div>
 
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {horizons.map((horizon) => (
-              <article
-                key={horizon.name}
-                className="border border-[#1A1A1A] bg-[#050505] p-8"
-              >
-                <p className="text-[#C9A227] text-xs font-light tracking-[0.18em] uppercase">
-                  {horizon.name}
+          <div className="space-y-4">
+            {ENFORCEMENT_WAVES.map((item) => (
+              <article key={item.wave} className="border border-white/50 bg-[#050505] p-6 space-y-3">
+                <p className="text-xs font-normal uppercase tracking-[0.18em] text-[#C9A227]">{item.wave}</p>
+                <p className="text-sm font-normal leading-relaxed text-white/85">
+                  <span className="uppercase tracking-[0.12em] text-white/55">Mandates: </span>
+                  {item.mandates}
+                </p>
+                <p className="text-sm font-normal leading-relaxed text-white/80">
+                  <span className="uppercase tracking-[0.12em] text-[#C9A227]">EXFCT Coverage: </span>
+                  {item.coverage}
                 </p>
                 <h2 className="mt-3 text-2xl font-light text-white">
                   {horizon.period}
@@ -87,75 +96,58 @@ export default function RoadmapPage() {
         </div>
       </section>
 
-      {/* SECTION 3: RTFCT COVERAGE POSTURE */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
-            RTFCT COVERAGE POSTURE
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            Coverage against each wave.
-          </h2>
+      <section className="border-t border-white/50 px-8 py-16 lg:px-20">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <div>
+            <p className="mb-3 text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">
+              COVERAGE POSTURE
+            </p>
+            <h2 className="std-h2 mb-14">
+              SECTOR &amp; FEDERAL COVERAGE POSTURE
+            </h2>
+          </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="overflow-x-auto border border-white/50">
+            <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/10">
-                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">REGULATORY WAVE</th>
-                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">RTFCT COVERAGE</th>
-                  <th className="p-4 text-[#C9A227] text-xs font-light tracking-wider uppercase bg-[#050505]">STATUS</th>
+                <tr className="border-b border-white/50 bg-[#050505]">
+                  <th className="p-4 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
+                    REGULATORY DOMAIN
+                  </th>
+                  <th className="p-4 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
+                    GOVERNING FRAMEWORKS
+                  </th>
+                  <th className="p-4 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
+                    EXFCT ARCHITECTURE
+                  </th>
+                  <th className="p-4 text-[10px] font-light uppercase tracking-[0.16em] text-[#C9A227]">
+                    STATUS
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">EU AI Act - Transparency (Aug 2026)</td>
-                  <td className="p-4 text-white">VLT + Clearance Core</td>
-                  <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">US State AI Laws - Colorado/California (Jan 2027)</td>
-                  <td className="p-4 text-white">Clearance Core</td>
-                  <td className="p-4 text-[#C9A227] font-light">PRE-ORDER · Q4 2026</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">EU AI Act - High Risk (Dec 2027)</td>
-                  <td className="p-4 text-white">Clearance EU</td>
-                  <td className="p-4 text-[#C9A227] font-light">Early Access Q4 2026</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">EU AI Act - Safety Critical (Aug 2028)</td>
-                  <td className="p-4 text-white">Clearance EU (full)</td>
-                  <td className="p-4 text-white/60">On Roadmap</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">HIPAA AI Enforcement</td>
-                  <td className="p-4 text-white">RTFCT HIPAA</td>
-                  <td className="p-4 text-white/60">Coming Soon</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">SEC/FINRA AI Coverage</td>
-                  <td className="p-4 text-white">RTFCT FINANCE</td>
-                  <td className="p-4 text-white/60">Coming Soon</td>
-                </tr>
-                <tr className="border-b border-white/5">
-                  <td className="p-4 text-white/80">ABA AI Rules - Legal</td>
-                  <td className="p-4 text-white">RTFCT LEGAL</td>
-                  <td className="p-4 text-white/60">Coming Soon</td>
-                </tr>
+                {COVERAGE_POSTURE.map((row) => (
+                  <tr key={row.domain} className="border-b border-white/50 last:border-b-0">
+                    <td className="p-4 text-sm font-normal text-white">{row.domain}</td>
+                    <td className="p-4 text-sm font-normal text-white/75">{row.frameworks}</td>
+                    <td className="p-4 text-sm font-normal text-white/80">{row.architecture}</td>
+                    <td className="p-4 text-xs font-normal uppercase tracking-[0.1em] text-[#C9A227]">
+                      {row.status}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: BUILD PRINCIPLES */}
-      <section className="py-20 px-8 lg:px-20 bg-[#050505]">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4 text-center">
-            BUILD PRINCIPLES
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-12 text-center leading-tight">
-            How we build.
+      <section className="px-8 py-20 text-center lg:px-20">
+        <ContextRule className="mx-auto mb-16 max-w-5xl" />
+        <div className="mx-auto max-w-4xl space-y-6">
+          <p className="text-xs font-light uppercase tracking-[0.18em] text-[#C9A227]">NEXT MILESTONE</p>
+          <h2 className="std-h2 mb-14">
+            WAVE 3 (COLORADO SB 26-189) TAKES EFFECT JANUARY 1, 2027.
           </h2>
           <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
             These principles guide every decision about what we build and when we ship it.
