@@ -2,19 +2,10 @@
 
 import { useState, useRef } from "react"
 
-function ComingSoonBadge() {
-  return (
-    <span className="inline-flex items-center gap-2 border border-prague-slate/60 px-2 py-1 font-montserrat text-[9px] font-light uppercase tracking-[0.15em] text-prague-bone/50">
-      <span className="h-1.5 w-1.5 rounded-full bg-prague-slate" />
-      Coming Soon
-    </span>
-  )
-}
-
 const comparisonRows = [
   {
     capability: "Inference-time enforcement",
-    rtfct: "Inference-time policy evaluation and logging",
+    exfct: "Inline policy evaluation (Clearance) + runtime agent gating (Tribunal)",
     oneTrust: "Governance workflow",
     normAi: "Regulatory analysis",
     credoAi: "Governance controls",
@@ -22,7 +13,7 @@ const comparisonRows = [
   },
   {
     capability: "Cryptographic evidence chain",
-    rtfct: "SHA3-256 at inference",
+    exfct: "SHA3-256 Machine-Readable Artifacts (MRAs) at inference",
     oneTrust: "Documented records",
     normAi: "Mapped requirements",
     credoAi: "Assessment records",
@@ -30,7 +21,7 @@ const comparisonRows = [
   },
   {
     capability: "Retention anchor",
-    rtfct: "1,095-day VLT minimum",
+    exfct: "1,095-day VLT statutory floor (1,460-day employment option)",
     oneTrust: "Policy configured",
     normAi: "Not core",
     credoAi: "Policy configured",
@@ -38,7 +29,7 @@ const comparisonRows = [
   },
   {
     capability: "Deployment posture",
-    rtfct: "Single-tenant VLT deployment",
+    exfct: "Single-tenant VLT deployment with BYOK / HSM custody",
     oneTrust: "Cloud platform",
     normAi: "Cloud platform",
     credoAi: "Cloud platform",
@@ -46,9 +37,71 @@ const comparisonRows = [
   },
 ]
 
+const v1ReferenceDocs = [
+  {
+    category: "V1 REFERENCE SPEC · ARCHITECTURE",
+    title: "Architecture Topology",
+    summary:
+      "Four-layer execution pipeline connecting client inference traffic and autonomous agent loops to VLT cryptographic storage.",
+    details: [
+      "Record captures prompts, completions, and model metadata asynchronously without runtime inference latency impact.",
+      "Clearance operates inline as a reverse-proxy perimeter gateway enforcing jurisdictional policy packs prior to delivery.",
+      "Tribunal evaluates stateful agent tool calls, memory mutations, and sub-agent delegations before execution.",
+      "VLT seals every Machine-Readable Artifact (MRA) into an append-only SHA3-256 hash chain with Merkle attestation.",
+    ],
+    code: `Client App / Agent Runtime
+  ├─► Record (Async Capture · no runtime inference latency impact) ─► VLT Ledger (SHA3-256)
+  ├─► Clearance (+) (Inline Perimeter Proxy · YAML/JSON policy packs) ─► VLT Ledger
+  └─► Tribunal (Observe / Enforce / Orchestrate · pre-execution gate) ─► VLT Ledger`,
+  },
+  {
+    category: "V1 REFERENCE SPEC · INTEGRATION",
+    title: "Base-URL Gateway Integration",
+    summary:
+      "Drop-in reverse-proxy integration for OpenAI-compatible SDKs using the canonical EXFCT gateway endpoint and standard x-exfct-* response telemetry headers.",
+    details: [
+      "Point existing SDK baseURL configuration to https://gateway.exfct.com/v1 without rewriting application logic.",
+      "Inspect x-exfct-outcome, x-exfct-risk, x-exfct-flagged, and x-exfct-enforced headers returned on every proxied response.",
+      "Route asynchronous telemetry webhooks or SIEM exports (Splunk, Sentinel, Datadog) directly from tenant control plane.",
+    ],
+    code: `import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+  baseURL: "https://gateway.exfct.com/v1",
+});
+
+// Response headers emitted by Clearance:
+// x-exfct-outcome: ALLOWED | REDACTED | HELD | BLOCKED
+// x-exfct-risk: low | medium | high | critical
+// x-exfct-flagged: true | false
+// x-exfct-enforced: true | false`,
+  },
+  {
+    category: "V1 REFERENCE SPEC · CRYPTOGRAPHY",
+    title: "SHA3-256 Chain-of-Custody Verification",
+    summary:
+      "Independent verification procedure for Machine-Readable Artifacts (MRAs) sealed in the VLT append-only ledger.",
+    details: [
+      "Each MRA JSON-LD payload binds UTC timestamp, model identifier, policy decision matrix, and previous ledger hash.",
+      "Recompute SHA3-256 over the canonicalized payload and verify inclusion against the signed Merkle root.",
+      "Verification runs offline without calling EXFCT infrastructure, supporting FRE 902(13)/(14) authentication workflows.",
+    ],
+    code: `{
+  "schema": "exfct.mra.v1",
+  "utc_timestamp": "2026-12-08T14:23:09.412Z",
+  "prev_hash": "sha3-256:9f84c2...1e7a",
+  "payload_hash": "sha3-256:a8f2c1...d4e9",
+  "merkle_root": "sha3-256:4b11e0...8c3f",
+  "vlt_retention_days": 1095
+}`,
+  },
+]
+
 export default function ResourcesPageBody() {
   const [email, setEmail] = useState("")
   const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "submitting" | "success" | "error" | "disabled">("idle")
+  const [openDocIndex, setOpenDocIndex] = useState<number>(0)
   const abortRef = useRef<AbortController | null>(null)
 
   const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL
@@ -90,9 +143,8 @@ export default function ResourcesPageBody() {
             EVIDENCE INFRASTRUCTURE VS. GOVERNANCE PLATFORMS
           </h2>
           <p className="mt-6 max-w-3xl font-montserrat text-sm font-light leading-relaxed text-prague-bone/60">
-            The distinction is architectural: RTFCT evaluates and records at
-            inference time. Conventional governance platforms organize policy,
-            risk, and assessment work around the system.
+            The distinction is architectural: EXFCT evaluates and records at inference time and agent tool execution.
+            Conventional governance platforms organize policy, risk, and assessment work around the system.
           </p>
 
           <div className="mt-12 overflow-x-auto">
@@ -101,7 +153,7 @@ export default function ResourcesPageBody() {
                 <tr className="border-b border-white/50">
                   {[
                     "CAPABILITY",
-                    "RTFCT",
+                    "EXFCT",
                     "ONETRUST",
                     "NORM AI",
                     "CREDO AI",
@@ -148,7 +200,7 @@ export default function ResourcesPageBody() {
         </div>
       </section>
 
-      {/* SECTION 2: DOCUMENTATION */}
+      {/* SECTION 2: V1 TECHNICAL REFERENCE DOCS (ZERO COMING SOON) */}
       <section id="architecture-deep-dives" className="py-20 px-8 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <p className="std-eyebrow mb-8">
@@ -157,8 +209,8 @@ export default function ResourcesPageBody() {
           <h2 className="std-h2 mb-14">
             ARCHITECTURE AND IMPLEMENTATION
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Deep technical resources for understanding how RTFCT Clearance enforces coverage at the infrastructure level.
+          <p className="text-prague-bone/60 mb-12 max-w-3xl text-sm leading-relaxed">
+            Concise V1 reference specifications for EXFCT Record, Clearance, Tribunal, and VLT chain-of-custody verification.
           </p>
 
           <div className="grid md:grid-cols-3 gap-px bg-white/15 mb-8">
@@ -176,28 +228,11 @@ export default function ResourcesPageBody() {
                   <p className="text-prague-gold font-montserrat text-[10px] tracking-[0.16em] uppercase mb-3">
                     {doc.category}
                   </p>
-                  <h2 className="font-montserrat text-lg font-light mb-3">{item.title}</h2>
-                  <p className="text-sm text-prague-bone/60 mb-6 flex-grow">{item.desc}</p>
-                  <div className="flex items-center justify-between gap-3 border-t border-prague-slate/20 pt-4">
-                    <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase">
-                      {item.type}
-                    </span>
-                    {!item.href && <ComingSoonBadge />}
-                  </div>
-                </>
-              )
-              return item.href ? (
-                <a
-                  key={i}
-                  href={item.href}
-                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
-                >
-                  {body}
-                </a>
-              ) : (
-                <div key={i} className={cardClass} aria-disabled="true">
-                  {body}
-                </div>
+                  <h3 className="font-montserrat text-base font-light uppercase text-white mb-3">
+                    {doc.title}
+                  </h3>
+                  <p className="text-xs text-prague-bone/65 leading-relaxed">{doc.summary}</p>
+                </button>
               )
             })}
           </div>
@@ -237,105 +272,32 @@ export default function ResourcesPageBody() {
           <h2 className="std-h2 mb-14">
             DEPLOYMENT BENCHMARKS
           </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            Technical resources for engineering teams integrating RTFCT Clearance into existing AI infrastructure.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                title: "Clearance API reference",
-                desc: "Complete API documentation for programmatic interaction with the Clearance enforcement gateway and VLT storage layer.",
-                label: "API DOCS",
-                href: null,
-              },
-              {
-                title: "SDK documentation",
-                desc: "Use the standard OpenAI SDKs (Python, Node.js, Go) with the Clearance base URL.",
-                label: "SDK",
-                href: null,
-              },
-              {
-                title: "Webhook configuration",
-                desc: "Configure real-time event notifications for policy violations, evaluation decisions, and coverage alerts.",
-                label: "WEBHOOKS",
-                href: null,
-              },
-              {
-                title: "Terraform provider",
-                desc: "Infrastructure-as-code provider for declarative Clearance deployment and policy management.",
-                label: "IAC",
-                href: null,
-              },
-            ].map((item, i) => {
-              const cardClass =
-                "border border-prague-slate/40 p-4 flex items-start gap-4"
-              const body = (
-                <>
-                  <span className="font-montserrat text-xs text-prague-gold tracking-wider uppercase flex-shrink-0 border border-prague-gold/30 px-2 py-1">
-                    {item.label}
-                  </span>
-                  <div className="flex-1">
-                    <p className="font-montserrat text-sm font-light mb-1">{item.title}</p>
-                    <p className="text-sm text-prague-bone/60">{item.desc}</p>
-                    {!item.href && (
-                      <div className="mt-3">
-                        <ComingSoonBadge />
-                      </div>
-                    )}
-                  </div>
-                </>
-              )
-              return item.href ? (
-                <a
-                  key={i}
-                  href={item.href}
-                  className={`${cardClass} hover:border-prague-gold/50 transition-colors duration-200`}
-                >
-                  {body}
-                </a>
-              ) : (
-                <div key={i} className={cardClass} aria-disabled="true">
-                  {body}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: CASE STUDIES */}
-      <section id="case-studies" className="py-20 px-8 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-            CASE STUDIES
-          </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-12 leading-tight">
-            Structural coverage in practice
-          </h2>
-          <p className="text-prague-bone/60 mb-16 max-w-3xl">
-            How organizations use RTFCT Clearance to achieve structural coverage before enforcement begins.
+          <p className="text-prague-bone/60 mb-14 max-w-3xl text-sm leading-relaxed">
+            Illustrative architectural throughput and isolation benchmarks across regulated enterprise environments.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 vertical: "HEALTHCARE",
-                title: "Regional health system: HIPAA-covered AI deployment",
-                outcome: "Achieved structural HIPAA coverage for AI-assisted clinical documentation across 12 facilities. Zero PHI exposure incidents.",
-                metrics: ["12 facilities covered", "1.2M inferences/month", "0 PHI exposures"],
+                title: "Multi-facility clinical AI reference topology",
+                outcome:
+                  "Illustrative HIPAA-aligned deployment topology modeling inline PHI redaction via Clearance and immutable 1,095-day VLT logging across 12 clinical facilities.",
+                metrics: ["12-facility topology", "1.2M inferences/mo benchmark", "Inline PHI redaction"],
               },
               {
                 vertical: "LEGAL",
-                title: "AM Law 100 firm: client confidentiality at scale",
-                outcome: "Deployed inference-time enforcement for AI legal research tools. Complete client matter isolation with cryptographic proof.",
-                metrics: ["4,200+ matters isolated", "98% faster coverage audit", "Tamper-evident artifacts"],
+                title: "Multi-matter legal research isolation topology",
+                outcome:
+                  "Illustrative matter-segregated AI research deployment combining Record capture, Clearance matter-boundary rules, and verifiable MRA audit exports.",
+                metrics: ["4,200+ matter namespaces", "SHA3-256 MRA export", "BYOK key isolation"],
               },
               {
                 vertical: "FINANCIAL SERVICES",
-                title: "Regional bank: SEC/FINRA coverage for AI advisory",
-                outcome: "Structural coverage for AI-powered investment advisory tools. Automated regulatory reporting and market abuse detection.",
-                metrics: ["$2.4B AUM covered", "Real-time MNPI protection", "Automated 4511 coverage"],
+                title: "Institutional advisory & trading oversight topology",
+                outcome:
+                  "Illustrative SEC Rule 17a-4 and FINRA 3110/4511 deployment topology pairing Clearance inline gating with Tribunal execution controls and VLT retention.",
+                metrics: ["1,095-day VLT floor", "Inline MNPI policy packs", "Tribunal execution guard"],
               },
             ].map((item, i) => (
               <div key={i} className="border border-white/50 bg-[#050505] p-6 flex flex-col">
@@ -371,7 +333,7 @@ export default function ResourcesPageBody() {
           <h2 className="std-h2 mb-14">
             STAY AHEAD OF ENFORCEMENT
           </h2>
-          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
+          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto text-sm leading-relaxed">
             Regulatory updates, technical briefings, and enforcement timeline analysis. Delivered when it matters.
           </p>
 
@@ -404,26 +366,6 @@ export default function ResourcesPageBody() {
           {subscribeStatus === "disabled" && (
             <p className="font-montserrat text-sm text-prague-bone/40 mt-4">Factory relay not configured.</p>
           )}
-        </div>
-      </section>
-
-      {/* SECTION 7: CTA */}
-      <section className="py-20 px-8 lg:px-20 bg-prague-obsidian">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-prague-gold mb-12" />
-          <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-            GET STARTED
-          </p>
-          <h2 className="font-montserrat text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Ready to build structural coverage?
-          </h2>
-          <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Access full documentation and begin your Architecture Review. Sovereign onboarding includes dedicated technical support for integration.
-          </p>
-          <a href="/plans" className="prague-btn">
-            <span className="a-btn-line" />
-            VIEW PRICING →
-          </a>
         </div>
       </section>
     </div>
