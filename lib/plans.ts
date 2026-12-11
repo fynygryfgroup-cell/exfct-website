@@ -316,6 +316,8 @@ export const SANDBOX_PLAN = {
   base: 'sandbox',
   name: '10-Day Isolated Sandbox',
   fit: 'Corporate email required, no credit card upfront, 240 hours.',
+  hours: 240,
+  amount: 0,
   yearly: 0,
   monthly: 0,
   includedRequests: 50000,
