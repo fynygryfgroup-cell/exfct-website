@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'EXFCT',
     images: [
       {
-        url: 'https://rtfct.io/assets/slides/RFT-wordmark-white.svg',
+        url: 'https://exfct.com/assets/slides/EXFCT-wordmark-white.svg',
         width: 800,
         height: 600,
       },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'EXFCT - The Structural Layer for AI Coverage',
     description: 'Real-time AI enforcement infrastructure. Active policy enforcement at inference time.',
-    images: ['https://rtfct.io/assets/slides/RFT-wordmark-white.svg'],
+    images: ['https://exfct.com/assets/slides/EXFCT-wordmark-white.svg'],
   },
 }
 
