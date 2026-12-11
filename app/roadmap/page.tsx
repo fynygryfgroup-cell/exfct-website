@@ -11,46 +11,86 @@ export const metadata: Metadata = {
 
 const ENFORCEMENT_WAVES = [
   {
-    name: "NOW",
-    period: "Q3 2026",
-    items: [
-      "VLT Foundation",
-      "Evidentiary Export",
-      "Community Substrate",
-      "Founder Pass",
-    ],
+    wave: "WAVE 1 · JANUARY 1, 2026 — IN FORCE",
+    mandates:
+      "California AB 2013 (training-data disclosure), Illinois HB 3773 (AI employment notice), and updated CCPA ADMT rules.",
+    coverage: "Generally Available — Record + VLT (1,095-day ledger) + Clearance Policy Packs",
   },
   {
-    name: "NEAR",
-    period: "Q4 2026-Q1 2027",
-    items: [
-      "Clearance Core - US State AI laws (waitlist)",
-      "Clearance EU",
-      "Clearance HIPAA",
-      "Clearance Legal",
-      "Clearance Financial",
-      "White-label partner program",
-    ],
+    wave: "WAVE 2 · AUGUST 2, 2026 — IN FORCE",
+    mandates:
+      "EU AI Act Article 50 transparency & watermarking obligations and California SB 942 content provenance.",
+    coverage: "Generally Available — Clearance Inline Provenance Tagging + VLT Attestation",
   },
   {
-    name: "HORIZON",
-    period: "2027+",
-    items: [
-      "Sovereign Vault",
-      "Clearance Federal (FedRAMP/CMMC/ITAR)",
-      "International jurisdictions (UK, Canada, Brazil)",
-      "AI agent chain-of-custody",
-      "Open evidentiary standard",
-    ],
+    wave: "WAVE 3 · JANUARY 1, 2027 — IMMINENT",
+    mandates:
+      "Colorado SB 26-189 (Automated Decision-Making Technology notice, disclosure, and opt-out rules replacing repealed SB 24-205).",
+    coverage: "Generally Available — Clearance Decision Gates + Tribunal Causal Audit",
+  },
+  {
+    wave: "WAVE 4 · DECEMBER 2, 2027 — SCHEDULED",
+    mandates:
+      "EU AI Act Annex III high-risk AI operator obligations (employment, credit, healthcare, education, essential services) per Regulation (EU) 2026/1744.",
+    coverage: "Generally Available — Clearance + Tribunal (Observe / Enforce / Orchestrate) + VLT",
+  },
+  {
+    wave: "WAVE 5 · AUGUST 2, 2028 — SCHEDULED",
+    mandates: "EU AI Act Annex I safety-critical AI systems.",
+    coverage:
+      "Active Architecture — Sovereign Single-Tenant Isolation + Continuous Policy-Pack Updates",
   },
 ]
 
-export default function RoadmapPage() {
+const COVERAGE_POSTURE = [
+  {
+    domain: "Healthcare & Life Sciences",
+    frameworks: "HIPAA, GDPR, EU AI Act Annex III",
+    architecture: "VLT + Record + Clearance (PHI Redaction)",
+    status: "Generally Available",
+  },
+  {
+    domain: "Financial Services & Capital Markets",
+    frameworks: "SEC Rule 17a-4, FINRA 3110/4511, DORA",
+    architecture: "VLT (1,095d+) + Clearance + Tribunal",
+    status: "Generally Available",
+  },
+  {
+    domain: "Legal & eDiscovery",
+    frameworks: "FRE 902(13)/(14), ABA Formal Op. 512",
+    architecture: "VLT + The Attestation (MRA Export)",
+    status: "Generally Available",
+  },
+  {
+    domain: "Employment & Consequential ADMT",
+    frameworks: "Colorado SB 26-189, IL HB 3773, NYC LL 144",
+    architecture: "Clearance + Tribunal + VLT (1,460d option)",
+    status: "Generally Available",
+  },
+  {
+    domain: "Federal & Defense Workloads",
+    frameworks: "EO 14409, NIST AI RMF, FedRAMP / CMMC",
+    architecture: "Sovereign Single-Tenant Architecture",
+    status: "Commercial Sovereign GA (FedRAMP Authorization in Progress)",
+  },
+]
+
+export default function RoadmapPage(): JSX.Element {
   return (
-    <main className="bg-[#050505] text-white font-['Montserrat',sans-serif]">
-      <PageBanner size="section" eyebrow={"Roadmap"} title={"The enforcement calendar."} />
-      <section className="px-8 lg:px-20 pt-16 text-center">
-        <p className="mx-auto max-w-3xl text-xl font-light leading-relaxed text-white/70">{"These are not projections. These are statutory dates. Every organization deploying AI in these jurisdictions will face one or more of these waves."}</p>
+    <main className="min-h-full bg-[#050505] font-montserrat text-white">
+      <PageBanner
+        size="section"
+        eyebrow="ENFORCEMENT"
+        title="ENFORCEMENT CALENDAR"
+        tagline="Statutory deadlines are fixed. Your infrastructure should be live before they hit."
+      />
+
+      <section className="px-8 py-14 text-center lg:px-20">
+        <p className="mx-auto max-w-3xl text-lg font-light leading-relaxed text-white/75">
+          Enforcement waves across the United States and European Union are already active—with major
+          consequential-decision and high-risk mandates locking in through 2027 and 2028. EXFCT maps every statutory
+          requirement directly to live architectural controls.
+        </p>
       </section>
 
       <section className="border-t border-white/50 px-8 py-16 lg:px-20">
@@ -76,20 +116,6 @@ export default function RoadmapPage() {
                   <span className="uppercase tracking-[0.12em] text-[#C9A227]">EXFCT Coverage: </span>
                   {item.coverage}
                 </p>
-                <h2 className="mt-3 text-2xl font-light text-white">
-                  {horizon.period}
-                </h2>
-                <ul className="mt-8 space-y-4 border-t border-[#1A1A1A]/50 pt-6">
-                  {horizon.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 text-sm font-light leading-relaxed text-[#FFFFFF]/70"
-                    >
-                      <span className="text-[#C9A227]">—</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </article>
             ))}
           </div>
@@ -149,58 +175,16 @@ export default function RoadmapPage() {
           <h2 className="std-h2 mb-14">
             WAVE 3 (COLORADO SB 26-189) TAKES EFFECT JANUARY 1, 2027.
           </h2>
-          <p className="text-[#FFFFFF]/60 mb-16 max-w-3xl mx-auto text-center">
-            These principles guide every decision about what we build and when we ship it.
-          </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                num: '01',
-                title: 'DATE-DRIVEN, NOT FEATURE-DRIVEN',
-                desc: 'Milestones are tied to regulatory enforcement dates, not internal targets. We ship when you need it, not when we want to.'
-              },
-              {
-                num: '02',
-                title: 'STRUCTURAL FIRST',
-                desc: 'Every feature must provide structural coverage, not just aspirational governance. If it cannot be enforced at inference time, we do not build it.'
-              },
-              {
-                num: '03',
-                title: 'TAMPER-EVIDENT BY DEFAULT',
-                desc: 'Every artifact, every log, every record is generated with the assumption that it will be used in litigation. No exceptions.'
-              },
-              {
-                num: '04',
-                title: 'BACKWARDS COMPATIBLE',
-                desc: 'Existing customers automatically inherit new coverage. No migration required. No disruption to your evidentiary chain.'
-              }
-            ].map((item, i) => (
-              <div key={i} className="border border-[#1A1A1A] p-6 text-center">
-                <p className="text-[#C9A227] text-2xl font-light mb-4">{item.num}</p>
-                <p className="text-[#C9A227] text-sm font-light tracking-wider uppercase mb-3">{item.title}</p>
-                <p className="text-sm text-[#FFFFFF]/60">{item.desc}</p>
-              </div>
-            ))}
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Link href="/exposure" className="prague-btn">
+              <span className="a-btn-line" aria-hidden="true" />
+              MAP YOUR EXPOSURE →
+            </Link>
+            <Link href="/plans" className="prague-btn">
+              <span className="a-btn-line" aria-hidden="true" />
+              LICENSING &amp; PLANS →
+            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: CLOSING CTA */}
-      <section className="py-20 px-8 lg:px-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="w-full h-px bg-[#C9A227] mb-12" />
-          <p className="text-[#C9A227] text-sm font-light tracking-widest uppercase mb-4">
-            WAVE 2 APPROACHES
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-light mb-8 leading-tight">
-            Wave 2 enforcement begins August 2, 2026.
-          </h2>
-          <a href="/plans" className="prague-btn">
-            <span className="a-btn-line" />
-            SEE PLANS
-            
-          </a>
         </div>
       </section>
     </main>

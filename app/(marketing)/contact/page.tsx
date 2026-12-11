@@ -8,9 +8,34 @@ import { useRouter } from "next/navigation"
 /** Grace period on the transmitted confirmation before the plans handoff. */
 const REDIRECT_DELAY_MS = 1800
 
-// Tertiary fallback when the same-origin webhook proxy (and thus the n8n
-// Factory Relay) is unreachable. Configurable inbox — see PR notes.
-const FALLBACK_EMAIL = "info@rtfct.io"
+type RoutingOption = {
+  value: string
+  label: string
+  desk: string
+}
+
+const ROUTING_OPTIONS: RoutingOption[] = [
+  {
+    value: "enterprise-sovereign-licensing",
+    label: "Enterprise / Sovereign Licensing",
+    desk: "sales@exfct.com",
+  },
+  {
+    value: "partner-inquiry",
+    label: "Referral or White-Label Partner Inquiry",
+    desk: "partners@exfct.com",
+  },
+  {
+    value: "security-legal-subpoena",
+    label: "Security / Legal / Subpoena Notice",
+    desk: "legal@exfct.com",
+  },
+  {
+    value: "general-inquiry",
+    label: "General Inquiry",
+    desk: "info@exfct.com",
+  },
+]
 
 const PLAN_LABELS: Record<string, string> = {
   emergent: "Emergent",
@@ -23,27 +48,44 @@ const PLAN_LABELS: Record<string, string> = {
 export default function ContactPage() {
   const router = useRouter()
   const [formData, setFormData] = useState({
+    routing: "general-inquiry",
     name: "",
     email: "",
     org: "",
     message: "",
   })
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [interest, setInterest] = useState<"partner" | null>(null)
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    const plan = new URLSearchParams(window.location.search).get("plan")
+    const params = new URLSearchParams(window.location.search)
+    if (params.get("interest") === "partner") {
+      setInterest("partner")
+      setFormData((prev) => ({
+        ...prev,
+        routing: "partner-inquiry",
+        message: prev.message || "I'd like to apply as a White-Label Partner.",
+      }))
+      return
+    }
+    const plan = params.get("plan")
     if (!plan) return
     const label = PLAN_LABELS[plan]
     if (!label) return
-    setFormData((prev) =>
-      prev.message
-        ? prev
-        : { ...prev, message: `I'd like to begin onboarding for the ${label} tier.` }
-    )
+    setFormData((prev) => ({
+      ...prev,
+      routing: "enterprise-sovereign-licensing",
+      message: prev.message || `I'd like to begin onboarding for the ${label} tier.`,
+    }))
   }, [])
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  const activeRoute =
+    ROUTING_OPTIONS.find((opt) => opt.value === formData.routing) ?? ROUTING_OPTIONS[3]
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
@@ -56,24 +98,37 @@ export default function ContactPage() {
       const res = await fetch("/api/webhook-proxy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path: "rtfct-vanguard", source: "/contact", ...formData }),
+        body: JSON.stringify({
+          path: "exfct-contact",
+          source: interest ? `/contact?interest=${interest}` : "/contact",
+          ...(interest ? { interest } : {}),
+          routing: formData.routing,
+          desk: activeRoute.desk,
+          name: formData.name,
+          email: formData.email,
+          org: formData.org,
+          message: formData.message,
+        }),
         signal: abortRef.current.signal,
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       clearTimeout(timeout)
       setStatus("success")
-      setFormData({ name: "", email: "", org: "", message: "" })
-      setTimeout(() => router.push("/plans"), REDIRECT_DELAY_MS)
+      setFormData({ routing: "general-inquiry", name: "", email: "", org: "", message: "" })
+      setTimeout(() => router.push(interest === "partner" ? "/partners" : "/plans"), REDIRECT_DELAY_MS)
     } catch {
       clearTimeout(timeout)
       setStatus("error")
     }
   }
 
-  const fallbackMailto = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    "RTFCT — Contact",
+  const fallbackEmail =
+    formData.routing === "security-legal-subpoena" ? "legal@exfct.com" : activeRoute.desk
+
+  const fallbackMailto = `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+    `EXFCT — ${activeRoute.label}`,
   )}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
+    `Routing: ${activeRoute.label}\nName: ${formData.name}\nOrganization: ${formData.org}\nEmail: ${formData.email}\n\n${formData.message}`,
   )}`
 
   return (
@@ -82,9 +137,8 @@ export default function ContactPage() {
       <section className="px-8 lg:px-20 pt-16 text-center">
         <div className="mx-auto max-w-3xl [&_p]:mx-auto">
           <p className="font-montserrat text-xl lg:text-2xl text-prague-bone/60 mb-12 max-w-3xl mx-auto">
-            RTFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
+            EXFCT is not for everyone. If you believe your organization needs structural AI coverage, we want to hear from you.
           </p>
-        
         </div>
       </section>
 
@@ -100,7 +154,7 @@ export default function ContactPage() {
                 Direct transmission
               </h2>
               <p className="text-prague-bone/60 mb-8">
-                We do not have a sales team. We do not do demos. We have conversations about mutual fit and shared commitment to structural AI coverage.
+                We do not have a sales team. We do not do demos. Select your inquiry desk below so your transmission routes directly to the responsible team.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -188,7 +242,7 @@ export default function ContactPage() {
 
                 {status === "success" && (
                   <p className="font-montserrat text-sm text-prague-gold">
-                    Message transmitted. Taking you to the plans.
+                    Message transmitted. Taking you to Licensing &amp; Plans.
                   </p>
                 )}
                 {status === "error" && (
@@ -199,7 +253,7 @@ export default function ContactPage() {
                     <p className="font-montserrat text-sm text-prague-bone/60">
                       Please try again, or email us directly at{" "}
                       <a href={fallbackMailto} className="text-prague-gold underline underline-offset-4 hover:brightness-110">
-                        {FALLBACK_EMAIL}
+                        {fallbackEmail}
                       </a>
                       .
                     </p>
@@ -216,41 +270,28 @@ export default function ContactPage() {
                 </p>
                 <h2 className="font-montserrat text-2xl font-light mb-4">Begin onboarding</h2>
                 <p className="text-prague-bone/60 mb-6">
-                  Every tier onboards directly through pricing — no sales call required. Community and Forensic are self-service. Sovereign and Fortress include an architecture review. The Clearance is available as an enforcement overlay on any Record tier; contact us to add it.
+                  Every commercial tier—Emergent, Practice, Firm, Enterprise, and Sovereign—provisions directly through Licensing &amp; Plans. Add Clearance (+) inline perimeter enforcement or Tribunal runtime agent gating on any qualifying tier.
                 </p>
                 <a href="/plans" className="prague-btn">
                   <span className="a-btn-line" />
-                  BEGIN ONBOARDING
+                  LICENSING &amp; PLANS
                 </a>
               </div>
 
-              {/* VANGUARD APPLICATION */}
-              <div className="border border-prague-slate p-8">
-                <p className="text-prague-bronze font-montserrat text-sm tracking-wider uppercase mb-4">
-                  VANGUARD PROGRAM
-                </p>
-                <h2 className="font-montserrat text-2xl font-light mb-4">Vanguard Cohort application</h2>
-                <p className="text-prague-bone/60 mb-6">
-                  The Vanguard Cohort is a closed consortium of seven General Counsels and CISOs who co-develop the Clearance roadmap. Five seats remain.
-                </p>
-                <a href="/vanguard" className="prague-btn">
-                  <span className="a-btn-line" />
-                  APPLY FOR VANGUARD
-                </a>
-              </div>
-
-              {/* GENERAL INQUIRIES */}
+              {/* DESK DIRECTORY */}
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { label: "PRESS", email: "press@rtfct.io" },
-                  { label: "PARTNERSHIPS", email: "partners@rtfct.io" },
-                  { label: "GENERAL", email: "info@rtfct.io" },
+                  { label: "LICENSING", email: "sales@exfct.com" },
+                  { label: "PARTNERSHIPS", email: "partners@exfct.com" },
+                  { label: "LEGAL / SECURITY / SUBPOENA", email: "legal@exfct.com" },
+                  { label: "PRESS", email: "press@exfct.com" },
+                  { label: "GENERAL", email: "info@exfct.com" },
                 ].map((item, i) => (
                   <div key={i} className="border border-white/50 p-4 flex items-center justify-between">
                     <span className="text-prague-gold font-montserrat text-xs tracking-wider uppercase">
                       {item.label}
                     </span>
-                    <span className="font-montserrat text-sm text-prague-bone/40">{item.email}</span>
+                    <span className="font-montserrat text-sm text-prague-bone/60">{item.email}</span>
                   </div>
                 ))}
               </div>
@@ -270,11 +311,11 @@ export default function ContactPage() {
             The conversation starts here.
           </h2>
           <p className="text-prague-bone/60 mb-12 max-w-2xl mx-auto">
-            Whether you are ready for Sovereign onboarding, interested in the Vanguard Cohort, or just have questions, we are ready to talk.
+            Whether you are scoping Enterprise or Sovereign licensing, exploring a partner track, or routing a security or legal notice, we are ready to respond.
           </p>
           <a href="/plans" className="prague-btn">
             <span className="a-btn-line" />
-            VIEW PRICING
+            LICENSING &amp; PLANS
           </a>
         </div>
       </section>
