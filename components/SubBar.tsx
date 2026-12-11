@@ -20,11 +20,21 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
       <nav className="rft-subbar" aria-label="System control">
         {/* Left: the MegaMenu trigger alone, so the panel below can hang off its
             left edge. */}
-        <div className="rft-subbar-left">
+        <div className="rft-subbar-left flex items-center">
           <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open menu">
             <span className="rft-console-hamburger" aria-hidden="true">☰</span>
             <span>MENU</span>
           </button>
+          {pathname === '/plans' && (
+            <span className="ml-4 text-[9px] font-light tracking-[0.22em] text-[#c8a04e] uppercase hidden sm:inline-block">
+              STEP 01 OF 03 — BASE INFRASTRUCTURE & CAPACITY
+            </span>
+          )}
+          {pathname === '/plans/capabilities' && (
+            <span className="ml-4 text-[9px] font-light tracking-[0.22em] text-[#c8a04e] uppercase hidden sm:inline-block">
+              STEP 02 OF 03 — RUNTIME ENFORCEMENT & EXPANSIONS
+            </span>
+          )}
         </div>
 
         {/* Center: back arrow, ordinal counter, forward arrow. One control that

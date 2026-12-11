@@ -42,16 +42,16 @@ export default function PlansStepOnePage() {
   };
 
   return (
-    <div className="w-full px-6 md:px-12 pt-12 pb-16 md:pt-16 md:pb-24">
-      {/* Generous Landing Entry Header */}
-      <div className="max-w-7xl mx-auto pt-4 pb-12 md:pb-16 border-b border-white/10">
-        <p className="text-[11px] tracking-[0.25em] text-[#c8a04e] uppercase mb-3">
-          STEP 01 OF 03 — BASE INFRASTRUCTURE & CAPACITY
+    <div className="w-full px-6 md:px-12 pt-14 pb-20 md:pt-20 md:pb-28">
+      {/* Centered Landing Hero: RECORD (1/2 main headline size, gold sans, no outline) -> Title -> Subcopy */}
+      <div className="max-w-5xl mx-auto text-center pt-4 pb-14 md:pb-20 border-b border-white/10">
+        <p className="text-xl md:text-2xl font-normal tracking-[0.26em] text-[#c8a04e] uppercase mb-3">
+          RECORD
         </p>
         <h1 className="text-3xl md:text-5xl font-thin tracking-[0.16em] text-white uppercase leading-tight">
           SELECT YOUR RECORD FOUNDATION
         </h1>
-        <p className="mt-4 max-w-2xl text-sm md:text-base font-light text-white/65 leading-relaxed">
+        <p className="mt-4 mx-auto max-w-2xl text-sm md:text-base font-light text-white/65 leading-relaxed">
           Choose your baseline metering and evidentiary retention envelope. Every tier can expand into
           real-time Clearance edge enforcement, Tribunal runtime guards, and Forensic discovery.
         </p>
@@ -82,74 +82,84 @@ export default function PlansStepOnePage() {
         </div>
       </div>
 
-      {/* Main Split Layout: Centered Card Matrix + Floating Spec Rail */}
+      {/* Main Split Layout: Centered Card Matrix + Full-Width Legalese Below Left 3 Cols + Floating Spec Rail */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-start">
-        {/* LEFT 65% (8 cols): Centered 2x3 Tier Card Matrix */}
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {PLAN_TIERS.map((tier) => {
-            const isSelected = selectedTierId === tier.id;
-            const isInspected = inspectedTierId === tier.id;
+        {/* LEFT 65% (8 cols): Larger 2x3 Tier Cards + Full-Width Legalese Stretching Across All 3 Columns */}
+        <div className="lg:col-span-8 space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {PLAN_TIERS.map((tier) => {
+              const isSelected = selectedTierId === tier.id;
+              const isInspected = inspectedTierId === tier.id;
 
-            return (
-              <div
-                key={tier.id}
-                onMouseEnter={() => setInspectedTierId(tier.id)}
-                onClick={() => {
-                  setSelectedTierId(tier.id);
-                  setInspectedTierId(tier.id);
-                }}
-                className={`cursor-pointer flex flex-col justify-between text-center items-center pt-4 pb-6 px-6 border transition-colors ${
-                  isSelected
-                    ? 'border-[#c8a04e] bg-[#0f0e1c]'
-                    : isInspected
-                    ? 'border-white/35 bg-[#0c0b14]'
-                    : 'border-white/10 bg-[#090909] hover:border-white/25'
-                }`}
-              >
-                <div className="w-full flex flex-col items-center">
-                  {/* Lifted Tier Name scaled to ENTERPRISE height ceiling */}
-                  <div className="min-h-[3.25rem] flex items-center justify-center">
-                    <span className="text-xl md:text-[21px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
-                      {tier.name}
-                    </span>
-                  </div>
-
-                  {/* Larger Price positioned lower below title */}
-                  <div className="mt-3 mb-6 flex items-baseline justify-center">
-                    <span className="text-[32px] md:text-[34px] leading-none font-light text-white tracking-tight">
-                      {formatMoney(tier.monthlyUsd, currency, activeBilling)}
-                    </span>
-                    <span className="text-xs text-white/50 ml-1.5">
-                      {activeBilling === 'monthly' ? '/mo' : '/yr'}
-                    </span>
-                  </div>
-
-                  {/* +2px descriptor aligned on one horizontal baseline */}
-                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[26ch]">
-                    {tier.tagline}
-                  </p>
-                </div>
-
-                <div className="w-full mt-6 flex flex-col items-center">
-                  {tier.isSelfServe && (
-                    <div className="mb-3.5">
-                      <span className="inline-block text-[9px] tracking-[0.18em] text-[#c8a04e] uppercase border border-[#c8a04e]/50 px-2.5 py-1">
-                        SELF-SERVE
+              return (
+                <div
+                  key={tier.id}
+                  onMouseEnter={() => setInspectedTierId(tier.id)}
+                  onClick={() => {
+                    setSelectedTierId(tier.id);
+                    setInspectedTierId(tier.id);
+                  }}
+                  className={`cursor-pointer min-h-[270px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border transition-colors ${
+                    isSelected
+                      ? 'border-[#c8a04e] bg-[#0f0e1c]'
+                      : isInspected
+                      ? 'border-white/35 bg-[#0c0b14]'
+                      : 'border-white/10 bg-[#090909] hover:border-white/25'
+                  }`}
+                >
+                  <div className="w-full flex flex-col items-center">
+                    {/* Lifted Tier Name scaled to ENTERPRISE height ceiling */}
+                    <div className="min-h-[3.25rem] flex items-center justify-center">
+                      <span className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                        {tier.name}
                       </span>
                     </div>
-                  )}
 
-                  <div className="w-full pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-light text-white/60">
-                    <span>{tier.requestsPerMo} req/mo</span>
-                    <span className="text-white/85">{tier.tokensPerMo} tokens</span>
+                    {/* Larger Price positioned lower below title */}
+                    <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                      <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight">
+                        {formatMoney(tier.monthlyUsd, currency, activeBilling)}
+                      </span>
+                      <span className="text-xs text-white/50 ml-1.5">
+                        {activeBilling === 'monthly' ? '/mo' : '/yr'}
+                      </span>
+                    </div>
+
+                    {/* +2px descriptor aligned on one horizontal baseline */}
+                    <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[26ch]">
+                      {tier.tagline}
+                    </p>
+                  </div>
+
+                  <div className="w-full mt-7 flex flex-col items-center">
+                    {tier.isSelfServe && (
+                      <div className="mb-3.5">
+                        <span className="inline-block text-[9px] tracking-[0.18em] text-[#c8a04e] uppercase border border-[#c8a04e]/50 px-2.5 py-1">
+                          SELF-SERVE
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="w-full pt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] font-light text-white/60">
+                      <span>{tier.requestsPerMo} req/mo</span>
+                      <span className="text-white/85">{tier.tokensPerMo} tokens</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* One-Column Legalese Stretching Across All 3 Card Columns */}
+          <div className="pt-5 border-t border-white/10">
+            <p className="text-xs font-light text-white/60 leading-relaxed">
+              All contracts, invoices, and payments are denominated and settled in United States Dollars
+              (USD). Local currency figures are indicative estimates.
+            </p>
+          </div>
         </div>
 
-        {/* RIGHT 35% (4 cols): Sticky Floater + Freestanding Next Step & Contract Note */}
+        {/* RIGHT 35% (4 cols): Sticky Floater + Freestanding Next Step */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
           {/* Bordered Floater Card */}
           <div className="border border-white/15 bg-[#0b0a12] p-6 space-y-6">
@@ -162,7 +172,7 @@ export default function PlansStepOnePage() {
                 {activeTier.name}
               </h2>
               <div className="mt-2.5 flex items-baseline">
-                <span className="text-[32px] leading-none font-light text-white tracking-tight">
+                <span className="text-[34px] leading-none font-light text-white tracking-tight">
                   {formatMoney(activeTier.monthlyUsd, currency, activeBilling)}
                 </span>
                 <span className="text-xs text-white/50 ml-1.5">
@@ -222,15 +232,12 @@ export default function PlansStepOnePage() {
               </div>
             </div>
 
-            {/* Reframed Prominent Tier Specifications */}
-            <div className="pt-2 border-t border-white/15">
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-[11px] tracking-[0.22em] text-[#c8a04e] uppercase font-medium">
+            {/* Enlarged Tier Specifications Stretching Across Top of Section */}
+            <div className="pt-4 border-t border-white/15">
+              <div className="w-full pb-3 mb-3.5 border-b border-white/10">
+                <p className="text-sm font-normal tracking-[0.22em] text-[#c8a04e] uppercase">
                   TIER SPECIFICATIONS
                 </p>
-                <span className="text-[10px] tracking-[0.16em] text-white/55 uppercase">
-                  {activeTier.slaLevel}
-                </span>
               </div>
               <dl className="grid grid-cols-2 gap-y-3 gap-x-3 text-xs">
                 <dt className="text-white/55 font-light">Requests / mo</dt>
@@ -248,7 +255,7 @@ export default function PlansStepOnePage() {
             </div>
           </div>
 
-          {/* Freestanding Below-Floater Next Step, Gold Action & Contract Note */}
+          {/* Freestanding Below-Floater Next Step & Gold Action */}
           <div className="space-y-4 px-1">
             <p className="text-xs font-light text-white/65 leading-relaxed">
               Next step: configure real-time <span className="text-white">Clearance</span> edge
@@ -276,11 +283,6 @@ export default function PlansStepOnePage() {
                 PARTNER & RESELLER TRACKS →
               </Link>
             </div>
-
-            <p className="pt-3 border-t border-white/10 text-[10px] text-white/45 font-light leading-relaxed">
-              All contracts, invoices, and payments are denominated and settled in United States Dollars
-              (USD). Local currency figures are indicative estimates.
-            </p>
           </div>
         </div>
       </div>
