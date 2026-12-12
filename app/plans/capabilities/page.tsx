@@ -46,6 +46,7 @@ function CapabilitiesContent() {
       from: 'guided',
     });
 
+    params.set('stage', 'confirm');
     router.push(`/commit?${params.toString()}`);
   };
 
