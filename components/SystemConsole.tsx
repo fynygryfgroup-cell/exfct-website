@@ -200,7 +200,6 @@ export default function SystemConsole({ onClose }: { onClose: () => void }) {
 
         <div className="rft-console-foot">
           <p className="rft-console-entity">
-            CIVITAS GROUP LLC d/b/a EXFCT · 1501 Tulane Street, Houston, TX 77008
           </p>
           <p className="rft-console-copy">
             © 2026 CIVITAS GROUP LLC d/b/a EXFCT. Licensed from FYNYGRYF GROUP LLC. All Rights Reserved.
