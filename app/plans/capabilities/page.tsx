@@ -46,11 +46,7 @@ function CapabilitiesContent() {
       from: 'guided',
     });
 
-    if (tier.id === 'builder' || tier.id === 'emergent') {
-      router.push(`/plans/programs?${params.toString()}`);
-    } else {
-      router.push(`/commit?${params.toString()}`);
-    }
+    router.push(`/commit?${params.toString()}`);
   };
 
   const handleContactSubmit = async (e: React.FormEvent) => {
@@ -305,9 +301,7 @@ function CapabilitiesContent() {
               onClick={handleProceed}
               className="w-full py-3.5 px-4 border border-[#c8a04e] bg-[#c8a04e] text-white text-xs tracking-[0.22em] uppercase font-medium hover:bg-[#b58e3e] transition-colors"
             >
-              {tier.id === 'builder' || tier.id === 'emergent'
-                ? 'CONTINUE TO PROGRAMS'
-                : 'PROCEED TO CONNECT ORDER'}
+'PROCEED TO CONNECT ORDER'
             </button>
           </div>
         </div>
