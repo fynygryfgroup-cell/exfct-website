@@ -141,13 +141,15 @@ export default function PlansStepOnePage() {
         <div className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col justify-between space-y-5">
           {/* Bordered Floater Box spanning full card-grid height */}
           <div className="flex-1 min-h-[590px] border border-white/15 bg-[#0b0a12] flex flex-col justify-between">
-            {/* Upper Tier Title & Price Block (aligned so MONTHLY band meets top of card row) */}
-            <div className="min-h-[172px] px-6 pt-8 pb-6 flex flex-col justify-between">
-              <h2 className="text-2xl font-thin tracking-[0.2em] text-white uppercase">
-                {activeTier.name}
-              </h2>
-              <div className="mt-4 flex items-baseline">
-                <span className="text-[34px] leading-none font-light text-white tracking-tight">
+            {/* Upper Tier Title & Price Block matching exact vertical hierarchy of left cards */}
+            <div className="pt-5 px-6 text-center flex flex-col items-center">
+              <div className="min-h-[3.25rem] flex items-center justify-center">
+                <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                  {activeTier.name}
+                </h2>
+              </div>
+              <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
                   {formatMoney(activeTier.monthlyUsd, currency, billing)}
                 </span>
                 <span className="text-xs text-white/50 ml-1.5">

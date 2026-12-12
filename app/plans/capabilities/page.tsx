@@ -53,8 +53,22 @@ function CapabilitiesContent() {
     }
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch('/api/webhook-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'capabilities-signup',
+          capability: signupModalOpen,
+          tier: tier.id,
+          ...contactForm,
+        }),
+      });
+    } catch {
+      // Fall through to confirmation state
+    }
     setContactSubmitted(true);
   };
 
@@ -84,131 +98,163 @@ function CapabilitiesContent() {
 
         {/* Main Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 8 Cols: 2x2 Capability Grid */}
-          <div className="lg:col-span-8 space-y-6">
+          {/* Left 8 Cols: 2x2 Capability Grid matching exact Page 1 card hierarchy (button at bottom) */}
+          <div className="lg:col-span-8 space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* 1. CLEARANCE */}
               <div
-                className={`p-6 border flex flex-col justify-between space-y-6 transition-colors ${
+                onClick={() => setClearance(!clearance)}
+                className={`cursor-pointer min-h-[285px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border transition-colors ${
                   clearance
                     ? 'border-[#c8a04e] bg-[#0f0e1c]'
-                    : 'border-white/15 bg-[#0b0a12]'
+                    : 'border-white/10 bg-[#090909] hover:border-white/25'
                 }`}
               >
-                <div className="space-y-3">
-                  <h2 className="text-lg font-thin tracking-[0.18em] text-white uppercase">
-                    CLEARANCE
-                  </h2>
-                  <p className="text-2xl font-light text-white tracking-tight whitespace-nowrap">
-                    +{formatMoney(clearancePrice, currency, billing)}
+                <div className="w-full flex flex-col items-center">
+                  <div className="min-h-[3.25rem] flex items-center justify-center">
+                    <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                      CLEARANCE
+                    </h2>
+                  </div>
+                  <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                    <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
+                      +{formatMoney(clearancePrice, currency, billing)}
+                    </span>
                     <span className="text-xs text-white/50 ml-1.5">
                       {billing === 'monthly' ? '/mo' : '/yr'}
                     </span>
-                  </p>
-                  <p className="text-sm font-light text-white/75 leading-relaxed">
+                  </div>
+                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[30ch]">
                     Inline perimeter screening for prompts and completions against policy packs prior to delivery.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setClearance(!clearance)}
-                  className={`w-full py-2.5 px-4 border text-[11px] tracking-[0.2em] uppercase transition-colors ${
-                    clearance
-                      ? 'border-[#c8a04e] bg-[#c8a04e] text-white'
-                      : 'border-white/30 text-white hover:border-[#c8a04e] hover:text-[#c8a04e]'
-                  }`}
-                >
-                  {clearance ? 'SELECTED' : 'ADD CLEARANCE'}
-                </button>
+                <div className="w-full mt-7 pt-3.5 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setClearance(!clearance);
+                    }}
+                    className={`w-full py-2.5 px-4 border text-[11px] tracking-[0.2em] uppercase transition-colors ${
+                      clearance
+                        ? 'border-[#c8a04e] bg-[#c8a04e] text-white'
+                        : 'border-white/30 text-white hover:border-[#c8a04e] hover:text-[#c8a04e]'
+                    }`}
+                  >
+                    {clearance ? 'SELECTED' : 'ADD CLEARANCE'}
+                  </button>
+                </div>
               </div>
 
               {/* 2. TRIBUNAL — OBSERVE */}
               <div
-                className={`p-6 border flex flex-col justify-between space-y-6 transition-colors ${
+                onClick={() => setTribunalObserve(!tribunalObserve)}
+                className={`cursor-pointer min-h-[285px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border transition-colors ${
                   tribunalObserve
                     ? 'border-[#c8a04e] bg-[#0f0e1c]'
-                    : 'border-white/15 bg-[#0b0a12]'
+                    : 'border-white/10 bg-[#090909] hover:border-white/25'
                 }`}
               >
-                <div className="space-y-3">
-                  <h2 className="text-lg font-thin tracking-[0.18em] text-white uppercase">
-                    TRIBUNAL — OBSERVE
-                  </h2>
-                  <p className="text-2xl font-light text-white tracking-tight whitespace-nowrap">
-                    +{formatMoney(observePrice, currency, billing)}
+                <div className="w-full flex flex-col items-center">
+                  <div className="min-h-[3.25rem] flex items-center justify-center">
+                    <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                      TRIBUNAL — OBSERVE
+                    </h2>
+                  </div>
+                  <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                    <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
+                      +{formatMoney(observePrice, currency, billing)}
+                    </span>
                     <span className="text-xs text-white/50 ml-1.5">
                       {billing === 'monthly' ? '/mo' : '/yr'}
                     </span>
-                  </p>
-                  <p className="text-sm font-light text-white/75 leading-relaxed">
+                  </div>
+                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[30ch]">
                     Asynchronous agent loop logging and causal verification across tool calls and memory mutations.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setTribunalObserve(!tribunalObserve)}
-                  className={`w-full py-2.5 px-4 border text-[11px] tracking-[0.2em] uppercase transition-colors ${
-                    tribunalObserve
-                      ? 'border-[#c8a04e] bg-[#c8a04e] text-white'
-                      : 'border-white/30 text-white hover:border-[#c8a04e] hover:text-[#c8a04e]'
-                  }`}
-                >
-                  {tribunalObserve ? 'SELECTED' : 'ADD OBSERVE'}
-                </button>
+                <div className="w-full mt-7 pt-3.5 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setTribunalObserve(!tribunalObserve);
+                    }}
+                    className={`w-full py-2.5 px-4 border text-[11px] tracking-[0.2em] uppercase transition-colors ${
+                      tribunalObserve
+                        ? 'border-[#c8a04e] bg-[#c8a04e] text-white'
+                        : 'border-white/30 text-white hover:border-[#c8a04e] hover:text-[#c8a04e]'
+                    }`}
+                  >
+                    {tribunalObserve ? 'SELECTED' : 'ADD OBSERVE'}
+                  </button>
+                </div>
               </div>
 
               {/* 3. TRIBUNAL — ENFORCE */}
-              <div className="p-6 border border-white/15 bg-[#0b0a12] flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <h2 className="text-lg font-thin tracking-[0.18em] text-white uppercase">
-                    TRIBUNAL — ENFORCE
-                  </h2>
-                  <p className="text-2xl font-light text-[#c8a04e] tracking-tight uppercase">
-                    SIGN UP
-                  </p>
-                  <p className="text-sm font-light text-white/75 leading-relaxed">
+              <div className="min-h-[285px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border border-white/10 bg-[#090909] hover:border-white/25 transition-colors">
+                <div className="w-full flex flex-col items-center">
+                  <div className="min-h-[3.25rem] flex items-center justify-center">
+                    <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                      TRIBUNAL — ENFORCE
+                    </h2>
+                  </div>
+                  <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                    <span className="text-[34px] md:text-[36px] leading-none font-light text-[#c8a04e] tracking-tight uppercase whitespace-nowrap">
+                      SIGN UP
+                    </span>
+                  </div>
+                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[30ch]">
                     Inline runtime guard halting non-compliant tool calls and state changes before execution.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setContactSubmitted(false);
-                    setSignupModalOpen('TRIBUNAL — ENFORCE');
-                  }}
-                  className="w-full py-2.5 px-4 border border-[#c8a04e] text-[#c8a04e] text-[11px] tracking-[0.2em] uppercase hover:bg-[#c8a04e] hover:text-white transition-colors"
-                >
-                  SIGN UP
-                </button>
+                <div className="w-full mt-7 pt-3.5 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setContactSubmitted(false);
+                      setSignupModalOpen('TRIBUNAL — ENFORCE');
+                    }}
+                    className="w-full py-2.5 px-4 border border-[#c8a04e] text-[#c8a04e] text-[11px] tracking-[0.2em] uppercase hover:bg-[#c8a04e] hover:text-white transition-colors"
+                  >
+                    SIGN UP
+                  </button>
+                </div>
               </div>
 
               {/* 4. TRIBUNAL — ORCHESTRATE */}
-              <div className="p-6 border border-white/15 bg-[#0b0a12] flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <h2 className="text-lg font-thin tracking-[0.18em] text-white uppercase">
-                    TRIBUNAL — ORCHESTRATE
-                  </h2>
-                  <p className="text-2xl font-light text-[#c8a04e] tracking-tight uppercase">
-                    SIGN UP
-                  </p>
-                  <p className="text-sm font-light text-white/75 leading-relaxed">
+              <div className="min-h-[285px] flex flex-col justify-between text-center items-center pt-5 pb-7 px-6 border border-white/10 bg-[#090909] hover:border-white/25 transition-colors">
+                <div className="w-full flex flex-col items-center">
+                  <div className="min-h-[3.25rem] flex items-center justify-center">
+                    <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                      TRIBUNAL — ORCHESTRATE
+                    </h2>
+                  </div>
+                  <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                    <span className="text-[34px] md:text-[36px] leading-none font-light text-[#c8a04e] tracking-tight uppercase whitespace-nowrap">
+                      SIGN UP
+                    </span>
+                  </div>
+                  <p className="text-[14px] font-light text-white/70 leading-snug min-h-[2.75rem] max-w-[30ch]">
                     Multi-agent coordination guard with approval gates and dedicated low-latency execution pools.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setContactSubmitted(false);
-                    setSignupModalOpen('TRIBUNAL — ORCHESTRATE');
-                  }}
-                  className="w-full py-2.5 px-4 border border-[#c8a04e] text-[#c8a04e] text-[11px] tracking-[0.2em] uppercase hover:bg-[#c8a04e] hover:text-white transition-colors"
-                >
-                  SIGN UP
-                </button>
+                <div className="w-full mt-7 pt-3.5 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setContactSubmitted(false);
+                      setSignupModalOpen('TRIBUNAL — ORCHESTRATE');
+                    }}
+                    className="w-full py-2.5 px-4 border border-[#c8a04e] text-[#c8a04e] text-[11px] tracking-[0.2em] uppercase hover:bg-[#c8a04e] hover:text-white transition-colors"
+                  >
+                    SIGN UP
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -218,15 +264,17 @@ function CapabilitiesContent() {
             </p>
           </div>
 
-          {/* Right 4 Cols: Sticky Summary Card (no extra MONTHLY CADENCE line) + White-on-Gold CTA */}
+          {/* Right 4 Cols: Sticky Summary Floater matching exact top hierarchy */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col justify-between space-y-5">
-            <div className="border border-white/15 bg-[#0b0a12] p-6 space-y-5">
-              <div className="border-b border-white/10 pb-4">
-                <h2 className="text-2xl font-thin tracking-[0.2em] text-white uppercase">
-                  {tier.name}
-                </h2>
-                <div className="mt-3 flex items-baseline">
-                  <span className="text-[34px] leading-none font-light text-white tracking-tight whitespace-nowrap">
+            <div className="border border-white/15 bg-[#0b0a12] flex flex-col justify-between">
+              <div className="pt-5 px-6 text-center flex flex-col items-center border-b border-white/10">
+                <div className="min-h-[3.25rem] flex items-center justify-center">
+                  <h2 className="text-xl md:text-[22px] font-thin tracking-[0.18em] text-white uppercase leading-tight">
+                    {tier.name}
+                  </h2>
+                </div>
+                <div className="mt-3.5 mb-6 flex items-baseline justify-center">
+                  <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
                     {formatMoney(totalMonthlyUsd, currency, billing)}
                   </span>
                   <span className="text-xs text-white/50 ml-1.5">
@@ -235,19 +283,21 @@ function CapabilitiesContent() {
                 </div>
               </div>
 
-              <div className="w-full pb-2.5 border-b border-white/10">
-                <p className="text-sm font-normal tracking-[0.22em] text-[#c8a04e] uppercase">
-                  CONFIGURATION SUMMARY
-                </p>
-              </div>
+              <div className="p-6 space-y-4">
+                <div className="w-full pb-2.5 border-b border-white/10">
+                  <p className="text-sm font-normal tracking-[0.22em] text-[#c8a04e] uppercase">
+                    CONFIGURATION SUMMARY
+                  </p>
+                </div>
 
-              <ul className="space-y-2.5 text-sm font-light text-white/75 leading-relaxed">
-                <li>• Base Record: {tier.requestsPerMo} req/mo · {tier.tokensPerMo} tokens</li>
-                <li>• Retention: {tier.retentionLabel}</li>
-                <li>• Clearance: {clearance ? 'Included' : 'Not selected'}</li>
-                <li>• Tribunal — Observe: {tribunalObserve ? 'Included' : 'Not selected'}</li>
-                <li>• Tribunal — Enforce & Orchestrate: Sign-up access</li>
-              </ul>
+                <ul className="space-y-2.5 text-sm font-light text-white/75 leading-relaxed">
+                  <li>• Base Record: {tier.requestsPerMo} req/mo · {tier.tokensPerMo} tokens</li>
+                  <li>• Retention: {tier.retentionLabel}</li>
+                  <li>• Clearance: {clearance ? 'Included' : 'Not selected'}</li>
+                  <li>• Tribunal — Observe: {tribunalObserve ? 'Included' : 'Not selected'}</li>
+                  <li>• Tribunal — Enforce & Orchestrate: Sign-up access</li>
+                </ul>
+              </div>
             </div>
 
             <button
