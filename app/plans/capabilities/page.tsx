@@ -47,7 +47,7 @@ function CapabilitiesContent() {
     });
 
     params.set('stage', 'confirm');
-    router.push(`/commit?${params.toString()}`);
+    window.location.href = `https://connect.exfct.com?${params.toString()}`;
   };
 
   const handleContactSubmit = async (e: React.FormEvent) => {

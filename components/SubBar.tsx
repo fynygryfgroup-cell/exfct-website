@@ -31,30 +31,22 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
             <nav
               aria-label="Funnel stages"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
+                display: 'flex',
+                flex: 1,
+                alignItems: 'stretch',
                 height: '100%',
-                marginLeft: '16px',
-                gap: '8px',
-                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-                fontSize: '9px',
-                fontWeight: 400,
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                lineHeight: 1,
-                whiteSpace: 'nowrap',
               }}
-              className="hidden md:inline-flex"
+              className="hidden md:flex"
             >
               {[
-                { key: 'foundation', label: 'FOUNDATION', href: '/plans' },
-                { key: 'capabilities', label: 'CAPABILITIES', href: '/plans/capabilities' },
-                { key: 'confirm', label: 'CONFIRM', href: '/commit?stage=confirm' },
-                { key: 'msa', label: 'MSA', href: '/commit?stage=msa' },
-                { key: 'sign', label: 'SIGN', href: '/commit?stage=sign' },
-                { key: 'pay', label: 'PAY', href: '/commit?stage=pay' },
-                { key: 'access', label: 'ACCESS', href: '/commit?stage=access' },
-              ].map((st, idx) => {
+                { key: 'foundation', label: 'FOUNDATION', href: '/plans', external: false },
+                { key: 'capabilities', label: 'CAPABILITIES', href: '/plans/capabilities', external: false },
+                { key: 'confirm', label: 'CONFIRM', href: 'https://connect.exfct.com?stage=confirm', external: true },
+                { key: 'msa', label: 'MSA', href: 'https://connect.exfct.com?stage=msa', external: true },
+                { key: 'sign', label: 'SIGN', href: 'https://connect.exfct.com?stage=sign', external: true },
+                { key: 'pay', label: 'PAY', href: 'https://connect.exfct.com?stage=pay', external: true },
+                { key: 'access', label: 'ACCESS', href: 'https://connect.exfct.com?stage=access', external: true },
+              ].map((st) => {
                 const isActive =
                   (pathname === '/plans' && st.key === 'foundation') ||
                   (pathname === '/plans/capabilities' && st.key === 'capabilities');
@@ -63,18 +55,32 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
                     ? window.location.search.replace(/^\?/, st.href.includes('?') ? '&' : '?')
                     : '';
                 return (
-                  <Fragment key={st.key}>
-                    {idx > 0 && <span style={{ color: 'rgba(255,255,255,0.25)' }}>|</span>}
-                    <a
-                      href={`${st.href}${querySuffix}`}
-                      style={{
-                        color: isActive ? '#C9A227' : 'rgba(255,255,255,0.55)',
-                        textDecoration: 'none',
-                      }}
-                    >
-                      {st.label}
-                    </a>
-                  </Fragment>
+                  <a
+                    key={st.key}
+                    href={`${st.href}${querySuffix}`}
+                    style={{
+                      flex: 1,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      height: '100%',
+                      padding: '0 10px',
+                      borderRight: `1px solid ${HAIRLINE}`,
+                      fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
+                      fontSize: '10px',
+                      fontWeight: isActive ? 500 : 400,
+                      letterSpacing: '0.2em',
+                      textTransform: 'uppercase',
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                      backgroundColor: isActive ? 'rgba(201, 162, 39, 0.14)' : 'transparent',
+                      color: isActive ? '#C9A227' : '#FFFFFF',
+                      transition: 'background-color 150ms ease, color 150ms ease',
+                    }}
+                    className="hover:bg-white/[0.06] hover:text-[#C9A227]"
+                  >
+                    {st.label}
+                  </a>
                 );
               })}
             </nav>
