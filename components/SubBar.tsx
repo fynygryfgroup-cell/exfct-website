@@ -65,6 +65,26 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
               STEP 02 OF 03 — RUNTIME ENFORCEMENT & EXPANSIONS
             </span>
           )}
+          {pathname === '/plans/programs' && (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                height: '100%',
+                marginLeft: '16px',
+                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
+                fontSize: '9px',
+                fontWeight: 400,
+                letterSpacing: '0.18em',
+                color: '#C9A227',
+                textTransform: 'uppercase',
+                lineHeight: 1,
+              }}
+              className="hidden sm:inline-flex"
+            >
+              STEP 03 OF 03 — COOPERATIVE EARLY-STAGE & PARTNER TRACKS
+            </span>
+          )}
         </div>
 
         {/* Center: back arrow, ordinal counter, forward arrow. One control that
