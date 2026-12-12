@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { PageBanner } from '@/components/templates';
 import {
   PLAN_TIERS,
   CURRENCY_RATES,
@@ -31,52 +32,17 @@ export default function PlansStepOnePage() {
   };
 
   return (
-    <div className="w-full px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28">
-      {/* Full-Canvas /product/record-Matched Landing Hero */}
-      <div className="max-w-5xl mx-auto min-h-[calc(100vh-12rem)] flex flex-col items-center justify-between text-center pt-20 pb-8 md:pt-28 md:pb-10">
-        <div />
-
-        <div className="flex flex-col items-center">
-          <p
-            style={{
-              fontFamily: 'var(--font-just-outline), var(--font-montserrat), sans-serif',
-            }}
-            className="text-[11px] md:text-[12px] tracking-[0.34em] text-[#c8a04e] uppercase mb-8"
-          >
-            RECORD
-          </p>
-
-          <h1
-            style={{
-              fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-              fontWeight: 200,
-              letterSpacing: '0.2em',
-            }}
-            className="text-3xl md:text-[44px] text-white uppercase leading-tight"
-          >
-            SELECT YOUR FOUNDATION
-          </h1>
-
-          <p
-            style={{
-              fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-              fontWeight: 300,
-            }}
-            className="mt-14 md:mt-16 mx-auto max-w-2xl text-[11px] md:text-xs tracking-[0.22em] text-white/70 uppercase leading-loose"
-          >
-            CHOOSE YOUR BASELINE METERING AND EVIDENTIARY RETENTION ENVELOPE
-          </p>
-        </div>
-
-        {/* Double hairline rule aligned lower to match /product/record */}
-        <div className="w-full max-w-4xl mx-auto mt-16 md:mt-24 space-y-1">
-          <div className="h-px w-full bg-white/15" />
-          <div className="h-px w-full bg-white/10" />
-        </div>
-      </div>
+    <main className="min-h-full bg-[#050505] font-montserrat text-white pb-28">
+      {/* Exact T2 ("sub" / "detail") Banner matching /product/record */}
+      <PageBanner
+        size="sub"
+        eyebrow="Record"
+        title="SELECT YOUR FOUNDATION"
+        tagline="Choose your baseline metering and evidentiary retention envelope."
+      />
 
       {/* Main Split Layout: Cards + Freestanding Copy on Left | Full-Height Floater + Gold Button on Right */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 items-stretch">
+      <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-stretch">
         {/* LEFT 65% (8 cols): 2x3 Tier Cards + All Freestanding Copy & Legalese */}
         <div className="lg:col-span-8 flex flex-col justify-between space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -272,7 +238,7 @@ export default function PlansStepOnePage() {
       </div>
 
       {/* Bottom Whisper Currency Selector */}
-      <div className="max-w-7xl mx-auto mt-14 pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+      <div className="mx-auto w-full max-w-6xl px-8 lg:px-20 mt-14 pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
         <span className="text-[9px] tracking-[0.22em] text-white/35 uppercase">
           DISPLAY CURRENCY
         </span>
@@ -293,6 +259,6 @@ export default function PlansStepOnePage() {
           ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
