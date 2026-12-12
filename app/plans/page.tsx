@@ -76,7 +76,7 @@ export default function PlansStepOnePage() {
 
                     {/* Larger Price positioned lower below title */}
                     <div className="mt-3.5 mb-6 flex items-baseline justify-center">
-                      <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight">
+                      <span className="text-[34px] md:text-[36px] leading-none font-light text-white tracking-tight whitespace-nowrap">
                         {formatMoney(tier.monthlyUsd, currency, billing)}
                       </span>
                       <span className="text-xs text-white/50 ml-1.5">
@@ -99,9 +99,9 @@ export default function PlansStepOnePage() {
                       </div>
                     )}
 
-                    <div className="w-full pt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] font-light text-white/60">
-                      <span>{tier.requestsPerMo} req/mo</span>
-                      <span className="text-white/85">{tier.tokensPerMo} tokens</span>
+                    <div className="w-full pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] font-light text-white/60 whitespace-nowrap">
+                      <span className="whitespace-nowrap">{tier.requestsPerMo} req/mo</span>
+                      <span className="text-white/85 whitespace-nowrap">{tier.tokensPerMo} tokens</span>
                     </div>
                   </div>
                 </div>
@@ -184,19 +184,19 @@ export default function PlansStepOnePage() {
 
             {/* Lower Transactional Guidance & Prominent Tier Specifications */}
             <div className="p-6 pt-5 flex-1 flex flex-col justify-between space-y-5">
-              <div className="space-y-3 text-xs font-light">
-                <div className="p-3.5 border border-white/10 bg-black/40">
-                  <p className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1">
+              <div className="space-y-3.5 font-light">
+                <div className="p-4 border border-white/10 bg-black/40">
+                  <p className="text-[11px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1.5">
                     IF YOU DO LESS THAN THIS
                   </p>
-                  <p className="text-white/75 leading-relaxed">{activeTier.lessThanRule}</p>
+                  <p className="text-sm text-white/80 leading-relaxed">{activeTier.lessThanRule}</p>
                 </div>
 
-                <div className="p-3.5 border border-white/10 bg-black/40">
-                  <p className="text-[10px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1">
+                <div className="p-4 border border-white/10 bg-black/40">
+                  <p className="text-[11px] tracking-[0.18em] text-[#c8a04e] uppercase mb-1.5">
                     IF YOU DO MORE THAN THIS
                   </p>
-                  <p className="text-white/75 leading-relaxed">{activeTier.moreThanRule}</p>
+                  <p className="text-sm text-white/80 leading-relaxed">{activeTier.moreThanRule}</p>
                 </div>
               </div>
 
