@@ -1,4 +1,6 @@
-"use client"
+'use client';
+
+import React, { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 import { FRAME, HAIRLINE } from '@/lib/frame'
 import { useHomeView } from './HomeViewContext'
@@ -24,47 +26,60 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
           <button type="button" onClick={onConsoleOpen} className="rft-console-trigger" aria-label="Open menu">
             <span className="rft-console-hamburger" aria-hidden="true">☰</span>
             <span>MENU</span>
+          
+          {(pathname === '/plans' || pathname === '/plans/capabilities') && (
+            <nav
+              aria-label="Funnel stages"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                height: '100%',
+                marginLeft: '16px',
+                gap: '8px',
+                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
+                fontSize: '9px',
+                fontWeight: 400,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                lineHeight: 1,
+                whiteSpace: 'nowrap',
+              }}
+              className="hidden md:inline-flex"
+            >
+              {[
+                { key: 'foundation', label: 'FOUNDATION', href: '/plans' },
+                { key: 'capabilities', label: 'CAPABILITIES', href: '/plans/capabilities' },
+                { key: 'confirm', label: 'CONFIRM', href: '/commit?stage=confirm' },
+                { key: 'msa', label: 'MSA', href: '/commit?stage=msa' },
+                { key: 'sign', label: 'SIGN', href: '/commit?stage=sign' },
+                { key: 'pay', label: 'PAY', href: '/commit?stage=pay' },
+                { key: 'access', label: 'ACCESS', href: '/commit?stage=access' },
+              ].map((st, idx) => {
+                const isActive =
+                  (pathname === '/plans' && st.key === 'foundation') ||
+                  (pathname === '/plans/capabilities' && st.key === 'capabilities');
+                const querySuffix =
+                  typeof window !== 'undefined' && window.location.search
+                    ? window.location.search.replace(/^\?/, st.href.includes('?') ? '&' : '?')
+                    : '';
+                return (
+                  <Fragment key={st.key}>
+                    {idx > 0 && <span style={{ color: 'rgba(255,255,255,0.25)' }}>|</span>}
+                    <a
+                      href={`${st.href}${querySuffix}`}
+                      style={{
+                        color: isActive ? '#C9A227' : 'rgba(255,255,255,0.55)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      {st.label}
+                    </a>
+                  </Fragment>
+                );
+              })}
+            </nav>
+          )}
           </button>
-          {pathname === '/plans' && (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                height: '100%',
-                marginLeft: '16px',
-                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-                fontSize: '9px',
-                fontWeight: 400,
-                letterSpacing: '0.18em',
-                color: '#C9A227',
-                textTransform: 'uppercase',
-                lineHeight: 1,
-              }}
-              className="hidden sm:inline-flex"
-            >
-              STAGE 01 OF 07 — FOUNDATION
-            </span>
-          )}
-          {pathname === '/plans/capabilities' && (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                height: '100%',
-                marginLeft: '16px',
-                fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-                fontSize: '9px',
-                fontWeight: 400,
-                letterSpacing: '0.18em',
-                color: '#C9A227',
-                textTransform: 'uppercase',
-                lineHeight: 1,
-              }}
-              className="hidden sm:inline-flex"
-            >
-              STAGE 02 OF 07 — CAPABILITIES
-            </span>
-          )}
         </div>
 
         {/* Center: back arrow, ordinal counter, forward arrow. One control that
