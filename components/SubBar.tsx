@@ -1,5 +1,6 @@
 'use client';
 
+import { SevenStageMenuBar } from "@/components/SevenStageMenuBar";
 import React, { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 import { FRAME, HAIRLINE } from '@/lib/frame'
@@ -28,62 +29,11 @@ export default function SubBar({ onConsoleOpen }: SubBarProps) {
             <span>MENU</span>
           
           {(pathname === '/plans' || pathname === '/plans/capabilities') && (
-            <nav
-              aria-label="Funnel stages"
-              style={{
-                display: 'flex',
-                flex: 1,
-                alignItems: 'stretch',
-                height: '100%',
-              }}
-              className="hidden md:flex"
-            >
-              {[
-                { key: 'foundation', label: 'FOUNDATION', href: '/plans', external: false },
-                { key: 'capabilities', label: 'CAPABILITIES', href: '/plans/capabilities', external: false },
-                { key: 'confirm', label: 'CONFIRM', href: 'https://connect.exfct.com?stage=confirm', external: true },
-                { key: 'msa', label: 'MSA', href: 'https://connect.exfct.com?stage=msa', external: true },
-                { key: 'sign', label: 'SIGN', href: 'https://connect.exfct.com?stage=sign', external: true },
-                { key: 'pay', label: 'PAY', href: 'https://connect.exfct.com?stage=pay', external: true },
-                { key: 'access', label: 'ACCESS', href: 'https://connect.exfct.com?stage=access', external: true },
-              ].map((st) => {
-                const isActive =
-                  (pathname === '/plans' && st.key === 'foundation') ||
-                  (pathname === '/plans/capabilities' && st.key === 'capabilities');
-                const querySuffix =
-                  typeof window !== 'undefined' && window.location.search
-                    ? window.location.search.replace(/^\?/, st.href.includes('?') ? '&' : '?')
-                    : '';
-                return (
-                  <a
-                    key={st.key}
-                    href={`${st.href}${querySuffix}`}
-                    style={{
-                      flex: 1,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      height: '100%',
-                      padding: '0 10px',
-                      borderRight: `1px solid ${HAIRLINE}`,
-                      fontFamily: 'var(--font-montserrat), Montserrat, sans-serif',
-                      fontSize: '10px',
-                      fontWeight: isActive ? 500 : 400,
-                      letterSpacing: '0.2em',
-                      textTransform: 'uppercase',
-                      textDecoration: 'none',
-                      whiteSpace: 'nowrap',
-                      backgroundColor: isActive ? 'rgba(201, 162, 39, 0.14)' : 'transparent',
-                      color: isActive ? '#C9A227' : '#FFFFFF',
-                      transition: 'background-color 150ms ease, color 150ms ease',
-                    }}
-                    className="hover:bg-white/[0.06] hover:text-[#C9A227]"
-                  >
-                    {st.label}
-                  </a>
-                );
-              })}
-            </nav>
+            <SevenStageMenuBar
+              mode="site"
+              hairlineColor={HAIRLINE}
+              activeStage={pathname === '/plans/capabilities' ? 'capabilities' : 'foundation'}
+            />
           )}
           </button>
         </div>
