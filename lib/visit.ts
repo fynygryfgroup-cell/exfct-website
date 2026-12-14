@@ -2,7 +2,7 @@
  * First-visit detection for the home page.
  *
  * Every arrival opens on the split slider; the marker only decides whether the
- * RTFCT intro plays in full or as a short curtain. It is a cookie rather than
+ * EXFCT intro plays in full or as a short curtain. It is a cookie rather than
  * localStorage so
  * it survives in browsers that partition or clear web storage more eagerly,
  * with localStorage as a fallback when cookies are refused.
